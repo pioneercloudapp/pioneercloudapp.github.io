@@ -1,6 +1,19 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="theme-color" content="#151218"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pioneer Cloud"><meta name="mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" sizes="180x180" href="./pioneer-icon-180.png"><link rel="icon" href="./pioneer-icon-192.png"><link rel="manifest" href="./pioneer.webmanifest"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>
 .hair194{display:flex;flex-wrap:wrap;gap:9px;padding:9px 3px}.hair194 input[type=radio]{appearance:none;width:30px!important;min-width:30px;height:30px;padding:0;border-radius:100%;border:1px solid #aaa;cursor:pointer}.hair194 input:checked{outline:3px solid var(--primary);outline-offset:2px}
-</style><meta name="pc-version" content="25.3"><title>Pioneer Cloud</title><style>
+</style><meta name="pc-version" content="25.4"><style>#avBody18 .tools244 select{min-width:0;max-width:100%}
+.tones26{margin:10px 0;text-align:right}.tones26 summary{cursor:pointer}.tones26 i,.tones26 button{display:inline-block;vertical-align:middle;min-width:32px;height:32px;border-radius:20px;margin:5px;padding:4px;border:1px solid #888}
+.tones26 button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:2px}
+#play24.quiz26{display:grid;gap:7px;padding:10px 0}
+#play24.quiz26 button{min-height:44px;margin:0}
+#play24.quiz26 button.yes26,#play24.quiz26 button.no26{opacity:1;color:#172238;background:#9fecc9}
+#play24.quiz26 button.no26{background:#ffadb6}
+#play24.board24 button.hint26{outline:3px solid var(--primary);outline-offset:-2px;box-shadow:inset 0 0 0 5px #35204d}
+.track26{position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,#352955 0%,#241739 24.5%,#70608b 25%);height:clamp(205px,40dvh,350px);touch-action:none;border-radius:16px;user-select:none}
+.track26 i{display:grid;place-items:center;color:#241739;position:absolute;width:24%;margin-left:.5%;height:18%;border-radius:14px;font:bold 24px Georgia;opacity:.65}
+.track26 i.next26{opacity:1;box-shadow:inset 0 0 0 4px white}
+.pad26{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}.pad26 button{touch-action:manipulation;min-height:48px}
+.menu26 button{margin:6px}.menu26 hr{opacity:.25;margin:14px}.menu26 .letters248{margin:12px auto}.menu26 .letters248 b[data-state="3"]{color:white!important;background:#3263be!important}.menu26 .letters248 b[data-state="2"]{color:#34251a!important;background:#ffdb70!important}
+</style><title>Pioneer Cloud</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f5f3f9;color:#302b40;font:15px system-ui}main{max-width:1050px;margin:auto;padding:24px}h1{font-size:32px;margin:0}h2{font-size:19px}small,.muted{color:#716a80}section{background:white;border:1px solid #e6e0ed;border-radius:18px;padding:20px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.metric{background:#f6f3fb;padding:15px;border-radius:12px}.metric b{display:block;font-size:27px;margin-top:6px}button,input,select{font:inherit;border:1px solid #d9d2e4;border-radius:9px;padding:9px;background:white;color:inherit}button{cursor:pointer}button.primary{background:#68538e;color:white;border:0}button:hover{filter:brightness(.96)}.bar{height:12px;background:#e9e4ef;border-radius:10px;overflow:hidden;margin:12px 0}.bar div{height:100%;background:#8a75b5}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}.event{border-left:5px solid;padding:12px;background:#faf9fc;border-radius:9px;margin:8px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.event .desc{flex:1;min-width:160px}.tag{font-size:12px;padding:4px 8px;border-radius:7px;background:#eee8f7}.green{color:#28764c}.red{color:#a83c43}.orange{color:#a45c19}.yellow{color:#806800}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid #eee}td input{width:80px}.scroll{overflow:auto}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{min-height:65px;background:#f7f5fa;border-radius:8px;padding:6px;text-align:left}.day b{display:block}.day span{font-size:12px}.day.active{outline:2px solid #8872b2}details{margin-top:12px}label{display:block;font-size:13px;color:#716a80;margin-bottom:4px} @media(max-width:550px){main{padding:12px}section{padding:13px}.day{min-height:48px;padding:4px}td,th{padding:5px}.event button{padding:7px;font-size:12px}}
 header{padding:12px 0}h2{margin:8px 0 14px}.overview .metric{background:#f5f2fa}.overview h2:not(:first-child){margin-top:18px}.overview .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.metric small{display:block;min-height:32px}.metric b{font-size:25px}.overview .bar{height:9px}.overview details{border-top:1px solid #e6e0ed;padding-top:14px}summary{cursor:pointer;font-weight:600} @media(max-width:550px){.overview .grid{grid-template-columns:1fr 1fr}.metric b{font-size:22px}} .activity-dots{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}.activity-dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}.activity-legend{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0;font-size:12px}.activity-legend span{display:inline-flex;align-items:center;gap:5px}.priority-label{display:inline-block;margin-top:5px;font-weight:600}.event.skipped{opacity:.55}#tabs{grid-template-columns:repeat(6,minmax(0,1fr))}.illustration-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}.illustration-fields label{display:flex;flex-direction:column;align-items:stretch;gap:8px}.illustration-fields select{width:100%;min-width:0}.manage-plan{margin-top:24px;padding:16px;border:1px solid var(--primary);border-radius:14px}.manage-plan summary{font-size:18px;font-weight:700;padding:12px;cursor:pointer}.manage-plan summary small{display:block;font-size:13px;font-weight:400;margin:5px 0} @media(max-width:600px){#tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.illustration-fields{grid-template-columns:1fr}}  .month17,.backup17{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.month17 select{flex:1;min-width:120px}.privacy17{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.privacy17 .danger17{grid-column:2/4;color:#e99b9b}.modal17{width:min(420px,92vw);max-height:90vh;overflow:auto;background:var(--panel,#241c28);color:inherit;border:1px solid var(--primary);border-radius:22px;padding:24px}.modal17::backdrop{background:#0009}.modal17 h2{text-align:center;color:var(--primary)}.modal17 button{margin:4px}.keys17{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:260px;margin:auto}.keys17 button{font-size:24px;min-height:48px}.dots17{text-align:center;letter-spacing:10px;color:var(--primary);font-size:24px;margin:16px}.error17{color:#e99b9b}.feedback-link{display:inline-block;padding:12px;border-radius:10px;background:var(--primary);color:#241520!important}.backup17 button{flex:1;min-width:130px}@media(max-width:500px){.privacy17 button{font-size:12px;padding:8px;overflow-wrap:anywhere}} #account191{width:min(420px,calc(100vw - 32px));max-height:88vh;overflow:auto;box-sizing:border-box;border:1px solid var(--primary);border-radius:22px;padding:24px;background:var(--panel,#211b25);color:var(--text,#fff);z-index:99999}#account191::backdrop{background:#000a}#account191 button{display:block;width:100%;margin:9px 0}#account191 label{display:block;margin:12px 0;text-align:left}#account191 input:not([type=checkbox]){display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px}#account191 .show191 input{width:auto}#account191 p{line-height:1.5}#account191 .accountHead191{text-align:center}#account191 .accountHead191 span{font-size:48px;color:var(--primary)}#account191 .accountHead191 h2{margin:0;color:var(--primary)}#account191 small{display:block;text-align:center}</style><style>html,body{max-width:100%;overflow-x:hidden}#tabs{flex-wrap:wrap}summary{padding:12px 8px;min-height:44px} .overview summary{border:1px solid var(--primary);border-radius:10px;padding:14px} input,select,textarea{max-width:100%;min-width:0}</style><style>:root{color-scheme:dark}body{background:#101010;color:#f9f5f7}main{max-width:1080px}section{background:#19191c;border:1px solid #343039;border-radius:22px}small,.muted,label{color:#bdb3c0} .hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 85% 25%,#633047 0,transparent 55%),#261b28;border:1px solid #70445f;border-radius:26px;padding:30px 32px;min-height:250px;display:flex;align-items:center;justify-content:space-between}.hero-copy{position:relative;z-index:1}.eyebrow{font-size:11px;letter-spacing:2px;color:#ffe36c;font-weight:800}.hero h1{font-size:clamp(44px,7vw,76px);line-height:.88;letter-spacing:-4px;margin:17px 0;color:#ff9bd0}.hero h1 em{font-style:normal;color:#ffe36c}.hero p{color:#f6cde3;margin:14px 0}.hero-pill{font-size:10px;letter-spacing:1px;font-weight:800;color:#ffe36c}.hero-art{width:40%;max-width:300px;flex-shrink:0}.metric,.overview .metric{background:#242126;border:1px solid #39303b;border-radius:15px}.metric b{color:#ff9bd0}.overview .grid:first-of-type .metric b{color:#ffe36c}.bar{background:#37303b}.bar div{background:linear-gradient(90deg,#ff83c4,#ffe36c)}button,input,select{background:#252328;border-color:#49404b;color:#f9f5f7}button.primary{background:#ff9bd0;color:#21151d;font-weight:800}button:hover{filter:brightness(1.2)}.day{background:#242126}.day.active{outline:2px solid #ffe36c}.tag{background:#3c2a38;color:#ffb4dc}.green{color:#8ce5ad}.red{color:#ff8b91}.orange{color:#ffb46c}.yellow{color:#ffe36c}td,th,.overview details{border-color:#39333c}.activity-dot{width:10px;height:10px}.event{border:1px solid #39333c}.priority-label{font-size:12px}h2{color:#ffe36c} @media(max-width:550px){.hero{padding:22px 16px;min-height:210px}.hero h1{letter-spacing:-2px}.hero-art{width:36%}.eyebrow{font-size:9px;letter-spacing:1px}}.event{background-color:#19191c!important;color:#fff}.event .desc>b{color:#fff}.event .desc>small:not(.priority-label){color:#c9c1ca}.event.skipped{opacity:1}.event.skipped .desc>b{color:#aaa}</style><style>nav{display:flex;gap:6px;position:sticky;top:0;z-index:5;background:#101010;padding:12px 0;flex-wrap:wrap}nav button{flex:1;white-space:nowrap}nav button.active{background:#ff9bd0;color:#21151d}footer{display:flex;flex-direction:column;align-items:center;text-align:center;padding:32px 0;color:#ffe36c}footer svg{display:block;max-width:100%}.signature-label{letter-spacing:4px;font-size:10px;color:#ff9bd0}textarea{font:inherit;background:#252328;color:inherit;border:1px solid #49404b;border-radius:9px;padding:10px;width:100%;min-height:90px} .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.fields input{width:100%}.record{border:1px solid #49404b;border-radius:14px;padding:15px;margin:12px 0;overflow-wrap:anywhere}.record p{white-space:pre-wrap}.record a{color:#ffe36c} [hidden]{display:none!important} @media(max-width:550px){nav button{font-size:11px;padding:8px 4px}}</style><style>:root{--primary:#ff9bd0;--secondary:#ffe36c}.hero h1,.metric b,.signature-label{color:var(--primary)}.hero h1 em,.eyebrow,.hero-pill,h2,.overview .grid:first-of-type .metric b,.record a{color:var(--secondary)}button.primary,nav button.active{background:var(--primary)}nav button{color:var(--secondary)}.day.active{outline-color:var(--secondary)}.bar div{background:linear-gradient(90deg,var(--primary),var(--secondary))}.hero{background:radial-gradient(ellipse at 85% 25%,color-mix(in srgb,var(--primary) 24%,#101010) 0,transparent 55%),#261b28}.hero-art [fill="#ffe36c"]{fill:var(--secondary)}.hero-art [fill="#ff8ec7"]{fill:var(--primary)}.hero p{max-width:490px;line-height:1.5;color:var(--secondary)}#lang{font-size:12px;margin-bottom:8px}.hero-art a{cursor:pointer}input[type=color]{height:42px}.hero-copy{min-width:0}</style><style>html[data-mode=light]{color-scheme:light}html[data-mode=light] body,html[data-mode=light] nav{background:#fff;color:#302b40}html[data-mode=light] section,html[data-mode=light] .event{background-color:#fff!important;color:#302b40;border-color:#ded5df}html[data-mode=light] .metric,html[data-mode=light] .day,html[data-mode=light] input,html[data-mode=light] select,html[data-mode=light] textarea,html[data-mode=light] button{background:#f7f2f7;color:#302b40;border-color:#ded5df}html[data-mode=light] h2,html[data-mode=light] .metric b,html[data-mode=light] .overview .metric b,html[data-mode=light] .record a,html[data-mode=light] footer{color:color-mix(in srgb,var(--primary) 45%,#35203b)}html[data-mode=light] small,html[data-mode=light] label,html[data-mode=light] .muted,html[data-mode=light] .event .desc>b,html[data-mode=light] .event .desc>small:not(.priority-label){color:#514554}html[data-mode=light] .green{color:#28764c}html[data-mode=light] .yellow{color:#806800}html[data-mode=light] .orange{color:#a45c19}html[data-mode=light] .red{color:#a83c43}html[data-mode=light] button.primary,html[data-mode=light] nav button.active{background:var(--primary)}.priority-label{padding:4px 8px;border-radius:8px;background:#8881}.hero-art{overflow:visible}html[data-mode=light] .hero{background:linear-gradient(135deg,#fff4fa,#f6efff)!important;border-color:#e5cddd}html[data-mode=light] .hero h1,html[data-mode=light] .hero h1 em,html[data-mode=light] .hero p,html[data-mode=light] .hero-pill,html[data-mode=light] .eyebrow{color:#653451!important}html[data-mode=light] #resources a{color:#75385e!important}.activity-custom{border:1px solid #8885;border-radius:12px;padding:12px}.activity-custom input[type=text]{width:100%}[hidden]{display:none!important}</style><style>#verse{font-family:Georgia,"Palatino Linotype",serif;font-style:italic;font-weight:400;font-size:1.13em;line-height:1.55}#verseRef{font-family:Georgia,serif;font-style:italic}.personal-scripture{margin:16px 0;overflow-wrap:anywhere}.personal-scripture a{color:var(--secondary)}.personal-scripture p{white-space:pre-wrap;margin:4px 0}.personal-scripture button{font-size:12px;padding:5px 9px}dialog{background:#252328;color:#fff;border:1px solid var(--primary);border-radius:18px;padding:20px;width:min(440px,92vw)}dialog::backdrop{background:#0009}dialog label{display:block;margin:10px 0}dialog input,dialog select{display:block;width:100%}</style><style>
 .profile18{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:8px 0;border:1px solid var(--primary);border-radius:14px;flex-wrap:wrap}.profile18>svg{width:52px!important;height:52px!important;max-width:52px!important;flex:0 0 52px;display:block}.profile18>div{min-width:110px}.profile18 button{font-size:12px;padding:7px}.contact18{display:flex;align-items:center;gap:10px}.contact18>svg{width:32px!important;height:32px!important;flex:0 0 32px}.record{border:1px solid color-mix(in srgb,var(--primary) 30%,transparent);border-radius:14px;padding:12px;margin:10px 0}.record p{margin:5px 0}.recordForm18,.fold18{margin:10px 0;padding:12px;border:1px solid color-mix(in srgb,var(--primary) 40%,transparent);border-radius:12px}.fold18 summary,.recordForm18 summary{cursor:pointer;color:var(--primary);font-weight:600}.avatarTabs18{display:flex;overflow-x:auto;gap:6px;padding:8px 0}.avatarTabs18 button{white-space:nowrap;flex-shrink:0}.avatarTabs18 button[aria-pressed=true]{background:var(--primary)!important;color:#181218!important;border-color:var(--primary)!important}.avatarOptions18{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}.avatarOptions18 button{min-width:0;padding:5px;display:flex;flex-direction:column;align-items:center;justify-content:center}.avatarOptions18 svg{width:64px!important;height:64px!important;max-width:100%}.avatarOptions18 small{font-size:11px}.swatches18{grid-template-columns:repeat(6,1fr)}.swatches18 button{border-radius:50%;aspect-ratio:1;height:auto!important}.avHeading18{display:flex;justify-content:space-between;align-items:center}.avHeading18 button{font-size:11px}#avBody18>div:first-child svg{width:130px!important;height:130px!important;display:block;margin:auto}.collect18{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.collect18 svg{width:54px;height:40px;display:block;margin:auto}.collect18 button{min-width:0;font-size:11px}.profilePortrait182 svg{width:80px!important;height:80px!important;display:block;margin:auto}#boot18:not([hidden]){position:fixed;inset:0;z-index:9999;background:#171219;color:#ffe36c;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}#boot18[hidden]{display:none!important}
@@ -58,7 +71,7 @@ const decorIcons={heart:'<path d="M150 60 C90 0 35 90 150 165 C265 90 210 0 150 
 const ministryIcons={cart:'<rect x="65" y="35" width="100" height="115" rx="8"/><path d="M75 60 H155 M75 90 H155 M75 120 H155" stroke="#222" stroke-width="5"/><circle cx="85" cy="165" r="12"/><circle cx="150" cy="165" r="12"/>',door:'<rect x="75" y="20" width="110" height="160" rx="5"/><rect x="88" y="35" width="84" height="130" fill="#222"/><circle cx="155" cy="100" r="6"/>',people:'<circle cx="90" cy="35" r="20"/><path d="M68 37 Q58 5 90 10 Q119 8 112 39 L105 24 Q85 38 68 37" fill="#222"/><path d="M137 35 Q130 7 160 7 Q190 7 185 65 L187 105 L171 95 L149 95 L132 105Z" fill="#85516b"/><circle cx="160" cy="35" r="20"/><path d="M140 30 Q150 5 180 24 L177 15 Q150 0 140 30" fill="#222"/><path d="M90 60 V115 L65 165 M90 115 L115 165 M60 95 L90 65 L120 95 M160 60 V115 L135 165 M160 115 L185 165 M130 95 L160 65 L190 95" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>',book:'<path d="M40 45 Q95 20 150 55 Q205 20 260 45 V150 Q205 125 150 160 Q95 125 40 150Z"/><path d="M150 55 V160" stroke="#222" stroke-width="4"/>'};
 const art=document.querySelector('.hero-art'), originalArt=art.innerHTML;
 function theme(){let p=s.prefs;document.documentElement.dataset.mode=p.mode||"dark";art.querySelector("a").setAttribute("href","https://www.jw.org/"+(p.lang=== "es"?"es":"en")+"/");document.documentElement.style.setProperty('--primary',p.primary);document.documentElement.style.setProperty('--secondary',p.secondary);art.innerHTML=originalArt;art.querySelector("a").href="https://www.jw.org/"+(p.lang==="es"?"es":"en")+"/";let gs=art.querySelectorAll(':scope > g');if(p.decor!=='flower'&&decorIcons[p.decor])gs[0].outerHTML=`<g transform="translate(${p.decor==='cloud'?65:p.decor==='cherry'?85:120} -12) scale(.72)" fill="var(--secondary)" color="var(--secondary)">${decorIcons[p.decor]}</g>`;if(p.ministry!=='letter'&&ministryIcons[p.ministry])gs[1].outerHTML=`<g transform="translate(-8 70) scale(.82)" fill="var(--primary)" color="var(--primary)">${ministryIcons[p.ministry]}</g>`;let es=p.lang==='es';$('verse').textContent=es?'Así que no dejemos de hacer lo que está bien, porque al debido tiempo cosecharemos si no nos cansamos.':'So let us not give up in doing what is fine, for in due time we will reap if we do not tire out.';$('verseRef').textContent=es?'Gálatas 6:9':'Galatians 6:9';document.documentElement.lang=p.lang;document.querySelector('.hero h1').innerHTML=es?'Nube del<br><em>Precursor</em>':'Pioneer<br><em>Cloud</em>';document.querySelector('footer i').textContent=es?'hecho con amor y con la ayuda de Jah ♡':'made with love and Jah’s help ♡';}
-function legacyColors23(k,v){return `<div class="swatches">${["#f6b4bc","#e56c79","#a94455","#ffc49d","#ed9255","#b66a42","#ffe6a0","#efc84d","#b79b38","#c7e4a5","#81b96c","#527c56","#b4e3db","#50b9ae","#397d80","#b9d8fa","#639ce4","#3e629d","#c3c3f4","#7774cc","#4e4a92","#e2c6f4","#ac78d1","#79539c","#f8c5df","#e78bb7","#a95b85","#e4c5ab","#b48c72","#795b4d","#f7f2e9","#c9c3cb","#77747e","#333333"].map(c=>`<button type="button" aria-label="${c}" title="${c}" style="background:${c};width:34px;height:34px;border:2px solid ${v===c?'white':'transparent'}" onclick="pref('${k}','${c}')"></button>`).join('')}</div><details><summary>Custom color</summary><input type="color" value="${v}" onchange="pref('${k}',this.value)"></details>`}function settings(){let p=s.prefs;return `<section><h2>Personalization</h2><label>${bilingual("App background","Fondo de la aplicación")}<select onchange="pref('mode',this.value)"><option value="dark" ${p.mode!=='light'?'selected':''}>${bilingual("Black","Negro")}</option><option value="light" ${p.mode==='light'?'selected':''}>${bilingual("White","Blanco")}</option></select><small>${bilingual("Designed for dark mode ♡","Diseñado para el modo oscuro ♡")}</small></label><div class="fields personalization-fields"><label>Primary color${swatches('primary',p.primary)}</label><label>Secondary color${swatches('secondary',p.secondary)}</label></div>${picker198()}<div class="fields illustration-fields"><label>Decorative illustration<select onchange="pref('decor',this.value)">${['flower','tulip','heart','seal','bear','cloud','stars','cherry','sun','pine','mountains','bow','dove','shell'].map(x=>`<option value="${x}" ${x===p.decor?'selected':''}>${iconLabel(x)}</option>`).join('')}</select></label><label>Ministry illustration<select onchange="pref('ministry',this.value)">${['letter','cart','door','people','bag','coffee','notebook','plane','conversation','phone','study','walking','sharing',...Object.keys(extraArt18)].map(x=>`<option ${x===p.ministry?'selected':''} value="${x}">${iconLabel(x)}</option>`).join('')}</select></label></div>${mini198()}<button onclick="Object.assign(s.prefs,{primary:defaults.primary,secondary:defaults.secondary,decor:defaults.decor,ministry:defaults.ministry,mode:defaults.mode,pinBadge:0,bannerStyle:'glow'});save()">Restore default theme</button></section>`}
+function legacyColors23(k,v){return `<div class="swatches">${["#f6b4bc","#e56c79","#a94455","#ffc49d","#ed9255","#b66a42","#ffe6a0","#efc84d","#b79b38","#c7e4a5","#81b96c","#527c56","#b4e3db","#50b9ae","#397d80","#b9d8fa","#639ce4","#3e629d","#c3c3f4","#7774cc","#4e4a92","#e2c6f4","#ac78d1","#79539c","#f8c5df","#e78bb7","#a95b85","#e4c5ab","#b48c72","#795b4d","#f7f2e9","#c9c3cb","#77747e","#333333"].map(c=>`<button type="button" aria-label="${c}" title="${c}" style="background:${c};width:34px;height:34px;border:2px solid ${v===c?'white':'transparent'}" onclick="pref('${k}','${c}')"></button>`).join('')}</div><details><summary>Custom color</summary><input type="color" value="${v}" onchange="pref('${k}',this.value)"></details>`}function settings(){let p=s.prefs;return `<section><h2>Personalization</h2><label>${bilingual("App background","Fondo de la aplicación")}<select onchange="pref('mode',this.value)"><option value="dark" ${p.mode!=='light'?'selected':''}>${bilingual("Black","Negro")}</option><option value="light" ${p.mode==='light'?'selected':''}>${bilingual("White","Blanco")}</option></select><small>${bilingual("Designed for dark mode ♡","Diseñado para el modo oscuro ♡")}</small></label><div class="fields personalization-fields"><label>Primary color${swatches('primary',p.primary)}</label><label>Secondary color${swatches('secondary',p.secondary)}</label></div>${picker198()}<div class="fields illustration-fields"><label>Decorative illustration<select onchange="pref('decor',this.value)">${['flower','tulip','heart','seal','bear','cloud','stars','cherry','berry26','sun','pine','mountains','bow','dove','shell'].map(x=>`<option value="${x}" ${x===p.decor?'selected':''}>${iconLabel(x)}</option>`).join('')}</select></label><label>Ministry illustration<select onchange="pref('ministry',this.value)">${['letter','cart','door','people','bag','coffee','notebook','plane','conversation','phone','study','walking','sharing',...Object.keys(extraArt18)].map(x=>`<option ${x===p.ministry?'selected':''} value="${x}">${iconLabel(x)}</option>`).join('')}</select></label></div>${mini198()}<button onclick="Object.assign(s.prefs,{primary:defaults.primary,secondary:defaults.secondary,decor:defaults.decor,ministry:defaults.ministry,mode:defaults.mode,pinBadge:0,bannerStyle:'glow'});save()">Restore default theme</button></section>`}
 
 const originalRender=render;
 render=function(){s.prefs={...defaults,...s.prefs};Object.assign(activityPalette,defaultActivityPalette,Object.fromEntries(Object.entries(s.prefs.activityColors||{}).filter(([k,v])=>k in defaultActivityPalette&&/^#[0-9a-f]{6}$/i.test(v))));originalRender();applyTab();theme();translateUI()};
@@ -136,6 +149,9 @@ const apply16=applyTab;applyTab=function(){apply16();if(active==='settings'){let
 // V17: redundant persistence, themed privacy and navigation.
 labels14.shell=['Seashell','Concha marina'];
 decorIcons.shell=lineArt('<path d="M125 155C95 140 35 105 40 70Q42 48 65 48Q62 20 95 25Q150 -5 180 25Q215 20 215 48Q250 48 245 80C240 110 185 145 175 155L177 170Q150 180 123 170Z M65 48Q90 110 135 155 M95 25Q110 100 143 155 M150 15V155 M180 25Q175 100 157 155 M215 48Q200 110 165 155"/>');
+labels14.berry26=['Strawberry','Fresa']
+decorIcons.berry26='<g transform="rotate(14 145 90)" stroke="#6a3049" stroke-width="4" stroke-linejoin="round"><path fill="#ff6884" d="M146 162C117 160 72 94 86 60Q99 30 146 45Q200 24 208 68C215 102 169 160 146 162Z"/><path fill="#88d9a2" d="M145 41Q120 15 95 25L122 46L106 64Q128 63 144 52L159 74L163 51L195 54L171 37L187 19Q163 17 153 36L151 11L140 13Z"/><path stroke="#ffedb6" stroke-width="7" stroke-linecap="round" d="M105 80v4m28-10v4m47-5v4m-63 25v4m31-10v4m26 3v4m-35 18v4m17-4v4"/></g>'
+
 let db17=null, ready17=false, disk17=false, local17=false;
 function valid17(v){return v&&['base','credit','targets'].every(k=>Array.isArray(v[k])&&v[k].length===12&&v[k].every(n=>Number.isFinite(n)&&n>=0))&&Array.isArray(v.events)&&v.events.every(e=>typeof e.date==='string'&&Number.isFinite(e.h))}
 function open17(){return new Promise((resolve,reject)=>{let r=indexedDB.open(storageKey,1);r.onupgradeneeded=()=>r.result.createObjectStore('copies');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('blocked'))})}
@@ -193,7 +209,7 @@ function editAvatar18(){
  function action(parent,label,fn,pressed){let b=button194(parent,label,fn);if(pressed!=null)b.setAttribute('aria-pressed',pressed);return b}
  const hero=node('div',root,'preview244'),nav=node('div',root,'nav244'),choices=node('div',root,'choices245'),tools=node('div',root,'tools244'),options=node('div',root,'grid244'),bottom=node('div',root,'tools244')
  tabs.forEach((name,i)=>action(nav,name,()=>{page=i;key=i===3&&type===3?'shop':keys[i][0];peek=null;draw(true)}))
- const reset=action(bottom,vt('Reset avatar','Restablecer'),()=>{worn=[];draft={...avatarDefaults18,symbol252:draft.symbol252||"",nickname248:draft.nickname248||''};peek=null;draw(true)})
+ const reset=action(bottom,vt('Reset avatar','Restablecer'),()=>{worn=[];draft={...avatarDefaults18,nickColor26:draft.nickColor26,symbol252:draft.symbol252||"",nickname248:draft.nickname248||''};peek=null;draw(true)})
  const saveBtn=action(bottom,vt('Save avatar','Guardar avatar'),()=>{if(peek!=null)return;let kit=kit24();draft.updated253=kit.styleTime253=Date.now();kit.wear=worn.filter(i=>kit.owned.includes(i));s.arcade24=kit;s.prefs.avatar=draft;d.close();save();receipt251(vt("Avatar","Avatar"))});saveBtn.id='avSave18';saveBtn.className='primary'
  bottom.prepend(d.querySelector('.cancel17'))
  function draw(resetScroll=false,color=null){if(resetScroll)paint=color
@@ -236,22 +252,36 @@ function editAvatar18(){
  keys[page].forEach(k=>selector.add(new Option(names[k]||group212(k).replace(/<[^>]*>/g,'')||k,k,false,k===key)))
  selector.onchange=()=>{key=selector.value;draw(true)}
  if(page===2){
-  selector.hidden=true
-  const extraKeys=['bow','pin','headphones','scarf'],acc=extraKeys.includes(key)
- for(let opt of selector.options){
-  if(extraKeys.includes(opt.value)){
-   if(opt.value==='bow')action(choices,vt('Accessories','Accesorios'),()=>{key='bow';draw(true)},acc)
-   continue
-  }
-   let b=action(choices,opt.text,()=>{key=opt.value;draw(true);choices.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})},key===opt.value)
-   b.dataset.accessory=opt.value
-  }
-  if(acc){
-  let bar=node('div',tools,'sub248')
-  for(let k of extraKeys)action(bar,group212(k).replace(/<[^>]*>/g,''),()=>{key=k;draw(true)},key===k)
+  choices.hidden=true
+ const extras=['bow','pin','headphones','scarf']
+ const acc=extras.includes(key)
+ for(let opt of [...selector.options]){
+   if(opt.value==='bow')opt.text=vt('Accessories','Accesorios')
+   else if(extras.includes(opt.value))opt.remove()
  }
- let title=node('strong',tools,'');title.textContent=selector.selectedOptions[0].text
+ if(acc){
+  selector.value='bow'
+  let sub=node('select',tools,'')
+  sub.setAttribute('aria-label',vt('Accessories','Accesorios'))
+  for(let k of extras)sub.add(new Option(group212(k).replace(/<[^>]*>/g,''),k,false,k===key))
+  sub.onchange=()=>{key=sub.value;draw(true)}
  }
+ }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
  let field=tint[key]
  const clearSlot=()=>{worn=without246(worn,key)}
  const baseWear=without246(worn,key)
@@ -323,7 +353,7 @@ function collect18(){return `<h2>${bilingual('My collectibles ♡','Mis coleccio
 function milestone18(i){let [p,n,en,es]=milestones18[i];modal17(bilingual(n,esBadges197[i]),`<p>${p}% · ${bilingual('Personal progress','Progreso personal')}</p><a target="_blank" rel="noopener" href="https://www.jw.org/${s.prefs.lang==='es'?'es/b%C3%BAsquedas':'en/search'}/?q=${encodeURIComponent(bilingual(en,es))}">${bilingual(en,es)} ↗</a>`)}
 function fold18(title,desc,html){return `<details class="fold18"><summary>${title}<br><small>${desc}</small></summary>${html}</details>`}
 function profileCard18(){return `<div class="profile18">${avatar18(s.prefs.avatar||{})}<div style="flex:1"><b>${bilingual('My pioneer journey ♡','Mi camino de precursor ♡')}</b><br><small>${bilingual(s.pioneer==='auxiliary'?'Auxiliary pioneer':'Regular pioneer',s.pioneer==='auxiliary'?'Precursor auxiliar':'Precursor regular')}</small></div><button onclick="tab('profile')">${bilingual('My profile','Mi perfil')} ›</button></div>`}
-const apply18=applyTab;applyTab=function(){apply18();let x=$('extra');if(active==='home'){let g=$('app').querySelector('.overview');g.insertAdjacentHTML('afterbegin',profileCard18());let sel=g.querySelector('select[onchange="s.pioneer=this.value;save()"]');if(sel){let card=g.querySelector('.profile18 div');card.querySelector('small').replaceWith(sel);g.querySelector('.profile18').insertAdjacentHTML('beforeend',`<button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>`);g.querySelectorAll('label').forEach(l=>{if(l.textContent.trim()===bilingual('Pioneer type','Tipo de precursor'))l.remove()})}}if(active==='profile'){x.innerHTML=`<button onclick="tab('home')">‹ ${bilingual('Home','Inicio')}</button><section><div class="profilePortrait182" style="width:80px;margin:auto">${avatar18(s.prefs.avatar||{})}</div><h2>${bilingual('My profile ♡','Mi perfil ♡')}</h2><button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>${fold18(bilingual('Personalization','Personalización'),bilingual('Colors, illustrations, background and activities','Colores, ilustraciones, fondo y actividades'),settings()+plannerColors())}${collect18()}</section>`}if(active==='settings'){let sections=[...x.querySelectorAll(':scope > section')],find=t=>sections.find(e=>t.test(e.querySelector('h2')?.textContent||''))?.outerHTML||'';let backup=find(/Your data|Tus datos/),privacy=privacy15(),help=feedback();x.innerHTML=profileCard18()+fold18(bilingual('Privacy & security','Privacidad y seguridad'),' ',privacy)+fold18(bilingual('Your data & backups','Tus datos y copias'),' ',backup)+fold18(bilingual('Help & discover','Ayuda y descubre'),' ',help+`<p>${bilingual('Pioneer Cloud · v25.3','Nube del Precursor · v25.3')}</p>`)} };
+const apply18=applyTab;applyTab=function(){apply18();let x=$('extra');if(active==='home'){let g=$('app').querySelector('.overview');g.insertAdjacentHTML('afterbegin',profileCard18());let sel=g.querySelector('select[onchange="s.pioneer=this.value;save()"]');if(sel){let card=g.querySelector('.profile18 div');card.querySelector('small').replaceWith(sel);g.querySelector('.profile18').insertAdjacentHTML('beforeend',`<button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>`);g.querySelectorAll('label').forEach(l=>{if(l.textContent.trim()===bilingual('Pioneer type','Tipo de precursor'))l.remove()})}}if(active==='profile'){x.innerHTML=`<button onclick="tab('home')">‹ ${bilingual('Home','Inicio')}</button><section><div class="profilePortrait182" style="width:80px;margin:auto">${avatar18(s.prefs.avatar||{})}</div><h2>${bilingual('My profile ♡','Mi perfil ♡')}</h2><button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>${fold18(bilingual('Personalization','Personalización'),bilingual('Colors, illustrations, background and activities','Colores, ilustraciones, fondo y actividades'),settings()+plannerColors())}${collect18()}</section>`}if(active==='settings'){let sections=[...x.querySelectorAll(':scope > section')],find=t=>sections.find(e=>t.test(e.querySelector('h2')?.textContent||''))?.outerHTML||'';let backup=find(/Your data|Tus datos/),privacy=privacy15(),help=feedback();x.innerHTML=profileCard18()+fold18(bilingual('Privacy & security','Privacidad y seguridad'),' ',privacy)+fold18(bilingual('Your data & backups','Tus datos y copias'),' ',backup)+fold18(bilingual('Help & discover','Ayuda y descubre'),' ',help+`<p>${bilingual('Pioneer Cloud · v25.4','Nube del Precursor · v25.4')}</p>`)} };
 // Recovery: never write during boot; check both stores and retain nonempty snapshots.
 const diagnostics18=[];let booting18=false;const log18=(msg)=>{diagnostics18.push(new Date().toISOString()+' '+msg);console.info('[Planner]',msg)};
 function meaningful18(v){return valid17(v)&&(v.events.length||v.base.some(Boolean)||v.credit.some(Boolean)||v.visits?.length||v.studies?.length||v.bin21?.length||v.targets.some(n=>n!==50)||v.prefs?.avatar||v.prefs?.scriptures?.length)}
@@ -987,6 +1017,7 @@ async function guestDialog196(){
  let avatar={};for(let k of Object.keys(avatarDefaults18)){let x=v.prefs.avatar[k];if(typeof x==='boolean'||typeof x==='string'&&/^[#a-zA-Z0-9 -]{1,40}$/.test(x))avatar[k]=x}
  if(typeof v.prefs.avatar.nickname248==='string')avatar.nickname248=v.prefs.avatar.nickname248.slice(0,24)
  if(typeof v.prefs.avatar.symbol252==='string')avatar.symbol252=v.prefs.avatar.symbol252.slice(0,3)
+ if(/^#[0-9a-f]{6}$/i.test(v.prefs.avatar.nickColor26))avatar.nickColor26=v.prefs.avatar.nickColor26
  let label=document.createElement('label');label.innerHTML='<span style="width:60px;display:inline-block">'+avatar18(avatar)+'</span><input type="checkbox" style="width:auto"> '+t('Use this avatar','Usar este avatar');box.append(label);
  useAvatar=label.querySelector('input');useAvatar.checked=!s.prefs.avatar;useAvatar.avatar=avatar
  }
@@ -1587,9 +1618,9 @@ const labels211={Appearance:'Apariencia',Hair:'Cabello',Skin:'Piel',Eyes:'Ojos',
 function label211(k){return vt(k,labels211[k]||k)}
 gradients198.push(['bloom','Bloom','Floración',10],['wave','Tide','Marea',25],['orbit','Orbit','Órbita',50],['aurora','Aurora','Aurora',75],['gold','Jubilee','Júbilo',100]);
 function news211(){
- const d=modal17(vt('What’s new','Novedades')+' · 25.3',`
+ const d=modal17(vt('What’s new','Novedades')+' · 25.4',`
  <p>${vt('Welcome to Pioneer Cloud! Thank you for trying my first official release.','¡Te doy la bienvenida a Nube del Precursor! Gracias por probar mi primera versión oficial.')}</p>
- <h3>${vt('In this update','En esta versión')}</h3>
+ <h3>${vt('In this update','En esta versión')}</h3><ul><li>${vt('Play Creation Trivia and Cloud Piano. Tap matching groups in Cloud Pop. Review Daily Word and play unlimited random rounds for 20 coins per win.','Juega a Preguntas de la creación y Piano de nubes. Toca grupos iguales en Explosión de nubes. Revisa tu palabra diaria y gana 20 monedas por cada palabra extra.')}</li><li>${vt('Try the strawberry, choose a name color and explore simpler Style menus.','Prueba la fresa, cambia el color de tu apodo y explora los menús de Estilo.')}</li></ul>
  <ul><li>${vt('A simpler Home, guided help and Undo for saved entries. Tap your coins for a daily challenge. Plan individual Sky Shuffle moves and play 30-second Sky Hoops.','Inicio más sencillo, guías y Deshacer al guardar. Toca tus monedas para el reto diario. Planea cada disco y juega 30 segundos de Canastas.')}</li>
  <li>${vt('Play Nova in Sky Hoops, Darts and Cup Pong. Earn more in Cloud Pop and Sky Shuffle. Add a symbol to your name.','Juega contra Nova en Canastas, Dardos y Tiro al vaso. Gana más en Explosión de nubes y Discos celestes. Añade un símbolo a tu nombre.')}</li>
  <li>${vt('Automatic sync for separate arcade and style changes, a Mini Golf aiming pad and four-piece weekly bundles.','Sincronización de cambios independientes en juegos y estilo, panel para apuntar en minigolf y paquetes semanales de cuatro artículos.')}</li>
@@ -1605,14 +1636,14 @@ function news211(){
  ['Account sync, device backups, transfer tools, conflict review and update notices.','Sincronización de cuenta, copias, transferencias, revisión de cambios y avisos de actualización.'],
  ['Personalize colors, illustrations, your avatar, outfits and a nickname with a small symbol.','Personaliza colores, ilustraciones, avatar, ropa y apodo con un símbolo.'],
  ['Milestones, mystery discoveries, duplicate counters, exclusive rewards and a showcase for three favorites.','Logros, sorpresas, contadores de repetidas, premios exclusivos y una vitrina para tres favoritas.'],
- ['Twelve games, difficulty rewards, Daily Word, the daily gem or Bible quiz, and matches against Nova.','Doce juegos, premios por dificultad, palabra diaria, perla o preguntas bíblicas y partidas contra Nova.'],
+ ['Fourteen games, difficulty rewards, Daily Word, the daily gem or Bible quiz, and matches against Nova.','Catorce juegos, premios por dificultad, palabra diaria, perla o preguntas bíblicas y partidas contra Nova.'],
  ['Weekly boutique drops, bundles and a daily discount for five completed ministry hours.','Novedades semanales en la tienda, paquetes y descuento diario por cinco horas de predicación completadas.']
  ].map(x=>'<li>'+vt(...x)+'</li>').join('')}</ul></details>
  <details><summary>${vt('Coming soon','Próximamente')}</summary><p>${vt('Add friends by username and compare banners and avatars. Your hours, addresses and notes will stay private.','Agrega amigos por nombre de usuario y compara portadas y avatares. Tus horas, direcciones y notas seguirán siendo privadas.')}</p></details>
  <p style="color:var(--primary)">${vt('Made with love and Jah’s help','Con amor y la ayuda de Jah')} ♡ · CLOUD</p>`);
  d.querySelector('.cancel17').textContent=vt('Close','Cerrar');d.classList.add('news211');seen211()
 }
-function seen211(){try{localStorage.setItem(storageKey+'-news253','1')}catch{}$('welcome211')?.remove();$('bell211')?.classList.remove('new211')}
+function seen211(){try{localStorage.setItem(storageKey+'-news254','1')}catch{}$('welcome211')?.remove();$('bell211')?.classList.remove('new211')}
 const prev211=applyTab;
 applyTab=function(){
  prev211();$('welcome211')?.remove();$('bell211')?.remove();
@@ -1621,7 +1652,7 @@ applyTab=function(){
  box.innerHTML=`<details open><summary>${vt('Ministry articles','Artículos para el ministerio')} · JW.ORG</summary><div>${articles211.map(([en,es,a,b])=>`<a target="_blank" rel="noopener noreferrer" href="${vt(a,b)}">${vt(en,es)} <span>↗</span></a>`).join('')}</div></details>`;$('extra').append(box)
  }
  if(active!=='home'||!$('homeJump197'))return;
- let unread=true;try{unread=!localStorage.getItem(storageKey+'-news253')}catch{}
+ let unread=true;try{unread=!localStorage.getItem(storageKey+'-news254')}catch{}
  const host=$('homeJump197');
  const b=button194(host,'',news211);b.id='bell211';if(unread)b.className='new211';
  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11a7 7 0 0 1 14 0l2 6H3ZM10 20q2 3 4 0M12 2v2"/></svg>'+vt('What’s new','Novedades');
@@ -2392,7 +2423,7 @@ function home23(){
  let row=document.createElement('div');row.className='journey23';
  let face=button194(row,'',editAvatar18);face.innerHTML=avatar18(s.prefs.avatar||{});face.setAttribute('aria-label',vt('Edit avatar','Editar avatar'));
  let title=document.createElement('div');title.innerHTML='<small>'+vt('My pioneer journey','Mi camino de precursor')+'</small>';row.append(title);
- const symbols252=['','✧','☾','❀','♫','✿','♡','♧','☼','✩','∞','❦','✈︎'],av252=s.prefs.avatar||{}
+ const symbols252=['','✧','☾','❀','♫','✿','♡','☼','✩','∞','❦','✈︎'],av252=s.prefs.avatar||{}
  let chosen252=symbols252.includes(av252.symbol252)?av252.symbol252:''
  let nickname=button194(title,(av252.nickname248||vt('＋ Add a name','＋ Agregar nombre'))+(chosen252?' '+chosen252:''),()=>{
  let dlg=modal17(vt('Journey name','Nombre para tu camino'),'<label>'+vt('Optional nickname','Apodo opcional')+'<input maxlength="24" autocomplete="off"></label>')
@@ -2403,10 +2434,24 @@ function home23(){
  function mark(){Array.from(icons.children).forEach((b,i)=>b.setAttribute('aria-pressed',chosen252===symbols252[i]))}
  chosen252=symbols252.includes(av252.symbol252)?av252.symbol252:''
  symbols252.forEach((x,i)=>{let b=button194(icons,x||vt('None','Ninguno'),()=>{chosen252=x;mark()})
- b.setAttribute('aria-label',vt(['None','Spark','Moon','Blossom','Music','Flower','Heart','Clover','Sun','Star','Infinity','Leaf','Plane'][i],['Ninguno','Brillo','Luna','Flor pequeña','Música','Flor','Corazón','Trébol','Sol','Estrella','Infinito','Hoja','Avión'][i]))})
+ b.setAttribute('aria-label',vt(['None','Spark','Moon','Blossom','Music','Flower','Heart','Sun','Star','Infinity','Leaf','Plane'][i],['Ninguno','Brillo','Luna','Flor pequeña','Música','Flor','Corazón','Sol','Estrella','Infinito','Hoja','Avión'][i]))})
  mark()
- button194(dlg,vt('Save','Guardar'),()=>{s.prefs.avatar={...s.prefs.avatar,updated253:Date.now(),symbol252:chosen252,nickname248:inp.value.trim().slice(0,24)};dlg.close();save();receipt251(vt("Name","Nombre"))}).className='primary';inp.focus()})
+ let tone=av252.nickColor26||''
+ let picker=document.createElement('details')
+ picker.className='tones26'
+ picker.innerHTML='<summary>'+vt('Name color','Color del nombre')+' <i></i></summary><div></div>'
+ icons.after(picker)
+ let swatches=picker.lastElementChild
+ function tint(){inp.style.color=tone||'var(--primary)';picker.querySelector('i').style.background=inp.style.color;for(let b of swatches.children)b.setAttribute('aria-pressed',b.dataset.color===tone)}
+ for(let c of new Set(['',s.prefs.primary,s.prefs.secondary,'#ff9dbb','#c189ff','#77bfff','#77dccc','#ffce73','#ef526f','#b62a72','#6640b5','#2367aa','#19775e','#8b560e'].filter(x=>x===' '||x===''||/^#[0-9a-f]{6}$/i.test(x)))){
+  let b=button194(swatches,c?'':vt('Theme','Tema'),()=>{tone=c;tint()})
+  b.dataset.color=c;b.style.background=c||'var(--primary)';b.setAttribute('aria-label',c||vt('Theme','Tema'))
+ }
+ tint()
+
+ button194(dlg,vt('Save','Guardar'),()=>{s.prefs.avatar={...s.prefs.avatar,updated253:Date.now(),nickColor26:tone,symbol252:chosen252,nickname248:inp.value.trim().slice(0,24)};dlg.close();save();receipt251(vt("Name","Nombre"))}).className='primary';inp.focus()})
  nickname.className='nick248'
+ nickname.style.setProperty('color',/^#[a-f0-9]{6}$/i.test(av252.nickColor26)?av252.nickColor26:'var(--primary)','important')
  if(mode){mode.setAttribute('aria-label',vt('Pioneer type','Tipo de precursor'));title.append(mode)}
  button194(row,vt('Customize','Personalizar'),()=>go197('style197'));
  let wallet=button194(title,'',challenge251);wallet.className='wallet242';wallet.innerHTML=coin24(kit24().coins)+' '+vt('Cloud Coins','Monedas de Nubes');dash.append(row);if(month)dash.append(month);
@@ -2518,7 +2563,7 @@ function tutorial23(){
 function guide251(){
 return [
 ['Getting started|Primeros pasos','Sign in with the same email on every device. Guest data stays in this browser.|Usa el mismo correo en cada dispositivo. Los datos de invitado se quedan en este navegador.','Use the bottom bar on your phone or the top tabs on a computer. Simple mode in Settings hides games and collections.|Usa la barra inferior del móvil o las pestañas superiores de la computadora. El modo sencillo en Ajustes oculta juegos y colecciones.'],
-['My journey|Mi camino','Tap your picture for the avatar editor or the pencil to change your nickname and symbol.|Toca tu foto para editar el avatar o el lápiz para cambiar tu apodo y símbolo.','Choose Regular for September–August progress or Auxiliary for a monthly goal.|Elige Regular para ver de septiembre a agosto o Auxiliar para una meta mensual.'],
+['My journey|Mi camino','Tap your picture for the avatar editor or the pencil to change your nickname, color and symbol.|Toca tu foto para editar el avatar o el lápiz para cambiar tu apodo, color y símbolo.','Choose Regular for September–August progress or Auxiliary for a monthly goal.|Elige Regular para ver de septiembre a agosto o Auxiliar para una meta mensual.'],
 ['Log hours|Registrar horas','Tap Log hours. Check the date and activity. Enter ministry and credit separately.|Pulsa Registrar horas. Revisa la fecha y la actividad. Separa predicación y crédito.','Choose Completed for actual time. Planned and unconfirmed sessions only affect projections. Skipped sessions add nothing.|Elige Completado para el tiempo real. Los planes y las sesiones sin confirmar solo afectan las proyecciones. Las omitidas no suman.','Save the session. Tap Undo in the confirmation to reverse the last edit.|Guarda la sesión. Pulsa Deshacer en la confirmación para revertir el último cambio.'],
 ['Monthly goals|Metas mensuales','Choose a month on Home. Open Monthly plan to edit your target, logged hours and credit.|Elige el mes en Inicio. Abre Plan mensual para editar tu meta, horas y crédito.','Use dated sessions for daily activity. Check the completed total before entering additional hours. Open Progress for projections.|Usa sesiones con fecha para la actividad diaria. Comprueba el total antes de añadir horas. Abre Progreso para las proyecciones.'],
 ['Planner|Agenda','Pick a date, activity and status. Add an optional partner, then save.|Elige fecha, actividad y estado. Añade un compañero si quieres y guarda.','Colored dots mark activities. Expand the session list to edit a plan or mark it completed.|Los puntos de colores indican actividades. Abre la lista de sesiones para editar o marcar una como completada.'],
@@ -2526,10 +2571,10 @@ return [
 ['Ministry records|Registros del ministerio','Choose Return visits or Bible studies. Add a record, enter only necessary details and save.|Elige Revisitas o Cursos bíblicos. Añade un registro, escribe solo lo necesario y guarda.','Tap a record for notes and dates. Map buttons share the address with your chosen map service.|Toca el registro para ver notas y fechas. Los mapas envían la dirección al servicio elegido.','Check the separate private backup status in Settings before switching devices.|Revisa el estado de la copia privada en Ajustes antes de cambiar de dispositivo.'],
 ['Resources|Recursos','Expand a topic to open scriptures or browse articles. Use Add a scripture to save your own reference.|Abre un tema para consultar textos o artículos. Usa Añadir texto para guardar tu propia referencia.','Choose an existing topic or create one. Personal notes are worth including in a device backup.|Elige un tema o crea uno. Incluye las notas personales en una copia de seguridad.'],
 ['Collection and showcase|Colección y vitrina','Regular milestones use hours. Auxiliary milestones use monthly goals. Open Collection to inspect badges.|Los logros regulares se basan en horas y los auxiliares en metas mensuales. Abre Colección para verlos.','Log completed ministry on its date for a daily chance. Surprises shows rarity odds. Repeats count as ×2 and higher.|Registra la predicación completada el mismo día para tener una oportunidad. Sorpresas muestra las probabilidades. Las repetidas cuentan como ×2 o más.','Tap My showcase to choose up to three favorites.|Toca Mi vitrina y elige hasta tres favoritas.'],
-['Cloud Arcade|Sala de juegos','Pick a difficulty and open a game. Higher levels pay more. Daily Word pays 200 on guesses 1–2 or 100 afterward, once a day.|Elige dificultad y abre un juego. Los niveles altos pagan más. La palabra diaria da 200 en los dos primeros intentos o 100 después, una vez al día.','In Sky Shuffle, select each pink puck and swipe to aim. Tap Launch. Face Nova in 30-second Sky Hoops. In Cup Pong take turns. In Darts throw three at a time and reach exactly zero.|En Discos celestes elige cada disco rosa y desliza para apuntar. Pulsa Lanzar. Juega contra Nova en Canastas durante 30 segundos. En Tiro al vaso alternen turnos. En Dardos lanza tres por turno y llega a cero exacto.'],
+['Cloud Arcade|Sala de juegos','Pick a difficulty and open a game. Higher levels pay more. Daily Word pays 200 on guesses 1–2 or 100 afterward, once a day. Random wins pay 20 coins. Tap groups of three in Cloud Pop. In Cloud Piano play the lowest tile. Choose a topic in Creation Trivia to see Bible references.|Elige dificultad y abre un juego. Los niveles altos pagan más. La palabra diaria da 200 en los dos primeros intentos o 100 después, una vez al día. Cada palabra extra vale 20 monedas. Toca grupos de tres en Explosión de nubes y la ficha más baja en Piano de nubes. Elige un tema en Preguntas de la creación para ver las citas bíblicas.','In Sky Shuffle, select each pink puck and swipe to aim. Tap Launch. Face Nova in 30-second Sky Hoops. In Cup Pong take turns. In Darts throw three at a time and reach exactly zero.|En Discos celestes elige cada disco rosa y desliza para apuntar. Pulsa Lanzar. Juega contra Nova en Canastas durante 30 segundos. En Tiro al vaso alternen turnos. En Dardos lanza tres por turno y llega a cero exacto.'],
 ['Boutique|Tienda','Preview an item, then unlock it with coins. Equip purchases from Wardrobe or your avatar editor.|Mira el artículo y desbloquéalo con monedas. Equípalo desde el armario o el editor.','New items arrive Monday at 6 p.m. Eastern. A bundle saves 15%. Five completed ministry hours that day give 25% off until midnight Eastern.|Hay novedades el lunes a las 6 p. m. del Este. El paquete ahorra 15%. Cinco horas de predicación completadas ese día dan 25% hasta la medianoche del Este.'],
 ['Daily challenge|Reto diario','Tap your coin balance. Choose a gem for 100 or three timed Bible questions. You can choose only one each day.|Toca tu saldo. Elige una perla por 100 o tres preguntas bíblicas con tiempo. Solo una opción al día.','One correct earns 100, two earn 300. Three earn your balance as a bonus with a 300 minimum and 500 maximum. Resets at midnight Eastern.|Una respuesta correcta da 100 y dos dan 300. Tres dan tu saldo como premio, mínimo 300 y máximo 500. Se reinicia a medianoche del Este.'],
-['Personalization|Personalización','Choose Customize to change colors, banner illustrations and activity colors. Tap your avatar to change hair, clothing and accessories.|Elige Personalizar para cambiar colores, ilustraciones y actividades. Toca tu avatar para editar pelo, ropa y accesorios.','Check Rewards for exclusive items and boutique purchases. Save your changes.|Revisa Recompensas para ver objetos exclusivos y compras. Guarda tus cambios.'],
+['Personalization|Personalización','Choose Customize to change colors, banner illustrations and activity colors. Tap your avatar to change hair or clothing. In Style, choose Accessories for bows, clips, headphones and scarves.|Elige Personalizar para cambiar colores, ilustraciones y actividades. Toca tu avatar para editar pelo o ropa. En Estilo, elige Accesorios para lazos, broches, audífonos y bufandas.','Check Rewards for exclusive items and boutique purchases. Save your changes.|Revisa Recompensas para ver objetos exclusivos y compras. Guarda tus cambios.'],
 ['Sync and backups|Sincronización y copias','Open the cloud menu to check sync. Saved on device confirms a local copy only. Wait for Synced before switching devices.|Abre el menú de la nube. Guardado en el dispositivo confirma la copia local. Espera a que diga Sincronizado antes de cambiar de dispositivo.','If Review copies appears, export both backups first. Choose Review sync and select the correct balance. Balances are never added.|Si aparece Comparar copias, exporta ambas antes de elegir Revisar sincronización y el saldo correcto. Los saldos no se suman.','Use Your data in Settings to save a backup, transfer it or restore a file. Restore can replace existing information.|En Tus datos de Ajustes puedes guardar una copia, transferirla o restaurar un archivo. Restaurar puede reemplazar información.'],
 ['Privacy|Privacidad','Use Privacy in Settings to set a screen PIN and recovery question. This hides records on screen.|En Privacidad configura un PIN y una pregunta de recuperación para ocultar los registros en pantalla.','Open private backup for Recently deleted. Keep exported copies somewhere safe.|Abre Copia privada para ver Eliminados recientemente. Guarda los archivos en un lugar seguro.'],
 ['Updates and help|Actualizaciones y ayuda','Finish editing and sync. In Settings, open App updates and use the available update button.|Termina de editar y sincroniza. En Ajustes abre Actualizaciones y pulsa el botón de actualización disponible.','Use the feedback form to report a problem. Leave out private names, addresses and passwords.|Usa el formulario para informar de problemas. Omite nombres privados, direcciones y contraseñas.']
@@ -2644,7 +2689,7 @@ function clean24(v={}){
  if(owned.includes(15)&&!owned.includes(20))owned.push(20)
  let wear=[]
  for(let id of owned)if(v.wear?.includes?.(id)||(id===20&&!v.owned.includes(20)&&v.wear?.includes?.(15)))wear=fit24({wear},id)
- return {...(history253(v.tx253).length?{tx253:history253(v.tx253)}:{}),...(Number.isSafeInteger(v.styleTime253)?{styleTime253:v.styleTime253}:{}),...(cleanChallenge251(v.challenge251)?{challenge251:cleanChallenge251(v.challenge251)}:{}),coins:n(v.coins),owned,wear,daily249:dayWord249(v.daily249),wordDays248:[0,1].map(i=>String(v.wordDays248?.[i]||'').slice(0,10)),claims:Array.from({length:42},(_,i)=>n(v.claims?.[i])),scores:Array.from({length:42},(_,i)=>n(v.scores?.[i])),garden:Array.from({length:9},(_,i)=>Math.min(4,n(v.garden?.[i]))),rounds:n(v.rounds)}
+ return {...(history253(v.tx253).length?{tx253:history253(v.tx253)}:{}),...(Number.isSafeInteger(v.styleTime253)?{styleTime253:v.styleTime253}:{}),...(cleanChallenge251(v.challenge251)?{challenge251:cleanChallenge251(v.challenge251)}:{}),coins:n(v.coins),owned,wear,daily249:dayWord249(v.daily249),wordDays248:[0,1].map(i=>String(v.wordDays248?.[i]||'').slice(0,10)),claims:Array.from({length:48},(_,i)=>n(v.claims?.[i])),scores:Array.from({length:48},(_,i)=>n(v.scores?.[i])),garden:Array.from({length:9},(_,i)=>Math.min(4,n(v.garden?.[i]))),rounds:n(v.rounds)}
 }
 function kit24(){return clean24(s.arcade24||{})}
 function fit24(kit,i){return kit.wear.filter(j=>category246[i]!==category246[j]).concat(i)}
@@ -2699,7 +2744,7 @@ const games24=[
  ['Mini Golf','Minigolf','⚑','Swipe on the pad below the course. Release to hit. Longer strokes hit harder. Bank off rails, avoid water and slow down on sand.','Desliza en el panel bajo el campo. Suelta para tirar. Más distancia da más fuerza. Rebota en los bordes y evita el agua y la arena.','#ade6c3','#65b6ac'],
  ['Memory Garden','Jardín de memoria','♡','Find every pair before time runs out.','Encuentra todas las parejas antes de que se acabe el tiempo.','#e1f5bd','#8cd7b7'],
  ['Little Journey','Pequeño viaje','★','Jump over rocks. Stay on the ground when birds fly by.','Salta las rocas. Quédate en el suelo cuando pasen los pájaros.','#ffe78a','#f4a986'],
- ['Cloud Pop','Explosión de nubes','●','Pick a column below. The next shape slides up and pops groups of 3 or more touching side to side or vertically. Clear the board before it fills.','Elige una columna abajo. La figura sube y elimina grupos de 3 o más conectados en horizontal o vertical. Despeja el tablero antes de que se llene.','#ffd7ed','#b99bea'],
+ ['Cloud Pop','Explosión de nubes','●','Tap a group of 3 or more matching symbols. They must touch across or down. Bigger groups score more. You have 12 moves.','Toca grupos de 3 o más símbolos iguales unidos en horizontal o vertical. Los grupos grandes valen más. Tienes 12 turnos.','#ffd7ed','#b99bea'],
  ['Cloud Bowling','Bolos en las nubes','●','Slide to aim, lock on gold, then time the power bar. Weak shots leave pins standing.','Apunta, fija la dirección en dorado y controla la fuerza. Un tiro débil deja bolos de pie.','#f5e6ba','#a4d19b'],
  ['Darts','Dardos','◎','Beat Nova to zero. You throw three pink darts, then Nova throws blue. Start at 200. Reach exactly zero in 18 darts. Going below zero resets your three-dart turn and reduces coins. On a phone, hold below the target. Drag to aim. Release to throw, or the timer throws for you.','Llega a cero antes que Nova. Lanza tres dardos rosas y luego Nova lanza los azules. Empieza en 200. Llega a cero en 18 dardos. Si te pasas, pierdes los puntos del turno de tres dardos y ganas menos monedas. En el móvil, toca debajo del blanco y arrastra para apuntar. Suelta para lanzar o el reloj lo hará por ti.','#ffb7ad','#e6819d'],
  ['Cup Pong','Tiro al vaso','●','Clear your six cups before Nova clears hers. Take turns. Drag up from the bottom. The ring shows where your throw will land. Steer the dotted arc and adjust power for distance. Watch the wind and avoid the rims or your ball will bounce away.','Vacía tus seis vasos antes que Nova. Jueguen por turnos. Desliza desde abajo. El aro marca dónde caerá la pelota. Ajusta la dirección y la fuerza según la distancia. Ten en cuenta el viento y evita los bordes para que no rebote la pelota.','#bbcdfb','#908ad4'],
@@ -2708,6 +2753,10 @@ games24.push(
  ['Sky Shuffle','Discos celestes','◎','Select a pink puck, then swipe anywhere to set its direction and power. Plan each puck separately. Tap Launch to send both teams sliding at once.','Elige un disco rosa y desliza donde quieras para fijar la dirección y fuerza. Planea cada movimiento y pulsa Lanzar para mover los dos equipos a la vez.','#8de4e1','#99aaf5'],
  ['Daily Word','Palabra del día','A','Guess five letters. Blue means right spot, yellow means move it. One puzzle per day. Guesses 1–2 earn 200 coins and 3–6 earn 100.','Adivina cinco letras. Azul indica el lugar correcto y amarillo indica otra posición. Una partida al día. Intentos 1–2 ganan 200 monedas y 3–6 ganan 100.','#ffe69c','#ff9bc2'],
  ['Sky Hoops','Canastas','◉','Can you outscore Nova in 30 seconds? Swipe up to shoot. Follow the dots. The hoop moves on Medium and speeds up on Hard.','¿Puedes superar a Nova en 30 segundos? Desliza hacia arriba y sigue los puntos. El aro se mueve en Medio y acelera en Difícil.','#ffc08a','#dc8cba'])
+games24.push(
+ ['Creation Trivia','Preguntas de la creación','?', 'Pick a theme. Answer five questions and explore the Bible references. Higher levels add more choices.','Elige un tema. Contesta cinco preguntas y explora las citas bíblicas. Los niveles más altos añaden opciones.','#83dfce','#83b5ef'],
+ ['Cloud Piano','Piano de nubes','♫','Tap the lowest colored tile before it falls off. Use A S D F or touch. Three misses end the song.','Toca la ficha de color más baja antes de que se caiga. Usa A S D F o toca la pantalla. Tres fallos terminan la canción.','#ddafff','#fc91aa'])
+
 function gameTitle24(i){return vt(...games24[i].slice(0,2))}
 function coin24(n){return '<svg class="coin24" aria-hidden="true" viewBox="0 0 38 26"><path d="M10 24a8 8 0 1 1-1-16Q13-4 25 5L28 9a7.5 7.5 0 1 1 1 15Z" fill="#e59447" stroke="#a76836"/><path d="M9 21a7 7 0 1 1 1-14Q15-3 25 5L27 8a6.7 6.7 0 1 1 1 13Z" fill="#ffda65" stroke="#fff4ba" stroke-width="1.7"/><path d="M12 9Q14 4 20 5" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="14" cy="13" r="1.4" fill="#74402b"/><circle cx="24" cy="13" r="1.4" fill="#74402b"/><path d="M17 15Q19 18 21 15" fill="none" stroke="#74402b" stroke-linecap="round" stroke-width="1.5"/></svg> '+n}
 function symbol24(i){
@@ -2729,19 +2778,482 @@ function symbol24(i){
  return '<g fill="'+c+'">'+shape+'</g>'
 }
 function ico24(i){return '<svg width="100%" height="100%" viewBox="-20 -20 40 40" aria-hidden="true">'+symbol24(i)+'</svg>'}
-function bonus247(game){return [1,4,2,1,3,4,6,5,9,8,1,4][game]}
+function bonus247(game){return [1,4,2,1,3,4,6,5,9,8,1,4,3,3][game]}
+const bank26=lang=>((a,b)=>lang?b:a)('CLOUD LIGHT PEACE HEART GRACE TRUTH SHEEP WATER BREAD EARTH FRUIT FAITH HAPPY PLANT STONE HOUSE SMILE ANGEL STARS DREAM FIELD BRAVE MUSIC RIVER SWEET CROWN QUIET TRACK SPARK LEARN GUIDE MIGHT APPLE GRAIN TABLE','NUBES CIELO LIBRO FLOTA CAMPO SUAVE AMIGO REINO VERDE FRUTA FIRME CACAO SABER MIRAR ABEJA NOCHE PERLA UNIDO COPIA LLAVE PLATA VIVIR CINCO NUEVO JOVEN FELIZ VISTA MONTE HOJAS AMADO ROCAS SUELO TORRE DATOS').split(' ').filter(x=>x.length===5)
+const lex26=["ABACK ABAFT ABASE ABASH ABATE ABBES ABBEY ABBOT ABEAM ABETS ABHOR ABIDE ABLER ABODE ABORT ABOUT ABOVE ABS'S ABUSE ABUTS ABUZZ ABYSS ACE'S ACHED ACHES ACHOO ACIDS ACING ACMES ACORN ACRES ACRID ACTED ACTOR ACUTE ADAGE ADAPT ADDED ADDER ADDLE ADEPT ADIEU ADIOS ADMAN ADMEN ADMIN ADMIT ADMIX ADO'S ADOBE ADOPT ADORE ADORN ADULT ADZES AEGIS AERIE AFFIX AFIRE AFOOT AFOUL AFTER AGAIN AGAPE AGATE AGAVE AGE'S AGENT AGGRO AGILE AGING AGLOW AGONY AGREE AHEAD AID'S AIDED AIDES AILED AIM'S AIMED AIR'S AIRED AISLE AITCH ALACK ALARM ALB'S ALBUM ALDER ALE'S ALERT ALGAE ALGAL ALIAS ALIBI ALIEN ALIGN ALIKE ALIVE ALKYD ALL'S ALLAY ALLEY ALLOT ALLOW ALLOY ALOES ALOFT ALOHA ALONE ALONG ALOOF ALOUD ALP'S ALPHA ALTAR ALTER ALTOS ALUMS AMASS AMAZE AMBER AMBIT AMBLE AMEND AMIDE AMIGO AMINE AMINO AMISS AMITY AMONG AMOUR AMP'S AMPLE AMPLY AMUSE ANENT ANGEL ANGER ANGLE ANGRY ANGST ANIME ANION ANISE ANKHS ANKLE ANNEX ANNOY ANNUL ANODE ANONS ANT'S ANTED ANTES ANTIC ANTIS ANTSY ANVIL AORTA APACE APART APE'S APHID APING APISH APP'S APPLE APPLY APRON APSES APTER APTLY AQUAS ARBOR ARC'S ARCED ARDOR ARE'S AREAL AREAS ARENA ARGON ARGOT ARGUE ARIAS ARISE ARK'S ARMED ARMOR AROMA AROSE ARRAS ARRAY ARROW ARSED ARSON ART'S ARTSY ARUMS ASCOT ASH'S ASHED ASHEN ASHES ASIDE ASKED ASKEW ASP'S ASPEN ASPIC ASS'S ASSAY ASSES ASSET ASSOC ASTER ASTIR ATILT ATLAS ATOLL ATOMS ATONE ATRIA ATTAR ATTIC AUDIO AUDIT AUGER AUGHT AUGUR AUK'S AUNTS AURAL AURAS AUTOS AUXIN AVAIL AVAST AVERS AVERT AVIAN AVOID AVOWS AWAIT AWAKE AWARD AWARE AWASH AWE'S AWFUL AWING AWL'S AWN'S AWOKE AXIAL AXING AXIOM AXLES AXONS AYAHS AYE'S AZURE BAA'S BAAED BABEL BABES BACCY BACKS BACON BAD'S BADGE BADLY BAG'S BAGEL BAGGY BAHTS BAILS BAIRN BAITS BAIZE BAKED BAKER BAKES BALDS BALDY BALED BALER BALES BALKS BALKY BALLS BALLY BALMS BALMY BALSA BAN'S BANAL BANDS BANDY BANES BANGS BANJO BANKS BANNS BARBS BARDS BARED BARER BARES BARFS BARGE BARKS BARMY BARNS BARON BARRE BASAL BASED BASER BASES BASIC BASIL BASIN BASIS BASKS BASSO BASTE BAT'S BATCH BATED BATES BATHE BATHS BATIK BATON BATTY BAUDS BAWDS BAWDY BAWLS BAY'S BAYED BAYOU BEACH BEADS BEADY BEAKS BEAMS BEANS BEARD BEARS BEAST BEATS BEAUS BEAUT BEBOP BECKS BED'S BEDIM BEE'S BEECH BEEFS BEEFY BEEPS BEERS BEERY BEETS BEFIT BEFOG BEGAN BEGAT BEGET BEGIN BEGOT BEGUM BEGUN BEIGE BEING BELAY BELCH BELIE BELLE BELLS BELLY BELOW BELTS BENCH BENDS BENDY BENTS BERET BERGS BERKS BERMS BERRY BERTH BERYL BESET BESOM BESOT BESTS BET'S BETAS BETEL BEVEL BEVVY BEY'S BEZEL BHAJI BIB'S BIBLE BICEP BID'S BIDDY BIDES BIDET BIERS BIFFS BIGHT BIGOT BIJOU BIKED BIKER BIKES BILGE BILKS BILLS BILLY BIMBO BIN'S BINDS BINGE BINGO BIO'S BIPED BIRCH BIRDS BIRTH BISON BIT'S BITCH BITER BITES BITTY BIZ'S BLABS BLACK BLADE BLAGS BLAHS BLAME BLAND BLANK BLARE BLASE BLAST BLATS BLAZE BLEAK BLEAR BLEAT BLEED BLEEP BLEND BLESS BLIMP BLIND BLING BLINI BLINK BLIPS BLISS BLITZ BLOAT BLOBS BLOCK BLOCS BLOGS BLOKE BLOND BLOOD BLOOM BLOOP BLOTS BLOWN BLOWS BLOWY BLUED BLUER BLUES BLUET BLUFF BLUNT BLURB BLURS BLURT BLUSH BOA'S BOARD BOARS BOAST BOATS BOB'S BOBBY BOD'S BODED BODES BODGE BOFFO BOG'S BOGEY BOGGY BOGIE BOGON BOGUS BOILS BOINK BOLAS BOLES BOLLS BOLTS BOLUS BOMBS BONCE BONDS BONED BONER BONES BONGO BONGS BONKS BONNY BONUS BOO'S BOOBS BOOBY BOOED BOOKS BOOMS BOONS BOORS BOOST BOOTH BOOTS BOOTY BOOZE BOOZY BOP'S BORAX BORED BORER BORES BORNE BORON BOSOM BOSSY BOTCH BOUGH BOUND BOUTS BOW'S BOWED BOWEL BOWER BOWLS BOX'S BOXED BOXEN BOXER BOXES BOY'S BOZOS BRA'S BRACE BRACT BRADS BRAES BRAGS BRAID BRAIN BRAKE BRAND BRASH BRASS BRATS BRAVE BRAVO BRAWL BRAWN BRAYS BRAZE BREAD BREAK BREAM BREED BREVE BREWS BRIBE BRICK BRIDE BRIEF BRIER BRIGS BRILL BRIMS BRINE BRING BRINK BRINY BRISK BRO'S BROAD BROIL BROKE BRONC BROOD BROOK BROOM BROTH BROWN BROWS BRUIN BRUIT BRUNT BRUSH BRUTE BUB'S BUCKS BUD'S BUDDY BUDGE BUFFS BUGGY BUGLE BUILD BUILT BULBS BULGE BULGY BULKS BULKY BULLS BULLY BUM'S BUMPH BUMPS BUMPY BUN'S BUNCH BUNCO BUNGS BUNKS BUNNY BUNTS BUOYS BUR'S BURBS BURGH BURGS BURKA BURLS BURLY BURNS BURNT BURPS BURRO BURRS BURSA BURST BUS'S BUSBY BUSED BUSES BUSHY BUSKS BUSTS BUSTY BUTCH BUTTE BUTTS BUTTY BUXOM BUY'S BUYER BYE'S BYLAW BYRES BYTES BYWAY CAB'S CABAL CABBY CABER CABIN CABLE CACAO CACHE CACTI CAD'S CADET CADGE CADRE CAFES CAFFS CAGED CAGES CAGEY CAIRN CAKED CAKES CALKS CALLA CALLS CALMS CALVE CALYX CAM'S CAMEL CAMEO CAMPS CAMPY CAN'S CANAL CANDY CANED CANER CANES CANNY CANOE CANON CANST CANTO CANTS CAP'S CAPED CAPER CAPES CAPON CAPOS CAR'S CARAT CARBS CARDS CARED CARER CARES CARET CARGO CARNY CAROB CAROL CAROM CARPI CARPS CARRY CARTS CARVE CASED CASES CASKS CASTE CASTS CAT'S CATCH CATER CATTY CAULK CAUSE CAVED CAVER CAVES CAVIL CAW'S CAWED CAY'S CEASE CECAL CECUM CEDAR CEDED CEDER CEDES CELEB CELLO CELLS CENTS CERTS CHADS CHAFE CHAFF CHAIN CHAIR CHALK CHAMP CHANT CHAOS CHAPS CHARD CHARM CHARS CHART CHARY CHASE CHASM CHATS CHEAP CHEAT CHECK CHEEK CHEEP CHEER CHEFS CHEMO CHERT CHESS CHEST CHEWS CHEWY CHI'S CHICK CHIDE CHIEF CHILD CHILI CHILL CHIME CHIMP CHINA CHINE CHINK CHINO CHINS CHIPS CHIRP CHITS CHIVE CHIVY CHOCK CHOCS CHOIR CHOKE CHOMP CHOPS CHORD CHORE CHOSE CHOWS CHUBS CHUCK CHUGS CHUMP CHUMS CHUNK CHURL CHURN CHUTE CHYME CIAOS CIDER CIGAR CILIA CINCH CIRCA CIRRI CITED CITES CIVET CIVIC CIVIL CLACK CLADE CLAIM CLAMP CLAMS CLANG CLANK CLANS CLAPS CLASH CLASP CLASS CLAWS CLEAN CLEAR CLEAT CLEFS CLEFT CLERK CLEWS CLICK CLIFF CLIMB CLIME CLING CLINK CLIPS CLITS CLOAK CLOCK CLODS CLOGS CLOMP CLONE CLONK CLOPS CLOSE CLOTH CLOTS CLOUD CLOUT CLOVE CLOWN CLOYS CLUBS CLUCK CLUED CLUES CLUMP CLUNG CLUNK CLVII CLXII CLXIV CLXIX CLXVI COACH COALS COAST COATS COB'S COBRA COCCI COCKS COCKY COCOA COCOS COD'S CODAS CODED CODER CODES CODEX CODON COEDS COG'S COHOS COIFS COILS COINS COKED COKES COLAS COLDS COLEY COLIC COLON COLOR COLTS COMAS COMBO COMBS COMER COMES COMET COMFY COMIC COMMA COMPO COMPS CON'S CONCH CONDO CONGA CONIC CONTD COO'S COOED COOKS COOLS COONS COOPS COOTS COP'S COPAY COPED COPES COPRA COPSE CORAL CORDS CORED CORER CORES CORGI CORKS CORMS CORNS CORNY CORPS COS'S COSTS COT'S COTES COUCH COUGH COULD COUNT COUPE COUPS COURT COVEN COVER COVES COVET COVEY COW'S COWED COWER COWLS COXED COXES COYER COYLY COYPU COZEN CRABS CRACK CRAFT CRAGS CRAMP CRAMS CRANE CRANK CRAPE CRAPS CRASH CRASS CRATE CRAVE CRAWL CRAWS CRAYS CRAZE CRAZY CREAK CREAM CREDO CREED CREEK CREEL CREEP CREME CREPE CREPT CRESS CREST CREWS CRIBS CRICK CRIED CRIER CRIES CRIME CRIMP CRISP CROAK CROCK CROFT CRONE CRONY CROOK CROON CROPS CROSS CROUP CROWD CROWN CROWS CRUDE CRUEL CRUET CRUFT CRUMB CRUSE CRUSH CRUST CRY'S CRYPT CUB'S CUBED CUBER CUBES CUBIC CUBIT CUD'S CUE'S CUFFS CUING CULLS CULTS CUM'S CUMIN CUNTS CUP'S CUPID CUPPA CUR'S CURBS CURDS CURED CURER CURES CURIA CURIE CURIO CURLS CURLY CURRY CURSE CURVE CURVY CUSHY CUSPS CUT'S CUTER CUTEY CUTIE CUTUP CYCLE CYNIC CYSTS CZARS DAB'S DACES DACHA DAD'S DADDY DAFFY DAGOS DAILY DAIRY DAISY DALES DALLY DAM'S DAMES DAMNS DAMPS DANCE DANDY DANGS DARED DARER DARES DARNS DARTS DATED DATER DATES DATUM DAUBS DAUNT DAVIT DAWNS DAY'S DAZED DAZES DDING DEALS DEALT DEARS DEARY DEATH DEB'S DEBIT DEBTS DEBUT DECAF DECAL DECAY DECKS DECOR DECOY DECRY DEEMS DEEPS DEIFY DEIGN DEIST DEITY DELAY DELFT DELIS DELLS DELTA DELVE DEMON DEMUR DEN'S DENIM DENSE DENTS DEPTH DERBY DESKS DETER DETOX DEUCE DEVIL DEW'S DHOTI DHOWS DIALS DIARY DICED DICES DICEY DICKS DICTA DIDST DIE'S DIETS DIFFS DIG'S DIGIT DIKED DIKES DILDO DILLS DILLY DIMER DIMES DIMLY DIN'S DINAR DINED DINER DINES DINGO DINGS DINGY DINKY DIODE DIP'S DIPPY DIPSO DIRER DIRGE DIRKS DIRTY DIS'S DISCO DISHY DISKS DITCH DITSY DITTO DITTY DIVAN DIVAS DIVED DIVER DIVES DIVOT DIVVY DIZZY DOBRO DOC'S DOCKS DODGE DODGY DODOS DOE'S DOERS DOFFS DOG'S DOGES DOGGY DOGIE DOGMA DOILY DOING DOLED DOLES DOLLS DOLLY DOLOR DOLTS DOMED DOMES DON'S DONAS DONGS DONOR DOOMS DOORS DOPED DOPER DOPES DOPEY DORKS DORKY DORMS DOSED DOSES DOT'S DOTED DOTER DOTES DOTTY DOUBT DOUGH DOUSE DOVES DOWDY DOWEL DOWER DOWNS DOWNY DOWRY DOWSE DOYEN DOZED DOZEN DOZES DRABS DRAFT DRAGS DRAIN DRAKE DRAMA DRAMS DRANK DRAPE DRAWL DRAWN DRAWS DRAYS DREAD DREAM DREAR DREGS DRESS DRIED DRIER DRIES DRIFT DRILL DRINK DRIPS DRIVE DROID DROLL DRONE DROOL DROOP DROPS DROSS DROVE DROWN DRUBS DRUGS DRUID DRUMS DRUNK DRUPE DRY'S DRYAD DRYER DRYLY DUB'S DUCAL DUCAT DUCHY DUCKS DUCKY DUCTS DUD'S DUDED DUDES DUE'S DUELS DUETS DUFFS DUKES DULLS DULLY DUMBO DUMMY DUMPS DUMPY DUN'S DUNCE DUNES DUNGS DUNKS DUNNO DUO'S DUPED DUPER DUPES DUPLE DURST DURUM DUSKY DUSTS DUSTY DUTCH DUVET DWARF DWEEB DWELL DWELT DYE'S DYERS DYING DYKES EAGER EAGLE EAR'S EARED EARLS EARLY EARNS EARTH EASED EASEL EASES EATEN EATER EAVES EBB'S EBBED EBONY ECHOS ECLAT EDEMA EDGED EDGER EDGES EDICT EDIFY EDITS EDUCE EEL'S EERIE EFFED EGG'S EGGED EGO'S EGRET EIDER EIGHT EJECT EKING ELAND ELATE ELBOW ELDER ELECT ELEGY ELF'S ELFIN ELIDE ELITE ELK'S ELL'S ELM'S ELOPE ELUDE ELVER ELVES EMAIL EMBED EMBER EMCEE EMEND EMERY EMIRS EMITS EMO'S EMOJI EMOTE EMPTY EMU'S ENACT END'S ENDED ENDOW ENDUE ENEMA ENEMY ENJOY ENNUI ENSUE ENTER ENTRY ENVOY EON'S EPEES EPICS EPOCH EPOXY EQUAL EQUIP EQUIV ERA'S ERASE ERECT ERG'S ERGOT ERODE ERRED ERROR ERUCT ERUPT ESSAY ESTER ETA'S ETHER ETHIC ETHOS ETHYL ETUDE EUROS EVADE EVE'S EVENS EVENT EVERY EVICT EVILS EVOKE EWE'S EWERS EXACT EXALT EXAMS EXCEL EXECS EXERT EXILE EXIST EXITS EXONS EXPAT EXPEL EXPOS EXTOL EXTRA EXUDE EXULT EXURB EYE'S FABLE FACED FACES FACET FACTS FAD'S FADDY FADED FADES FAFFS FAG'S FAGOT FAILS FAINT FAIRS FAIRY FAITH FAKED FAKER FAKES FAKIR FALLS FALSE FAMED FAN'S FANCY FANGS FANNY FARAD FARCE FARED FARES FARMS FARTS FASTS FAT'S FATAL FATED FATES FATSO FATTY FATWA FAULT FAUNA FAUNS FAVES FAVOR FAWNS FAX'S FAXED FAXES FAY'S FAYER FAZED FAZES FEARS FEAST FEATS FECAL FECES FED'S FEE'S FEEDS FEELS FEIGN FEINT FELLA FELLS FELON FELTS FEMUR FEN'S FENCE FENDS FERAL FERNS FERNY FERRY FESTS FETAL FETCH FETED FETES FETID FETUS FEUDS FEVER FEW'S FEWER FEZ'S FIATS FIB'S FIBER FICHE FICHU FICUS FIEFS FIELD FIEND FIERY FIFER FIFES FIFTH FIFTY FIG'S FIGHT FILCH FILED FILER FILES FILET FILLS FILLY FILMS FILMY FILTH FIN'S FINAL FINCH FINDS FINED FINER FINES FINIS FINKS FINNY FIR'S FIRED FIRER FIRES FIRMS FIRST FIRTH FISHY FISTS FIT'S FITLY FIVER FIVES FIX'S FIXED FIXER FIXES FIZZY FJORD FLACK FLAGS FLAIL FLAIR FLAKE FLAKY FLAME FLANK FLANS FLAPS FLARE FLASH FLASK FLATS FLAWS FLAYS FLEAS FLECK FLEES FLEET FLESH FLICK FLIED FLIER FLIES FLING FLINT FLIPS FLIRT FLITS FLOAT FLOCK FLOES FLOGS FLOOD FLOOR FLOPS FLORA FLOSS FLOUR FLOUT FLOWN FLOWS FLU'S FLUBS FLUES FLUFF FLUID FLUKE FLUKY FLUME FLUNG FLUNK FLUSH FLUTE FLY'S FLYBY FOALS FOAMS FOAMY FOB'S FOCAL FOCUS FOE'S FOGGY FOILS FOIST FOLDS FOLIC FOLIO FOLKS FOLLY FONTS FOODS FOOLS FOOTS FOOTY FOP'S FORAY FORCE FORDS FORES FORGE FORGO FORKS FORMS FORTE FORTH FORTS FORTY FORUM FOSSA FOULS FOUND FOUNT FOURS FOWLS FOX'S FOXED FOXES FOYER FRACK FRAGS FRAIL FRAME FRANC FRANK FRATS FRAUD FRAYS FREAK FREED FREER FREES FRESH FRETS FRIAR FRIED FRIES FRIGS FRILL FRISK FRITZ FRIZZ FROCK FROGS FROND FRONT FROSH FROST FROTH FROWN FROZE FRUIT FRUMP FRY'S FRYER FUCKS FUDGE FUELS FUGAL FUGGY FUGUE FULLS FULLY FUMED FUMES FUN'S FUNDS FUNGI FUNKS FUNKY FUNNY FUR'S FURLS FUROR FURRY FURZE FUSED FUSEE FUSES FUSSY FUSTY FUTON FUZZY GAB'S GABBY GABLE GAFFE GAFFS GAG'S GAILY GAINS GAITS GAL'S GALAS GALES GALLS GAMED GAMER GAMES GAMIN GAMMA GAMMY GAMUT GANGS GANJA GAP'S GAPED GAPES GAR'S GARBS GASES GASPS GASSY GATED GATES GATOR GAUDY GAUGE GAUNT GAUZE GAUZY GAVEL GAWKS GAWKY GAWPS GAY'S GAYER GAZED GAZER GAZES GEARS GECKO GEEKS GEEKY GEESE GEL'S GELDS GELID GEM'S GENES GENIE GENII GENRE GENTS GENUS GEODE GERMS GETUP GHATS GHOST GHOUL GIANT GIBED GIBES GIDDY GIFTS GIG'S GILDS GILLS GILTS GIMME GIMPS GIMPY GIN'S GIRDS GIRLS GIRLY GIROS GIRTH GIRTS GITES GIVEN GIVER GIVES GIZMO GLACE GLADE GLADS GLAND GLANS GLARE GLASS GLAZE GLEAM GLEAN GLENS GLIDE GLINT GLITZ GLOAT GLOBE GLOBS GLOOM GLORY GLOSS GLOVE GLOWS GLUED GLUES GLUEY GLUON GLUTS GLYPH GNARL GNASH GNATS GNAWS GNOME GNU'S GOADS GOALS GOATS GOB'S GOD'S GODLY GOERS GOFER GOING GOLDS GOLFS GOLLY GONAD GONER GONGS GONKS GONNA GONZO GOO'S GOODS GOODY GOOEY GOOFS GOOFY GOOKS GOONS GOOSE GORED GORES GORGE GORPS GORSE GOTHS GOTTA GOUGE GOURD GOUTY GOWNS GRABS GRACE GRADE GRADS GRAFT GRAIL GRAIN GRAMS GRAND GRANS GRANT GRAPE GRAPH GRASP GRASS GRATE GRAVE GRAVY GRAYS GRAZE GREAT GREBE GREED GREEN GREET GREPS GRIDS GRIEF GRILL GRIME GRIMY GRIND GRINS GRIPE GRIPS GRIST GRITS GROAN GROAT GROIN GROKS GROOM GROPE GROSS GROUP GROUT GROVE GROWL GROWN GROWS GRUBS GRUEL GRUES GRUFF GRUMP GRUNT GUANO GUARD GUAVA GUESS GUEST GUIDE GUILD GUILE GUILT GUISE GULAG GULCH GULFS GULLS GULLY GULPS GUM'S GUMBO GUMMY GUN'S GUNGE GUNGY GUNKY GUNNY GUPPY GURUS GUSHY GUSSY GUSTO GUSTS GUSTY GUT'S GUTSY GUTTY GUY'S GUYED GYM'S GYP'S GYPSY GYROS GYVED GYVES HABIT HACKS HADST HAFTS HAG'S HAIKU HAILS HAIRS HAIRY HAJJI HAKES HALAL HALED HALER HALES HALLS HALON HALOS HALTS HALVE HAM'S HAMMY HANDS HANDY HANGS HANKS HAP'S HAPLY HAPPY HARDY HARED HAREM HARES HARKS HARMS HARPS HARPY HARRY HARSH HARTS HASPS HASTE HASTY HAT'S HATCH HATED HATER HATES HAULS HAUNT HAVEN HAVES HAVOC HAW'S HAWED HAWKS HAY'S HAYED HAZED HAZEL HAZER HAZES HDQRS HEADS HEADY HEALS HEAPS HEARD HEARS HEART HEATH HEATS HEAVE HEAVY HEDGE HEEDS HEELS HEFTS HEFTY HEIRS HEIST HELIX HELLO HELMS HELOT HELPS HELVE HEM'S HEN'S HENCE HENNA HERBS HERDS HERON HERTZ HEWED HEWER HEX'S HEXED HEXES HICKS HIDED HIDER HIDES HIGHS HIJAB HIKED HIKER HIKES HILLS HILLY HILTS HINDS HINGE HINGS HINTS HIP'S HIPPO HIPPY HIRED HIRES HIT'S HITCH HIVED HIVES HOARD HOARY HOB'S HOBBY HOBOS HOCKS HOD'S HOE'S HOERS HOG'S HOGAN HOICK HOIST HOKED HOKES HOKEY HOKUM HOLDS HOLED HOLES HOLEY HOLLY HOMED HOMER HOMES HOMEY HOMOS HON'S HONED HONER HONES HONEY HONKS HONKY HONOR HOOCH HOODS HOOEY HOOFS HOOKS HOOKY HOOPS HOOTS HOP'S HOPED HOPES HORAS HORDE HORNS HORNY HORSE HOSED HOSES HOSTS HOTEL HOTLY HOUND HOURI HOURS HOUSE HOVEL HOVER HOW'S HOWDY HOWLS HUB'S HUBBY HUE'S HUFFS HUFFY HUG'S HUGER HULAS HULKS HULLS HUM'S HUMAN HUMID HUMOR HUMPH HUMPS HUMUS HUNCH HUNKS HUNKY HUNTS HURLS HURRY HURTS HUSKS HUSKY HUSSY HUT'S HUTCH HYDRA HYDRO HYENA HYING HYMEN HYMNS HYPED HYPER HYPES HYPOS IAMBI IAMBS ICIER ICILY ICING ICONS ICTUS IDEAL IDEAS IDIOM IDIOT IDLED IDLER IDLES IDOLS IDYLL IGLOO ILEUM ILIUM ILK'S ILL'S ILLUS IMAGE IMAGO IMAMS IMBUE IMP'S IMPEL IMPER IMPLY INANE INBOX INCED INCUR INDEX INDIE INEPT INERT INFIX INFRA INGOT INK'S INKED INN'S INNER INNIT INSTR INTEL INTER INTRO INURE IOCTL ION'S IONIC IOTAS IRATE IRE'S IRKED IRONS IRONY ISLES ISLET ISM'S ISSUE ITCHY ITEMS IVIED IVIES IVORY IVY'S JAB'S JABOT JACKS JADED JADES JAG'S JAILS JAM'S JAMBS JAMMY JAPAN JAPED JAPES JAR'S JATOS JAUNT JAW'S JAWED JAY'S JAZZY JEANS JEEPS JEERS JELLO JELLS JELLY JEMMY JENNY JERKS JERKY JESTS JET'S JETTY JEWEL JIB'S JIBED JIBES JIFFS JIFFY JIHAD JILTS JIMMY JINKS JINNI JIVED JIVES JOB'S JOCKS JOEYS JOG'S JOHNS JOINS JOINT JOIST JOKED JOKER JOKES JOKEY JOLLY JOLTS JOT'S JOULE JOUST JOWLS JOWLY JOY'S JOYED JUDGE JUG'S JUICE JUICY JULEP JUMBO JUMPS JUMPY JUNCO JUNKS JUNTA JUROR JUT'S KANJI KAPOK KAPPA KAPUT KARAT KARMA KARTS KAYAK KAYOS KAZOO KEBAB KEELS KEENS KEEPS KEG'S KEN'S KEPIS KETCH KEY'S KEYED KHAKI KHANS KICKS KICKY KID'S KIDDO KIKES KILLS KILNS KILOS KILTS KIN'S KINDA KINDS KINES KINGS KINKS KINKY KIOSK KIP'S KIT'S KITED KITES KITTY KIWIS KLUGE KLUTZ KNACK KNAVE KNEAD KNEED KNEEL KNEES KNELL KNELT KNIFE KNISH KNITS KNOBS KNOCK KNOLL KNOTS KNOWN KNOWS KNURL KOALA KOANS KOLAS KOOKS KOOKY KORMA KRAAL KRAUT KRILL KRONA KRONE KUDOS KUDZU LAB'S LABEL LABIA LABOR LAC'S LACED LACES LACKS LAD'S LADED LADEN LADES LADLE LAG'S LAGER LAIRD LAIRS LAITY LAKES LAM'S LAMAS LAMBS LAMED LAMER LAMES LAMPS LANAI LANCE LANDS LANES LANKY LAP'S LAPEL LAPIN LAPSE LARCH LARDS LARDY LARGE LARGO LARKS LARVA LASED LASER LASES LASSO LASTS LATCH LATER LATEX LATHE LATHS LATTE LAUDS LAUGH LAVED LAVES LAW'S LAWNS LAXER LAXLY LAY'S LAYER LAYUP LAZED LAZES LEA'S LEACH LEADS LEAFS LEAFY LEAKS LEAKY LEANS LEAPS LEAPT LEARN LEASE LEASH LEAST LEAVE LEDGE LEE'S LEECH LEEKS LEERS LEERY LEFTS LEFTY LEG'S LEGAL LEGGY LEGIT LEI'S LEMMA LEMME LEMON LEMUR LENDS LENTO LEPER LEPTA LET'S LETUP LEVEE LEVEL LEVER LEXER LEXIS LIARS LIB'S LIBEL LICIT LICKS LID'S LIDOS LIE'S LIEGE LIENS LIFER LIFTS LIGHT LIKED LIKEN LIKER LIKES LILAC LILOS LILTS LIMBO LIMBS LIMED LIMES LIMEY LIMIT LIMNS LIMOS LIMPS LINED LINEN LINER LINES LINGO LINGS LINKS LINTS LINTY LIONS LIP'S LIPID LIPPY LISLE LISPS LISTS LITER LITHE LIVED LIVEN LIVER LIVES LIVID LLAMA LLANO LOADS LOAFS LOAMY LOANS LOATH LOB'S LOBAR LOBBY LOBED LOBES LOCAL LOCKS LOCOS LOCUM LOCUS LODES LODGE LOFTS LOFTY LOG'S LOGES LOGIC LOGIN LOGON LOGOS LOINS LOLLS LOLLY LONER LONGS LOOKS LOOMS LOONS LOONY LOOPS LOOPY LOOSE LOOTS LOPED LOPES LORDS LORIS LORRY LOSER LOSES LOT'S LOTTO LOTUS LOUGH LOURS LOUSE LOUSY LOUTS LOVED LOVER LOVES LOVEY LOW'S LOWED LOWER LOWLY LOX'S LOYAL LUAUS LUBED LUBES LUCID LUCKS LUCKY LUCRE LUFFS LUG'S LUGES LULLS LULUS LUMEN LUMPS LUMPY LUNAR LUNCH LUNGE LUNGS LUPUS LURCH LURED LURES LURGY LURID LURKS LUSTS LUSTY LUTES LXVII LYE'S LYING LYMPH LYNCH LYRES LYRIC MAC'S MACAW MACED MACES MACHO MACRO MAD'S MADAM MADLY MAFIA MAG'S MAGES MAGIC MAGMA MAGUS MAIDS MAILS MAIMS MAINS MAIZE MAJOR MAKER MAKES MALES MALLS MALTS MALTY MAMAS MAMBA MAMBO MAMMA MAMMY MANED MANES MANGA MANGE MANGO MANGY MANIA MANIC MANKY MANLY MANNA MANOR MANSE MANTA MAPLE MARCH MARES MARGE MARIA MARKS MARRY MARSH MARTS MASER MASKS MASON MASTS MAT'S MATCH MATED MATER MATES MATEY MATTE MATZO MAULS MAUVE MAVEN MAW'S MAX'S MAXED MAXES MAXIM MAXIS MAY'S MAYBE MAYOR MAYST MAZES MEALS MEALY MEANS MEANT MEANY MEATS MEATY MECCA MEDAL MEDIA MEDIC MEETS MELDS MELEE MELON MELTS MEMES MEMOS MEN'S MENDS MENUS MEOWS MERCY MERES MERGE MERIT MERRY MESAS MESON MESSY METAL METED METER METES METHS METRO MEW'S MEWED MEWLS MEZZO MICKS MICRO MIDDY MIDGE MIDIS MIDST MIENS MIFFS MIGHT MIKED MIKES MIL'S MILCH MILER MILES MILFS MILKS MILKY MILLS MILTS MIMED MIMES MIMIC MINCE MINDS MINED MINER MINES MINGY MINIM MINIS MINKS MINOR MINTS MINTY MINUS MIRED MIRES MIRTH MISDO MISER MISTS MISTY MITER MITES MITTS MIX'S MIXED MIXER MIXES MOANS MOATS MOCHA MOCKS MOD'S MODAL MODEL MODEM MODES MOGGY MOGUL MOILS MOIRE MOIST MOLAR MOLDS MOLDY MOLES MOLLS MOLLY MOLTS MOM'S MOMMY MONAD MONEY MONKS MONTH MOO'S MOOCH MOODS MOODY MOOED MOONS MOORS MOOSE MOOTS MOP'S MOPED MOPER MOPES MOPEY MORAL MORAY MOREL MORES MORNS MORON MORPH MOSEY MOSSY MOT'S MOTEL MOTES MOTET MOTHS MOTIF MOTOR MOTTO MOUES MOUND MOUNT MOURN MOUSE MOUSY MOUTH MOVED MOVER MOVES MOVIE MOW'S MOWED MOWER MOXIE MUCKS MUCKY MUCUS MUD'S MUDDY MUFFS MUFTI MUG'S MUGGY MULCH MULCT MULES MULLS MULTI MUMMY MUMPS MUNCH MUNGS MURAL MURKS MURKY MUSED MUSES MUSHY MUSIC MUSKY MUSSY MUSTS MUSTY MUTED MUTER MUTES MUTTS MUZAK MUZZY MYNAS MYRRH MYTHS NAANS NABOB NACHO NACRE NADIR NAG'S NAIAD NAIFS NAILS NAIVE NAKED NAMED NAMES NANNY NAP'S NAPES NAPPY NARCS NARKY NASAL NASTY NATAL NATCH NATTY NAVAL NAVEL NAVES NAVVY NAY'S NEAPS NEARS NEATH NECKS NEEDS NEEDY NEGRO NEIGH NERDS NERDY NERVE NERVY NESTS NET'S NEVER NEVUS NEW'S NEWEL NEWER NEWLY NEWSY NEWTS NEXUS NIB'S NICER NICHE NICKS NIECE NIFFY NIFTY NIGGA NIGHT NIL'S NIMBI NIMBY NINES NINJA NINNY NINTH NIP'S NIPPY NISEI NIT'S NITER NITRO NIX'S NIXED NIXES NOBLE NOBLY NOD'S NODAL NODDY NODES NOELS NOHOW NOISE NOISY NOMAD NONCE NOOKS NOOKY NOOSE NORMS NORTH NOSED NOSES NOTCH NOTED NOTES NOUNS NOVAE NOVAS NOVEL NOW'S NOWAY NUB'S NUBBY NUDER NUDES NUDGE NUKED NUKES NULLS NUMBS NUN'S NURSE NUT'S NUTTY NYLON NYMPH OAF'S OAK'S OAKEN OAKUM OAR'S OARED OASES OASIS OAT'S OATEN OATHS OBESE OBEYS OBI'S OBITS OBOES OCCUR OCEAN OCHER OCKER OCTAL OCTET ODDER ODDLY ODE'S ODIUM ODORS OFFAL OFFED OFFER OFTEN OGLED OGLER OGLES OGRES OHM'S OIL'S OILED OINKS OKAPI OKAYS OKRAS OLD'S OLDEN OLDER OLDIE OLE'S OLIVE OMEGA OMENS OMITS ONE'S ONION ONSET OOHED OOMPH OOZED OOZES OPALS OPENS OPERA OPINE OPING OPIUM OPTED OPTIC ORALS ORATE ORB'S ORBIT ORC'S ORDER ORE'S ORGAN ORIEL ORRIS OSIER OTHER OTTER OUGHT OUNCE OUSTS OUT'S OUTDO OUTED OUTER OUTGO OUTRE OUTTA OUZOS OVALS OVARY OVATE OVENS OVERS OVERT OVOID OVULE OWING OWL'S OWLET OWNED OWNER OXBOW OXIDE OZONE PACED PACER PACES PACEY PACKS PACTS PAD'S PADDY PADRE PAEAN PAGAN PAGED PAGER PAGES PAILS PAINS PAINT PAIRS PAL'S PALED PALEO PALER PALES PALLS PALLY PALMS PALMY PALSY PAN'S PANDA PANEL PANES PANGS PANIC PANSY PANTO PANTS PAP'S PAPAL PAPAS PAPER PAPPY PAR'S PARAS PARCH PARED PARER PARES PARKA PARKS PARKY PARRY PARSE PARTS PARTY PASHA PASSE PASTA PASTE PASTS PASTY PAT'S PATCH PATES PATHS PATIO PATSY PATTY PAUSE PAVED PAVES PAW'S PAWED PAWLS PAWNS PAYED PAYEE PAYER PEA'S PEACE PEACH PEAKS PEAKY PEALS PEARL PEARS PEATY PECAN PECKS PEDAL PEE'S PEEKS PEELS PEENS PEEPS PEERS PEEVE PEG'S PEKES PEKOE PELTS PEN'S PENAL PENCE PENDS PENIS PENNY PEONS PEONY PEP'S PEPPY PERCH PERIL PERKS PERKY PERMS PERVS PESKY PESOS PESTO PESTS PET'S PETAL PETER PETTY PEW'S PEWEE PEWIT PHAGE PHASE PHI'S PHIAL PHISH PHLOX PHONE PHONY PHOTO PHYLA PIANO PIC'S PICKS PICKY PICOT PIE'S PIECE PIERS PIETY PIG'S PIGGY PIING PIKED PIKER PIKES PILAF PILED PILES PILLS PILOT PIMPS PIN'S PINCH PINED PINES PINEY PINGS PINKO PINKS PINNY PINON PINTO PINTS PINUP PIOUS PIP'S PIPED PIPER PIPES PIPIT PIQUE PISTE PIT'S PITAS PITCH PITHY PITON PITTA PIVOT PIX'S PIXEL PIXIE PIZZA PLACE PLAID PLAIN PLAIT PLANE PLANK PLANS PLANT PLASH PLATE PLATS PLATY PLAYS PLAZA PLEAD PLEAS PLEAT PLEBE PLEBS PLIED PLIES PLODS PLONK PLOPS PLOTS PLOWS PLOYS PLUCK PLUGS PLUMB PLUME PLUMP PLUMS PLUMY PLUNK PLUSH PLY'S POACH POCKS POD'S POEMS POESY POETS POI'S POINT POISE POKED POKER POKES POKEY POL'S POLAR POLED POLES POLIO POLKA POLLS POLYP POLYS POMMY PONCE PONCY PONDS PONES PONGS POOCH POOED POOFS POOHS POOLS POOPS POP'S POPES POPPA POPPY POPUP PORCH PORED PORES PORGY PORKY PORNO PORTS POSED POSER POSES POSIT POSSE POSTS POT'S POTTY POUCH POUFS POUND POURS POUTS POWER POX'S POXES PRAMS PRANG PRANK PRATE PRATS PRAWN PRAYS PREEN PREPS PRESS PREYS PRICE PRICK PRIDE PRIED PRIER PRIES PRIGS PRIME PRIMP PRINT PRION PRIOR PRISM PRIVY PRIZE PRO'S PROBE PRODS PROFS PROLE PROMO PRONE PRONG PROOF PROPS PROSE PROSY PROUD PROVE PROWL PROWS PROXY PRUDE PRUNE PRY'S PSALM PSEUD PSHAW PSI'S PSYCH PUB'S PUBES PUBIC PUBIS PUCKS PUDGY PUFFS PUFFY PUG'S PUKED PUKES PUKKA PULED PULES PULLS PULPS PULPY PULSE PUMAS PUMPS PUN'S PUNCH PUNKS PUNTS PUP'S PUPAE PUPAL PUPIL PUPPY PUREE PURER PURGE PURLS PURRS PURSE PUS'S PUSHY PUSSY PUT'S PUTTS PUTTY PWNED PYGMY PYLON PYRES PYX'S PYXES PZAZZ QUACK QUADS QUAFF QUAIL QUAKE QUAKY QUALM QUARK QUART QUASH QUASI QUAYS QUEEN QUEER QUELL QUERY QUEST QUEUE QUICK QUIDS QUIET QUIFF QUILL QUILT QUINE QUINS QUINT QUIPS QUIRE QUIRK QUIRT QUITE QUITS QUOIN QUOIT QUOTA QUOTE QUOTH RABBI RABID RACED RACER RACES RACKS RAD'S RADAR RADII RADIO RADON RAFTS RAG'S RAGAS RAGED RAGES RAGGA RAIDS RAILS RAINS RAINY RAISE RAJAH RAKED RAKES RALLY RAM'S RAMIE RAMPS RANCH RANDY RANEE RANGE RANGY RANKS RANTS RAP'S RAPED RAPER RAPES RAPID RARED RARER RARES RASPS RASPY RAT'S RATED RATER RATES RATIO RATTY RAVED RAVEL RAVEN RAVER RAVES RAW'S RAWER RAY'S RAYON RAZED RAZES RAZOR REACH REACT READS READY REALM REALS REAMS REAPS REARS REBEL REBID REC'S RECAP RECCE RECON RECTO RECUR RED'S REDYE REEDY REEFS REEKS REELS REEVE REF'S REFER REGAL REGEX REHAB REIFY REIGN RELAX RELAY RELIC REM'S REMIT REMIX RENAL RENDS RENEW RENTS REORG REP'S REPEL RESAT RESIT RESTS RETCH RETRO REV'S REVEL REVUE RHEAS RHEUM RHINO RHO'S RHYME RIALS RIB'S RICED RICER RICES RICKS RIDER RIDES RIDGE RIDGY RIFER RIFFS RIFLE RIFTS RIG'S RIGHT RIGID RIGOR RILED RILES RILLS RIM'S RIMED RIMES RINDS RINGS RINKS RINSE RIOTS RIP'S RIPEN RIPER RISEN RISER RISES RISKS RISKY RITES RITZY RIVAL RIVED RIVEN RIVER RIVES RIVET RIYAL ROACH ROADS ROAMS ROANS ROARS ROAST ROBED ROBES ROBIN ROBOT ROCKS ROCKY ROD'S RODEO ROE'S ROGER ROGUE ROILS ROLES ROLLS ROMAN ROMEO ROMPS RONDO ROODS ROOFS ROOKS ROOMS ROOMY ROOST ROOTS ROPED ROPER ROPES ROSES ROSIN ROT'S ROTAS ROTOR ROUES ROUGE ROUGH ROUND ROUSE ROUST ROUTE ROUTS ROVED ROVER ROVES ROW'S ROWAN ROWDY ROWED ROWEL ROWER ROYAL RUB'S RUBES RUBLE RUCKS RUDDY RUDER RUE'S RUFFS RUG'S RUGBY RUING RUINS RULED RULER RULES RUM'S RUMBA RUMMY RUMOR RUMPS RUN'S RUNES RUNGS RUNIC RUNNY RUNTS RUNTY RUPEE RURAL RUSES RUSHY RUSKS RUSTS RUSTY RUT'S RUTTY RYE'S SABER SABLE SABOT SABRA SAC'S SACKS SACRA SADES SADHU SADLY SAFER SAFES SAG'S SAGAS SAGER SAGES SAGGY SAHIB SAILS SAINT SAITH SALAD SALES SALLY SALON SALSA SALTS SALTY SALVE SALVO SAMBA SAMES SAMEY SANDS SANDY SANER SANGS SAP'S SAPPY SARAN SARGE SARIS SARKY SASSY SATAY SATED SATES SATIN SATYR SAUCE SAUCY SAUNA SAUTE SAVED SAVER SAVES SAVOR SAVOY SAVVY SAW'S SAWED SAX'S SAXES SCABS SCADS SCAGS SCALD SCALE SCALP SCALY SCAMP SCAMS SCANS SCANT SCARE SCARF SCARP SCARS SCARY SCATS SCENE SCENT SCHMO SCHWA SCION SCOFF SCOLD SCONE SCOOP SCOOT SCOPE SCORE SCORN SCOUR SCOUT SCOWL SCOWS SCRAG SCRAM SCRAP SCREE SCREW SCRIM SCRIP SCROD SCROG SCRUB SCRUM SCUBA SCUDS SCUFF SCULL SCUMS SCURF SEA'S SEALS SEAMS SEAMY SEARS SEATS SEBUM SEC'S SECTS SEDAN SEDGE SEDGY SEE'S SEEDS SEEDY SEEKS SEEMS SEEPS SEERS SEGUE SEINE SEIZE SELLS SEMEN SEMIS SENDS SENNA SENOR SENSE SEPAL SEPIA SEPTA SERER SERFS SERGE SERIF SERUM SERVE SERVO SET'S SETTS SETUP SEVEN SEVER SEWED SEWER SEX'S SEXED SEXES SHACK SHADE SHADS SHADY SHAFT SHAGS SHAHS SHAKE SHAKY SHALE SHALL SHALT SHAME SHAMS SHANK SHAPE SHARD SHARE SHARK SHARP SHAVE SHAWL SHAYS SHE'S SHEAF SHEAR SHEDS SHEEN SHEEP SHEER SHEET SHELF SHELL SHEWN SHEWS SHIED SHIER SHIES SHIFT SHILL SHIMS SHINE SHINS SHINY SHIPS SHIRE SHIRK SHIRR SHIRT SHITS SHIVS SHOAL SHOAT SHOCK SHOES SHONE SHOOK SHOOS SHOOT SHOPS SHORE SHORT SHOTS SHOUT SHOVE SHOWN SHOWS SHOWY SHRED SHREW SHRUB SHRUG SHUCK SHUNS SHUNT SHUSH SHUTS SHY'S SHYER SHYLY SIBYL SICKO SICKS SIDED SIDES SIDLE SIEGE SIEVE SIFTS SIGHS SIGHT SIGMA SIGNS SILKS SILKY SILLS SILLY SILOS SILTS SILTY SIM'S SIN'S SINCE SINES SINEW SINGE SINGS SINKS SINUS SIP'S SIR'S SIRED SIREN SIRES SIS'S SISAL SISES SISSY SITAR SITED SITES SIX'S SIXES SIXTH SIXTY SIZED SIZER SIZES SKA'S SKATE SKEET SKEIN SKEWS SKI'S SKIDS SKIED SKIER SKIES SKIFF SKILL SKIMP SKIMS SKINS SKINT SKIPS SKIRT SKITS SKIVE SKOAL SKUAS SKULK SKULL SKUNK SKY'S SLABS SLACK SLAGS SLAIN SLAKE SLAMS SLANG SLANT SLAPS SLASH SLATE SLATS SLAVE SLAYS SLEDS SLEEK SLEEP SLEET SLEPT SLEWS SLICE SLICK SLIDE SLIER SLIME SLIMS SLIMY SLING SLINK SLIPS SLITS SLOBS SLOES SLOGS SLOOP SLOPE SLOPS SLOSH SLOTH SLOTS SLOWS SLUED SLUES SLUGS SLUMP SLUMS SLUNG SLUNK SLURP SLURS SLUSH SLUTS SLYLY SMACK SMALL SMART SMASH SMEAR SMELL SMELT SMILE SMIRK SMITE SMITH SMOCK SMOGS SMOKE SMOKY SMOTE SMURF SMUTS SNACK SNAFU SNAGS SNAIL SNAKE SNAKY SNAPS SNARE SNARF SNARK SNARL SNEAK SNEER SNICK SNIDE SNIFF SNIPE SNIPS SNITS SNOBS SNOGS SNOOD SNOOP SNOOT SNORE SNORT SNOTS SNOUT SNOWS SNOWY SNUBS SNUFF SNUGS SOAKS SOAPS SOAPY SOARS SOB'S SOBER SOCKS SOD'S SODAS SOFAS SOFTY SOGGY SOILS SOL'S SOLAR SOLED SOLES SOLID SOLOS SOLVE SON'S SONAR SONGS SONIC SONNY SOOTH SOOTY SOP'S SOPPY SORER SORES SORRY SORTA SORTS SOT'S SOU'S SOUGH SOUKS SOULS SOUND SOUPS SOUPY SOURS SOUSE SOUTH SOWED SOWER SOY'S SPA'S SPACE SPADE SPAKE SPAMS SPANK SPANS SPARE SPARK SPARS SPASM SPATE SPATS SPAWN SPAYS SPEAK SPEAR SPECK SPECS SPEED SPELL SPEND SPENT SPERM SPEWS SPICE SPICS SPICY SPIED SPIEL SPIES SPIFF SPIKE SPIKY SPILL SPINE SPINS SPINY SPIRE SPIRY SPITE SPITS SPIVS SPLAT SPLAY SPLIT SPOIL SPOKE SPOOF SPOOK SPOOL SPOON SPOOR SPORE SPORT SPOTS SPOUT SPRAT SPRAY SPREE SPRIG SPROG SPUDS SPUME SPUMY SPUNK SPURN SPURS SPURT SPUTA SPY'S SQUAB SQUAD SQUAT SQUAW SQUIB SQUID STABS STACK STAFF STAGE STAGS STAGY STAID STAIN STAIR STAKE STALE STALK STALL STAMP STAND STANK STAPH STARE STARK STARS START STASH STATE STATS STAVE STAYS STDIO STEAD STEAK STEAL STEAM STEED STEEL STEEP STEER STEIN STEMS STENO STENT STEPS STERN STETS STEWS STICK STIES STIFF STILE STILL STILT STING STINK STINT STIRS STOAT STOCK STOIC STOKE STOLE STOMP STONE STONY STOOD STOOL STOOP STOPS STORE STORK STORM STORY STOUP STOUT STOVE STOWS STRAP STRAW STRAY STREP STREW STRIA STRIP STROP STRUM STRUT STUBS STUCK STUDS STUDY STUFF STUMP STUNG STUNK STUNS STUNT STY'S STYLE STYLI SUAVE SUB'S SUCKS SUDSY SUEDE SUETY SUGAR SUING SUITE SUITS SULFA SULKS SULKY SULLY SUM'S SUMAC SUMPS SUN'S SUNNY SUNUP SUP'S SUPER SUPPL SUPRA SURER SURFS SURGE SURLY SUSHI SWABS SWAGS SWAIN SWAMI SWAMP SWANK SWANS SWAPS SWARD SWARM SWASH SWATH SWATS SWAYS SWEAR SWEAT SWEDE SWEEP SWEET SWELL SWEPT SWIFT SWIGS SWILL SWIMS SWINE SWING SWIPE SWIRL SWISH SWIZZ SWOON SWOOP SWORD SWORE SWORN SWOTS SWUNG SYLPH SYNCS SYNOD SYNTH SYRUP SYSOP TAB'S TABBY TABLA TABLE TABOO TABOR TACIT TACKS TACKY TACOS TAD'S TAFFY TAG'S TAIGA TAILS TAINT TAKEN TAKER TAKES TALES TALKS TALKY TALLY TALON TALUS TAM'S TAMED TAMER TAMES TAMPS TAN'S TANGO TANGS TANGY TANKS TANSY TAP'S TAPAS TAPED TAPER TAPES TAPIR TAR'S TARDY TARED TARES TARNS TAROS TAROT TARPS TARRY TARSI TARTS TARTY TASER TASKS TASTE TASTY TATER TATTY TAU'S TAUNT TAUPE TAWNY TAX'S TAXED TAXER TAXES TAXIS TAXON TEA'S TEACH TEAKS TEALS TEAMS TEARS TEARY TEASE TEATS TECHS TEDDY TEE'S TEEMS TEENS TEENY TEETH TELEX TELLS TELLY TEMPO TEMPS TEMPT TEN'S TENCH TENDS TENET TENON TENOR TENSE TENTH TENTS TEPEE TEPID TERMS TERNS TERRY TERSE TESTS TESTY TETRA TEXTS THANE THANK THAWS THEES THEFT THEIR THEME THERE THERM THESE THETA THEWS THICK THIEF THIGH THINE THING THINK THINS THIRD THOLE THONG THORN THOSE THOUS THREE THREW THROB THROE THROW THRUM THUDS THUGS THUMB THUMP THUNK THYME TIARA TIBIA TIC'S TICKS TIDAL TIDED TIDES TIERS TIFFS TIGER TIGHT TILDE TILED TILER TILES TILLS TILTS TIMED TIMER TIMES TIMID TIN'S TINES TINGE TINGS TINNY TINTS TIP'S TIPSY TIRED TIRES TIT'S TITAN TITCH TITHE TITLE TITTY TIZZY TOADS TOADY TOAST TODAY TODDY TOE'S TOFFS TOG'S TOGAS TOILS TOKED TOKEN TOKES TOLLS TOM'S TOMBS TOMES TON'S TONAL TONED TONER TONES TONGS TONIC TONNE TOOLS TOOTH TOOTS TOP'S TOPAZ TOPEE TOPIC TOQUE TOR'S TORCH TORSO TORTE TORTS TORUS TOT'S TOTAL TOTED TOTEM TOTES TOUCH TOUGH TOURS TOUTS TOW'S TOWED TOWEL TOWER TOWNS TOXIC TOXIN TOY'S TOYED TRACE TRACK TRACT TRADE TRAIL TRAIN TRAIT TRAMP TRAMS TRANS TRAPS TRASH TRAWL TRAYS TREAD TREAS TREAT TREED TREES TREKS TREND TRESS TREWS TREYS TRIAD TRIAL TRIBE TRICE TRICK TRIED TRIER TRIES TRIKE TRILL TRIMS TRIOS TRIPE TRIPS TRITE TROLL TROMP TRONS TROOP TROPE TROTH TROTS TROUT TROVE TROWS TROYS TRUCE TRUCK TRUED TRUER TRUES TRUGS TRULY TRUMP TRUNK TRUSS TRUST TRUTH TRYST TUB'S TUBAL TUBAS TUBBY TUBED TUBER TUBES TUCKS TUFTS TUG'S TULIP TULLE TUMID TUMMY TUMOR TUN'S TUNAS TUNED TUNER TUNES TUNIC TUNNY TUPLE TUQUE TURBO TURDS TURFS TURFY TURNS TURPS TUSKS TUT'S TUTOR TUTTI TUTUS TUX'S TUXES TWAIN TWANG TWATS TWEAK TWEED TWEEN TWEET TWERK TWERP TWICE TWIGS TWILL TWINE TWINK TWINS TWIRL TWIST TWITS TWIXT TWO'S TYING TYKES TYPED TYPES TYPOS TYROS UDDER UKASE ULCER ULNAE ULNAR ULTRA UMBEL UMBER UMBRA UMIAK UMP'S UMPED UNARY UNBID UNBOX UNCAP UNCLE UNCUT UNDER UNDUE UNFED UNFIT UNFIX UNIFY UNION UNITE UNITY UNLIT UNMET UNPIN UNSET UNTIL UNWED UPEND UPPED UPPER UPSET URBAN URGED URGES URINE URN'S USAGE USE'S USERS USHER USING USUAL USURP USURY UTERI UTTER UVULA VAGUE VAGUS VALES VALET VALID VALOR VALUE VALVE VAMPS VAN'S VANES VAPED VAPES VAPID VAPOR VASES VASTS VAT'S VAULT VAUNT VEEPS VEERS VEG'S VEGAN VEGES VEILS VEINS VELAR VELDS VELUM VENAL VENDS VENOM VENTS VENUE VERBS VERGE VERSA VERSE VERSO VERVE VESTS VET'S VETCH VEXED VEXES VIALS VIAND VIBES VICAR VICED VICES VIDEO VIEWS VIGIL VIGOR VILER VILLA VILLI VIM'S VINES VINYL VIOLA VIOLS VIPER VIRAL VIREO VIRUS VISAS VISED VISES VISIT VISOR VISTA VITAE VITAL VIVAS VIVID VIXEN VOCAB VOCAL VODKA VOGUE VOICE VOIDS VOILA VOILE VOLES VOLTS VOMIT VOTED VOTER VOTES VOUCH VOW'S VOWED VOWEL VULVA VYING WACKO WACKS WACKY WAD'S WADED WADER WADES WADGE WADIS WAFER WAFTS WAG'S WAGED WAGER WAGES WAGON WAIFS WAILS WAINS WAIST WAITS WAIVE WAKED WAKEN WAKES WALDO WALED WALES WALKS WALLS WALLY WALTZ WANDS WANED WANES WANKS WANLY WANNA WANTS WAR'S WARDS WARES WAREZ WARMS WARNS WARPS WARTS WARTY WASHY WASPS WASTE WATCH WATER WATTS WAVED WAVER WAVES WAX'S WAXED WAXEN WAXES WAY'S WAZOO WEALS WEANS WEARS WEARY WEAVE WEB'S WEDGE WEE'S WEEDS WEEDY WEEKS WEENS WEENY WEEPS WEEPY WEEST WEFTS WEIGH WEIRD WEIRS WELDS WELLS WELLY WELSH WELTS WEN'S WENCH WENDS WET'S WETLY WHACK WHALE WHAMS WHARF WHATS WHEAL WHEAT WHEEL WHELK WHELM WHELP WHENS WHERE WHETS WHICH WHIFF WHILE WHIMS WHINE WHINY WHIPS WHIRL WHIRS WHISK WHIST WHITE WHITS WHO'S WHOLE WHOOP WHOPS WHORE WHORL WHOSE WHOSO WHUPS WHY'S WICKS WIDEN WIDER WIDOW WIDTH WIELD WIG'S WIGHT WIKIS WILDS WILED WILES WILLS WILLY WILTS WIMPS WIMPY WIN'S WINCE WINCH WINDS WINDY WINED WINES WINGS WINKS WINOS WIPED WIPER WIPES WIRED WIRES WISED WISER WISES WISPS WISPY WIT'S WITCH WITHE WITTY WIVED WIVES WODGE WOE'S WOK'S WOKEN WOLDS WOLFS WOMAN WOMBS WOMEN WON'S WONKS WONKY WOODS WOODY WOOED WOOER WOOFS WOOZY WORDS WORDY WORKS WORLD WORMS WORMY WORRY WORSE WORST WORTH WOULD WOUND WOVEN WOW'S WOWED WRACK WRAPS WRATH WREAK WRECK WRENS WREST WRING WRIST WRITE WRITS WRONG WROTE WROTH WRUNG WRYER WRYLY WURST WUSSY XCVII XENON XEROX XREFS XTERM XVIII XXIII XXVII XXXII XXXIV XXXIX XXXVI XYLEM YACHT YAHOO YAK'S YAM'S YANKS YAP'S YARDS YARNS YAW'S YAWED YAWLS YAWNS YEA'S YEAHS YEARN YEARS YEAST YEGGS YELLS YELPS YEN'S YEP'S YES'S YESES YETIS YEW'S YIELD YIKES YIN'S YIP'S YOBBO YODEL YOGIC YOGIS YOKED YOKEL YOKES YOLKS YONKS YOU'S YOUNG YOURS YOUTH YOWLS YUCCA YUCKY YUK'S YUKKY YUMMY YUP'S YURTS ZAP'S ZAPPY ZEBRA ZEBUS ZED'S ZEROS ZESTS ZESTY ZETAS ZILCH ZINCS ZINES ZINGS ZINGY ZIPPY ZIT'S ZLOTY ZONAL ZONED ZONES ZOO'S ZOOMS ZORCH", "ABABA ABACA ABACO ABADA ABADI ABAJA ABAJE ABAJO ABALA ABALE ABALO ABANA ABANE ABANO ABAOS ABASI ABATA ABATE ABATI ABATO ABAÑA ABAÑE ABAÑO ABECE ABEJA ABESE ABETE ABETO ABIAR ABIAS ABINA ABINE ABINO ABITA ABITE ABITO ABOBA ABOBE ABOBO ABOCA ABOCO ABOFA ABOFE ABOFO ABOGA ABOGO ABOLI ABONA ABONE ABONO ABOYA ABOYE ABOYO ABRAN ABRAS ABREN ABRES ABRIA ABRID ABRIL ABRIO ABRIR ABRIS ABUCE ABURA ABURE ABURO ABUSA ABUSE ABUSO ABUZA ABUZO ACABA ACABE ACABO ACAMA ACAME ACAMO ACARA ACARE ACARO ACASO ACATA ACATE ACATO ACECE ACEDA ACEDE ACEDO ACEPA ACEPE ACEPO ACERA ACERE ACERO ACEZA ACEZO ACEÑA ACIAL ACIDA ACIDO ACILO ACIMO ACLES ACNES ACOCA ACOCO ACODA ACODE ACODO ACOGE ACOGI ACOJA ACOJO ACOLA ACOLE ACOLO ACOPA ACOPE ACOPO ACORA ACORE ACORO ACOSA ACOSE ACOSO ACOTA ACOTE ACOTO ACRES ACTAS ACTEA ACTOR ACTOS ACTUA ACTUE ACTUO ACUDA ACUDE ACUDI ACUDO ACUEA ACUEO ACULA ACULE ACULO ACUNA ACUNE ACUNO ACURE ACUSA ACUSE ACUSO ACUÑA ACUÑE ACUÑO ADAMA ADAME ADAMO ADEMA ADEME ADEMO ADIAD ADIAN ADIAR ADIAS ADIEN ADIES ADIOS ADIVE ADMON ADOBA ADOBE ADOBO ADORA ADORE ADORO ADOSA ADOSE ADOSO ADRAD ADRAL ADRAN ADRAR ADRAS ADREN ADRES ADUAR ADUCE ADUJA ADUJE ADUJO ADULA ADULE ADULO ADUNA ADUNE ADUNO ADVEN AEDOS AEREA AEREO AETAS AFAMA AFAME AFAMO AFANA AFANE AFANO AFATA AFATE AFATO AFEAD AFEAN AFEAR AFEAS AFEEN AFEES AFIJA AFIJE AFIJO AFILA AFILE AFILO AFINA AFINE AFINO AFLUI AFMAS AFOFA AFOFE AFOFO AFORA AFORE AFORO AFOSA AFOSE AFOSO AFTAS AFUFA AFUFE AFUFO AFUMA AFUME AFUMO AGANA AGANE AGANO AGAPE AGATA AGAVE AGITA AGITE AGITO AGNUS AGOLA AGOLE AGOLO AGORA AGORE AGORO AGOTA AGOTE AGOTO AGRAZ AGRIA AGRIE AGRIO AGUAD AGUAN AGUAR AGUAS AGUAY AGUCE AGUDA AGUDO AGUEN AGUES AGUJA AGUZA AGUZO AHAJA AHAJE AHAJO AHIJA AHIJE AHIJO AHILA AHILE AHILO AHITA AHITE AHITO AHOGA AHOGO AHORA AHOYA AHOYE AHOYO AHUMA AHUME AHUMO AHUSA AHUSE AHUSO AIRAD AIRAN AIRAR AIRAS AIREA AIREE AIREN AIREO AIRES AIRON AISLA AISLE AISLO AJABA AJADA AJADO AJAIS AJARA AJARE AJASE AJEAD AJEAN AJEAR AJEAS AJEEN AJEES AJEIS AJENA AJENO AJEOS AJERA AJERO AJETE AJIES AJORA AJORE AJORO AJOTA AJOTE AJOTO AJUAR AJUMA AJUME AJUMO ALABA ALABE ALABO ALADA ALADO ALAGA ALAGO ALAJU ALAMA ALAMO ALANA ALANO ALAUI ALBAR ALBAS ALBEA ALBEE ALBEO ALBOR ALBOS ALBUM ALBUR ALCAS ALCEA ALCEN ALCES ALCOR ALDEA ALEAD ALEAN ALEAR ALEAS ALECE ALEDA ALEEN ALEES ALEGA ALEGO ALEJA ALEJE ALEJO ALELA ALELE ALELI ALELO ALERO ALETA ALETO ALEYA ALEZO ALFAD ALFAN ALFAR ALFAS ALFEN ALFES ALFIL ALFIZ ALFOZ ALGAR ALGAS ALGUN ALIAD ALIAN ALIAR ALIAS ALIEN ALIES ALIFA ALIJA ALIJE ALIJO ALISA ALISE ALISO ALIÑA ALIÑE ALIÑO ALJEZ ALMAS ALMEZ ALMOS ALMUD ALOBA ALOBE ALOBO ALOCA ALOCO ALOES ALOJA ALOJE ALOJO ALOMA ALOME ALOMO ALOSA ALOTA ALOTE ALOTO ALOYA ALTAR ALTAS ALTEA ALTEE ALTEO ALTOS ALUDA ALUDE ALUDI ALUDO ALULA ALUNA ALUNE ALUNO ALVEO ALZAD ALZAN ALZAR ALZAS AMABA AMADA AMADO AMAGA AMAGO AMAIS AMALA AMALO AMAME AMAOS AMARA AMARE AMARO AMASA AMASE AMASO AMAÑA AMAÑE AMAÑO AMBAR AMBAS AMBLA AMBLE AMBLO AMBOS AMEBA AMEIS AMELA AMELO AMEME AMENA AMENO AMEOS AMERA AMERE AMERO AMIAS AMIBA AMIBO AMIDA AMIGA AMIGO AMINA AMINE AMINO AMOLE AMOLO AMONA AMONE AMONO AMOVI AMPRA AMPRE AMPRO AMULA AMULE AMULO AMURA AMURE AMURO AMUSO ANACO ANADE ANAFE ANANA ANCAS ANCHA ANCHE ANCHO ANCLA ANCLE ANCLO ANCON ANDAD ANDAN ANDAR ANDAS ANDEN ANDES ANEAD ANEAN ANEAR ANEAS ANEEN ANEES ANEGA ANEGO ANEJA ANEJE ANEJO ANEXA ANEXE ANEXO ANGEL ANGLA ANGLO ANIDA ANIDE ANIDO ANIMA ANIME ANIMO ANION ANISA ANISE ANISO ANIÑA ANIÑE ANIÑO ANODO ANOTA ANOTE ANOTO ANSAR ANSAS ANSIA ANSIE ANSIO ANTAS ANTES ANTIA ANTRO ANUAL ANUAS ANUDA ANUDE ANUDO ANULA ANULE ANULO ANUOS ANURA ANURO AOJAD AOJAN AOJAR AOJAS AOJEN AOJES AOJOS AORTA AOVAD AOVAN AOVAR AOVAS AOVEN AOVES APAGA APAGO APARA APARE APARO APAÑA APAÑE APAÑO APEAD APEAN APEAR APEAS APEEN APEES APEGA APEGO APELA APELE APELO APENA APENE APENO APEOS APERA APERE APERO APICE APILA APILE APILO APIOS APIPA APIPE APIPO APITA APITE APITO APIÑA APIÑE APIÑO APNEA APOCA APOCO APODA APODE APODO APOLO APONE APOSA APOSE APOSO APOYA APOYE APOYO APROA APROE APROO APROX APTAR APTAS APTOS APURA APURE APURO APUSE APUSO APUÑA APUÑE APUÑO AQUEA AQUEL AQUEO ARABA ARABE ARABO ARADA ARADO ARAIS ARANA ARARA ARARE ARASE ARAÑA ARAÑE ARAÑO ARBOL ARCAD ARCAN ARCAR ARCAS ARCEA ARCEN ARCES ARCHA ARCHE ARCON ARCOS ARDAN ARDAS ARDED ARDEN ARDER ARDES ARDIA ARDID ARDIO ARDOR ARDUA ARDUO AREAS ARECA AREIS ARELA ARELE ARELO ARENA ARENE ARENO ARETE ARFAD ARFAN ARFAR ARFAS ARFEN ARFES ARGEL ARGEN ARGON ARGOS ARGOT ARGUI ARIAS ARICA ARICO ARIDA ARIDO ARIES ARIJE ARILO ARIOS ARLAD ARLAN ARLAR ARLAS ARLEN ARLES ARMAD ARMAN ARMAR ARMAS ARMEN ARMES ARNAS ARNES AROMA AROME AROMO ARPAD ARPAN ARPAR ARPAS ARPEN ARPEO ARPES ARPIA ARPON ARQUE ARREA ARREE ARREO ARRES ARRIA ARRIE ARRIO ARROZ ARRUA ARRUE ARRUO ARTES ARUÑA ARUÑE ARUÑO ARZON ASABA ASADA ASADO ASAIS ASANA ASARA ASARE ASARO ASASE ASCAS ASCOS ASCUA ASEAD ASEAN ASEAR ASEAS ASEDA ASEDE ASEDO ASEEN ASEES ASEIS ASELA ASELE ASELO ASEOS ASESA ASESE ASESO ASGAN ASGAS ASIAN ASIAS ASIDA ASIDO ASILA ASILE ASILO ASINA ASIRA ASIRE ASMAR ASMAS ASNAL ASNAS ASNOS ASOLA ASOLE ASOLO ASOMA ASOME ASOMO ASONE ASONO ASPAD ASPAN ASPAR ASPAS ASPEA ASPEE ASPEN ASPEO ASPES ASPID ASPRO ASTAS ASTER ASTIL ASTRO ASTUR ASUMA ASUME ASUMI ASUMO ASURA ASURE ASURO ATABA ATABE ATACA ATACO ATADA ATADO ATAIS ATAJA ATAJE ATAJO ATALA ATALE ATALO ATAME ATAOS ATARA ATARE ATASE ATATE ATAUD ATAÑA ATAÑE ATAÑO ATEAR ATEAS ATECE ATEIS ATELA ATELE ATELO ATEME ATEOS ATERI ATESA ATESE ATESO ATETA ATETE ATETO ATEZA ATEZO ATIBA ATIBE ATIBO ATICA ATICE ATICO ATINA ATINE ATINO ATIPA ATIPE ATIPO ATIZA ATIZO ATLAS ATOAD ATOAN ATOAR ATOAS ATOEN ATOES ATOMO ATONA ATONO ATORA ATORE ATORO ATRAE ATRAS ATRIL ATRIO ATROZ ATTAS ATUFA ATUFE ATUFO ATURA ATURE ATURO ATUSA ATUSE ATUSO ATUVE ATUVO AUCAS AUDAZ AUDIO AUGES AUGUR AULAS AULLA AULLE AULLO AUNAD AUNAN AUNAR AUNAS AUNEN AUNES AUPAD AUPAN AUPAR AUPAS AUPEN AUPES AURAS AUREA AUREO AUTOR AUTOS AVADA AVADE AVADO AVAHA AVAHE AVAHO AVALA AVALE AVALO AVARA AVARO AVECE AVENA AVENE AVENO AVEZA AVEZO AVIAD AVIAN AVIAR AVIAS AVICA AVIDA AVIDO AVIEN AVIES AVINE AVINO AVION AVIOS AVISA AVISE AVISO AVIVA AVIVE AVIVO AVOCA AVOCO AVUGO AXIAL AXILA AYUDA AYUDE AYUDO AYUNA AYUNE AYUNO AZADA AZAGA AZAGO AZARA AZARE AZARO AZERI AZIMO AZOAD AZOAN AZOAR AZOAS AZOCA AZOCO AZOEN AZOES AZOGA AZOGO AZOLE AZOLO AZORA AZORE AZORO AZOTA AZOTE AZOTO AZUCE AZULA AZULE AZULO AZUZA AZUZO AÑADA AÑADE AÑADI AÑADO AÑEJA AÑEJE AÑEJO AÑILA AÑILE AÑILO AÑORA AÑORE AÑORO AÑUDA AÑUDE AÑUDO BABAS BABEA BABEE BABEL BABEO BABIS BABLE BABOR BACAS BACHE BACIA BACIN BADAL BADAN BADEA BADEN BADIL BAGAD BAGAN BAGAR BAGAS BAGRE BAGUE BAHIA BAIDA BAILA BAILE BAILO BAJAD BAJAN BAJAR BAJAS BAJEL BAJEN BAJES BAJIO BAJON BAJOS BALAD BALAJ BALAN BALAR BALAS BALAY BALDA BALDE BALDO BALEA BALEE BALEN BALEO BALES BALIN BALON BALSA BALSO BALTA BALTO BAMBA BAMBU BANAL BANCA BANCE BANCO BANDA BANDO BANIR BANTU BANZO BAQUE BARBA BARBE BARBO BARCA BARCO BARDA BARDE BARDO BARES BARIA BARIO BARON BAROS BARRA BARRE BARRI BARRO BARZA BASAD BASAL BASAN BASAR BASAS BASCA BASEN BASES BASTA BASTE BASTO BATAN BATAS BATEA BATEE BATEL BATEN BATEO BATES BATIA BATID BATIO BATIR BATIS BATOS BAUZA BAYAL BAYAS BAYOS BAZAR BAZAS BAZOS BAÑAD BAÑAN BAÑAR BAÑAS BAÑEN BAÑES BAÑOS BEATA BEATO BEBAN BEBAS BEBED BEBEN BEBER BEBES BEBIA BEBIO BECAD BECAN BECAR BECAS BEDEL BEFAD BEFAN BEFAR BEFAS BEFEN BEFES BEFOS BEIGE BEJIN BELDE BELDO BELEN BELES BELEZ BELFA BELFO BELGA BELIO BELLA BELLO BEMOL BENES BEODA BEODO BEQUE BERBI BERMA BERRA BERRE BERRO BERZA BESAD BESAN BESAR BESAS BESEN BESES BESOS BETAS BETEL BETUN BEYES BEZAR BICHA BICHO BICIS BIDES BIDON BIELA BIGAS BILAO BILIS BILLA BILMA BILME BILMO BIMBA BINAD BINAN BINAR BINAS BINEN BINES BINGO BINZA BIOMA BIRLA BIRLE BIRLO BIRRA BISAD BISAN BISAR BISAS BISEL BISEN BISES BITAD BITAN BITAR BITAS BITEN BITES BIZCA BIZCO BIZMA BIZME BIZMO BLEDO BLOCA BLOGS BLUES BLUSA BOATO BOBAS BOBEA BOBEE BOBEO BOBOS BOCAL BOCAS BOCEA BOCEE BOCEL BOCEO BOCHA BOCHE BOCHO BOCIN BOCIO BODAS BODES BOFAD BOFAN BOFAR BOFAS BOFEN BOFES BOFIA BOFOS BOGAD BOGAN BOGAR BOGAS BOGUE BOINA BOIRA BOJAD BOJAN BOJAR BOJAS BOJEA BOJEE BOJEN BOJEO BOJES BOLAR BOLAS BOLDO BOLEA BOLEE BOLEO BOLES BOLIN BOLLA BOLLE BOLLO BOLOS BOLSA BOLSO BOMBA BOMBO BONGA BONGO BONOS BONUS BONZO BORAX BORDA BORDE BORDO BORLA BORNE BORNI BOROS BORRA BORRE BORRO BOSAR BOSON BOSTA BOTAD BOTAN BOTAR BOTAS BOTEN BOTES BOTIN BOTON BOTOS BOTOX BOXEA BOXEE BOXEO BOXER BOYAD BOYAL BOYAN BOYAR BOYAS BOYEN BOYES BOZAL BOZAS BOZOS BRACA BRACO BRAGA BRAMA BRAME BRAMO BRASA BRAVA BRAVO BRAZA BRAZO BREAD BREAN BREAR BREAS BRECA BRECE BREEN BREES BREGA BREGO BRETE BREVA BREVE BREZA BREZO BRIAL BRIBA BRICE BRIDA BRIOL BRIOS BRISA BRIZA BRIZO BROCA BROCE BROMA BROME BROMO BROTA BROTE BROTO BROZA BROZO BRUCE BRUGO BRUJA BRUJE BRUJI BRUJO BRUMA BRUME BRUMO BRUNA BRUNO BRUTA BRUTO BRUZA BRUZO BRUÑA BRUÑE BRUÑI BRUÑO BUARO BUBAS BUBON BUCAL BUCEA BUCEE BUCEN BUCEO BUCES BUCHE BUCLE BUCOS BUDAS BUDIN BUENA BUENO BUFAD BUFAN BUFAR BUFAS BUFEN BUFER BUFES BUFON BUFOS BUGLE BUHOS BUJES BUJIA BULAR BULAS BULBO BULLA BULLE BULLI BULLO BULOS BULTO BUQUE BURDA BURDO BUREO BURGA BURIL BURIS BURKA BURLA BURLE BURLO BURRA BURRO BUSCA BUSCO BUSES BUSTO BUYOS BUZAD BUZAN BUZAR BUZAS BUZON BUZOS BYTES CABAL CABED CABEN CABER CABES CABIA CABLE CABOS CABRA CABRE CACAO CACAS CACEA CACEE CACEN CACEO CACES CACHA CACHE CACHO CACOS CACTO CADAS CADIS CAEIS CAEOS CAERA CAERE CAETE CAFES CAFRE CAGAD CAGAN CAGAR CAGAS CAGUE CAIAN CAIAS CAIDA CAIDO CAIGA CAIGO CAJAS CAJEL CAJON CALAD CALAN CALAR CALAS CALCA CALCE CALCO CALDA CALDO CALEN CALER CALES CALIZ CALLA CALLE CALLO CALMA CALME CALMO CALOR CALOS CALVA CALVE CALVO CALZA CALZO CAMAS CAMBA CAMBE CAMBO CAMEO CAMON CAMPA CAMPE CAMPO CANAL CANAS CANDA CANDE CANDI CANDO CANEA CANEE CANEO CANES CANGA CANGO CANJE CANOA CANON CANOS CANSA CANSE CANSO CANTA CANTE CANTO CAOBA CAPAD CAPAN CAPAR CAPAS CAPAZ CAPEA CAPEE CAPEN CAPEO CAPES CAPON CAPOS CAPPA CAPTA CAPTE CAPTO CAPUZ CAQUI CARAS CARAY CARBA CARCA CARDA CARDE CARDO CAREA CAREE CAREO CARES CAREY CARGA CARGO CARIA CARIE CARIO CARIZ CARLA CARNE CAROS CARPA CARPE CARPI CARPO CARRA CARRO CARTA CASAD CASAL CASAN CASAR CASAS CASCA CASCO CASEN CASES CASIA CASOS CASPA CASTA CASTO CATAD CATAN CATAR CATAS CATEA CATEE CATEN CATEO CATES CATON CATOS CATRE CAUCE CAUDA CAURO CAUSA CAUSE CAUSO CAUTA CAUTO CAVAD CAVAN CAVAR CAVAS CAVEN CAVES CAVOS CAYOS CAZAD CAZAN CAZAR CAZAS CAZON CAZOS CAZUZ CAÑAR CAÑAS CAÑEA CAÑEE CAÑEO CAÑON CAÑOS CEBAD CEBAN CEBAR CEBAS CEBEN CEBES CEBON CEBOS CEBRA CECAL CECAS CECEA CECEE CECEO CEDAN CEDAS CEDED CEDEN CEDER CEDES CEDIA CEDIO CEDRO CEFEA CEFEE CEFEO CEFOS CEGAD CEGAR CEGUE CEIBA CEJAD CEJAN CEJAR CEJAS CEJEN CEJES CELAD CELAN CELAR CELAS CELDA CELEN CELES CELIA CELLA CELOS CELTA CENAD CENAN CENAR CENAS CENEN CENES CENIA CENIT CENSA CENSE CENSO CENTS CEPAS CEPOS CEQUI CERAS CERCA CERCO CERDA CERDO CEREA CEREO CERIO CERNA CERNE CERNI CERNO CEROS CERRA CERRE CERRO CESAD CESAN CESAR CESAS CESEN CESES CESIO CESTA CESTO CETRO CEUTI CEÑAD CEÑAN CEÑAR CEÑAS CEÑEN CEÑES CEÑIA CEÑID CEÑIR CEÑIS CEÑOS CHACE CHACO CHAFA CHAFE CHAFO CHALA CHALE CHALO CHAMA CHAME CHAMO CHAPA CHAPE CHAPO CHATA CHATO CHATS CHAVO CHAZA CHAZO CHECA CHECO CHEFS CHEPA CHICA CHICO CHICS CHINA CHINE CHINO CHIPS CHIST CHITA CHITE CHITO CHIVA CHIVE CHIVO CHOCA CHOCO CHOLA CHOPA CHOPO CHORA CHORE CHORI CHORO CHOTA CHOTO CHOVA CHOZA CHOZO CHUFA CHUFE CHUFO CHULA CHULO CHUPA CHUPE CHUPI CHUPO CHUTA CHUTE CHUTO CHUTS CHUZO CIABA CIADA CIADO CIAIS CIANI CIARA CIARE CIASE CICLA CICLE CICLO CIDES CIDRA CIDRO CIEGA CIEGO CIEIS CIELO CIENO CIFRA CIFRE CIFRO CILIO CILLA CIMAR CIMAS CINCA CINCO CINES CINTA CINTE CINTO CIPOS CIRCE CIRCO CIRIO CIRRO CISCA CISCO CISMA CISME CISMO CISNE CISTA CITAD CITAN CITAR CITAS CITEN CITES CIVIL CIÑAN CIÑAS CIÑEN CIÑES CLACS CLAMA CLAME CLAMO CLARA CLARO CLASE CLAVA CLAVE CLAVO CLERO CLICS CLIMA CLIPS CLISA CLISE CLISO CLOCO CLONA CLONE CLONO CLORA CLORE CLORO CLUBS COATI COBAS COBRA COBRE COBRO COCAD COCAN COCAR COCAS COCEA COCED COCEE COCEO COCER COCES COCHA COCHE COCHI COCHO COCIA COCIO COCOS CODAL CODAS CODEA CODEE CODEO CODOS COFAS COFIA COFRE COGED COGEN COGER COGES COGIA COGIO COIME COITA COITE COITO COJAN COJAS COJEA COJEE COJEO COJIN COJOS COLAD COLAN COLAR COLAS COLEA COLEE COLEN COLEO COLES COLGO COLIN COLLA COLMA COLME COLMO COLON COLOR COLZA COMAN COMAS COMBA COMBE COMBI COMBO COMED COMEN COMER COMES COMIA COMIC COMIO COMUN CONDE CONGA CONGO CONOS CONTE CONTO COORD COPAD COPAN COPAR COPAS COPEA COPEE COPEN COPEO COPES COPIA COPIE COPIO COPLA COPON COPOS COPTA COPTO COQUE CORAL CORCA CORCO CORDA COREA COREE COREO CORLA CORLE CORLO CORNO COROS CORPS CORRA CORRE CORRI CORRO CORSA CORSE CORSO CORTA CORTE CORTO CORVA CORVO CORZA CORZO COSAN COSAS COSCA COSCO COSED COSEN COSER COSES COSIA COSIO COSOS COSTA COSTE COSTO COTAS COTOS COXAL COXAS COXIS COYES COÑAC COÑEA COÑEE COÑEO COÑOS CRACK CRACS CRASA CRASO CREAD CREAN CREAR CREAS CRECE CRECI CREDO CREED CREEN CREER CREES CREIA CREMA CRESA CRETA CREYO CRIAD CRIAN CRIAR CRIAS CRIBA CRIBE CRIBO CRICS CRIEN CRIES CRINA CRINE CRINO CRIOS CROAD CROAN CROAR CROAS CROEN CROES CROMA CROME CROMO CRONO CROSS CRUCE CRUDA CRUDO CRUEL CRUJA CRUJE CRUJI CRUJO CRUPS CRUZA CRUZO CUAJA CUAJE CUAJO CUARK CUASI CUBAS CUBIL CUBOS CUBRA CUBRE CUBRI CUBRO CUCAD CUCAN CUCAR CUCAS CUCHA CUCHE CUCHO CUCOS CUECA CUECE CUELA CUELE CUELO CUERA CUERO CUEVA CUEZA CUEZO CUIDA CUIDE CUIDO CUITA CUJAS CULOS CULPA CULPE CULPO CULTA CULTO CUNAD CUNAN CUNAR CUNAS CUNDA CUNDE CUNDI CUNDO CUNEA CUNEE CUNEN CUNEO CUNES CUOTA CUPES CUPON CUPOS CUQUE CURAD CURAL CURAN CURAR CURAS CURDA CURDO CUREN CURES CURIA CURIE CURIO CURRA CURRE CURRO CURRY CURSA CURSE CURSI CURSO CURTA CURTE CURTI CURTO CURVA CURVE CURVO CUSAN CUSAS CUSEN CUSES CUSIA CUSID CUSIO CUSIR CUSIS CUTIR CUTIS CUTRE CUYAS CUYOS CUZCO CUÑAD CUÑAN CUÑAR CUÑAS CUÑEN CUÑES CUÑOS DABAN DABAS DABLE DACIA DACIO DADAS DADLE DADME DADOR DADOS DAGAS DALAS DALES DALIA DALLA DALLE DALLO DALOS DAMAS DAMOS DANCE DANDI DANDO DANES DANOS DANTE DANZA DANZO DARAN DARAS DARDO DARES DARIA DARLA DARLE DARLO DARME DAROS DARSE DARTE DATAD DATAN DATAR DATAS DATEN DATES DATIL DATOS DAÑAD DAÑAN DAÑAR DAÑAS DAÑEN DAÑES DAÑOS DCHAS DEBAN DEBAS DEBED DEBEN DEBER DEBES DEBIA DEBIL DEBIO DEBLA DEBUT DECAE DECAI DECIA DECID DECIR DECIS DEDAL DEDIL DEJAD DEJAN DEJAR DEJAS DEJEN DEJES DEJOS DELAS DELES DELGA DELIA DELIO DELOS DELTA DEMAS DEMOS DENLA DENLE DENLO DENME DENOS DENSA DENSE DENSO DENTE DENTO DEPON DEPTO DESDA DESDE DESDI DESEA DESEE DESEO DESES DESGA DESOI DETEN DEUDA DEUDO DEVEN DEZMA DEZME DEZMO DEÑAR DIADA DIADO DIANA DICEN DICES DICHA DICHO DICTA DICTE DICTO DIEGO DIERA DIERE DIESE DIETA DIETE DIETO DIGAN DIGAS DIGNA DIGNE DIGNO DIJES DILAS DILES DILOS DILUI DIMAN DIMAS DIMEN DIMES DIMIA DIMID DIMIO DIMIR DIMIS DIMOS DINAR DINAS DINOS DIODO DIOSA DIOSO DIQUE DIRAN DIRAS DIRIA DISCO DISTA DISTE DISTO DITAS DIUCA DIVAN DIVAS DIVOS DIXES DIÑAD DIÑAN DIÑAR DIÑAS DIÑEN DIÑES DOBLA DOBLE DOBLO DOCAS DOCES DOCIL DOCTA DOCTO DOGAL DOGAS DOGMA DOGOS DOGRE DOLAR DOLED DOLER DOLIA DOLIO DOLOR DOLOS DOMAD DOMAN DOMAR DOMAS DOMBO DOMEN DOMES DOMOS DONAD DONAN DONAR DONAS DONDE DONEN DONES DOPAD DOPAN DOPAR DOPAS DOPEN DOPES DORAD DORAL DORAN DORAR DORAS DOREN DORES DORIA DORIO DORMI DORNA DORSO DOSEL DOSES DOSIS DOTAD DOTAL DOTAN DOTAR DOTAS DOTEN DOTES DOÑAS DOÑEA DOÑEE DOÑEO DRABA DRAGA DRAGO DRAMA DRENA DRENE DRENO DRINO DRIZA DROGA DROGO DROPE DRUPA DRUSA DRUSO DUBAS DUBIO DUCAL DUCES DUCHA DUCHE DUCHO DUDAD DUDAN DUDAR DUDAS DUDEN DUDES DUELA DUELE DUELO DUETO DUEÑA DUEÑO DUJOS DULAR DULAS DULCE DULIA DUMAS DUNAS DUPDO DUPLA DUPLO DUQUE DURAD DURAN DURAR DURAS DUREN DURES DUROS EBANO EBRIA EBRIO ECHAD ECHAN ECHAR ECHAS ECHEN ECHES ECHOS ECUAS ECUOS EDEMA EDILA EDITA EDITE EDITO EDRAD EDRAN EDRAR EDRAS EDREN EDRES EDUCA EDUCE EDUCO EDUJE EDUJO EFEBO EFLUI EGIDA EGUAR EJIDO ELATA ELATO ELCHE ELEGI ELEVA ELEVE ELEVO ELFOS ELIDA ELIDE ELIDI ELIDO ELIGE ELIJA ELIJE ELIJO ELITE ELLAS ELLES ELLOS ELOTE ELUDA ELUDE ELUDI ELUDO EMANA EMANE EMANO EMBAI EMITA EMITE EMITI EMITO EMPRA EMPRE EMPRO EMULA EMULE EMULO ENANA ENANO ENCIA ENEAL ENEAS ENEJA ENEJE ENEJO ENEMA ENERO ENOJA ENOJE ENOJO ENRIA ENRIE ENRIO ENSAY ENTES ENTLO ENTRA ENTRE ENTRO ENVES ENVIA ENVIE ENVIO ENZAS EOLIA EOLIO EONES EPICA EPICO EPOCA EQUIS ERABA ERADA ERADO ERAIS ERAJE ERALA ERARA ERARE ERASE ERBIO ERCER EREBO EREIS ERGIO ERGUI ERIAL ERIAS ERICE ERIGE ERIGI ERIJA ERIJO ERINA ERIZA ERIZO ERMAR EROGA EROGO ERRAD ERRAJ ERRAN ERRAR ERRAS ERREN ERRES ERROR ERUTA ERUTE ERUTO ESCAS ESCAY ESCOA ESMOG ESMUI ESPAY ESPIA ESPIE ESPIN ESPIO ESQUI ESTAD ESTAN ESTAR ESTAS ESTAY ESTEN ESTER ESTES ESTIO ESTOS ESTOY ESTRO ETANO ETAPA ETICA ETICO ETILO ETNIA EUBEA EUBEO EUROS EVADA EVADE EVADI EVADO EVITA EVITE EVITO EVOCA EVOCO EXIGE EXIGI EXIJA EXIJO EXIMA EXIME EXIMI EXIMO EXITO EXODO EXORA EXORE EXORO EXPIA EXPIE EXPIO EXPON EXTRA EXUDA EXUDE EXUDO FABAS FABLA FACAS FACER FACES FACHA FACIL FACTO FADOS FAENA FAENE FAENO FAGOS FAGOT FAJAD FAJAN FAJAR FAJAS FAJEN FAJES FAJIN FAJON FALAZ FALCA FALCO FALDA FALLA FALLE FALLO FALOS FALSA FALSE FALSO FALTA FALTE FALTO FALUA FAMAS FANAL FANES FANGO FANOS FARAD FARAS FARDA FARDE FARDO FARIO FAROL FAROS FARRA FARRO FARSA FASES FASTA FASTO FATAL FATAS FATOS FATUA FATUO FAUNA FAUNO FAVOR FAXES FAÑAD FAÑAN FAÑAR FAÑAS FAÑEN FAÑES FEBLE FECAL FECHA FECHE FECHO FELIZ FELON FELPA FELPE FELPO FEMAD FEMAN FEMAR FEMAS FEMEN FEMES FEMUR FENIX FERAZ FERIA FERIE FERIO FERIR FEROZ FERRE FERRO FERRY FESTA FETAL FETOS FEUDA FEUDE FEUDO FIABA FIADA FIADO FIAIS FIAOS FIARA FIARE FIASE FIATE FIBRA FICAR FICEN FICES FICHA FICHE FICHO FICUS FIDAS FIDEO FIDOS FIEIS FIELE FIERA FIERO FIGLE FIGON FIGOS FIJAD FIJAN FIJAR FIJAS FIJEN FIJES FIJOS FILAD FILAN FILAR FILAS FILEN FILES FILFA FILIA FILIE FILIO FILMA FILME FILMO FILON FILOS FINAD FINAL FINAN FINAR FINAS FINCA FINCO FINEN FINES FINGE FINGI FINIR FINJA FINJO FINOS FINTA FINTE FINTO FIRMA FIRME FIRMO FISCO FISGA FISGO FISIO FITOS FIZAD FIZAN FIZAR FIZAS FLACA FLACO FLAMA FLASH FLATO FLECO FLEJE FLEMA FLETA FLETE FLETO FLEXO FLOJA FLOJO FLORA FLORE FLORO FLOTA FLOTE FLOTO FLUIA FLUID FLUIR FLUIS FLUJO FLUOR FLUYA FLUYE FLUYO FOBIA FOCAL FOCAS FOCHA FOCOS FOFAS FOFOS FOGON FOJAS FOLGO FOLIA FOLIE FOLIO FOLLA FOLLE FOLLO FONDA FONDO FONIO FONJE FOQUE FORAL FORAS FORCE FORJA FORJE FORJO FORMA FORME FORMO FORNA FORNE FORNI FORNO FOROS FORRA FORRE FORRO FORZO FOSAD FOSAN FOSAR FOSAS FOSCA FOSCO FOSEN FOSES FOSIL FOSOS FOTON FOTOS FOVEA FRACS FRADA FRADE FRADO FRAGA FRASE FRECE FREGO FREIA FREIR FREIS FRENA FRENE FRENO FREOS FRESA FRESE FRESO FRETA FRETE FRETO FREZA FREZO FRIAN FRIAS FRICA FRICO FRIEN FRIES FRIKI FRIOR FRIOS FRISA FRISE FRISO FRITA FRITE FRITO FROGA FROGO FROTA FROTE FROTO FRUIA FRUID FRUIR FRUIS FRUTA FRUTE FRUTO FRUYA FRUYE FRUYO FUCOS FUEGO FUERA FUERE FUERO FUESE FUFAD FUFAN FUFAR FUFAS FUFEN FUFES FUGAD FUGAN FUGAR FUGAS FUGAZ FUGIR FUGUE FUINA FULAR FULES FULGE FULGI FULJA FULJO FULLA FUMAD FUMAN FUMAR FUMAS FUMEN FUMES FUMOS FUNDA FUNDE FUNDI FUNDO FUNGE FUNGI FUNJA FUNJO FURAS FURIA FUROR FUROS FUSAS FUSCA FUSCO FUSIL FUSOR FUSTA FUSTE FUTIL FUTRE FUÑAD FUÑAN FUÑAR FUÑAS FUÑEN FUÑES GABAN GACEL GACHA GACHO GAFAD GAFAN GAFAR GAFAS GAFEN GAFES GAFOS GAGAS GAGOS GAITA GAJES GAJOS GALAN GALAS GALEA GALES GALGA GALGO GALIO GALLA GALLE GALLO GALON GALOS GAMAS GAMBA GAMMA GAMOS GANAD GANAN GANAR GANAS GANEN GANES GANGA GANSA GANSO GANTE GARBA GARBE GARBO GARFA GARLA GARLE GARLO GARRA GARRE GARRI GARRO GARZA GARZO GASAS GASEA GASEE GASEO GASES GASTA GASTE GASTO GATAS GATEA GATEE GATEO GATOS GAVIA GAYAD GAYAN GAYAR GAYAS GAYEN GAYES GAZAS GAZNA GAZNE GAZNO GAÑAN GAÑAS GAÑEN GAÑES GAÑIA GAÑID GAÑIR GAÑIS GELES GEMAS GEMIA GEMID GEMIR GEMIS GENIO GENTE GEODA GEOGR GESTA GESTE GESTO GIBAD GIBAN GIBAO GIBAR GIBAS GIBEN GIBES GIGAS GILES GILIS GIMAN GIMAS GIMEN GIMES GIMIO GINES GIRAD GIRAN GIRAR GIRAS GIREN GIRES GIROS GISES GLASE GLEBA GLIFO GLOBO GLOSA GLOSE GLOSO GLUMA GLUON GNEIS GNOMO GOBIO GOCEN GOCES GOCHA GOCHO GODAS GODOS GOFIO GOFRA GOFRE GOFRO GOLAS GOLEA GOLEE GOLEO GOLES GOLFA GOLFO GOLPE GOMAR GOMAS GOMER GONCE GONGS GORDA GORDO GORJA GORMA GORME GORMO GORRA GORRO GOTAS GOTEA GOTEE GOTEO GOZAD GOZAN GOZAR GOZAS GOZNE GOZOS GRABA GRABE GRABO GRADA GRADE GRADO GRAFO GRAIS GRAJA GRAJO GRAMA GRAME GRAMO GRANA GRAND GRANE GRANO GRANT GRAOS GRAPA GRAPE GRAPO GRASA GRASO GRATA GRATE GRATO GRAVA GRAVE GRAVO GREBA GRECA GRECO GREDA GREEN GRELO GREÑA GRIFA GRIFE GRIFO GRIMA GRIPE GRISU GRITA GRITE GRITO GROAD GROAN GROAR GROAS GROEN GROES GROGS GROSO GRUAS GRUIA GRUID GRUIR GRUIS GRUJA GRUJE GRUJI GRUJO GRUMO GRUPA GRUPO GRUTA GRUYA GRUYE GRUYO GRUÑA GRUÑE GRUÑI GRUÑO GUACA GUACO GUAJE GUAMO GUANO GUAPA GUAPO GUARA GUARE GUARI GUARO GUASA GUATA GUAYA GUAYE GUAYO GUBIA GUERA GUERO GUETO GUIAD GUIAN GUIAR GUIAS GUIDA GUIDO GUIEN GUIES GUIJA GUIJO GUION GUIPA GUIPE GUIPO GUIRA GUIRI GUIRO GUISA GUISE GUISO GUITA GUITE GUITO GUIÑA GUIÑE GUIÑO GULAS GULES GURAS GURDA GURDO GUROS GURUS GUSTA GUSTE GUSTO GUZLA HABAR HABAS HABER HABIA HABIL HABIZ HABLA HABLE HABLO HABON HABRA HABRE HACAS HACED HACEN HACER HACES HACHA HACHE HACHO HACIA HADAR HADAS HADOS HAFIZ HAGAN HAGAS HALAD HALAN HALAR HALAS HALDA HALEN HALES HALLA HALLE HALLO HALLS HALOS HAMEZ HAMPA HAMPO HANZO HARAN HARAS HARBA HARBE HARBO HARCA HAREM HAREN HARIA HARMA HARPA HARRE HARTA HARTE HARTO HASTA HATEA HATEE HATEO HATOS HAUTE HAVAR HAVOS HAYAL HAYAN HAYAS HAZAS HAZLA HAZLE HAZLO HAZME HAZTE HEBEN HEBRA HECES HECHA HECHO HEDED HEDER HEDIA HEDIO HEDOR HELAD HELAR HELEA HELEE HELEO HELIO HELOR HEMOS HENAL HENAR HENDI HENIL HENOS HENRY HERBE HERBO HERIA HERID HERIL HERIR HERIS HERMA HEROE HERPE HERRE HERRO HERTZ HERVA HERVE HERVI HERVO HESPA HESPE HESPI HESPO HETEA HETEO HEVEA HEÑIA HEÑID HEÑIR HEÑIS HIATO HICSA HICSO HIDRA HIEDA HIEDE HIEDO HIELA HIELE HIELO HIENA HIERA HIERE HIERO HIGAS HIGOS HIJAS HIJOS HILAD HILAN HILAR HILAS HILEN HILES HILOS HIMEN HIMNO HIMPA HIMPE HIMPO HINCA HINCO HINDI HINDU HIPAD HIPAN HIPAR HIPAS HIPEN HIPES HIPOS HIPPY HIRCO HIRIO HIRMA HIRME HIRMO HISCA HISPA HISPE HISPI HISPO HITAD HITAN HITAR HITAS HITEN HITES HITOS HIYAB HIÑAN HIÑAS HIÑEN HIÑES HIÑIA HIÑID HIÑIR HIÑIS HOBBY HOBOS HOCEN HOCES HOGAR HOJAS HOJEA HOJEE HOJEO HOLCO HOLEA HOLEE HOLEO HOLGO HOLLE HOLLO HOMES HONDA HONDO HONGO HONOR HONRA HONRE HONRO HOPAD HOPAN HOPAR HOPAS HOPEA HOPEE HOPEN HOPEO HOPES HOQUE HORAS HORCA HORCO HORDA HORMA HORNO HOSCA HOSCO HOSPA HOSTE HOTEL HOTOS HOVES HOYAS HOYOS HOZAD HOZAN HOZAR HOZAS HUCHA HUCHO HUECA HUECO HUELA HUELE HUELO HUERA HUERO HUESA HUESO HUEVA HUEVE HUEVO HUIAN HUIAS HUIDA HUIDO HUIFA HUIRA HUIRE HUIRO HULES HULLA HUMAD HUMAN HUMAR HUMAS HUMEA HUMEE HUMEN HUMEO HUMES HUMOR HUMOS HUMUS HUNAS HUNDA HUNDE HUNDI HUNDO HUNOS HUPES HURAS HURGA HURGO HURON HURRA HURTA HURTE HURTO HUSMA HUSME HUSMO HUSOS HUTAS HUTIA HUYAN HUYAS HUYEN HUYES IBAIS IBERA IBERO ICACO ICEIS ICHAL ICHOS ICHUS ICONO IDEAD IDEAL IDEAN IDEAR IDEAS IDEEN IDEES IDOLO IGLUS IGNEA IGNEO IGUAL IGUAR IJADA IJUJU ILEON ILION ILOTA ILUDA ILUDE ILUDI ILUDO IMADA IMANA IMANE IMANO IMBUI IMELA IMITA IMITE IMITO IMPAR IMPIA IMPIO IMPLA IMPLE IMPLO IMPON IMPTO INANE INCAS INCOA INCOE INCOO INDAS INDIA INDIO INFLA INFLE INFLO INGAS INGLE INRIS INSTA INSTE INSTO INTER INTUI INVAR IONES IOTAS IRAKI IRANI IREIS IRGAN IRGAS IRGUE IRIAN IRIAS IRIDE IRISA IRISE IRISO IRLES IRNOS IRRUI ISBAS ISLAM ISLAS ISTMO ITEMS ITERA ITERE ITERO ITRIA ITRIO IZABA IZADA IZADO IZAIS IZARA IZARE IZASE IZOTE IZQDA IZQDO JABIS JABON JABRA JABRE JABRI JABRO JACAS JACER JACOS JACTA JACTE JACTO JADEA JADEE JADEO JADES JADIA JADIE JADIO JAECE JAEZA JAEZO JAIBA JALAD JALAN JALAR JALAS JALDA JALDE JALDO JALEA JALEE JALEN JALEO JALES JALMA JALON JAMAD JAMAN JAMAR JAMAS JAMBA JAMEN JAMES JAMON JANES JAPON JAQUE JARAL JARAS JARBA JARBE JARBO JAROS JARRA JARRE JARRO JASAD JASAN JASAR JASAS JASEN JASES JASPE JATAS JATEO JATIB JATOS JAUDA JAUDO JAUJA JAULA JAUTA JAUTO JAVAS JAVOS JEBES JEDAD JEDAN JEDAR JEDAS JEDEN JEDES JEFAS JEFES JEITO JELIZ JEMAL JEMER JEMES JEQUE JERAS JERBO JEREZ JERGA JERPA JETAD JETAN JETAR JETAS JETEN JETES JIBIA JIFAS JIFIA JIGAS JIJAS JIJEA JIJEE JIJEO JIMEN JIMIA JIMIO JIPIA JIPIE JIPIO JIRAS JIRON JISCA JITAD JITAN JITAR JITAS JITEN JITES JOBOS JODAN JODAS JODED JODEN JODER JODES JODIA JODIO JOFOR JOLIN JONIA JONIO JOPAD JOPAN JOPAR JOPAS JOPEA JOPEE JOPEN JOPEO JOPES JORCO JORFE JORGE JORRO JOSAS JOTAS JOULE JOVEN JOYAS JOYEL JOYOS JUBAS JUBON JUBOS JUDAS JUDIA JUDIO JUEGA JUEGO JUERA JUEZA JUGAD JUGAR JUGOS JUGUE JUJEA JUJEE JUJEO JULIO JULOS JUMAD JUMAN JUMAR JUMAS JUMEN JUMES JUNCE JUNCI JUNCO JUNIO JUNTA JUNTE JUNTO JUNZA JUNZO JURAD JURAN JURAR JURAS JUREL JUREN JURES JUROS JUSIS JUSTA JUSTE JUSTO JUTAS JUVIA JUZGA JUZGO JUÑAN JUÑAS JUÑEN JUÑES JUÑIA JUÑID JUÑIR JUÑIS KAKIS KANES KAPPA KARMA KILOS KIRIE KURDA KURDO LABIA LABIL LABIO LABOR LABRA LABRE LABRO LACAS LACEA LACEE LACEN LACEO LACES LACHA LACIA LACIO LACON LACRA LACRE LACRO LACTA LACTE LACTO LADAS LADEA LADEE LADEO LADOS LADRA LADRE LADRO LADYS LAGAR LAGOS LAICA LAICO LAIDA LAIDO LAJAS LAMAN LAMAS LAMBA LAMBE LAMBI LAMBO LAMED LAMEN LAMER LAMES LAMIA LAMIN LAMIO LAMPA LAMPE LAMPO LANAR LANAS LANCE LANDA LANDE LANGA LANZA LANZO LAPAS LAPIZ LAPON LAPOS LAPSA LAPSO LARDA LARDE LARDO LARES LARGA LARGO LARRA LARVA LASAS LASCA LASCO LASER LASOS LASTA LASTE LASTO LATAN LATAS LATAZ LATEN LATES LATEX LATIA LATID LATIN LATIO LATIR LATIS LATON LATOS LAUDA LAUDE LAUDO LAUNA LAURO LAVAD LAVAN LAVAR LAVAS LAVEN LAVES LAXAD LAXAN LAXAR LAXAS LAXEN LAXES LAXOS LAYAD LAYAN LAYAR LAYAS LAYEN LAYES LAZAD LAZAN LAZAR LAZAS LAZOS LAÑAD LAÑAN LAÑAR LAÑAS LAÑEN LAÑES LEAIS LEALA LEALO LEAME LEASE LECHE LECHO LEDAS LEDES LEDOS LEEIS LEELA LEELO LEEME LEERA LEERE LEFAS LEGAD LEGAL LEGAN LEGAR LEGAS LEGOS LEGRA LEGRE LEGRO LEGUA LEGUE LEIAN LEIAS LEIDA LEIDO LEILA LEIMA LEJAS LEJIA LEJOS LELAS LELOS LEMAS LEMBO LEMES LENAS LENCA LENES LENTA LENTE LENTO LEONA LEPRA LERAS LERDA LERDO LESAS LESNA LESOS LESTE LETAL LETEA LETEO LETON LETRA LEUDA LEUDE LEUDO LEVAD LEVAN LEVAR LEVAS LEVEN LEVES LEYES LEZDA LEZNA LEZNE LEÑAD LEÑAN LEÑAR LEÑAS LEÑEN LEÑES LEÑOS LIABA LIADA LIADO LIAIS LIANA LIAOS LIARA LIARE LIASE LIATE LIAZA LIBAD LIBAN LIBAR LIBAS LIBEN LIBER LIBES LIBIA LIBIO LIBRA LIBRE LIBRO LICEO LICIA LICIO LICOR LICUA LICUE LICUO LIDER LIDES LIDIA LIDIE LIDIO LIEGA LIEGO LIEIS LIGAD LIGAN LIGAR LIGAS LIGHT LIGIO LIGUE LIGUR LIJAD LIJAN LIJAR LIJAS LIJEN LIJES LILAC LILAO LILAS LIMAD LIMAN LIMAR LIMAS LIMBO LIMEN LIMES LIMON LIMOS LINAR LINCE LINDA LINDE LINDO LINEA LINEE LINEO LINFA LINIO LINOS LIOSA LIOSO LIPES LIPIS LIRAS LIRIA LIRIO LIRON LISAS LISES LISIA LISIE LISIO LISIS LISOS LISTA LISTE LISTO LITAD LITAN LITAR LITAS LITEN LITES LITIO LITIS LITRE LITRO LITUO LIUDA LIUDE LIUDO LIVOR LIZAS LIZOS LIÑAS LLACA LLAGA LLAGO LLAMA LLAME LLAMO LLANA LLANO LLAVE LLECA LLECO LLEGA LLEGO LLENA LLENE LLENO LLERA LLEVA LLEVE LLEVO LLORA LLORE LLORO LLOSA LLOVI LOABA LOADA LOADO LOAIS LOARA LOARE LOASE LOBAS LOBOS LOCAL LOCAS LOCHA LOCHE LOCOS LOCRO LODOS LOEIS LOGAR LOGIA LOGIS LOGOS LOGRA LOGRE LOGRO LOICA LOINA LOMAS LOMBA LOMBO LOMEA LOMEE LOMEO LOMOS LONAS LONGA LONGO LONJA LORAS LORES LOROS LORZA LOSAD LOSAN LOSAR LOSAS LOSEN LOSES LOTAS LOTEA LOTEE LOTEO LOTES LOTOS LOZAS LTDAS LUCEN LUCES LUCHA LUCHE LUCHO LUCIA LUCID LUCIO LUCIR LUCIS LUCRA LUCRE LUCRO LUDAN LUDAS LUDEN LUDES LUDIA LUDID LUDIE LUDIO LUDIR LUDIS LUEGO LUGAR LUGRE LUIAN LUIAS LUIDA LUIDO LUIRA LUIRE LUISA LUJAD LUJAN LUJAR LUJAS LUJEN LUJES LUJOS LULUS LUMAS LUMBO LUMEN LUMIA LUNAR LUNAS LUNES LUPAS LUPIA LUPUS LURTE LUSAS LUSOS LUTEA LUTEO LUTOS LUVIA LUXAD LUXAN LUXAR LUXAS LUXEN LUXES LUYAN LUYAS LUYEN LUYES LUZCA LUZCO MACAD MACAN MACAR MACAS MACEA MACEE MACEN MACEO MACES MACHA MACHE MACHO MACIA MACIS MACRO MADOR MADRE MAESA MAESE MAFIA MAGAS MAGIA MAGMA MAGNA MAGNO MAGOS MAGRA MAGRO MAJAD MAJAL MAJAN MAJAR MAJAS MAJEN MAJES MAJOS MALAR MALAS MALEA MALEE MALEO MALES MALIS MALLA MALLE MALLO MALOS MALTA MALVA MALVE MALVO MAMAD MAMAN MAMAR MAMAS MAMBO MAMEN MAMES MAMEY MAMON MAMUT MANAD MANAN MANAR MANAS MANCA MANCO MANDA MANDE MANDO MANEA MANEE MANEN MANEO MANES MANGA MANGO MANIA MANID MANIO MANIR MANIS MANOS MANSA MANSO MANTA MANTO MAORI MAPAS MAPEA MAPEE MAPEO MAQUE MAQUI MARCA MARCE MARCI MARCO MAREA MAREE MAREO MARES MARGA MARGO MARIA MARON MAROS MARRA MARRE MARRO MARSA MARSO MARTA MARTE MARZA MARZO MASAD MASAN MASAR MASAS MASCA MASCO MASEN MASES MASIA MASLO MASON MASTO MATAD MATAN MATAR MATAS MATEA MATEE MATEN MATEO MATES MATIZ MATON MAULA MAULE MAULO MAURA MAURE MAURO MAYAD MAYAL MAYAN MAYAR MAYAS MAYEA MAYEE MAYEN MAYEO MAYES MAYOR MAYOS MAZAD MAZAN MAZAR MAZAS MAZNA MAZNE MAZNO MAZOS MAÑAS MAÑEA MAÑEE MAÑEO MAÑOS MEABA MEADA MEADO MEAIS MEAJA MEAOS MEARA MEARE MEASE MEATE MEATO MECAS MECED MECEN MECER MECES MECHA MECHE MECHO MECIA MECIO MECOS MEDAS MEDIA MEDID MEDIE MEDIO MEDIR MEDIS MEDOS MEDRA MEDRE MEDRO MEEIS MEGAS MEGOS MEIGA MEIGO MEJAN MEJAS MEJED MEJEN MEJER MEJES MEJIA MEJIO MEJOR MELAD MELAR MELAS MELCA MELGA MELGO MELIS MELLA MELLE MELLO MELON MELSA MELVA MEMAS MEMES MEMEZ MEMOS MENAD MENAN MENAR MENAS MENDA MENEA MENEE MENEN MENEO MENES MENOR MENOS MENSA MENTA MENTE MENTI MENTO MENUS MEONA MERAD MERAN MERAR MERAS MERCA MERCO MEREN MERES MERGO MERLA MERLO MERMA MERME MERMO MEROS MESAD MESAN MESAR MESAS MESEN MESES MESMA MESMO MESON MESTA MESTO METAL METAN METAS METED METEN METER METES METIA METIO METRA METRO MEZAN MEZAS MIABA MIADA MIADO MIAGA MIAGO MIAIS MIAJA MIARA MIARE MIASE MIAÑA MIAÑE MIAÑO MICAS MICER MICES MICHA MICHO MICOS MICRA MICRO MIDAN MIDAS MIDEN MIDES MIDIO MIEDO MIEIS MIELA MIELE MIELO MIERA MIGAD MIGAN MIGAR MIGAS MIGRA MIGRE MIGRO MIGUE MIJOS MILAN MILES MILIS MILLA MILLO MIMAD MIMAN MIMAR MIMAS MIMEN MIMES MIMOS MINAD MINAL MINAN MINAR MINAS MINEN MINES MINGA MINGO MINIA MINIE MINIO MINUE MIOMA MIOPE MIRAD MIRAN MIRAR MIRAS MIREN MIRES MIRLA MIRLE MIRLO MIRON MIRRA MIRTO MIRZA MISAD MISAL MISAN MISAR MISAS MISEN MISES MISIA MISIL MISIO MISMA MISMO MISTA MISTE MISTO MITAD MITAS MITIN MITON MITOS MITRA MITRE MITRO MIXTA MIXTO MIZAS MIZOS MOARE MOCAD MOCAN MOCAR MOCAS MOCEA MOCEE MOCEO MOCHA MOCHE MOCHO MOCIL MOCOS MODAL MODAS MODEM MODIO MODOS MOFAD MOFAN MOFAR MOFAS MOFEN MOFES MOGOL MOHOS MOJAD MOJAN MOJAR MOJAS MOJEL MOJEN MOJES MOJIS MOJON MOJOS MOLAD MOLAN MOLAR MOLAS MOLDA MOLDE MOLDO MOLED MOLEN MOLER MOLES MOLIA MOLIO MOLLA MOLLE MOLON MOLSA MOLSO MOMEA MOMEE MOMEO MOMIA MOMIO MOMOS MONAS MONDA MONDE MONDO MONEA MONEE MONEO MONGO MONJA MONJE MONOS MONTA MONTE MONTO MOQUE MORAD MORAL MORAN MORAR MORAS MORBO MORCA MORCO MORDI MOREN MORES MORFA MORFO MORGA MORIA MORID MORIR MORIS MOROS MORRA MORRO MORSA MORSE MOSCA MOSCO MOSTE MOSTO MOTAS MOTEA MOTEE MOTEL MOTEO MOTES MOTIL MOTIN MOTON MOTOR MOTOS MOVED MOVER MOVIA MOVIL MOVIO MOXAS MOXTE MOYAS MOYOS MOZAS MOZOS MOÑAS MOÑOS MUARE MUCAN MUCAS MUCHA MUCHO MUDAD MUDAN MUDAR MUDAS MUDEN MUDES MUDEZ MUDOS MUECA MUELA MUELE MUELO MUERA MUERE MUERO MUESO MUEVA MUEVE MUEVO MUFLA MUFLE MUFLI MUFLO MUGAD MUGAN MUGAR MUGAS MUGEN MUGES MUGIA MUGID MUGIO MUGIR MUGIS MUGOR MUGRE MUGUE MUIAN MUIAS MUIDA MUIDO MUIRA MUIRE MUJAN MUJAS MUJER MUJOL MULAR MULAS MULEO MULLA MULLE MULLI MULLO MULOS MULSA MULSO MULTA MULTE MULTO MUNDO MUQUE MUQUI MURAD MURAL MURAN MURAR MURAS MUREN MURES MURGA MURIA MURIO MUROS MURTA MUSAN MUSAR MUSAS MUSCA MUSCO MUSEN MUSEO MUSES MUSGA MUSGO MUSIA MUSID MUSIO MUSIR MUSIS MUSLO MUTAD MUTAN MUTAR MUTAS MUTEN MUTES MUTIS MUTUA MUTUO MUÑAN MUÑAS MUÑEN MUÑES MUÑIA MUÑID MUÑIR MUÑIS MUÑON NABAB NABAL NABAR NABAS NABLA NABOS NACAR NACED NACEN NACER NACES NACHA NACHO NACIA NACIO NACRE NADAD NADAN NADAR NADAS NADEN NADES NADIE NADIR NAFRA NAFRE NAFRO NAFTA NAGUA NAHUA NAIFE NAIPE NAIRE NAJAS NALGA NANAS NANEA NANEE NANEO NANSA NANTA NANTE NANTO NAPAS NAPEA NAPEO NAQUE NARDO NARES NARIZ NARRA NARRE NARRO NASAL NASAS NASOS NATAL NATAS NATOS NAUTA NAVAL NAVAS NAVES NAVIO NAZCA NAZCO NAZIS NEBLI NECEA NECEE NECEO NECIA NECIO NEGAD NEGAR NEGRA NEGRO NEGUE NEGUS NELDO NEMAS NEMEA NEMEO NENAS NENES NENIA NERON NESGA NESGO NETAS NETOS NEUMA NEVAD NEVAR NEXOS NIARA NIAZO NICHO NICLE NICOL NIDAL NIDIA NIDIO NIDOS NIEGA NIEGO NIELA NIELE NIELO NIETA NIETO NIEVA NIEVE NIEVO NIGUA NIMBA NIMBE NIMBO NIMIA NIMIO NINFA NINFO NINJA NIOTO NIPAS NITOS NITRA NITRE NITRO NIVEA NIVEL NIVEO NIÑAS NIÑEA NIÑEE NIÑEO NIÑEZ NIÑOS NOBEL NOBLE NOCAS NOCHE NOCIR NOCLA NODAL NODOS NOGAL NOMAS NOMON NOMOS NONAS NONES NONIO NONOS NOPAL NORAY NORIA NORMA NORTE NOTAD NOTAN NOTAR NOTAS NOTEN NOTES NOTOS NOTRO NOVAD NOVAL NOVAN NOVAR NOVAS NOVEL NOVEN NOVES NOVIA NOVIO NOXAS NUBES NUBIA NUBIL NUBIO NUBLA NUBLE NUBLO NUCAS NUCIR NUDOS NUERA NUEVA NUEVE NUEVO NUEZA NULAS NULOS NUMEN NUMOS NUNCA NUTRA NUTRE NUTRI NUTRO OASIS OBESA OBESO OBICE OBITO OBLEA OBOES OBRAD OBRAN OBRAR OBRAS OBREN OBRES OBRON OBSTA OBSTE OBSTO OBTEN OBVIA OBVIE OBVIO OCASO OCELO OCENA OCHOS OCIAD OCIAN OCIAR OCIAS OCIEN OCIES OCIOS OCLES OCLUI OCRES OCULO OCUPA OCUPE OCUPO ODEON ODIAD ODIAN ODIAR ODIAS ODIEN ODIES ODIOS ODRES OESTE OFITA OGROS OHMIO OIAIS OIDAS OIDIO OIDLA OIDLE OIDLO OIDME OIDOR OIDOS OIGAN OIGAS OILES OIMOS OIRAN OIRAS OIRIA OIRLA OIRLE OIRLO OIRME OIROS OIRSE OIRTE OISTE OJALA OJALE OJALO OJEAD OJEAN OJEAR OJEAS OJEEN OJEES OJEOS OJERA OJETE OJIVA OJOSA OJOSO OJOTA OKUPA OKUPE OKUPO OLAJE OLEAD OLEAN OLEAR OLEAS OLEEN OLEES OLEIS OLEOS OLERA OLERE OLIAN OLIAS OLIDA OLIDO OLIOS OLIVA OLIVE OLIVO OLLAO OLLAR OLLAS OLMOS OMANI OMBUS OMEGA OMERO OMEYA OMINA OMINE OMINO OMISA OMISO OMITA OMITE OMITI OMITO ONCEA ONCEE ONCEO ONCES ONDAS ONDEA ONDEE ONDEO ONECE ONECI ONICE ONZAS OPACA OPACO OPALO OPERA OPERE OPERO OPILA OPILE OPILO OPINA OPINE OPINO OPIOS OPONE OPTAD OPTAN OPTAR OPTAS OPTEN OPTES OPUSE OPUSO OQUES ORABA ORADA ORADO ORAIS ORARA ORARE ORASE ORATE ORBES ORCAS ORCEN ORCES ORCOS ORDEN OREAD OREAN OREAR OREAS OREEN OREES OREIS OREJA ORFOS ORFRE ORGIA ORIBE ORIES ORINA ORINE ORINO ORIVE ORLAD ORLAN ORLAR ORLAS ORLEN ORLES ORNAD ORNAN ORNAR ORNAS ORNEA ORNEE ORNEN ORNEO ORNES ORSAY ORTOS ORUGA ORUJO ORZAD ORZAN ORZAR ORZAS OSABA OSADA OSADO OSAIS OSARA OSARE OSASE OSCAS OSCOS OSEAD OSEAN OSEAR OSEAS OSEEN OSEES OSEIS OSEOS OSERA OSERO OSMIO OSTIA OSTRA OSTRO OSUDA OSUDO OSUNA OSUNO OTEAD OTEAN OTEAR OTEAS OTEEN OTEES OTERO OTILA OTILE OTILO OTOBA OTOÑA OTOÑE OTOÑO OTRAS OTROS OVABA OVADA OVADO OVAIS OVALA OVALE OVALO OVARA OVARE OVASE OVEIS OVEJA OVERA OVERO OVINA OVINO OVNIS OVULA OVULE OVULO OXEAD OXEAN OXEAR OXEAS OXEEN OXEES OXIDA OXIDE OXIDO OYELA OYELE OYELO OYEME OYERA OYERE OYESE OZONA OZONO PACAS PACAY PACED PACEN PACER PACES PACHA PACHO PACIA PACIO PACTA PACTE PACTO PADRE PAFIA PAFIO PAGAD PAGAN PAGAR PAGAS PAGEL PAGOS PAGRO PAGUE PAICO PAILA PAIRA PAIRE PAIRO PAJAR PAJAS PAJEA PAJEE PAJEL PAJEO PAJOS PAJUZ PALAS PALCO PALEA PALEE PALEO PALES PALIA PALIE PALIO PALLA PALLE PALLO PALMA PALME PALMO PALOS PALPA PALPE PALPO PAMPA PANAL PANAS PANCA PANCO PANDA PANDE PANDO PANEL PANES PANOS PANSA PANZA PAPAD PAPAL PAPAN PAPAR PAPAS PAPEA PAPEE PAPEL PAPEN PAPEO PAPES PAPOS PAPUS PARAD PARAN PARAR PARAS PARCA PARCE PARCO PARDA PARDO PAREA PARED PAREE PAREN PAREO PARES PARGO PARIA PARID PARIO PARIR PARIS PARLA PARLE PARLO PARON PAROS PARPA PARPE PARPO PARRA PARRE PARRO PARTA PARTE PARTI PARTO PARVA PARVO PASAD PASAN PASAR PASAS PASEA PASEE PASEN PASEO PASES PASMA PASME PASMO PASOS PASTA PASTE PASTO PATAN PATAS PATEA PATEE PATEO PATES PATIN PATIO PATOS PAULA PAULE PAULO PAUSA PAUSE PAUSO PAUTA PAUTE PAUTO PAVAS PAVES PAVIA PAVON PAVOR PAVOS PAYAS PAYOS PAZCA PAZCO PAZOS PAÑAL PAÑOL PAÑOS PEAIS PEAJE PEANA PEBRE PECAD PECAN PECAR PECAS PECES PECHA PECHE PECHO PECIO PECTA PECTE PECTO PEDAL PEDIA PEDID PEDIR PEDIS PEDOS PEDRO PEEIS PEERA PEERE PEGAD PEGAN PEGAR PEGAS PEGOS PEGUE PEIAN PEIAS PEIDA PEIDO PEINA PEINE PEINO PEJES PELAD PELAN PELAR PELAS PELEA PELEE PELEN PELEO PELES PELIS PELLA PELLO PELMA PELON PELOS PELTA PELVI PENAD PENAL PENAN PENAR PENAS PENCA PENCO PENDA PENDE PENDI PENDO PENEN PENES PENOL PENSE PENSO PEORA PEPAS PEPES PEPLO PEQUE PERAL PERAS PERCA PERDI PERIS PERLA PERLE PERLO PERNA PERNO PEROL PEROS PERRA PERRO PERSA PERTA PESAD PESAN PESAR PESAS PESCA PESCO PESEN PESES PESOS PESTE PETAD PETAN PETAR PETAS PETEN PETES PETOS PEZON PEÑAS PEÑON PIABA PIADA PIADO PIAFA PIAFE PIAFO PIAIS PIANO PIARA PIARE PIASE PICAD PICAN PICAR PICAS PICEA PICEO PICHE PICHI PICON PICOR PICOS PIDAN PIDAS PIDEN PIDES PIDIO PIEIS PIEJO PIEZA PIFIA PIFIE PIFIO PIJAS PIJOS PILAD PILAN PILAR PILAS PILEN PILES PILLA PILLE PILLO PILON PINAR PINAS PINCE PINES PINGA PINGO PINNA PINOS PINTA PINTE PINTO PINZA PINZO PIOJO PIOLA PIOLE PIOLO PIONA PIPAD PIPAN PIPAR PIPAS PIPEN PIPES PIPIA PIPIE PIPIL PIPIO PIPIS PIQUE PIRAD PIRAN PIRAR PIRAS PIREN PIRES PIRLA PIROS PIRRA PIRRE PIRRO PISAD PISAN PISAR PISAS PISCO PISEN PISES PISOS PISTA PISTE PISTO PITAD PITAN PITAO PITAR PITAS PITEN PITES PITIA PITIO PITON PITOS PIULA PIULE PIULO PIUNE PIVOT PIXEL PIZCA PIZCO PIZZA PIÑAS PIÑON PLACA PLACE PLACI PLACO PLAGA PLAGO PLANA PLANO PLATA PLATO PLAYA PLAYO PLAZA PLAZO PLAÑA PLAÑE PLAÑI PLAÑO PLEBE PLECA PLEGO PLENA PLENO PLEON PLEPA PLEXO PLICA PLISA PLISE PLISO PLOMA PLOME PLOMO PLUMA POBLE POBLO POBOS POBRE POCAS POCHA POCHO POCOS PODAD PODAN PODAR PODAS PODED PODEN PODER PODES PODIA PODIO PODON PODRA PODRE POEMA POETA POLAR POLCA POLCO POLEA POLEN POLEO POLIO POLIR POLIS POLLA POLLO POLOS POLVO POMAR POMAS POMEZ POMOS POMPA PONED PONEN PONER PONES PONEY PONGA PONGO PONIA PONIS PONLA PONLE PONLO PONTE PONTO POPAD POPAN POPAR POPAS POPEL POPEN POPES PORGA PORGO PORNO POROS PORRA PORRO PORTA PORTE PORTO POSAD POSAN POSAR POSAS POSCA POSEA POSEE POSEI POSEN POSEO POSES POSMA POSON POSOS POSTA POSTE POTAD POTAN POTAR POTAS POTEN POTES POTRA POTRO POYAD POYAN POYAR POYAS POYEN POYES POYOS POZAS POZOS PRADO PRAVA PRAVO PREAR PRESA PRESO PREST PREVE PREVI PREÑA PREÑE PREÑO PRIMA PRIME PRIMO PRION PRIOR PRISA PRIVA PRIVE PRIVO PROAS PROBA PROBE PROBO PROEL PROFA PROFE PROLE PRONA PRONO PRORA PROSA PRUNA PRUNO PSIES PUABA PUADA PUADO PUAIS PUARA PUARE PUASE PUBES PUBIS PUCIA PUDIN PUDIO PUDIR PUDOR PUDRA PUDRE PUDRI PUDRO PUEDA PUEDE PUEDO PUEIS PUFOS PUGAS PUGIL PUGNA PUGNE PUGNO PUJAD PUJAN PUJAR PUJAS PUJEN PUJES PULAN PULAS PULEN PULES PULGA PULIA PULID PULIO PULIR PULIS PULLA PULPA PULPO PULSA PULSE PULSO PUMAS PUNAN PUNAR PUNAS PUNCE PUNEN PUNES PUNGE PUNGI PUNIA PUNID PUNIO PUNIR PUNIS PUNJA PUNJO PUNKI PUNKS PUNTA PUNTE PUNTO PUNZA PUNZO PUPAD PUPAN PUPAR PUPAS PUPEN PUPES PURAS PUREA PUREE PUREO PURES PURGA PURGO PUROS PURRA PURRE PURRI PURRO PUTAS PUTEA PUTEE PUTEO PUTON PUTOS PUYAS PUZOL PUÑAL PUÑAR PUÑIR PUÑOS QUEDA QUEDE QUEDO QUEJA QUEJE QUEJO QUEMA QUEME QUEMO QUENA QUEPA QUEPO QUERA QUESO QUIAS QUIEN QUIER QUILO QUIMA QUIMO QUINA QUINO QUIOS QUISE QUISO QUITA QUITE QUITO QUIZA RABAL RABAS RABEA RABEE RABEL RABEO RABIA RABIE RABIO RABIS RABON RABOS RACHA RACHE RACHO RACOR RADAR RADAS RADIA RADIE RADIO RADON RAEIS RAERA RAERE RAFAL RAFAS RAFEA RAFEE RAFEO RAFES RAFIA RAGUA RAHEZ RAIAN RAIAS RAIDA RAIDO RAIGA RAIGO RAIJO RAJAD RAJAN RAJAR RAJAS RAJEN RAJES RALAS RALBA RALBE RALBO RALEA RALEE RALEO RALLA RALLE RALLO RALOS RAMAL RAMAS RAMIO RAMON RAMOS RAMPA RAMPE RAMPO RANAS RANDA RANGO RANOS RAPAD RAPAN RAPAR RAPAS RAPAZ RAPEN RAPES RAPTA RAPTE RAPTO RAQUE RARAS RAREA RAREE RAREO RAROS RASAD RASAN RASAR RASAS RASCA RASCO RASEL RASEN RASES RASGA RASGO RASOS RASPA RASPE RASPO RATAS RATEA RATEE RATEO RATIO RATON RATOS RAUDA RAUDO RAUTA RAYAD RAYAN RAYAR RAYAS RAYEN RAYES RAYON RAYOS RAZAR RAZAS RAZON RAÑAS RAÑOS REAMA REAME REAMO REARA REARE REARO REATA REATE REATO REBLA REBLE REBLO RECAE RECAI RECEN RECES RECIA RECIO RECRE RECTA RECTE RECTO RECUA REDAD REDAN REDAR REDAS REDEN REDES REDIL REDOL REDOR REDRO REFEZ REGAD REGAR REGIA REGID REGIO REGIR REGIS REGLA REGLE REGLO REGUE REHAZ REHEN REHUI REIAN REIAS REIDA REIDO REILA REILE REILO REINA REINE REINO REIOS REIRA REIRE REJAS REJON REJOS RELAX RELEA RELEE RELEI RELEJ RELEO RELES RELOJ RELSA RELSO RELVA RELVE RELVO REMAD REMAN REMAR REMAS REMEN REMES REMOS RENAL RENCA RENCO RENDA RENDE RENDI RENDO RENES RENGA RENGO RENIL RENOS RENTA RENTE RENTO REOCA REOJO REPON REPTA REPTE REPTO RESAL RESES RESTA RESTE RESTO RETAD RETAL RETAN RETAR RETAS RETEL RETEN RETES RETOR RETOS REUMA REUNA REUNE REUNI REUNO REVEA REVED REVEN REVEO REVER REVES REVIO REYES REZAD REZAN REZAR REZAS REZNO REZON REZOS REÑIA REÑID REÑIR REÑIS RIADA RIAIS RIASE RICAS RICEN RICES RICIA RICIO RICOS RIEGA RIEGO RIELA RIELE RIELO RIERA RIERE RIESE RIETE RIFAD RIFAN RIFAR RIFAS RIFEN RIFES RIFLE RIGEN RIGES RIGIO RIGOR RIJAN RIJAS RILAD RILAN RILAR RILAS RILEN RILES RIMAD RIMAN RIMAR RIMAS RIMEN RIMES RINDA RINDE RINDO RINGA RINGO RIOJA RIPIA RIPIE RIPIO RISAS RISCA RISCO RISOS RISPA RISPO RITAS RITMA RITME RITMO RITOS RIVAL RIZAD RIZAN RIZAR RIZAS RIZON RIZOS RIÑAN RIÑAS RIÑEN RIÑES RIÑON ROAIS ROANA ROANO ROBAD ROBAN ROBAR ROBAS ROBEN ROBES ROBLA ROBLE ROBLO ROBOS ROBOT ROBRA ROBRE ROCAS ROCEN ROCES ROCHA ROCHE ROCHO ROCIA ROCIE ROCIN ROCIO ROCKS RODAD RODAL RODAR RODAS RODEA RODEE RODEO RODIA RODIO ROEIS ROELA ROERA ROERE ROETE ROGAD ROGAR ROGUE ROIAN ROIAS ROIDA ROIDO ROIGA ROIGO ROJAL ROJAS ROJEA ROJEE ROJEO ROJEZ ROJOS ROLAD ROLAN ROLAR ROLAS ROLDA ROLDE ROLDO ROLEN ROLEO ROLES ROLLA ROLLE ROLLO ROMAN ROMAS ROMBO ROMEA ROMEO ROMIN ROMIS ROMOS ROMPA ROMPE ROMPI ROMPO RONCA RONCE RONCO RONDA RONDE RONDO RONES RONZA RONZO ROPAS ROPON ROQUE RORAD RORAN RORAR RORAS ROREN RORES RORRO ROSAD ROSAL ROSAN ROSAR ROSAS ROSCA ROSCO ROSEA ROSEE ROSEN ROSEO ROSES ROSJO ROSOS ROSTA ROSTE ROSTI ROSTO ROTAD ROTAL ROTAN ROTAR ROTAS ROTEN ROTES ROTOR ROTOS ROUGE ROYAN ROYAS ROYOS ROZAD ROZAN ROZAR ROZAS ROZNA ROZNE ROZNO ROÑAD ROÑAN ROÑAR ROÑAS ROÑEN ROÑES RUABA RUADA RUADO RUAIS RUANA RUANO RUARA RUARE RUASE RUBIA RUBIN RUBIO RUBIS RUBLO RUBOR RUBOS RUBRA RUBRO RUCAD RUCAN RUCAR RUCAS RUCHA RUCHE RUCHO RUCIA RUCIO RUDAS RUDOS RUECA RUEDA RUEDE RUEDO RUEGA RUEGO RUEIS RUEJO RUFAS RUFOS RUGAD RUGAN RUGAR RUGAS RUGBY RUGEN RUGES RUGIA RUGID RUGIO RUGIR RUGIS RUGUE RUIDO RUINA RUINE RUINO RUJAN RUJAS RUJIA RUJIE RUJIO RULAD RULAN RULAR RULAS RULEN RULES RULOS RUMBA RUMBE RUMBO RUMIA RUMIE RUMIO RUMOR RUMOS RUNAS RUNGO RUNOS RUPIA RUQUE RURAL RUSAS RUSCO RUSOS RUSTA RUSTE RUSTI RUSTO RUTAD RUTAN RUTAR RUTAS RUTEL RUTEN RUTES RUÑAD RUÑAN RUÑAR RUÑAS RUÑEN RUÑES SABEA SABED SABEN SABEO SABER SABES SABIA SABIO SABLE SABOR SABRA SABRE SACAD SACAN SACAR SACAS SACES SACHA SACHE SACHO SACIA SACIE SACIO SACOS SACRA SACRE SACRO SAETA SAETE SAETO SAGAS SAGAZ SAINA SAINE SAINO SAJAD SAJAN SAJAR SAJAS SAJEN SAJES SAJON SALAD SALAN SALAR SALAS SALAZ SALCE SALDA SALDE SALDO SALEA SALEE SALEN SALEO SALEP SALES SALGA SALGO SALIA SALID SALIO SALIR SALIS SALLA SALLE SALLO SALMA SALME SALMO SALOL SALON SALPA SALSA SALSO SALTA SALTE SALTO SALUD SALVA SALVE SALVO SAMAS SAMIA SAMIO SANAD SANAN SANAR SANAS SANEA SANEE SANEN SANEO SANES SANIE SANJA SANJE SANJO SANOS SANSA SANSO SANTA SANTO SAPAS SAPOS SAQUE SARAO SARDA SARDE SARDO SARGA SARGO SARNA SARRO SARTA SARZA SARZO SATEN SATIS SATOS SAUCE SAUCO SAUDI SAUNA SAVIA SAXOS SAYAL SAYAS SAYON SAYOS SAZON SAÑAS SEAIS SEBES SEBOS SECAD SECAN SECAR SECAS SECOS SECTA SEDAD SEDAL SEDAN SEDAR SEDAS SEDEA SEDEE SEDEN SEDEO SEDES SEGAD SEGAR SEGAS SEGUE SEGUI SEGUN SEGUR SEICO SEISE SELES SELLA SELLE SELLO SELVA SEMEN SEMIS SEMOS SENAS SENDA SENES SENIL SENOS SENTE SENTI SENTO SEORA SEPAN SEPAS SEPIA SEQUE SERAN SERAS SERBA SERES SERIA SERIE SERIO SERLA SERLE SERLO SERME SERNA SERON SEROS SERPA SERRE SERRO SERSE SERTE SERVI SERVO SESEA SESEE SESEN SESEO SESGA SESGO SESIL SESMA SESMO SESOS SETAS SETOS SEXAD SEXAN SEXAR SEXAS SEXEN SEXES SEXIS SEXMA SEXMO SEXOS SEXTA SEXTO SEXYS SEÑAL SEÑAS SEÑOR SHOWS SIAIS SIBIL SICLO SIDAS SIDOS SIDRA SIEGA SIEGO SIENA SIESO SIETE SIFON SIGAN SIGAS SIGLA SIGLO SIGMA SIGNA SIGNE SIGNO SIGUE SILBA SILBE SILBO SILES SILEX SILFO SILGA SILGO SILLA SILOS SILVA SIMAS SIMIA SIMIL SIMIO SIMON SINGA SINGO SINOS SIRAS SIRGA SIRGO SIRIA SIRIO SIRLE SIROS SIRTE SIRVA SIRVE SIRVO SISAD SISAN SISAR SISAS SISCA SISEA SISEE SISEN SISEO SISES SISMO SISON SITAS SITIA SITIE SITIO SITOS SITUA SITUE SITUO SOASA SOASE SOASO SOBAD SOBAN SOBAR SOBAS SOBEN SOBEO SOBES SOBRA SOBRE SOBRO SOCAS SOCAZ SOCIA SOCIO SODAS SODIO SOEZA SOFAS SOGAS SOGUN SOJAS SOLAD SOLAR SOLAS SOLAZ SOLDE SOLDO SOLEA SOLEE SOLEO SOLER SOLES SOLFA SOLIA SOLIO SOLLA SOLOS SOLTE SOLTO SOMAS SOMOS SONAD SONAR SONDA SONDE SONDO SONES SONSA SONSO SOPAD SOPAN SOPAR SOPAS SOPEA SOPEE SOPEN SOPEO SOPES SOPLA SOPLE SOPLO SOPOR SORAS SORBA SORBE SORBI SORBO SORCE SORDA SORDO SORES SORGO SORNA SORNE SORNO SOROS SORRA SOSAR SOSAS SOSIA SOSOS SOTAR SOTAS SOTOS SOVOZ SOÑAD SOÑAR SPORT STAND SUAVE SUAZI SUBAN SUBAS SUBEN SUBES SUBIA SUBID SUBIO SUBIR SUBIS SUCIA SUCIO SUDAD SUDAN SUDAR SUDAS SUDEN SUDES SUDOR SUECA SUECO SUELA SUELE SUELO SUENA SUENE SUENO SUERO SUEVA SUEVO SUEÑA SUEÑE SUEÑO SUFIS SUFRA SUFRE SUFRI SUFRO SUITE SUIZA SUIZO SULAS SUMAD SUMAN SUMAR SUMAS SUMEN SUMES SUMIA SUMID SUMIO SUMIR SUMIS SUMOS SUPER SUPLA SUPLE SUPLI SUPLO SUPON SURCA SURCO SURDA SURDE SURDI SURDO SURGE SURGI SURJA SURJO SURTA SURTE SURTI SURTO SUSTO SUTIL SUYAS SUYOS SWING TABAS TABEA TABES TABLA TABLE TABLO TABOR TABUS TACAR TACAS TACEN TACES TACHA TACHE TACHO TACON TACOS TACTO TAFIA TAFOS TAHAS TAHUR TAIFA TAIGA TAINA TAINO TAJAD TAJAN TAJAR TAJAS TAJEA TAJEN TAJES TAJON TAJOS TALAD TALAN TALAR TALAS TALCO TALEN TALES TALIO TALLA TALLE TALLO TALMA TALON TALOS TALPA TALUD TAMIL TAMIZ TAMOS TANDA TANGA TANGE TANGI TANGO TANJA TANJO TANOR TANTA TANTO TAPAD TAPAN TAPAR TAPAS TAPEN TAPES TAPIA TAPIE TAPIO TAPIR TAPIS TAPIZ TAPON TAQUE TARAD TARAN TARAR TARAS TARAY TARDA TARDE TARDO TAREA TAREN TARES TARJA TARJE TARJO TARRO TARSO TARTA TASAD TASAN TASAR TASAS TASCA TASCO TASEN TASES TASIA TASIO TASTO TATAS TATOS TATUA TATUE TATUO TAURO TAXIS TAXON TAZAD TAZAN TAZAR TAZAS TAZON TAÑAD TAÑAN TAÑAR TAÑAS TAÑED TAÑEN TAÑER TAÑES TAÑIA TEBEA TEBEO TECAS TECHA TECHE TECHO TECLA TECLE TEDAS TEDIO TEGEA TEGEO TEJAD TEJAN TEJAR TEJAS TEJED TEJEN TEJER TEJES TEJIA TEJIO TEJON TEJOS TELAR TELAS TELEF TELES TELLS TELON TEMAN TEMAS TEMED TEMEN TEMER TEMES TEMIA TEMIO TEMOR TEMPO TENAS TENAZ TENCA TENDI TENED TENER TENES TENGA TENGO TENIA TENIS TENLA TENLO TENME TENOR TENSA TENSE TENSO TENTE TENTO TENUE TEOSA TEOSO TEPES TERCA TERCO TERMO TERNA TERNE TERNO TERSA TERSE TERSO TESAD TESAN TESAR TESAS TESEN TESES TESIS TESLA TESON TESOS TESTA TESTE TESTO TETAD TETAN TETAR TETAS TETEN TETES TETON TEXTO TEYAS TEYOS TEÑIA TEÑID TEÑIR TEÑIS TIACA TIARA TIBIA TIBIE TIBIO TIENE TIESA TIESO TIFAS TIFOS TIFUS TIGRE TIJAS TILAS TILDA TILDE TILDO TILIA TILLA TILLE TILLO TILOS TIMAD TIMAN TIMAR TIMAS TIMBA TIMEN TIMES TIMOL TIMON TIMOS TIMPA TINAS TINGE TINOS TINTA TINTE TINTO TIPAS TIPLE TIPOS TIQUE TIRAD TIRAN TIRAR TIRAS TIREN TIRES TIRIA TIRIO TIRON TIROS TIRSO TISIS TITAD TITAN TITAR TITAS TITEA TITEE TITEN TITEO TITES TITOS TIZAS TIZNA TIZNE TIZNO TIZON TIZOS TIÑAN TIÑAS TIÑEN TIÑES TOABA TOADA TOADO TOAIS TOARA TOARE TOASE TOBAR TOBAS TOCAD TOCAN TOCAR TOCAS TOCEN TOCES TOCHA TOCHO TOCIA TOCIO TOCON TODAS TODOS TOEIS TOESA TOFOS TOGAS TOJAL TOJOS TOLDA TOLDE TOLDO TOLLA TOLLO TOLMO TOLVA TOMAD TOMAN TOMAR TOMAS TOMEN TOMES TOMIN TOMOS TONAD TONAL TONAN TONAR TONAS TONCA TONDO TONEL TONEN TONER TONES TONGA TONGO TONOS TONTA TONTO TOPAD TOPAN TOPAR TOPAS TOPEN TOPES TOPOS TOQUE TORAL TORAX TORCA TORCE TORCI TORCO TORDA TORDO TOREA TOREE TOREO TORGA TORGO TORIL TORIO TORMO TORNA TORNE TORNO TOROS TORPE TORRA TORRE TORRO TORSO TORTA TORVA TORVO TOSAN TOSAS TOSCA TOSCO TOSED TOSEN TOSER TOSES TOSIA TOSIO TOSTE TOSTO TOTAL TOTEM TOURS TOVAS TOZAD TOZAN TOZAR TOZAS TOZOS TRABA TRABE TRABO TRACA TRACE TRAED TRAEN TRAER TRAES TRAGA TRAGO TRAIA TRAJE TRAJO TRAMA TRAME TRAMO TRAPA TRAPE TRAPO TRATA TRATE TRATO TRAZA TRAZO TRECE TREJA TREMA TREME TREMI TREMO TRENA TRENO TREOS TREPA TREPE TREPO TRETA TRIAD TRIAL TRIAN TRIAR TRIAS TRIBU TRICE TRIEN TRIES TRIGA TRIGO TRILE TRINA TRINE TRINO TRIOS TRIPA TRIPE TRISA TRISE TRISO TRIZA TRIZO TROCE TROCO TROJA TROJE TROLA TROLE TRONA TRONE TRONO TROPA TROPO TROTA TROTE TROTO TROVA TROVE TROVO TROZA TROZO TRUCA TRUCO TRUES TRUFA TRUFE TRUFO TRUJA TUBAS TUBOS TUCAS TUCOS TUDAS TUDEL TUECA TUECO TUERA TUFOS TUITS TULES TULIO TULLA TULLE TULLI TULLO TUMBA TUMBE TUMBO TUMOR TUMOS TUNAD TUNAN TUNAR TUNAS TUNDA TUNDE TUNDI TUNDO TUNEA TUNEE TUNEL TUNEN TUNEO TUNES TUPAN TUPAS TUPEN TUPES TUPIA TUPID TUPIO TUPIR TUPIS TURAR TURAS TURBA TURBE TURBO TURCA TURCO TURMA TURNA TURNE TURNO TURRA TURRE TURRO TUSAS TUTEA TUTEE TUTEO TUTES TUTIA TUTOR TUYAS TUYOS UBICA UBICO UBIOS UBRES UCASE UFANA UFANE UFANO UJIER ULEMA ULTRA ULULA ULULE ULULO UMBRA UMBRO UMERO UNAIS UNALA UNALE UNALO UNASE UNCEN UNCES UNCIA UNCID UNCIO UNCIR UNCIS UNETE UNGEN UNGES UNGIA UNGID UNGIO UNGIR UNGIS UNIAN UNIAS UNICA UNICO UNIDA UNIDO UNION UNIOS UNIRA UNIRE UNJAN UNJAS UNTAD UNTAN UNTAR UNTAS UNTEN UNTES UNTOS UNZAN UNZAS UPABA UPADA UPADO UPAIS UPARA UPARE UPASE UPEIS URATO URBES URCAS URDAN URDAS URDEN URDES URDIA URDID URDIO URDIR URDIS URDUS UREAS URGEN URGES URGIA URGID URGIO URGIR URGIS URICA URICO URJAN URJAS URNAS URUGA USABA USADA USADO USAIS USAJE USALA USALE USALO USAME USARA USARE USASE USEIS USELA USELE USELO USEME USESE USIER USTED USUAL USURA USURE USURO UTERO UVADA UVEAS UVERA UVERO UVIAR UVULA UÑAIS UÑERA UÑERE UÑERO UÑESE UÑIAN UÑIAS UÑIDA UÑIDO UÑIRA UÑIRE VACAD VACAN VACAR VACAS VACIA VACIE VACIO VACUA VACUO VADEA VADEE VADEO VADES VADOS VAGAD VAGAN VAGAR VAGAS VAGON VAGOS VAGUE VAHAD VAHAN VAHAR VAHAS VAHEA VAHEE VAHEN VAHEO VAHES VAHOS VAIDA VAINA VALAR VALED VALEN VALER VALES VALGA VALGO VALIA VALIO VALLA VALLE VALLO VALOR VALSA VALSE VALSO VALUA VALUE VALUO VALVA VAMOS VANAS VANEA VANEE VANEO VANOS VAPOR VAQUE VARAD VARAL VARAN VARAR VARAS VAREA VAREE VAREN VAREO VARES VARGA VARIA VARIE VARIO VARIZ VARON VASAR VASAS VASCA VASCO VASOS VASTA VASTO VATER VATES VATIO VAYAN VAYAS VEAIS VEALA VEALE VEALO VEAME VEASE VECEN VECES VEDAD VEDAN VEDAR VEDAS VEDEN VEDES VEDLA VEDLE VEDLO VEDME VEGAS VEIAN VEIAS VEJAD VEJAN VEJAR VEJAS VEJEN VEJES VEJEZ VELAD VELAN VELAR VELAS VELEN VELES VELLO VELON VELOS VELOZ VEMOS VENAL VENAS VENCE VENCI VENDA VENDE VENDI VENDO VENGA VENGO VENIA VENID VENIR VENIS VENOS VENTA VENTE VENTO VENUS VENZA VENZO VERAN VERAS VERAZ VERBA VERBO VERDE VERES VERGA VERGE VERIA VERIL VERJA VERLA VERLE VERLO VERME VERMU VEROS VERSA VERSE VERSO VERTE VERTI VESTE VESTI VETAD VETAN VETAR VETAS VETEA VETEE VETEN VETEO VETES VETOS VEZAD VEZAN VEZAR VEZAS VIADA VIAJA VIAJE VIAJO VIBRA VIBRE VIBRO VICIA VICIE VICIO VICTO VIDAS VIDEO VIDES VIEJA VIEJO VIENE VIERA VIERE VIESE VIGAS VIGIA VIGIE VIGIO VIGOR VILES VILLA VILOS VIMOS VINAR VINCO VINOS VINTA VIOLA VIOLE VIOLO VIRAD VIRAL VIRAN VIRAR VIRAS VIREN VIRES VIRGO VIRIL VIRUS VISAD VISAN VISAR VISAS VISCO VISEA VISEE VISEN VISEO VISES VISIR VISOR VISOS VISTA VISTE VISTO VITAD VITAL VITAN VITAR VITAS VITEN VITES VITOR VITRE VIUDA VIUDO VIVAC VIVAN VIVAR VIVAS VIVAZ VIVEN VIVES VIVIA VIVID VIVIO VIVIR VIVIS VIVOS VIÑAS VOCAL VOCEA VOCEE VOCEO VOCES VODKA VOILA VOLAD VOLAR VOLCO VOLEA VOLEE VOLEO VOLTS VOLVI VOLVO VORAZ VOSEA VOSEE VOSEO VOTAD VOTAN VOTAR VOTAS VOTEN VOTES VOTOS VOZNA VOZNE VOZNO VUDUS VUELA VUELE VUELO VULGO VULVA WATTS WEBER WIFIS XENON YACAS YACED YACEN YACER YACES YACIA YACIO YAGAN YAGAS YAGUA YAMBO YANTA YARDA YATES YAYAS YAYOS YAZCA YAZCO YAZGA YAZGO YEBOS YEDRA YEGUA YELMO YEMAS YENDO YENES YENTE YERBA YERGA YERGO YERMA YERME YERMO YERNO YEROS YERRA YERRE YERRO YERTA YERTO YERVO YESAR YESCA YESOS YEZGO YODOS YOGAR YOGUR YOLAS YUCAS YUGOS YUNTA YUNTO YUTES ZABRA ZACEA ZACEE ZACEO ZAFAD ZAFAN ZAFAR ZAFAS ZAFEN ZAFES ZAFIA ZAFIO ZAGAL ZAGAS ZAHEN ZAHON ZAINA ZAINO ZALEA ZALEE ZALEO ZALLA ZALLE ZALLO ZAMBA ZAMBO ZAMPA ZAMPE ZAMPO ZANCA ZANCO ZANGA ZANJA ZANJE ZANJO ZAPAD ZAPAN ZAPAR ZAPAS ZAPEA ZAPEE ZAPEN ZAPEO ZAPES ZAQUE ZARBO ZARCA ZARCO ZARES ZARJA ZARPA ZARPE ZARPO ZARZA ZARZO ZATAS ZAYAS ZEDAS ZENDA ZENDO ZENIT ZETAS ZOCAS ZOCOS ZOFRA ZOIZO ZOMAS ZOMBI ZOMPA ZOMPO ZONAL ZONAS ZONZA ZONZO ZOPAS ZOPOS ZORRA ZORRO ZOTES ZUAVO ZUBIA ZUDAS ZUECA ZUECO ZUELA ZUIZA ZULLA ZULLE ZULLO ZULUS ZUMBA ZUMBE ZUMBO ZUMOS ZURAS ZURCE ZURCI ZURDA ZURDE ZURDI ZURDO ZUREA ZUREE ZUREO ZUROS ZURRA ZURRE ZURRI ZURRO ZURZA ZURZO ZUZAR ZUÑAN ZUÑAS ZUÑEN ZUÑES ZUÑIA ZUÑID ZUÑIR ZUÑIS ÑAMES ÑANDU ÑAQUE ÑOÑAS ÑOÑEZ ÑOÑOS"].map((str,i)=>new Set([...str.split(' '),...bank26(i)]))
+const pools26=['BEACH BRUSH BERRY SHINE SKATE CRANE NORTH CLEAR DRIVE FLUTE SWEET HONEY BROWN DANCE ROUND SPACE WATER WHITE HOUSE SWING PAINT GRAPE PLANT GREEN NIGHT SUNNY LEMON CHEST MANGO TOWER OCEAN TRAIN TRAIL BLACK FAITH HEART LIGHT CLOUD PEACH DREAM QUEEN SMILE MAGIC PIANO NOTES SOUND BRAVE APPLE RIVER STORM SUGAR TIGER BREAD SHELL TABLE PEACE GRASS PEARL BRAIN CLOCK ANGEL FRUIT CHAIR SLEEP SHEEP GUIDE MOUSE SHEET SKIRT SHARE LAUGH SMALL GLOVE ALIVE MUSIC QUIET CANDY CARRY SHIRT WRITE VOICE HAPPY SHOES HORSE EARTH SOUTH CROWN TEACH STORE WATER STORY FLAME FIELD LEARN TREES STARS GRAIN FROST CLEAN SMELL','FRESA NUBES PERRO CIELO SOLAR RELOJ CAMPO VERDE NOCHE FELIZ AMIGO FRUTA TORRE VERBO VIAJE TIGRE NUEVO MUNDO PLAYA LUCES LECHE RATON CANTO ARENA NEGRO CASAS ARBOL PERLA REINA AGUAS LINDO PAPEL LIBRO VIVIR MENTE SUEÑO TAREA BARCO PIANO NIÑOS GRUPO CAMAS CLASE PLATA GATOS CABRA ABEJA DULCE TIENE MONTE ESTAR VUELO COLOR OVEJA PANES HOJAS BRAZO MOVIL CLAVE DANZA FAROS GENTE BOLSA TAZAS LLAVE LLENO LARGO PECHO DEDOS BUENO LEYES NARIZ JOVEN SALTO SABER AYUDA PASOS REINO MIRAR AVION CALOR SIGLO ROCAS PUROS CINCO MUJER VELAS SUAVE FLOTA'].map((s,l)=>[...new Set(s.split(' ').filter(x=>lex26[l].has(x)))])
+let last26=''
+function randomWord26(l){
+ const bank=bank26(l),today=bank[Math.floor(Date.parse(eastern250())/86400000)%bank.length]
+ const p=pools26[l].filter(w=>w!==last26&&w!==today)
+ return last26=p[Math.floor(Math.random()*p.length)]
+}
+function wordMenu26(){
+ stop24()
+ const host=$('body24'),w=currentWord249()
+ host.innerHTML='<div class="stage24">'+tile24(10)+'<h2>'+gameTitle24(10)+'</h2></div>'
+ const box=host.firstElementChild;box.classList.add("menu26")
+ if(w?.done){
+  if(w.rows?.length){
+   const b=bank26(w.lang),answer=b[Math.floor(Date.parse(w.date)/86400000)%b.length],won=w.rows.at(-1)===answer
+   let grid=document.createElement('div');grid.className='letters248'
+   for(let row of w.rows){
+    const a=[...answer],marks=[1,1,1,1,1]
+    for(let i=0;i<5;i++)if(row[i]===a[i]){marks[i]=3;a[i]=null}
+    for(let i=0;i<5;i++){let j=a.indexOf(row[i]);if(marks[i]!==3&&j>=0){a[j]=null;marks[i]=2}}
+    grid.insertAdjacentHTML('beforeend','<div>'+Array.from(row,(c,i)=>'<b data-state="'+marks[i]+'">'+c+'</b>').join('')+'</div>')
+   }
+   box.append(grid)
+   box.insertAdjacentHTML('beforeend','<h3>'+answer+' · '+w.rows.length+'/6 · '+coin24(won?w.rows.length<=2?200:100:0)+'</h3>')
+  }
+  box.insertAdjacentHTML('beforeend','<p>'+vt('Daily round finished. Come back tomorrow.','Partida diaria terminada. Vuelve mañana.')+'</p>')
+ }else{
+  box.insertAdjacentHTML('beforeend','<p>'+vt('200 coins on guesses 1–2, 100 on 3–6.','200 monedas en intentos 1–2, 100 en 3–6.')+'</p>')
+  button194(box,w?vt('Resume','Continuar'):vt('Play daily','Partida diaria'),()=>user19?checkWord250():play24(10,true)).className='primary'
+ }
+ box.insertAdjacentHTML('beforeend','<hr><p>'+vt('Unlimited rounds · 20 coins per win','Partidas ilimitadas · 20 monedas por victoria')+'</p>')
+ button194(box,vt('Random word','Palabra al azar'),()=>play24(10,true,true)).className='primary'
+ button194(box,vt('All games','Todos los juegos'),()=>{section24=0;arcade24()})
+ box.scrollIntoView({block:'center'})
+}
+/* Dictionary sources: https://github.com/wooorm/dictionaries/tree/main/dictionaries (en and es). Five-letter entries and inflections filtered with Hunspell, Spanish accents folded. Spanish list under MPL 2.0 https://mozilla.org/MPL/2.0/ . Modified word lists embedded here as source.
+en_US Hunspell Dictionary
+Version 2020.12.07
+Mon Dec 7 20:14:35 2020 -0500 [5ef55f9]
+http://wordlist.sourceforge.net
+
+README file for English Hunspell dictionaries derived from SCOWL.
+
+These dictionaries are created using the speller/make-hunspell-dict
+script in SCOWL.
+
+The following dictionaries are available:
+
+  en_US (American)
+  en_CA (Canadian)
+  en_GB-ise (British with "ise" spelling)
+  en_GB-ize (British with "ize" spelling)
+  en_AU (Australian)
+
+  en_US-large
+  en_CA-large
+  en_GB-large (with both "ise" and "ize" spelling)
+  en_AU-large
+
+The normal (non-large) dictionaries correspond to SCOWL size 60 and,
+to encourage consistent spelling, generally only include one spelling
+variant for a word.  The large dictionaries correspond to SCOWL size
+70 and may include multiple spelling for a word when both variants are
+considered almost equal.  The larger dictionaries however (1) have not
+been as carefully checked for errors as the normal dictionaries and
+thus may contain misspelled or invalid words; and (2) contain
+uncommon, yet valid, words that might cause problems as they are
+likely to be misspellings of more common words (for example, "ort" and
+"calender").
+
+To get an idea of the difference in size, here are 25 random words
+only found in the large dictionary for American English:
+
+  Bermejo Freyr's Guenevere Hatshepsut Nottinghamshire arrestment
+  crassitudes crural dogwatches errorless fetial flaxseeds godroon
+  incretion jalapeño's kelpie kishkes neuroglias pietisms pullulation
+  stemwinder stenoses syce thalassic zees
+
+The en_US, en_CA and en_AU are the official dictionaries for Hunspell.
+The en_GB and large dictionaries are made available on an experimental
+basis.  If you find them useful please send me a quick email at
+kevina@gnu.org.
+
+If none of these dictionaries suite you (for example, maybe you want
+the normal dictionary that also includes common variants) additional
+dictionaries can be generated at http://app.aspell.net/create or by
+modifying speller/make-hunspell-dict in SCOWL.  Please do let me know
+if you end up publishing a customized dictionary.
+
+If a word is not found in the dictionary or a word is there you think
+shouldn't be, you can lookup the word up at http://app.aspell.net/lookup
+to help determine why that is.
+
+General comments on these list can be sent directly to me at
+kevina@gnu.org or to the wordlist-devel mailing lists
+(https://lists.sourceforge.net/lists/listinfo/wordlist-devel).  If you
+have specific issues with any of these dictionaries please file a bug
+report at https://github.com/kevina/wordlist/issues.
+
+IMPORTANT CHANGES INTRODUCED In 2016.11.20:
+
+New Australian dictionaries thanks to the work of Benjamin Titze
+(btitze@protonmail.ch).
+
+IMPORTANT CHANGES INTRODUCED IN 2016.04.24:
+
+The dictionaries are now in UTF-8 format instead of ISO-8859-1.  This
+was required to handle smart quotes correctly.
+
+IMPORTANT CHANGES INTRODUCED IN 2016.01.19:
+
+"SET UTF8" was changes to "SET UTF-8" in the affix file as some
+versions of Hunspell do not recognize "UTF8".
+
+ADDITIONAL NOTES:
+
+The NOSUGGEST flag was added to certain taboo words.  While I made an
+honest attempt to flag the strongest taboo words with the NOSUGGEST
+flag, I MAKE NO GUARANTEE THAT I FLAGGED EVERY POSSIBLE TABOO WORD.
+The list was originally derived from Németh László, however I removed
+some words which, while being considered taboo by some dictionaries,
+are not really considered swear words in today's society.
+
+COPYRIGHT, SOURCES, and CREDITS:
+
+The English dictionaries come directly from SCOWL
+and is thus under the same copyright of SCOWL.  The affix file is
+a heavily modified version of the original english.aff file which was
+released as part of Geoff Kuenning's Ispell and as such is covered by
+his BSD license.  Part of SCOWL is also based on Ispell thus the
+Ispell copyright is included with the SCOWL copyright.
+
+The collective work is Copyright 2000-2018 by Kevin Atkinson as well
+as any of the copyrights mentioned below:
+
+  Copyright 2000-2018 by Kevin Atkinson
+
+  Permission to use, copy, modify, distribute and sell these word
+  lists, the associated scripts, the output created from the scripts,
+  and its documentation for any purpose is hereby granted without fee,
+  provided that the above copyright notice appears in all copies and
+  that both that copyright notice and this permission notice appear in
+  supporting documentation. Kevin Atkinson makes no representations
+  about the suitability of this array for any purpose. It is provided
+  "as is" without express or implied warranty.
+
+Alan Beale <biljir@pobox.com> also deserves special credit as he has,
+in addition to providing the 12Dicts package and being a major
+contributor to the ENABLE word list, given me an incredible amount of
+feedback and created a number of special lists (those found in the
+Supplement) in order to help improve the overall quality of SCOWL.
+
+The 10 level includes the 1000 most common English words (according to
+the Moby (TM) Words II [MWords] package), a subset of the 1000 most
+common words on the Internet (again, according to Moby Words II), and
+frequently class 16 from Brian Kelk's "UK English Wordlist
+with Frequency Classification".
+
+The MWords package was explicitly placed in the public domain:
+
+    The Moby lexicon project is complete and has
+    been place into the public domain. Use, sell,
+    rework, excerpt and use in any way on any platform.
+
+    Placing this material on internal or public servers is
+    also encouraged. The compiler is not aware of any
+    export restrictions so freely distribute world-wide.
+
+    You can verify the public domain status by contacting
+
+    Grady Ward
+    3449 Martha Ct.
+    Arcata, CA  95521-4884
+
+    grady@netcom.com
+    grady@northcoast.com
+
+The "UK English Wordlist With Frequency Classification" is also in the
+Public Domain:
+
+  Date: Sat, 08 Jul 2000 20:27:21 +0100
+  From: Brian Kelk <Brian.Kelk@cl.cam.ac.uk>
+
+  > I was wondering what the copyright status of your "UK English
+  > Wordlist With Frequency Classification" word list as it seems to
+  > be lacking any copyright notice.
+
+  There were many many sources in total, but any text marked
+  "copyright" was avoided. Locally-written documentation was one
+  source. An earlier version of the list resided in a filespace called
+  PUBLIC on the University mainframe, because it was considered public
+  domain.
+
+  Date: Tue, 11 Jul 2000 19:31:34 +0100
+
+  > So are you saying your word list is also in the public domain?
+
+  That is the intention.
+
+The 20 level includes frequency classes 7-15 from Brian's word list.
+
+The 35 level includes frequency classes 2-6 and words appearing in at
+least 11 of 12 dictionaries as indicated in the 12Dicts package.  All
+words from the 12Dicts package have had likely inflections added via
+my inflection database.
+
+The 12Dicts package and Supplement is in the Public Domain.
+
+The WordNet database, which was used in the creation of the
+Inflections database, is under the following copyright:
+
+  This software and database is being provided to you, the LICENSEE,
+  by Princeton University under the following license.  By obtaining,
+  using and/or copying this software and database, you agree that you
+  have read, understood, and will comply with these terms and
+  conditions.:
+
+  Permission to use, copy, modify and distribute this software and
+  database and its documentation for any purpose and without fee or
+  royalty is hereby granted, provided that you agree to comply with
+  the following copyright notice and statements, including the
+  disclaimer, and that the same appear on ALL copies of the software,
+  database and documentation, including modifications that you make
+  for internal use or for distribution.
+
+  WordNet 1.6 Copyright 1997 by Princeton University.  All rights
+  reserved.
+
+  THIS SOFTWARE AND DATABASE IS PROVIDED "AS IS" AND PRINCETON
+  UNIVERSITY MAKES NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR
+  IMPLIED.  BY WAY OF EXAMPLE, BUT NOT LIMITATION, PRINCETON
+  UNIVERSITY MAKES NO REPRESENTATIONS OR WARRANTIES OF MERCHANT-
+  ABILITY OR FITNESS FOR ANY PARTICULAR PURPOSE OR THAT THE USE OF THE
+  LICENSED SOFTWARE, DATABASE OR DOCUMENTATION WILL NOT INFRINGE ANY
+  THIRD PARTY PATENTS, COPYRIGHTS, TRADEMARKS OR OTHER RIGHTS.
+
+  The name of Princeton University or Princeton may not be used in
+  advertising or publicity pertaining to distribution of the software
+  and/or database.  Title to copyright in this software, database and
+  any associated documentation shall at all times remain with
+  Princeton University and LICENSEE agrees to preserve same.
+
+The 40 level includes words from Alan's 3esl list found in version 4.0
+of his 12dicts package.  Like his other stuff the 3esl list is also in the
+public domain.
+
+The 50 level includes Brian's frequency class 1, words appearing
+in at least 5 of 12 of the dictionaries as indicated in the 12Dicts
+package, and uppercase words in at least 4 of the previous 12
+dictionaries.  A decent number of proper names is also included: The
+top 1000 male, female, and Last names from the 1990 Census report; a
+list of names sent to me by Alan Beale; and a few names that I added
+myself.  Finally a small list of abbreviations not commonly found in
+other word lists is included.
+
+The name files form the Census report is a government document which I
+don't think can be copyrighted.
+
+The file special-jargon.50 uses common.lst and word.lst from the
+"Unofficial Jargon File Word Lists" which is derived from "The Jargon
+File".  All of which is in the Public Domain.  This file also contain
+a few extra UNIX terms which are found in the file "unix-terms" in the
+special/ directory.
+
+The 55 level includes words from Alan's 2of4brif list found in version
+4.0 of his 12dicts package.  Like his other stuff the 2of4brif is also
+in the public domain.
+
+The 60 level includes all words appearing in at least 2 of the 12
+dictionaries as indicated by the 12Dicts package.
+
+The 70 level includes Brian's frequency class 0 and the 74,550 common
+dictionary words from the MWords package.  The common dictionary words,
+like those from the 12Dicts package, have had all likely inflections
+added.  The 70 level also included the 5desk list from version 4.0 of
+the 12Dics package which is in the public domain.
+
+The 80 level includes the ENABLE word list, all the lists in the
+ENABLE supplement package (except for ABLE), the "UK Advanced Cryptics
+Dictionary" (UKACD), the list of signature words from the YAWL package,
+and the 10,196 places list from the MWords package.
+
+The ENABLE package, mainted by M\Cooper <thegrendel@theriver.com>,
+is in the Public Domain:
+
+  The ENABLE master word list, WORD.LST, is herewith formally released
+  into the Public Domain. Anyone is free to use it or distribute it in
+  any manner they see fit. No fee or registration is required for its
+  use nor are "contributions" solicited (if you feel you absolutely
+  must contribute something for your own peace of mind, the authors of
+  the ENABLE list ask that you make a donation on their behalf to your
+  favorite charity). This word list is our gift to the Scrabble
+  community, as an alternate to "official" word lists. Game designers
+  may feel free to incorporate the WORD.LST into their games. Please
+  mention the source and credit us as originators of the list. Note
+  that if you, as a game designer, use the WORD.LST in your product,
+  you may still copyright and protect your product, but you may *not*
+  legally copyright or in any way restrict redistribution of the
+  WORD.LST portion of your product. This *may* under law restrict your
+  rights to restrict your users' rights, but that is only fair.
+
+UKACD, by J Ross Beresford <ross@bryson.demon.co.uk>, is under the
+following copyright:
+
+  Copyright (c) J Ross Beresford 1993-1999. All Rights Reserved.
+
+  The following restriction is placed on the use of this publication:
+  if The UK Advanced Cryptics Dictionary is used in a software package
+  or redistributed in any form, the copyright notice must be
+  prominently displayed and the text of this document must be included
+  verbatim.
+
+  There are no other restrictions: I would like to see the list
+  distributed as widely as possible.
+
+The 95 level includes the 354,984 single words, 256,772 compound
+words, 4,946 female names and the 3,897 male names, and 21,986 names
+from the MWords package, ABLE.LST from the ENABLE Supplement, and some
+additional words found in my part-of-speech database that were not
+found anywhere else.
+
+Accent information was taken from UKACD.
+
+The VarCon package was used to create the American, British, Canadian,
+and Australian word list.  It is under the following copyright:
+
+  Copyright 2000-2016 by Kevin Atkinson
+
+  Permission to use, copy, modify, distribute and sell this array, the
+  associated software, and its documentation for any purpose is hereby
+  granted without fee, provided that the above copyright notice appears
+  in all copies and that both that copyright notice and this permission
+  notice appear in supporting documentation. Kevin Atkinson makes no
+  representations about the suitability of this array for any
+  purpose. It is provided "as is" without express or implied warranty.
+
+  Copyright 2016 by Benjamin Titze
+
+  Permission to use, copy, modify, distribute and sell this array, the
+  associated software, and its documentation for any purpose is hereby
+  granted without fee, provided that the above copyright notice appears
+  in all copies and that both that copyright notice and this permission
+  notice appear in supporting documentation. Benjamin Titze makes no
+  representations about the suitability of this array for any
+  purpose. It is provided "as is" without express or implied warranty.
+
+  Since the original words lists come from the Ispell distribution:
+
+  Copyright 1993, Geoff Kuenning, Granada Hills, CA
+  All rights reserved.
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions
+  are met:
+
+  1. Redistributions of source code must retain the above copyright
+     notice, this list of conditions and the following disclaimer.
+  2. Redistributions in binary form must reproduce the above copyright
+     notice, this list of conditions and the following disclaimer in the
+     documentation and/or other materials provided with the distribution.
+  3. All modifications to the source code must be clearly marked as
+     such.  Binary redistributions based on modified source code
+     must be clearly marked as modified versions in the documentation
+     and/or other materials provided with the distribution.
+  (clause 4 removed with permission from Geoff Kuenning)
+  5. The name of Geoff Kuenning may not be used to endorse or promote
+     products derived from this software without specific prior
+     written permission.
+
+  THIS SOFTWARE IS PROVIDED BY GEOFF KUENNING AND CONTRIBUTORS ``AS IS'' AND
+  ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+  IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+  ARE DISCLAIMED.  IN NO EVENT SHALL GEOFF KUENNING OR CONTRIBUTORS BE LIABLE
+  FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+  DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+  OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+  HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+  LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+  OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+  SUCH DAMAGE.
+
+Build Date: Mon Dec  7 20:19:27 EST 2020
+Wordlist Command: mk-list --accents=strip en_US 60
+
+  ****************************************************************************
+  **                                                                        **
+  **          Diccionario para corrección ortográfica en español de         **
+  **                      LibreOffice/Apache OpenOffice                     **
+  **                                                                        **
+  ****************************************************************************
+
+Para: es_ES
+
+  ****************************************************************************
+
+                                  Versión 2.8
+
+SUMARIO
+
+1. AUTOR
+2. LICENCIA
+3. COLABORACIÓN
+4. AGRADECIMIENTOS
+
+
+1. AUTOR
+
+   Este diccionario ha sido desarrollado inicialmente por Santiago Bosio;
+quien actualmente coordina el desarrollo de todos los diccionarios localizados.
+
+   El diccionario es un desarrollo completamente nuevo, y NO ESTÁ BASADO en el
+trabajo de Jesús Carretero y Santiago Rodríguez, ni en la versión adaptada al
+formato de MySpell por Richard Holt.
+
+2. LICENCIA
+
+   Este diccionario para corrección ortográfica, integrado por el fichero
+de afijos y la lista de palabras (es_ES[.aff|.dic]) se distribuye
+bajo un triple esquema de licencias disjuntas: GNU GPL versión 3 o posterior,
+GNU LGPL versión 3 o posterior, ó MPL versión 1.1 o posterior. Puede
+seleccionar libremente bajo cuál de estas licencias utilizará este diccionario.
+En el fichero LICENSE.md encontrá más detalles.
+
+3. COLABORACIÓN
+
+   Este diccionario es resultado del trabajo colaborativo de muchas personas.
+La buena noticia es que ¡usted también puede participar!
+
+   ¿Tiene dudas o sugerencias? ¿Desearía ver palabras agregadas, o que se
+realizaran correcciones? Consulte las indicaciones técnicas publicadas en
+CONTRIBUTING.md. Estaremos encantados de atenderle.
+
+4. AGRADECIMIENTOS
+
+   Hay varias personas que han colaborado con aportes o sugerencias a la
+creación de este diccionario. Se agradece especialmente a:
+
+   - Richard Holt.
+   - Marcelo Garrone.
+   - Kevin Hendricks.
+   - Juan Rey Saura.
+   - Carlos Dávila.
+   - Román Gelbort.
+   - J. Eduardo Moreno.
+   - Gonzalo Higuera Díaz.
+   - Ricardo Palomares Martínez.
+   - Sergio Medina.
+   - Ismael Olea.
+   - Alejandro Moreno.
+   - Alexandro Colorado.
+   - Andrés Sánchez.
+   - Juan Rafael Fernández García.
+   - eksperimental.
+   - Ezequiel (ezeperez26).
+   - KNTRO.
+   - Ricardo Berlasso.
+   - Edward Villegas-Pulgarin (cosmocalibur)
+   - y a todos los integrantes de la comunidad en español que proponen mejoras
+     a este diccionario.
+
+*/
 function dayWord249(raw){
  if(!raw||!/^\d{4}-\d\d-\d\d$/.test(raw.date)||!Array.isArray(raw.rows))return null
  return {date:raw.date,lang:raw.lang===1?1:0,rows:raw.rows.filter(x=>typeof x==='string'&&/^[A-ZÑ]{5}$/.test(x)).slice(0,6),done:raw.done===true||raw.rows.length>=6}
 }
 function currentWord249(k=kit24()){
  let date=eastern250()
- if(k.wordDays248.includes(date))return {done:true,date}
+ if(k.wordDays248.includes(date))return k.daily249?.date===date&&k.daily249.done?k.daily249:{done:true,date}
  return k.daily249?.date===date?k.daily249:null
 }
 function wordLabel249(){
  let w=currentWord249()
- return w?.done?vt('Played today · Back tomorrow','Ya jugaste · Vuelve mañana'):w?vt('Resume · ','Continuar · ')+(w.lang?'ES':'EN')+' · '+w.rows.length+'/6':vt('Once daily · 100 or 200 coins','Una vez al día · 100 o 200 monedas')
+ return w?.done?vt('Results · Random words','Resultados · Palabras al azar'):w?vt('Resume · ','Continuar · ')+(w.lang?'ES':'EN')+' · '+w.rows.length+'/6':vt('Once daily · 100 or 200 coins','Una vez al día · 100 o 200 monedas')
 }
 let dayTimer249
 function rollover249(){
@@ -2750,7 +3262,7 @@ function rollover249(){
  const today=eastern250()
  let lo=Date.now(),hi=lo+26*3600000
  while(hi-lo>100){let m=Math.floor((lo+hi)/2);if(eastern250(new Date(m))===today)lo=m;else hi=m}
- dayTimer249=setTimeout(()=>{if(active==='arcade'&&(!$('play24')||document.querySelector('.letters248')))tab('arcade')},Math.max(100,hi-Date.now()+50))
+ dayTimer249=setTimeout(()=>{if(active==='arcade'&&(!$('play24')||document.querySelector('.letters248:not(.practice26)')))tab('arcade')},Math.max(100,hi-Date.now()+50))
 
 
 }
@@ -2761,6 +3273,7 @@ function discount247(){
 function cost247(i,sale){return Math.round(catalogue24[i][2]*(sale ? 0.75 : 1))}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&active==='arcade'&&!$('play24')&&!document.querySelector('dialog[open]'))arcade24()})
 function verse247(i){
+ if(i>=12)return '<div class="verse247">'+(i===12?vt('Psalm 104:24','Salmo 104:24'):vt('Psalm 150:4','Salmo 150:4'))+'</div>'
  const v=[["Psalm 18:29","Salmo 18:29","By God’s power I can scale a wall.","con el poder de Dios puedo escalar una muralla.","https://www.jw.org/en/library/bible/study-bible/books/psalms/18/#v19018029","https://www.jw.org/es/biblioteca/biblia/biblia-estudio/libros/salmos/18/#v19018029"],["Proverbs 4:26","Proverbios 4:26","Smooth out the course of your feet","Allana el sendero de tus pies","https://www.jw.org/en/library/bible/study-bible/books/proverbs/4/#v20004026","https://www.jw.org/es/biblioteca/biblia/biblia-estudio/libros/proverbios/4/#v20004026"],["Psalm 77:11","Salmo 77:11","I will remember the works of Jah","Me acordaré de las obras de Jah","https://www.jw.org/en/library/bible/study-bible/books/psalms/77/#v19077011","https://www.jw.org/es/biblioteca/biblia/biblia-estudio/libros/salmos/77/#v19077011"],["Psalm 119:105","Salmo 119:105","Your word is a lamp to my foot, And a light for my path.","Tu palabra es una lámpara para mi pie y una luz para mi camino.","https://www.jw.org/en/library/bible/study-bible/books/psalms/119/#v19119105","https://www.jw.org/es/biblioteca/biblia/biblia-estudio/libros/salmos/119/#v19119105"],["Job 37:16","Job 37:16","Do you know how the clouds float?","¿Sabes cómo flotan las nubes?","https://www.jw.org/en/library/bible/study-bible/books/job/37/#v18037016","https://www.jw.org/es/biblioteca/biblia/biblia-estudio/libros/job/37/#v18037016"],["Ecclesiastes 9:10","Eclesiastés 9:10","Whatever your hand finds to do, do with all your might","Todo lo que puedas hacer, hazlo con todas tus fuerzas","https://www.jw.org/en/library/bible/study-bible/books/ecclesiastes/9/#v21009010","https://wol.jw.org/es/wol/dx/r4/lp-s/1001061125/17601"],["Philippians 3:14","Filipenses 3:14","I am pressing on toward the goal","sigo adelante hacia la meta","https://www.jw.org/en/library/bible/study-bible/books/philippians/3/#v50003014","https://www.jw.org/es/biblioteca/biblia/biblia-estudio/libros/filipenses/3/#v50003014"],["Proverbs 24:16","Proverbios 24:16","For the righteous one may fall seven times, and he will get up again","Porque, aunque el justo caiga siete veces, volverá a levantarse","https://www.jw.org/en/library/bible/study-bible/books/proverbs/24/#v20024016","https://www.jw.org/es/biblioteca/biblia/biblia-estudio/libros/proverbios/24/#v20024016"],["Proverbs 21:5","Proverbios 21:5","The plans of the diligent surely lead to success","Con toda seguridad, los planes del que es trabajador tendrán buenos resultados","https://www.jw.org/en/library/bible/study-bible/books/proverbs/21/#v20021005","https://www.jw.org/es/biblioteca/biblia/biblia-estudio/libros/proverbios/21/#v20021005"],["Psalm 37:5","Salmo 37:5","Commit your way to Jehovah","Pon tu camino en manos de Jehová","https://www.jw.org/en/library/bible/study-bible/books/psalms/37/#v19037005","https://www.jw.org/es/biblioteca/biblia/biblia-estudio/libros/salmos/37/#v19037005"],["Proverbs 25:11","Proverbios 25:11","a word spoken at the right time","la palabra dicha en el momento oportuno","https://www.jw.org/en/library/bible/study-bible/books/proverbs/25/#v20025011","https://www.jw.org/es/biblioteca/biblia/biblia-estudio/libros/proverbios/25/#v20025011"],["1 Corinthians 9:26","1 Corintios 9:26","the way I am running is not aimlessly","no corro sin una meta","https://www.jw.org/en/library/bible/study-bible/books/1-corinthians/9/#v46009026","https://www.jw.org/es/biblioteca/biblia/biblia-estudio/libros/1-corintios/9/#v46009026"]][i], lang=vt(0,1)
  return '<div class="verse247"><a target="_blank" rel="noopener noreferrer" href="'+v[4+lang]+'">'+v[lang]+' · '+vt('New World Translation','Traducción del Nuevo Mundo')+'</a><br>“'+v[lang+2]+'”</div>'
 }
@@ -2778,8 +3291,8 @@ function zoom247(dialog){
  dialog.querySelectorAll('[data-delta]').forEach(b=>b.onclick=()=>resize(+range.value+Number(b.dataset.delta)))
  resize(100)
 }
-const slot242=j=>[0,21,6,9,12,18,24,27,30,33,36,39][j]
-const targets242=[35,80,96,60,70,100,135,60,100,80,100,60]
+const slot242=j=>[0,21,6,9,12,18,24,27,30,33,36,39,42,45][j]
+const targets242=[35,80,96,60,70,100,135,60,100,80,100,60,4,24]
 const target242=(j,l)=>j===5?[125,145,160][l]:j===6?200:targets242[j]
 const creator242=[]
 const studio242=false
@@ -2812,6 +3325,7 @@ function rules242(host){
  ['Each score doubling adds another full reward.','Cada vez que duplicas la meta sumas otro premio.'],
  ['Against Nova, your own score counts.','Contra Nova cuenta tu puntuación.'],
  ['Daily Word · 200 on guesses 1–2, 100 on 3–6.','Palabra diaria · 200 en intentos 1–2, 100 en 3–6.'],
+ ['Random words · 20 per win, unlimited rounds.','Palabras al azar · 20 por victoria, sin límite.'],
  ['Tap your coins for the daily challenge.','Toca tus monedas para el reto diario.']
  ].map(p=>'<li>'+vt(...p)+'</li>').join('')+'</ul>'
  host.append(d)
@@ -2852,6 +3366,8 @@ css194.textContent+=`
 function tile24(i){
  let [,,,,,a,b]=games24[i],art='',star=(x,y)=>'<path transform="translate('+x+' '+y+')" d="M0-8Q1-1 7 0Q1 1 0 8Q-1 1-7 0Q-1-1 0-8" fill="#fff"/>'
  function cloud(x,y){return '<g transform="translate('+x+' '+y+')" fill="white"><rect x="-26" y="-6" width="52" height="18" rx="9"/><circle cx="-6" cy="-7" r="13"/><circle cx="9" cy="-6" r="10"/></g>'}
+ if(i===12)art='<circle cx="111" cy="53" r="45" fill="#3168ae" stroke="white" stroke-width="3"/><path fill="#9eeeae" d="M72 39Q89 4 117 11L108 27L92 32L100 43L91 55ZM88 59L109 65L114 75L99 91ZM134 20L151 42L143 66L128 56L121 40Z"/><text x="111" y="74" fill="white" font-size="62" font-weight="bold" text-anchor="middle">?</text>'+cloud(158,78)
+ if(i===13)art='<g transform="translate(43 18) rotate(-6 70 35)">'+Array.from({length:7},(_,k)=>'<rect x="'+k*20+'" width="19" height="68" rx="4" fill="#fff"/>').join('')+[1,2,4,5,6].map(k=>'<rect x="'+(k*20-6)+'" width="12" height="41" rx="4" fill="#432c68"/>').join('')+'</g>'+star(44,25)
  if(i===9)art='<ellipse cx="112" cy="60" rx="83" ry="40" fill="#4981bf"/><ellipse cx="112" cy="53" rx="83" ry="40" stroke="white" stroke-width="4" fill="#beefff"/><path d="M64 72L152 24" stroke="white" stroke-width="4" stroke-dasharray="5 6"/>'+[0,1].map(j=>'<g transform="translate('+(j?153:72)+' '+(j?32:66)+')"><ellipse rx="22" ry="17" cy="5" fill="#242641"/><ellipse rx="22" ry="17" fill="'+(j?'#3965cc':'#ff699f')+'" stroke="white" stroke-width="3"/><circle cx="-6" r="2"/><circle cx="6" r="2"/><path d="M-4 4Q0 9 4 4" stroke="#242641" fill="none" stroke-width="2"/></g>').join('')
  if(i===10)art=[...vt('CLOUD','NUBES')].map((x,i)=>'<g transform="translate('+(18+39*i)+' '+(i%2?28:37)+') rotate('+(i%2?6:-6)+')"><rect width="34" height="40" rx="8" fill="'+['#2455ae','#ffdd6e','#423e79','#2455ae','#423e79'][i]+'"/><text x="17" y="28" text-anchor="middle" font-size="23" font-weight="bold" fill="'+(i===1?'#33223c':'white')+'">'+x+'</text></g>').join('')
  if(i===11)art='<rect x="89" y="11" width="101" height="53" rx="7" fill="#fff6ed" stroke="#554986" stroke-width="4"/><path d="M112 55V29H164V55" fill="none" stroke="#de5161" stroke-width="3"/><path d="M111 57L123 91H155L167 57M119 70L152 89L162 66L137 88L121 58M146 58L124 82" fill="none" stroke="white" stroke-width="3"/><ellipse cx="139" cy="57" rx="30" ry="6" stroke="#bc3e65" stroke-width="5" fill="none"/><circle cx="69" cy="51" r="26" fill="#ff8a3d" stroke="#562d4f" stroke-width="3"/><path d="M44 46L94 56M73 26L65 76M56 28Q76 51 48 65M91 37Q66 48 81 73" fill="none" stroke="#562d4f" stroke-width="2"/>'
@@ -2892,11 +3408,11 @@ function arcade24(){
 
  rules242(host);let grid=document.createElement('div');grid.className='games24';host.append(grid)
  games24.forEach((g,j)=>{
- let btn=button194(grid,'',()=>j===10&&user19?checkWord250():play24(j));btn.className='game24';if(j===10&&currentWord249(kit)?.done)btn.disabled=true
+ let btn=button194(grid,'',()=>j===10?wordMenu26():play24(j));btn.className='game24'
  btn.innerHTML=tile24(j)+'<strong>'+gameTitle24(j)+'</strong><small>'+(section24===0?j===10?wordLabel249():vt('Target · ','Meta · ')+target242(j,level24)+' · '+coin24(3*(level24+1)*bonus247(j)):vt('Best · ','Récord · ')+kit.scores[slot242(j)+level24])+'</small>'
  })
  if(section24===3){
- let awards=[[kit.rounds>=1,'First round','Primera partida'],[kit.rounds>=10,'Ten rounds','Diez partidas'],[kit.owned.length>=4,'Stylist','Estilista'],[games24.every((g,j)=>kit.scores.slice(slot242(j),slot242(j)+3).some(Boolean)),'All twelve games','Los doce juegos']]
+ let awards=[[kit.rounds>=1,'First round','Primera partida'],[kit.rounds>=10,'Ten rounds','Diez partidas'],[kit.owned.length>=4,'Stylist','Estilista'],[games24.every((g,j)=>kit.scores.slice(slot242(j),slot242(j)+3).some(Boolean)),'All fourteen games','Los catorce juegos']]
  host.insertAdjacentHTML('beforeend','<h3>'+vt('Arcade achievements','Logros de juegos')+'</h3><div class="row">'+awards.map(([yes,en,es])=>'<span class="tag">'+(yes?'✓ ':'○ ')+vt(en,es)+'</span>').join('')+'</div>')
  }
  if(section24===3)host.insertAdjacentHTML('beforeend','<p>'+vt('Rounds played','Partidas')+' · '+kit.rounds+' &nbsp; '+vt('Items','Artículos')+' · '+kit.owned.length+'/'+catalogue24.length+'</p>')
@@ -3125,15 +3641,15 @@ async function checkWord250(){
 
 
 
- if(currentWord249()?.done){arcade24();return alert(vt('Already played today. Come back tomorrow!','Ya jugaste hoy. ¡Vuelve mañana!'))}
+ if(currentWord249()?.done)return wordMenu26()
  play24(10,true)
  }finally{checking250=false}
 }
-function play24(game,replay=false){
- if(game===10&&currentWord249()?.done)return tab('arcade')
+function play24(game,replay=false,practice=false){
+ if(game===10&&!practice&&currentWord249()?.done)return wordMenu26()
  stop24()
  let host=$('body24'),level=level24,score=0,ended=false,kit=kit24(),timers=[],frame,idx=slot242(game)+level
- host.innerHTML='<div class="stage24"><h3>'+gameTitle24(game)+'</h3>'+verse247(game)+'<p>'+vt(...games24[game].slice(3,5))+'</p><div class="goal242">'+goal242(game,level)+'</div><div class="row spread"><b id="score24"></b><span id="left24"></span></div><div id="play24"></div><div class="row spread" id="exit24"></div></div>'
+ host.innerHTML='<div class="stage24"><h3>'+gameTitle24(game)+'</h3>'+verse247(game)+'<p>'+(practice?vt('Five letters. Blue means right spot. Yellow means move it.','Cinco letras. Azul indica el lugar correcto. Amarillo indica otra posición.'):vt(...games24[game].slice(3,5)))+'</p><div class="goal242">'+(practice?vt('Random · 20 coins per win','Al azar · 20 monedas por victoria'):goal242(game,level))+'</div><div class="row spread"><b id="score24"></b><span id="left24"></span></div><div id="play24"></div><div class="row spread" id="exit24"></div></div>'
  let board=$('play24'),left=$('left24'),key=()=>{},live=true
  let busts250=0,recap='',daily=null,typing=null
  let match252
@@ -3153,22 +3669,26 @@ function play24(game,replay=false){
  if(game===0||game===3)runner(game===0)
  else if(game===2)memory()
  else if(game===5)bowling()
- else if(game===4)puzzle(true)
+ else if(game===4)puzzle();else if(game===12)trivia26();else if(game===13)piano26()
  else if(game===8)four()
  else if(game===10)words248();else if(game===9)ice249();else if(game===11)court248();else table(game)
  show();requestAnimationFrame(()=>{if(live)board.scrollIntoView({block:'center'})})
  }
  function finish(){
  if(!live||ended)return
- ended=true;stop();kit=kit24();let gain=reward242(game,level,score,kit);if(game===6)gain=Math.max(0,gain-busts250*(level+1))
- if(daily){
+ ended=true;stop();kit=kit24();let gain=practice?score:reward242(game,level,score,kit);if(game===6)gain=Math.max(0,gain-busts250*(level+1))
+ if(daily&&!practice){
  if(daily.date!==eastern250()||currentWord249(kit)?.done)return tab('arcade')
  kit.daily249={...daily,done:true};kit.wordDays248=[daily.date,daily.date]
  }
- tx253(kit,gain,[],daily?"word-"+daily.date:"");kit.coins+=gain;kit.rounds++;kit.scores[idx]=Math.max(kit.scores[idx],score)
+ tx253(kit,gain,[],daily&&!practice?"word-"+daily.date:"");kit.coins+=gain;kit.rounds++;kit.scores[idx]=Math.max(kit.scores[idx],score)
  s.arcade24=kit;save()
- let box=$('body24');box.innerHTML='<div class="stage24">'+tile24(game)+'<h2>'+gameTitle24(game)+'</h2><p>'+vt('Score','Puntos')+' · '+score+'　'+vt('Best','Récord')+' · '+kit.scores[idx]+'</p><h3>＋ '+coin24(gain)+' '+vt('Cloud Coins','Monedas de Nubes')+'</h3><p>'+(benchmark242(idx)>0&&score>benchmark242(idx)?vt('Beat CLOUD · Double coins!','¡Superaste a CLOUD · Premio doble!'):goal242(game,level))+'</p></div>'
+ let box=$('body24');box.innerHTML='<div class="stage24">'+tile24(game)+'<h2>'+gameTitle24(game)+'</h2><p>'+vt('Score','Puntos')+' · '+score+'　'+vt('Best','Récord')+' · '+kit.scores[idx]+'</p><h3>＋ '+coin24(gain)+' '+vt('Cloud Coins','Monedas de Nubes')+'</h3><p>'+(benchmark242(idx)>0&&score>benchmark242(idx)?vt('Beat CLOUD · Double coins!','¡Superaste a CLOUD · Premio doble!'):game===10?vt('Five-letter words','Palabras de cinco letras'):goal242(game,level))+'</p></div>'
  let result=box.firstElementChild;if(recap){let p=document.createElement('p');p.textContent=recap;result.querySelector('h2').after(p)}if(game!==10)button194(result,vt('Play again','Otra vez'),()=>play24(game,true)).className='primary'
+ if(game===10){
+  if(!practice)button194(result,vt('View results','Ver resultados'),wordMenu26)
+  button194(result,vt('Random word · 20 coins','Palabra al azar · 20 monedas'),()=>play24(10,true,true)).className='primary'
+ }
  button194(result,vt('All games','Todos los juegos'),()=>{section24=0;arcade24()})
  result.scrollIntoView({block:'center'})
  }
@@ -3183,13 +3703,14 @@ function play24(game,replay=false){
  return list.map((v,i)=>{let b=button194(board,'',()=>fn(i));b.setAttribute('aria-label',String(i+1));return b})
  }
  function words248(){
- const resume=currentWord249(),lang=resume?.lang??vt(0,1),date=eastern250(),day=Math.floor(Date.parse(date)/86400000)
+ const resume=practice?null:currentWord249(),lang=resume?.lang??vt(0,1),date=eastern250(),day=Math.floor(Date.parse(date)/86400000)
  daily={lang,date,rows:resume?.rows.slice()||[],done:false}
- const bank=((a,b)=>lang?b:a)('CLOUD LIGHT PEACE HEART GRACE TRUTH SHEEP WATER BREAD EARTH FRUIT FAITH HAPPY PLANT STONE HOUSE SMILE ANGEL STARS DREAM FIELD BRAVE MUSIC RIVER SWEET CROWN QUIET TRACK SPARK LEARN GUIDE MIGHT APPLE GRAIN TABLE','NUBES CIELO LIBRO FLOTA CAMPO SUAVE AMIGO REINO VERDE FRUTA FIRME CACAO SABER MIRAR ABEJA NOCHE PERLA UNIDO COPIA LLAVE PLATA VIVIR CINCO NUEVO JOVEN FELIZ VISTA MONTE HOJAS AMADO ROCAS SUELO TORRE DATOS').split(' ').filter(x=>x.length===5)
- const answer=bank[day%bank.length],max=6,rows=[],seen={},buttons={}
+ const bank=bank26(lang)
+ const answer=practice?randomWord26(lang):bank[day%bank.length],max=6,rows=[],seen={},buttons={}
  let word='',done=false
  board.innerHTML='<div class="letters248"></div><div class="keys248"></div>'
  let grid=board.firstElementChild,keys=board.lastElementChild
+ if(practice)grid.classList.add('practice26');left.setAttribute('role','status')
  function draw(){
  grid.innerHTML=Array.from({length:max},(_,i)=>'<div>'+Array.from({length:5},(_,j)=>'<b data-state="'+(rows[i]?.marks[j]||0)+'">'+(rows[i]?.word[j]||(i===rows.length?word[j]:'')||'')+'</b>').join('')+'</div>').join('')
  for(let k in buttons)buttons[k].dataset.state=seen[k]||0
@@ -3201,9 +3722,10 @@ function play24(game,replay=false){
  if(done||!live)return false
  if(k==='Backspace')word=word.slice(0,-1)
  else if(k==='Enter'){
- if(date!==eastern250()||currentWord249()?.done){tab('arcade');return true}
+ if(!practice&&(date!==eastern250()||currentWord249()?.done)){tab('arcade');return true}
  if(word.length<5){left.textContent=vt('Use 5 letters','Usa 5 letras');return true}
- if(!restore&&user19&&!checked){
+ if(!restore&&!lex26[lang].has(word)){left.textContent=vt('Word not found · Try again','Palabra no válida · Intenta otra');return true}
+ if(!practice&&!restore&&user19&&!checked){
   verifying=true;left.textContent=vt('Checking…','Comprobando…')
   const gen=generation
   ;(async()=>{
@@ -3233,17 +3755,17 @@ function play24(game,replay=false){
  if(!restore){
  daily.rows.push(word)
  if(word===answer||rows.length===max){
- done=true;score=word===answer?(rows.length<=2?200:100):0
- recap=vt('Today’s word · ','Palabra del día · ')+answer+vt(' · Back tomorrow',' · Vuelve mañana')
+ done=true;score=word===answer?(practice?20:rows.length<=2?200:100):0
+ recap=answer+' · '+rows.length+'/6 · '+(score?vt('Solved!','¡Acertaste!'):vt('Out of tries','Sin intentos'))
  finish();return true
  }
- let fresh=kit24();fresh.daily249=daily;s.arcade24=fresh;save()
- if(active==='arcade')play24(10,true)
- return true
+ if(!practice){ let fresh=kit24();fresh.daily249=daily;s.arcade24=fresh;save()
+ if(active==='arcade')play24(10,true)}
+ if(!practice)return true
  }
  word=''
 
- }else if(/^[a-zñ]$/i.test(k)){if(word.length<5)word+=k.toUpperCase()}else return false
+ }else if(/^[a-zñáéíóúü]$/i.test(k)){if(word.length<5)word+=k.toUpperCase().replace(/[ÁÉÍÓÚÜ]/g,c=>'AEIOUU'['ÁÉÍÓÚÜ'.indexOf(c)])}else return false
  draw();return true
  }
  for(let guess of daily.rows){word=guess;press('Enter',true)}
@@ -3885,46 +4407,175 @@ function play24(game,replay=false){
 
  }
  function puzzle(){
- let count=4+level,arr=Array.from({length:36},(_,i)=>i<18?random(count):-1),moves=24,next=random(count),interval=6-level,busy=false,chain=0
- function near(i){return [i-6,i+6,i%6?i-1:-1,i%6<5?i+1:-1].filter(j=>j>=0&&j<36)}
- function landing(c){let k=c+30;if(arr[k]!==-1)return -1;while(k>=6&&arr[k-6]===-1)k-=6;return k}
- function group(k){let set=new Set([k]);for(let j of set)near(j).filter(l=>arr[l]===arr[k]).forEach(l=>set.add(l));return set}
- let buttons=cells(6,arr,i=>{
- if(busy)return
- let k=landing(i%6);if(k<0)return
- busy=true;moves--;arr[k]=next;paint();buttons[k].style.zIndex=2
- buttons[k].animate([{transform:'translateY('+(buttons[30+i%6].offsetTop-buttons[k].offsetTop+36)+'px)'},{transform:'translateY(0)'}],{duration:260})
- later(()=>{let hit=group(k)
- if(hit.size<3){chain=0;advance();return}
- for(let j of hit)buttons[j].animate([{transform:'scale(1.15)'},{transform:'scale(.1)',opacity:0}],{duration:230})
- later(()=>{score+=hit.size*4+Math.min(3,chain++)*3
- for(let c=0;c<6;c++){let col=arr.filter((v,j)=>j%6===c&&!hit.has(j)&&v>=0)
- for(let r=0;r<6;r++)arr[c+6*r]=col[r]??-1}
- advance()},230)
- },300)
- })
- const dock=document.createElement('div');dock.className='dock249'
- board.after(dock)
- const launchers=Array.from({length:6},(_,col)=>button194(dock,'↑ '+(col+1),()=>buttons[col].click()))
- function advance(){
- show()
- if(!arr.some(v=>v>=0)){score+=40;finish();return}
- if(!moves||!arr.includes(-1))return finish()
- if((24-moves)%interval===0){
- if(arr.slice(-6).some(v=>v>=0))return finish()
- arr.splice(30);arr.unshift(...Array.from({length:6},()=>random(count)))
- if(!arr.includes(-1))return finish()
+ let count=4+level,arr=Array.from({length:36},()=>random(count)),moves=12,busy=false
+ function group(i){
+  let hit=new Set([i])
+  for(let j of hit)for(let k of [j-6,j+6,j%6?j-1:-1,j%6<5?j+1:-1])if(arr[k]===arr[i])hit.add(k)
+  return [...hit]
  }
- let pool=[...new Set(arr.filter(v=>v>=0))]
- next=pool[random(pool.length)];busy=false;paint()
+ function available(){return arr.map((_,i)=>group(i)).find(g=>g.length>=3)}
+ const buttons=cells(6,arr,i=>{
+  if(busy||!live)return
+  const hit=group(i)
+  if(hit.length<3)return hint()
+  busy=true;moves--
+  hit.forEach(j=>buttons[j].animate([{transform:'scale(1)'},{transform:'scale(.1)',opacity:0}],{duration:180}))
+  later(()=>{
+   score+=hit.length*2+(hit.length-3)**2;show()
+   if(!moves)return finish()
+   for(let c=0;c<6;c++){
+    let col=arr.filter((x,j)=>j%6===c&&!hit.includes(j))
+    while(col.length<6)col.unshift(random(count))
+    col.forEach((x,r)=>arr[6*r+c]=x)
+   }
+   busy=false;paint()
+  },190)
+ })
+ function hint(){
+  let g=available()
+  buttons.forEach((b,i)=>b.classList.toggle('hint26',g.includes(i)))
+  left.textContent=vt('Tap the outlined group','Toca el grupo marcado')+' · '+moves
  }
  function paint(){
- left.innerHTML=vt('Next ','Siguiente ')+ico24(next)+' · '+moves+vt(' left · Row in ',' tiros · Fila en ')+(interval-(24-moves)%interval)
- launchers.forEach((btn,j)=>btn.disabled=busy||landing(j)<0)
- buttons.forEach((b,i)=>{b.style.zIndex='';b.classList.toggle('ghost249',!busy&&landing(i%6)===i);b.innerHTML=arr[i]<0?(b.classList.contains('ghost249')?ico24(next):''):ico24(arr[i]);b.style.background=colors[arr[i]]||'#8882';b.style.borderRadius='50%'})
+  if(!available()){let i=random(6)*6+random(4);arr[i+1]=arr[i+2]=arr[i]}
+  buttons.forEach((b,i)=>{b.classList.remove('hint26');b.innerHTML=ico24(arr[i]);b.style.background=colors[arr[i]];b.style.borderRadius='50%';b.setAttribute('aria-label',vt(['Flower','Star','Cloud','Heart','Diamond','Sun'],['Flor','Estrella','Nube','Corazón','Diamante','Sol'])[arr[i]]+' · '+group(i).length)})
+  left.textContent=moves+vt(' moves left',' turnos restantes')
  }
- paint()
+ paint();hint()
+ button194($('exit24'),vt('Hint','Pista'),hint)
  }
+ function piano26(){
+ let audio,paused=false,last=performance.now(),pos=0,miss=0,idx=0
+ try{audio=new (window.AudioContext||window.webkitAudioContext)();audio.resume().catch(()=>{})}catch{}
+ const prevStop=stop24
+ stop24=()=>{prevStop();if(audio&&audio.state!=='closed')audio.close().catch(()=>{})}
+ const notes=[0,4,7,12,9,7,4,2,5,9,12,14,12,7,5,4]
+ const track=document.createElement('div');track.className='track26';board.append(track)
+ const rows=[]
+ function add(){
+  let lane=random(4);if(rows.at(-1)?.lane===lane)lane=(lane+1+random(3))%4
+  let el=document.createElement('i');track.append(el);el.style.left=lane*25+'%';el.style.background=colors[lane];el.textContent='♪'
+  rows.push({lane,el})
+ }
+ for(let i=0;i<6;i++)add()
+ function draw(){
+  rows.forEach(({el},i)=>{el.style.bottom=(1-pos+i)*20+'%';el.classList.toggle('next26',!i)})
+  left.textContent='♥'.repeat(3-miss)+'♡'.repeat(miss)
+ }
+ function step(ok){
+  if(!live||ended)return
+  if(ok){
+   score++;show()
+   if(audio&&audio.state==='running'){
+    let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime
+    o.frequency.value=261.63*2**(notes[idx++%notes.length]/12);g.gain.setValueAtTime(.13,t);g.gain.exponentialRampToValueAtTime(.001,t+.44);o.connect(g);g.connect(audio.destination);o.start();o.stop(t+.46)
+   }
+  }else if(++miss===3){finish();if(audio)audio.close().catch(()=>{});return}
+  rows.shift().el.remove();add();pos=Math.max(-1,pos-1);draw()
+ }
+ function tap(i){if(!paused&&pos>-.98)step(rows[0].lane===i)}
+ let pad=document.createElement('div');pad.className='pad26';board.append(pad)
+ ;['A','S','D','F'].forEach((letter,i)=>button194(pad,letter,()=>tap(i)))
+ track.onpointerdown=e=>{let r=track.getBoundingClientRect();tap(Math.floor((e.clientX-r.left)*4/r.width))}
+ typing=k=>{let i=['a','s','d','f'].indexOf(k.toLowerCase());if(i<0)return false;tap(i);return true}
+ button194($('exit24'),vt('Pause','Pausa'),e=>{paused=!paused;e.currentTarget.textContent=paused?vt('Resume','Seguir'):vt('Pause','Pausa')})
+ function tick(t){
+  if(!live||ended)return
+  if(!paused&&!document.hidden)pos+=Math.min(60,t-last)/Math.max(205,1050-level*215-score*14)
+  last=t;if(pos>=1)step(false)
+  if(live){draw();frame=requestAnimationFrame(tick)}
+ }
+ draw();frame=requestAnimationFrame(tick)
+ }
+ function trivia26(){
+ const data=[
+ [
+ ['Genesis 1:10|Génesis 1:10','What did God call the gathered waters?|¿Cómo llamó Dios a las aguas reunidas?','Seas,Lakes,Rivers,Clouds|Mares,Lagos,Ríos,Nubes'],
+ ['Ecclesiastes 1:7|Eclesiastés 1:7','Where do the streams flow?|¿Adónde fluyen los ríos?','The sea,The sky,The desert,The mountains|Al mar,Al cielo,Al desierto,A las montañas'],
+ ['Genesis 9:13|Génesis 9:13','What sign appeared in the clouds?|¿Qué señal apareció en las nubes?','Rainbow,Flame,Comet,Star|Arcoíris,Llama,Cometa,Estrella'],
+ ['Isaiah 55:10|Isaías 55:10','What falls along with rain in this verse?|¿Qué cae además de la lluvia en este versículo?','Snow,Dust,Leaves,Ash|Nieve,Polvo,Hojas,Ceniza'],
+ ['Genesis 2:10|Génesis 2:10','What watered the garden in Eden?|¿Qué regaba el jardín de Edén?','A river,A well,The ocean,A lake|Un río,Un pozo,El océano,Un lago'],
+ ['Job 26:7','What does the earth hang on?|¿Sobre qué está suspendida la Tierra?','Nothing,Rock,Water,Mountains|Nada,Roca,Agua,Montañas']
+ ],[
+ ['Proverbs 6:6|Proverbios 6:6','Which insect teaches diligence?|¿Qué insecto nos enseña a ser trabajadores?','Ant,Bee,Cricket,Beetle|Hormiga,Abeja,Grillo,Escarabajo'],
+ ['Genesis 8:11|Génesis 8:11','Which bird brought an olive leaf?|¿Qué ave trajo una hoja de olivo?','Dove,Raven,Eagle,Sparrow|Paloma,Cuervo,Águila,Gorrión'],
+ ['Jonah 1:17|Jonás 1:17','What swallowed Jonah?|¿Qué se tragó a Jonás?','A big fish,A lion,A bear,A snake|Un gran pez,Un león,Un oso,Una serpiente'],
+ ['Daniel 6:22','Whose mouths did the angel shut?|¿A qué animales les cerró la boca el ángel?','Lions,Wolves,Bears,Snakes|Leones,Lobos,Osos,Serpientes'],
+ ['1 Kings 17:6|1 Reyes 17:6','Which birds fed Elijah?|¿Qué aves alimentaron a Elías?','Ravens,Doves,Eagles,Swallows|Cuervos,Palomas,Águilas,Golondrinas'],
+ ['Isaiah 40:31|Isaías 40:31','Which birds illustrate renewed strength?|¿Qué aves ilustran las fuerzas renovadas?','Eagles,Sparrows,Ravens,Storks|Águilas,Gorriones,Cuervos,Cigüeñas']
+ ],[
+ ['Psalm 147:4|Salmo 147:4','What does Jehovah count and call by name?|¿Qué cuenta Jehová y llama por nombre?','Stars,Mountains,Clouds,Seas|Estrellas,Montañas,Nubes,Mares'],
+ ['Joshua 10:12|Josué 10:12','What did Joshua ask to stand still over Gibeon?|¿Qué pidió Josué que se detuviera sobre Gabaón?','Sun,Moon,Wind,Earth|Sol,Luna,Viento,Tierra'],
+ ['Psalm 104:19|Salmo 104:19','What marks appointed times in this psalm?|¿Qué marca los tiempos señalados en este salmo?','Moon,Venus,Mars,Rain|Luna,Venus,Marte,Lluvia'],
+ ['Genesis 1:16|Génesis 1:16','How many great lights are mentioned?|¿Cuántas grandes lumbreras se mencionan?','2,3,4,7'],
+ ['Genesis 15:5|Génesis 15:5','What did Abraham try to count in the sky?|¿Qué intentó contar Abrahán en el cielo?','Stars,Birds,Clouds,Planets|Estrellas,Aves,Nubes,Planetas'],
+ ['Psalm 19:1|Salmo 19:1','What declares God’s glory in this verse?|¿Qué declara la gloria de Dios en este versículo?','The heavens,The forests,The rivers,The cities|Los cielos,Los bosques,Los ríos,Las ciudades']
+ ]]
+ function mix(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=random(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+ const tr=v=>v.split('|')[vt(0,1)]||v
+ board.className='quiz26'
+ ;['🌍 Earth|🌍 Tierra','🐦 Animals|🐦 Animales','🪐 Universe|🪐 Universo','✨ Mixed|✨ Mezcla'].forEach((label,i)=>button194(board,tr(label),()=>{
+  let qs=mix(data[i]||data.flat()).slice(0,5),n=0
+  function ask(){
+   board.replaceChildren()
+   let [ref,q,list]=qs[n].map(tr),opts=list.split(','),right=opts[0]
+   left.textContent=(n+1)+' / 5'
+   let h=document.createElement('h3');h.textContent=q;board.append(h)
+   let locked=false
+   for(let opt of mix([right,...mix(opts.slice(1)).slice(0,level+1)])){
+    let b=button194(board,opt,()=>{
+     if(locked)return;locked=true
+     if(opt===right){score++;show()}
+     for(let el of board.querySelectorAll('button')){el.disabled=true;if(el.textContent===right)el.className='yes26';else if(el===b)el.className='no26'}
+     let p=document.createElement('p');p.role='status';p.textContent=(opt===right?vt('Correct!','¡Correcto!'):vt('Answer · ','Respuesta · ')+right)+' · '+ref;board.append(p)
+     button194(board,n===4?vt('Results','Resultados'):vt('Next','Siguiente'),()=>++n===5?finish():ask()).className='primary'
+    })
+   }
+  }
+  ask()
+ }))
+ }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
  function runner(hop){
  let x=52,y=290,vy=hop?-390:0,last=performance.now(),speed=1+level*.23,rocks=[],next=1,offset=0,platforms=Array.from({length:6},(_,i)=>({x:i?random(215):23,y:290-i*63})),dir=0
