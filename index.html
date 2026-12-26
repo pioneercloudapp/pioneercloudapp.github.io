@@ -1,7 +1,7 @@
 
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="theme-color" content="#151218"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pioneer Cloud"><meta name="mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" sizes="180x180" href="./pioneer-icon-180.png"><link rel="icon" href="./pioneer-icon-192.png"><link rel="manifest" href="./pioneer.webmanifest"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>
 .hair194{display:flex;flex-wrap:wrap;gap:9px;padding:9px 3px}.hair194 input[type=radio]{appearance:none;width:30px!important;min-width:30px;height:30px;padding:0;border-radius:100%;border:1px solid #aaa;cursor:pointer}.hair194 input:checked{outline:3px solid var(--primary);outline-offset:2px}
-</style><meta name="pc-version" content="28.0"><style>#avBody18 .tools244 select{min-width:0;max-width:100%}
+</style><meta name="pc-version" content="28.1"><style>#avBody18 .tools244 select{min-width:0;max-width:100%}
 #verseRef{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px}
 .source27{display:inline-block;color:inherit!important;text-decoration:underline;font:600 12px system-ui;margin:4px}
 #verseRef button{margin:0;padding:6px 9px;font-size:12px;border:1px solid currentColor;background:#8881;color:inherit;border-radius:22px}
@@ -258,7 +258,7 @@ function editAvatar18(){
  const d=modal17(vt('Edit avatar','Editar avatar'),'<div id="avBody18"></div>');d.classList.add('studio244')
  const root=d.querySelector('#avBody18')
  const tabs=[vt('Face','Cara'),vt('Hair','Pelo'),vt('Style','Estilo'),vt('Rewards','Premios')]
- const keys=[['look','skin','eyes','brows','freckles'],['hair','hairColor','facial'],['clothing','hat','glasses','earrings','bow','pin','headphones','scarf','bg'],[]]
+ const keys=[['look','skin','eyes','brows','freckles'],['hair','hairColor','facial'],['clothing','hat','glasses','earrings','bow','pin','headphones','scarf','pet','bg'],[]]
  const names={shop:vt('Bought in shop','Compras en tienda'),look:vt('Appearance','Apariencia'),skin:label211('Skin'),eyes:label211('Eyes'),brows:label211('Brows'),hair:vt('Hairstyle','Peinado'),hairColor:vt('Hair color','Color de pelo'),facial:label211('Facial hair'),hat:label211('Hats'),bg:label211('Background')}
  const tags=[vt('Pins','Insignias'),vt('Floating charms','Dijes flotantes'),vt('Ribbon clips','Lazos'),names.shop]
  const tint={hat:'hatTint',bow:'bowTint',glasses:'framesTint',headphones:'phonesTint',pin:'pinTint',shirt:'shirt',scarf:'scarfTint',clothing:'tieTint'}
@@ -290,9 +290,9 @@ function editAvatar18(){
   for(let i of picks){
    let on=worn.includes(i), next=fit24({wear:worn},i)
    let b=action(tray,'',()=>{worn=on?worn.filter(j=>j!==i):next;draw()},on)
-   b.innerHTML=dress24(draft,next)+'<span>'+esc(vt(...catalogue24[i].slice(0,2)))+'</span><small>'+status246(true,on)+'</small>'
+   b.innerHTML=(category246[i]==='bg'?piece253(i):dress24(draft,next))+'<span>'+esc(vt(...catalogue24[i].slice(0,2)))+'</span><small>'+status246(true,on)+'</small>'
   }
-  if(key!=='shop'&&key!=='clothing')node('strong',options,'wide246').textContent=vt('Standard styles','Estilos básicos')
+  if(key!=='shop'&&key!=='clothing'&&key!=='pet')node('strong',options,'wide246').textContent=vt('Standard styles','Estilos básicos')
  }else if(key==='shop')node('p',options,'wide246').textContent=vt('Find your first look in Arcade → Boutique.','Elige tu primer estilo en Juegos → Tienda.')
  }
  if(page===3){
@@ -312,7 +312,7 @@ function editAvatar18(){
  selector.onchange=()=>{key=selector.value;draw(true)}
  if(page===2){
   choices.hidden=true
- const extras=['bow','pin','headphones','scarf']
+ const extras=['bow','pin','headphones','scarf','pet']
  const acc=extras.includes(key)
  for(let opt of [...selector.options]){
    if(opt.value==='bow')opt.text=vt('Accessories','Accesorios')
@@ -346,6 +346,20 @@ function editAvatar18(){
  const baseWear=without246(worn,key)
  const baseActive=baseWear.length===worn.length
  const picks=kit24().owned.filter(i=>key==='shop'||category246[i]===key)
+ if(key==='pet'){
+  if(picks.length){
+   action(tools,vt('Remove pet','Quitar mascota'),()=>{clearSlot();draw(true)},baseActive).disabled=baseActive
+   showPurchases247(picks)
+   node('small',options,'wide246').textContent=vt('You can wear your pet with any accessory.','Tu mascota combina con cualquier accesorio.')
+  }else{
+   node('p',options,'wide246').textContent=vt('Unlock a shoulder pet in Arcade → Boutique. You can wear it with any accessory.','Consigue una mascota de hombro en Juegos → Tienda. Combina con cualquier accesorio.')
+   for(let i of monday241().items.filter(j=>category246[j]==='pet')){
+    let card=node('div',options,'pet281')
+    card.innerHTML=piece253(i)+'<strong>'+esc(vt(...catalogue24[i].slice(0,2)))+'</strong><small>'+vt('Locked','Bloqueada')+' · '+coin24(cost247(i,discount247()))+'</small>'
+   }
+  }
+  options.scrollTop=pos;return
+ }
  function colorButton(k,label){
   const btn=action(tools,label,()=>{draw(true,paint===k?null:k)},paint===k)
   btn.className='color246'
@@ -412,7 +426,7 @@ function collect18(){return `<h2>${bilingual('My collectibles ♡','Mis coleccio
 function milestone18(i){let [p,n,en,es]=milestones18[i];modal17(bilingual(n,esBadges197[i]),`<p>${p}% · ${bilingual('Personal progress','Progreso personal')}</p><a target="_blank" rel="noopener" href="https://www.jw.org/${s.prefs.lang==='es'?'es/b%C3%BAsquedas':'en/search'}/?q=${encodeURIComponent(bilingual(en,es))}">${bilingual(en,es)} ↗</a>`)}
 function fold18(title,desc,html){return `<details class="fold18"><summary>${title}<br><small>${desc}</small></summary>${html}</details>`}
 function profileCard18(){return `<div class="profile18">${avatar18(s.prefs.avatar||{})}<div style="flex:1"><b>${bilingual('My pioneer journey ♡','Mi camino de precursor ♡')}</b><br><small>${bilingual(s.pioneer==='auxiliary'?'Auxiliary pioneer':'Regular pioneer',s.pioneer==='auxiliary'?'Precursor auxiliar':'Precursor regular')}</small></div><button onclick="tab('profile')">${bilingual('My profile','Mi perfil')} ›</button></div>`}
-const apply18=applyTab;applyTab=function(){apply18();let x=$('extra');if(active==='home'){let g=$('app').querySelector('.overview');g.insertAdjacentHTML('afterbegin',profileCard18());let sel=g.querySelector('select[onchange="s.pioneer=this.value;save()"]');if(sel){let card=g.querySelector('.profile18 div');card.querySelector('small').replaceWith(sel);g.querySelector('.profile18').insertAdjacentHTML('beforeend',`<button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>`);g.querySelectorAll('label').forEach(l=>{if(l.textContent.trim()===bilingual('Pioneer type','Tipo de precursor'))l.remove()})}}if(active==='profile'){x.innerHTML=`<button onclick="tab('home')">‹ ${bilingual('Home','Inicio')}</button><section><div class="profilePortrait182" style="width:80px;margin:auto">${avatar18(s.prefs.avatar||{})}</div><h2>${bilingual('My profile ♡','Mi perfil ♡')}</h2><button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>${fold18(bilingual('Personalization','Personalización'),bilingual('Colors, illustrations, background and activities','Colores, ilustraciones, fondo y actividades'),settings()+plannerColors())}${collect18()}</section>`}if(active==='settings'){let sections=[...x.querySelectorAll(':scope > section')],find=t=>sections.find(e=>t.test(e.querySelector('h2')?.textContent||''))?.outerHTML||'';let backup=find(/Your data|Tus datos/),privacy=privacy15(),help=feedback();x.innerHTML=profileCard18()+fold18(bilingual('Privacy & security','Privacidad y seguridad'),' ',privacy)+fold18(bilingual('Your data & backups','Tus datos y copias'),' ',backup)+fold18(bilingual('Help & discover','Ayuda y descubre'),' ',help+`<p>${bilingual('Pioneer Cloud · v28.0','Nube del Precursor · v28.0')}</p>`)} };
+const apply18=applyTab;applyTab=function(){apply18();let x=$('extra');if(active==='home'){let g=$('app').querySelector('.overview');g.insertAdjacentHTML('afterbegin',profileCard18());let sel=g.querySelector('select[onchange="s.pioneer=this.value;save()"]');if(sel){let card=g.querySelector('.profile18 div');card.querySelector('small').replaceWith(sel);g.querySelector('.profile18').insertAdjacentHTML('beforeend',`<button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>`);g.querySelectorAll('label').forEach(l=>{if(l.textContent.trim()===bilingual('Pioneer type','Tipo de precursor'))l.remove()})}}if(active==='profile'){x.innerHTML=`<button onclick="tab('home')">‹ ${bilingual('Home','Inicio')}</button><section><div class="profilePortrait182" style="width:80px;margin:auto">${avatar18(s.prefs.avatar||{})}</div><h2>${bilingual('My profile ♡','Mi perfil ♡')}</h2><button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>${fold18(bilingual('Personalization','Personalización'),bilingual('Colors, illustrations, background and activities','Colores, ilustraciones, fondo y actividades'),settings()+plannerColors())}${collect18()}</section>`}if(active==='settings'){let sections=[...x.querySelectorAll(':scope > section')],find=t=>sections.find(e=>t.test(e.querySelector('h2')?.textContent||''))?.outerHTML||'';let backup=find(/Your data|Tus datos/),privacy=privacy15(),help=feedback();x.innerHTML=profileCard18()+fold18(bilingual('Privacy & security','Privacidad y seguridad'),' ',privacy)+fold18(bilingual('Your data & backups','Tus datos y copias'),' ',backup)+fold18(bilingual('Help & discover','Ayuda y descubre'),' ',help+`<p>${bilingual('Pioneer Cloud · v28.1','Nube del Precursor · v28.1')}</p>`)} };
 // Recovery: never write during boot; check both stores and retain nonempty snapshots.
 const diagnostics18=[];let booting18=false;const log18=(msg)=>{diagnostics18.push(new Date().toISOString()+' '+msg);console.info('[Planner]',msg)};
 function meaningful18(v){return valid17(v)&&(v.events.length||v.base.some(Boolean)||v.credit.some(Boolean)||v.visits?.length||v.studies?.length||v.bin21?.length||v.targets.some(n=>n!==50)||v.prefs?.avatar||v.prefs?.scriptures?.length)}
@@ -441,7 +455,7 @@ const writeBase183=write17;write17=async function(raw){let ok=await writeBase183
 const cloudURL19='https://tloveuwcpiibnuffshnx.supabase.co', cloudKey19='sb_publishable_sdJkiGEzfl-i5MmoMX8f1w_sJD4xTH7';
 let client19,user19,rev19=null,base19='',enabled19=false,busy19=false,timer19,guest19=null,recovery19=false;
 const cloudPanel19=document.createElement('section');cloudPanel19.id='cloud19';document.querySelector('main').prepend(cloudPanel19);
-cloudPanel19.innerHTML=`<details><summary>☁ Pioneer Cloud <span id="cloudState19">Guest mode</span></summary><p id="cloudNote19" role="status"></p><button id="cloudAuth19" onclick="showAccount191('welcome')">Account / Cuenta</button><div id="cloudActions19" hidden><button onclick="connect19()">Load / connect cloud planner</button> <button onclick="sync19()">Sync now</button> <button onclick="logout19()">Sign out</button></div></details>`;
+cloudPanel19.innerHTML=`<details><summary>☁ Pioneer Cloud <span id="cloudState19">Guest mode</span></summary><p id="cloudNote19" role="status"></p><button id="cloudAuth19" onclick="showAccount191('welcome')">Account / Cuenta</button><div id="cloudActions19" hidden><button onclick="connect19()">Load / connect cloud planner</button> <button onclick="sync19()">Sync now</button> <button onclick="logout19()">Sign out</button></div><small id="signed281" hidden dir="auto"></small></details>`;
 const account191=document.createElement('dialog');account191.id='account191';document.body.append(account191);
 let mode191='welcome', guestDismissed193=false;
 const guestBanner193=document.createElement('aside');guestBanner193.style.cssText='border:1px solid var(--accent,#d88ab6);border-radius:12px;padding:12px;margin:8px 0;font-size:.9rem';cloudPanel19.before(guestBanner193);
@@ -459,6 +473,7 @@ let fresh196=false;let snapshot183=null, generation=0,owner194,started194=false,
 let authBusy=false,email194='',flow194='',link194=false,init194=false;
 const css194=document.createElement('style');css194.textContent=`
 #cloud19{padding:12px 16px}#cloud19 summary{cursor:pointer}#cloudState19{float:right;font-size:.85em}#cloudNote19{overflow-wrap:anywhere;margin:8px 0;font-size:.92em}
+#cloud19 #signed281{grid-column:1/-1;font-size:12px;overflow-wrap:anywhere;opacity:.85;padding:4px 0}#signed281[hidden]{display:none!important}
 #cloudActions19[hidden],#cloudAuth19[hidden],aside[hidden]{display:none!important}
 html[data-mode=light] #account191{background:white;color:#302b40}
 #account191 button{min-height:41px;border-radius:14px}#account191 button[type=submit],#account191 #submit191,#account191 h3+button{background:var(--primary);color:#241523}
@@ -468,6 +483,13 @@ html[data-mode=light] #account191{background:white;color:#302b40}
 @media(max-width:530px){#cloudState19{float:none;display:block}#account191{padding:16px}#account191 svg{height:78px}}
 `;document.head.append(css194);
 const cloudDetails=cloudPanel19.querySelector('details');
+function signed281(){
+ const label=cloudDetails.querySelector('#signed281')
+ const email=cloudDetails.open&&user19?.email
+ label.hidden=!email
+ label.textContent=email?t194('Signed in as ','Sesión iniciada con ')+email:''
+}
+cloudDetails.addEventListener('toggle',signed281)
 function status194(msg){
  note19(msg);$('cloudState19').textContent=!user19?t194('Guest mode','Modo invitado'):enabled19?(dirty194?t194('Sync pending','Pendiente'):t194('Connected','Conectado')):deferred23?t194('Waiting for edits','Esperando cambios'):busy19&&!conflict194?t194('Checking…','Comprobando…'):t194('Sync paused','Sincronización en pausa');
  $('cloudAuth19').hidden=!!user19;$('cloudActions19').hidden=!user19;
@@ -951,7 +973,7 @@ async function performLogout199(){
 function exit194(){clear21();
  authEpoch199++;$('homeJump197')?.remove();owner194=null;dirty194=busy19=conflict194=fresh196=false;rev19=null;base19='';snapshot183=trusted182=null;active='home';db17?.close();db17=null;
  $('update197')?.remove();
- generation++;started194=ready17=enabled19=recovery19=false;user19=null;email194='';clearTimeout(timer19);
+ generation++;started194=ready17=enabled19=recovery19=false;user19=null;email194='';clearTimeout(timer19);cloudDetails.open=false;signed281()
  document.querySelectorAll('dialog[open]').forEach(d=>d.close());$('app').replaceChildren();$('extra').replaceChildren();s={...copy194(initial),prefs:{...defaults,lang:s.prefs.lang}};overlay183('Pioneer Cloud');showAccount191('welcome');status194('')
 }
 function initCloud19(){
@@ -1016,7 +1038,7 @@ html body main{max-width:none;width:100%;margin:0;padding-inline:clamp(12px,2vw,
 #transfer196 button{white-space:normal;margin:4px}
 `;
 const guest196=button194($('cloudActions19'),'',guestDialog196);
-function refresh196(){queueMicrotask(syncLabel22);
+function refresh196(){queueMicrotask(syncLabel22);signed281();
  $('cloudNote19').hidden=['Sync pending','Pendiente de sincronizar','Sync paused','Sincronización en pausa','Waiting to sync…','Pendiente de sincronizar…'].includes($('cloudNote19').textContent);
  $('cloudState19').dataset.synced=String(!!user19&&(enabled19||fresh196)&&!dirty194&&!conflict194);
  const el=$('cloudActions19'),[connect,sync,,out]=el.children;
@@ -1682,9 +1704,9 @@ const labels211={Appearance:'Apariencia',Hair:'Cabello',Skin:'Piel',Eyes:'Ojos',
 function label211(k){return vt(k,labels211[k]||k)}
 gradients198.push(['bloom','Bloom','Floración',10],['wave','Tide','Marea',25],['orbit','Orbit','Órbita',50],['aurora','Aurora','Aurora',75],['gold','Jubilee','Júbilo',100]);
 function news211(){
- const d=modal17(vt('What’s new','Novedades')+' · 28.0',`
+ const d=modal17(vt('What’s new','Novedades')+' · 28.1',`
 <p>${vt('Try the new Cup Pong challenge, play piano for a minute or explore a new maze. Updated games have fresh best scores. Your coins and wardrobe carry over.','Prueba el reto de vasos, toca el piano durante un minuto o explora un laberinto nuevo. Las marcas de los juegos actualizados empiezan de cero. Conservas tus monedas y tu ropa.')}</p><p>${vt('Add notes to calendar entries and find this week’s resources at the top of Resources.','Añade notas a tus planes y consulta los recursos de la semana al principio de Recursos.')}</p>
-
+<p>${vt('Sort the arcade by coins, find pets under Style → Accessories, and open Pioneer Cloud at the top to check your email.','Ordena los juegos por monedas, busca las mascotas en Estilo → Accesorios y abre Pioneer Cloud arriba para ver tu correo.')}</p>
 
 
 
@@ -1707,7 +1729,7 @@ function news211(){
  <p style="color:var(--primary)">${vt('Made with love and Jah’s help','Con amor y la ayuda de Jah')} ♡ · CLOUD</p>`);
  d.querySelector('.cancel17').textContent=vt('Close','Cerrar');d.classList.add('news211');seen211()
 }
-function seen211(){try{localStorage.setItem(storageKey+'-news280','1')}catch{}$('welcome211')?.remove();$('bell211')?.classList.remove('new211')}
+function seen211(){try{localStorage.setItem(storageKey+'-news281','1')}catch{}$('welcome211')?.remove();$('bell211')?.classList.remove('new211')}
 const prev211=applyTab;
 applyTab=function(){
  prev211();$('welcome211')?.remove();$('bell211')?.remove();
@@ -1716,7 +1738,7 @@ applyTab=function(){
  box.innerHTML=weekly29()+`<details><summary>${vt('Ministry articles','Artículos para el ministerio')} · JW.ORG</summary><div>${articles211.map(([en,es,a,b])=>`<a target="_blank" rel="noopener noreferrer" href="${vt(a,b)}">${vt(en,es)} <span>↗</span></a>`).join('')}</div></details>`;$('extra').prepend(box);let r=$('resources'),wrap=document.createElement('details');wrap.className='min28';wrap.innerHTML='<summary>'+vt('Ministry resources','Recursos para la predicación')+'</summary>';r.before(wrap);r.querySelector('h2')?.remove();wrap.append(r)
  }
  if(active!=='home'||!$('homeJump197'))return;
- let unread=true;try{unread=!localStorage.getItem(storageKey+'-news280')}catch{}
+ let unread=true;try{unread=!localStorage.getItem(storageKey+'-news281')}catch{}
  const host=$('homeJump197');
  const b=button194(host,'',news211);b.id='bell211';if(unread)b.className='new211';
  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11a7 7 0 0 1 14 0l2 6H3ZM10 20q2 3 4 0M12 2v2"/></svg>'+vt('What’s new','Novedades');
@@ -1820,7 +1842,7 @@ milestone18=function(i){const [pct,en,a,b]=milestones18[i];if(progress18()<pct)r
  let d=modal17(vt(en,esBadges197[i]),'<div class="feature212" style="background:'+skin212(i)+'">'+badge198(i)+'<br>'+pct22(pct)+' · '+fmt(s.goal*pct/100)+' h</div><p><a target="_blank" rel="noopener" href="https://www.jw.org/'+vt('en/search','es/b%C3%BAsquedas')+'/?q='+encodeURIComponent(vt(a,b))+'">'+vt(a,b)+' ↗</a></p>');
  button194(d,vt('Use badge and banner','Usar insignia y portada'),()=>{s.prefs.pinBadge=i;s.prefs.bannerStyle=skins212[order212.indexOf(i)];d.close();save()}).className='primary'
 };
-function group212(k){const labels={glasses:['Glasses','Gafas'],bow:['Bow','Lazo'],earrings:['Earrings','Aretes'],headphones:['Headphones','Audífonos'],pin:['Hair clips','Broches'],freckles:['Freckles','Pecas'],scarf:['Scarf','Pañuelo'],shirt:['Shirt color','Color de camisa'],clothing:['Top','Prenda']};return labels[k]?'<h4>'+vt(...labels[k])+'</h4>':''}
+function group212(k){const labels={pet:['Pets','Mascotas'],glasses:['Glasses','Gafas'],bow:['Bow','Lazo'],earrings:['Earrings','Aretes'],headphones:['Headphones','Audífonos'],pin:['Hair clips','Broches'],freckles:['Freckles','Pecas'],scarf:['Scarf','Pañuelo'],shirt:['Shirt color','Color de camisa'],clothing:['Top','Prenda']};return labels[k]?'<h4>'+vt(...labels[k])+'</h4>':''}
 avGroups18.Clothing.clothing.push('Wide neck');
 labels211['Wide neck']='Cuello ancho';
 css194.textContent+=`
@@ -2642,7 +2664,7 @@ return [
 ['Cloud Arcade|Sala de juegos','Daily Word pays 400 on tries two and three and 250 afterward. Random wins pay 100. The first five piano tiles are free practice.|La palabra diaria da 400 en los intentos dos y tres y 250 después. Cada victoria extra vale 100. Las primeras cinco notas son de práctica.','In Sky Shuffle, select each pink puck and swipe to aim. Tap Launch. Face Nova in 30-second Sky Hoops. In Cup Pong take turns. In Darts throw three at a time and reach exactly zero.|En Discos celestes elige cada disco rosa y desliza para apuntar. Pulsa Lanzar. Juega contra Nova en Canastas durante 30 segundos. En Tiro al vaso alternen turnos. En Dardos lanza tres por turno y llega a cero exacto.'],
 ['Boutique|Tienda','Preview an item, then unlock it with coins. Equip purchases from Wardrobe or your avatar editor.|Mira el artículo y desbloquéalo con monedas. Equípalo desde el armario o el editor.','New items arrive Monday at 6 p.m. Eastern. A bundle saves 15%. Five completed ministry hours that day give 25% off until midnight Eastern.|Hay novedades el lunes a las 6 p. m. del Este. El paquete ahorra 15%. Cinco horas de predicación completadas ese día dan 25% hasta la medianoche del Este.'],
 ['Daily challenge|Reto diario','Save one gem (+25) and take the Bible quiz each day. References stay on this device.|Guarda una perla (+25) y contesta el reto bíblico cada día. Las referencias se quedan en este dispositivo.','Earn 20, 55 or 90 for 1, 2 or 3 correct answers. Resets at midnight Eastern.|Gana 20, 55 o 90 por 1, 2 o 3 aciertos. Se reinicia a medianoche del Este.'],
-['Personalization|Personalización','Choose Customize to change colors, banner illustrations and activity colors. Tap your avatar to change hair or clothing. In Style, choose Accessories for bows, clips, headphones and scarves.|Elige Personalizar para cambiar colores, ilustraciones y actividades. Toca tu avatar para editar pelo o ropa. En Estilo, elige Accesorios para lazos, broches, audífonos y bufandas.','Check Rewards for exclusive items and boutique purchases. Save your changes.|Revisa Recompensas para ver objetos exclusivos y compras. Guarda tus cambios.'],
+['Personalization|Personalización','Choose Customize to change colors, banner illustrations and activity colors. Tap your avatar to change hair or clothing. In Style, choose Accessories for bows, clips, headphones, scarves and pets.|Elige Personalizar para cambiar colores, ilustraciones y actividades. Toca tu avatar para editar pelo o ropa. En Estilo, elige Accesorios para lazos, broches, audífonos, bufandas y mascotas.','Check Rewards for exclusive items and boutique purchases. Save your changes.|Revisa Recompensas para ver objetos exclusivos y compras. Guarda tus cambios.'],
 ['Sync and backups|Sincronización y copias','Open the cloud menu to check sync. Saved on device confirms a local copy only. Wait for Synced before switching devices.|Abre el menú de la nube. Guardado en el dispositivo confirma la copia local. Espera a que diga Sincronizado antes de cambiar de dispositivo.','If Review copies appears, export both backups first. Choose Review sync and select the correct balance. Balances are never added.|Si aparece Comparar copias, exporta ambas antes de elegir Revisar sincronización y el saldo correcto. Los saldos no se suman.','Use Your data in Settings to save a backup, transfer it or restore a file. Restore can replace existing information.|En Tus datos de Ajustes puedes guardar una copia, transferirla o restaurar un archivo. Restaurar puede reemplazar información.'],
 ['Privacy|Privacidad','Use Privacy in Settings to set a screen PIN and recovery question. This hides records on screen.|En Privacidad configura un PIN y una pregunta de recuperación para ocultar los registros en pantalla.','Open private backup for Recently deleted. Keep exported copies somewhere safe.|Abre Copia privada para ver Eliminados recientemente. Guarda los archivos en un lugar seguro.'],
 ['Updates and help|Actualizaciones y ayuda','Finish editing and sync. In Settings, open App updates and use the available update button.|Termina de editar y sincroniza. En Ajustes abre Actualizaciones y pulsa el botón de actualización disponible.','Use the feedback form to report a problem. Leave out private names, addresses and passwords.|Usa el formulario para informar de problemas. Omite nombres privados, direcciones y contraseñas.']
@@ -2724,7 +2746,7 @@ css194.textContent+=`
 
 .pair24,.games24,.items24{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .pane24,.game24,.item24,.stage24{border:1px solid #9995;border-radius:22px;padding:16px;min-width:0}
-.pane24{--tone24:var(--primary)}.pane24[data-k=studies]{--tone24:#bcd8aa}
+.pane24{--tone24:var(--primary)}.pane24[data-k=studies]{--tone24:var(--secondary)}
 .pane24 section{margin:0;padding:0;border:0;background:none;box-shadow:none}
 .pane24 h2{font-size:1.15rem}
 .pane24 .recordForm18>summary{background:var(--tone24);color:#211821;padding:13px;border-radius:15px;list-style:none;text-align:center;font-weight:700;cursor:pointer}
@@ -2737,6 +2759,10 @@ css194.textContent+=`
 .segment24 button{min-width:0;flex:1;margin:0;padding:11px 3px;background:transparent;border:0;border-radius:13px;color:inherit;font-size:14px;white-space:normal}
 .segment24 button[aria-pressed=true]{background:var(--primary);color:#241929}
 .switch24{display:none}
+.records24 .switch24 button:nth-child(2)[aria-pressed=true],.records24 .pane24[data-k=studies] .recordForm18 button.primary,.records24 .pane24[data-k=studies] .recordForm18>summary{background:var(--secondary)!important;color:#241929!important}
+#avBody18 .pet281{display:grid;text-align:center;justify-items:center;gap:4px}
+#avBody18 .pet281>svg{width:100%;max-width:135px}
+#arc24 .sort281{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin:12px 0;font-size:14px}#arc24 .sort281 select{width:auto;max-width:100%;font-size:14px;padding:8px 12px;border-radius:12px}
 @media(max-width:720px){.pair24{display:block}.pane24:not(.on24),.pane24 h2{display:none}.pane24{padding:0;border:0}.switch24{display:flex}.records24{padding:14px}.segment24 button{font-size:12px}}
 @media(min-width:721px){main #tabs{position:sticky!important;top:0!important;z-index:99;background:var(--bg,#151218)}html[data-mode=light] main #tabs{background:white}html,body{overflow-x:clip!important}html{scroll-padding-top:75px}}
 `
@@ -2744,8 +2770,8 @@ const catalogue24=[
  ['Cherry drops','Cerezas',325,'ears'],['Heart shades','Gafas de corazón',425,'eyes'],['Rose twists','Trenzas de rosa',650,'hair'],['Berry cardigan','Cárdigan fresa',825,'top'],
  ['Midnight beats','Ritmo nocturno',475,'head'],['Indigo hoodie','Sudadera índigo',800,'top'],['Cloud beanie','Gorro nube',400,'head'],['Silver waves','Ondas de plata',700,'hair'],
  ['Daisy chain','Corona de flores',375,'head'],['Meadow denim','Peto de jardín',850,'top'],['Butterfly','Mariposa',350,'ears'],['Petal breeze','Brisa de pétalos',1100,'sky'],
- ['Stardust','Polvo de estrellas',1150,'sky'],['Moon clips','Lunas',400,'head'],['Aurora silk','Seda aurora',900,'top'],['Cloud couture','Alta costura',1050,'top'],
- ['Wonder Cloud','Nube maravilla',1800,'top'],['Storm Velvet','Terciopelo tormenta',1650,'top'],['Jade Guardian','Guardián jade',1550,'top'],['Solar Flare','Destello solar',1700,'top'],['Cloud crown','Corona de nube',0,'hat'],['Misty · gray kitten','Niebla · gatita gris',650,'pet'],['Peach eclipse','Eclipse durazno',1050,'sky'],['Cherry café','Café cereza',875,'top']]
+ ['Stardust','Polvo de estrellas',1100,'sky'],['Moon clips','Lunas',400,'head'],['Aurora silk','Seda aurora',900,'top'],['Cloud couture','Alta costura',1050,'top'],
+ ['Wonder Cloud','Nube maravilla',1800,'top'],['Storm Velvet','Terciopelo tormenta',1650,'top'],['Jade Guardian','Guardián jade',1550,'top'],['Solar Flare','Destello solar',1700,'top'],['Cloud crown','Corona de nube',0,'hat'],['Misty · gray kitten','Niebla · gatita gris',1500,'pet'],['Peach eclipse','Eclipse durazno',1200,'sky'],['Cherry café','Café cereza',875,'top']]
 const category246=['earrings','glasses','hair','clothing','headphones','clothing','hat','hair','pin','clothing','earrings','bg','bg','pin','clothing','clothing','clothing','clothing','clothing','clothing','hat','pet','bg','clothing']
 function without246(worn,key){
  return worn.filter(i=>category246[i]!==key&&!(key==='hairColor'&&category246[i]==='hair'))
@@ -2762,7 +2788,7 @@ function clean24(v={}){
 function kit24(){return clean24(s.arcade24||{})}
 function fit24(kit,i){return kit.wear.filter(j=>category246[i]!==category246[j]).concat(i)}
 const basic24=avatar18
-function dress24(v,wear){
+function dress24(v,wear,backgroundOnly=false){
  let a={...v},layer='',back=''
  let path=(d,c,line='none',w=1)=>'<path d="'+d+'" fill="'+c+'" stroke="'+line+'" stroke-width="'+w+'"/>'
  let dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
@@ -2804,6 +2830,7 @@ function dress24(v,wear){
  if(i===22){a.bg='#503775';back+=dot(115,28,21,'#ffbc99')+dot(108,22,18,'#503775')+star(18,29,7,'#ffdf94')+star(128,63,5,'#ffefbe')+star(11,82,4,'#ffadc6')+path('M3 114Q8 95 17 101Q21 81 41 100L27 124Z M105 133L108 104Q117 86 123 99Q129 89 138 111Z','#ffa4ad')}
  if(i===23){a.shirt='#9c193e';a.clothing='Shirt';layer+=path('M12 138Q18 104 53 102L70 114L87 102Q120 106 128 138Z','#9c193e')+path('M40 106L58 123L70 114L82 123L100 106L87 100L70 112L53 100Z','#fff1df')+path('M36 126L40 119L44 125','none','#8acf84',2)+dot(36,127,3,'#ff7384')+dot(44,126,3,'#ff7384')+dot(70,126,2,'#ffdbae')+dot(70,134,2,'#ffdbae')}
  }
+ if(backgroundOnly)return '<svg viewBox="0 0 140 140" aria-hidden="true" style="border-radius:20%;overflow:hidden"><rect width="140" height="140" fill="'+a.bg+'"/>'+back+'</svg>'
  let base=basic24(a)
  if(a.scarf&&a.scarf!=='None')base=base.replace(/<path fill="[^"]+" d="M45 100Q[^>]+>/,p=>{layer+=p;return ''})
  if(wear.includes(21))layer+='<g transform="translate(109 94)">'+path('M6 13Q20 17 17 4','none','#9292a5',4)+dot(0,8,10,'#8e90a0')+path('M-11 1L-11 -14L-4 -9Q0 -10 4 -9L11 -14L11 1Q9 10 0 9Q-10 9 -11 1Z','#bcbcca','#48475e',1.2)+path('M-9 -10L-6 -7L-9 -5ZM9 -10L6 -7L9 -5Z','#f399b5')+dot(-5,0,1.6,'#292339')+dot(5,0,1.6,'#292339')+dot(0,3,1.4,'#ee7d97')+dot(-5,14,3.4,'#e8e6ec')+dot(5,14,3.4,'#e8e6ec')+path('M-3 -8v3M0 -9v5M3 -8v3','none','#707387',1.4)+'</g>'
@@ -3558,11 +3585,11 @@ function type253(i){
  return ({pet:vt('Shoulder pet','Mascota de hombro'),bg:vt('Background','Fondo'),hair:vt('Hair','Pelo'),clothing:vt('Outfit','Ropa'),hat:vt('Hat','Sombrero')})[category246[i]]||vt('Accessory','Accesorio')
 }
 function piece253(i){
- const v={...s.prefs.avatar,bg:'none',reward244:null,hat:'None',earrings:'None',pin:'None',glasses:false,headphones:false,scarf:'None',bow:false};if(i===22)return dress24(v,[22])
- if(category246[i]==='bg'){
-  const night=i===12
-  return '<svg viewBox="0 0 140 140" aria-hidden="true"><rect x="6" y="6" width="128" height="128" rx="28" fill="'+(night?'#393057':'#ffe4db')+'"/>'+Array.from({length:10},(_,k)=>'<path transform="translate('+(k%2?109+k:18+k)+' '+(22+k*10)+') scale('+(0.55+k%4*.15)+')" fill="'+(night?'#ffeb91':'#f4799e')+'" d="M0-10Q1-1 9 0Q1 1 0 10Q-1 1-9 0Q-1-1 0-10"/>').join('')+'</svg>'
- }
+ const v={...s.prefs.avatar,bg:'none',reward244:null,hat:'None',earrings:'None',pin:'None',glasses:false,headphones:false,scarf:'None',bow:false}
+ if(category246[i]==='bg')return dress24({},[i],true)
+
+
+
  return dress24(v,i===15?[15,20]:[i])
 }
 function arcade24(){
@@ -3577,10 +3604,27 @@ function arcade24(){
 
 
  rules242(host);let grid=document.createElement('div');grid.className='games24';host.append(grid)
+ const orderKey=storageKey+'-coinOrder281'
+ let high=false
+ try{high=localStorage.getItem(orderKey)==='high'}catch{}
+ const sortGames281=()=>{
+  const reward=j=>j===10?(currentWord249()?.done?100:250):3*(level24+1)*bonus247(j)
+  const ids=games24.map((_,j)=>j).sort((a,b)=>(high?-1:1)*(reward(a)-reward(b))||a-b)
+  for(let j of ids)grid.append(cards281[j])
+ }
+ const cards281=[]
+ const bar=document.createElement('label');bar.className='sort281'
+ bar.textContent=vt('Coins at target','Monedas al lograr la meta')
+ const order=document.createElement('select')
+ order.add(new Option(vt('Fewest first','De menos a más'),'low'))
+ order.add(new Option(vt('Most first','De más a menos'),'high'))
+ order.value=high?'high':'low'
+ order.onchange=()=>{high=order.value==='high';try{localStorage.setItem(orderKey,order.value)}catch{}sortGames281()}
+ bar.append(order);grid.before(bar)
  games24.forEach((g,j)=>{
- let btn=button194(grid,'',()=>j===10?wordMenu26():play24(j));btn.className='game24'
+ let btn=button194(grid,'',()=>j===10?wordMenu26():play24(j));btn.className='game24';cards281[j]=btn
  btn.innerHTML=tile24(j)+'<strong>'+gameTitle24(j)+(j===13?'<small>♫ '+song27()[0]+'</small>':'')+'</strong><small>'+(section24===0?j===10?wordLabel249():vt('Target · ','Meta · ')+target242(j,level24)+' · '+coin24(3*(level24+1)*bonus247(j)):vt('Best · ','Récord · ')+kit.scores[slot242(j)+level24])+'</small>'
- })
+ });sortGames281()
  if(section24===3){
  let awards=[[kit.rounds>=1,'First round','Primera partida'],[kit.rounds>=10,'Ten rounds','Diez partidas'],[kit.owned.length>=4,'Stylist','Estilista'],[games24.every((g,j)=>kit.scores.slice(slot242(j),slot242(j)+3).some(Boolean)),'All games','Todos los juegos']]
  host.insertAdjacentHTML('beforeend','<h3>'+vt('Arcade achievements','Logros de juegos')+'</h3><div class="row">'+awards.map(([yes,en,es])=>'<span class="tag">'+(yes?'✓ ':'○ ')+vt(en,es)+'</span>').join('')+'</div>')
@@ -3596,10 +3640,11 @@ function arcade24(){
  const price=cost247(id,sale)
  let preview=on?kit.wear:fit24(kit,id)
  if(id===15&&!mine)preview=fit24({wear:preview},20)
- host.innerHTML='<div class="fit24">'+dress24({...s.prefs.avatar,bg:'none'},category246[id]==='bg'?preview:preview.filter(i=>category246[i]!=='bg'))+'<div><small>'+type253(id)+' · '+['Sweetheart','Streetwear','Garden','Dream Cloud',vt('Cloud Heroes','Héroes de nube'),vt('Moon Café','Café lunar')][Math.floor(id/4)]+'</small><h3>'+vt(item[0],item[1])+'</h3><span class="status246">'+status246(mine,on)+'</span></div></div><div class="items24"></div>'
+ const artwork281=category246[id]==='bg'?piece253(id):dress24({...s.prefs.avatar,bg:'none'},preview.filter(i=>category246[i]!=='bg'))
+ host.innerHTML='<div class="fit24">'+artwork281+'<div><small>'+type253(id)+' · '+['Sweetheart','Streetwear','Garden','Dream Cloud',vt('Cloud Heroes','Héroes de nube'),vt('Moon Café','Café lunar')][Math.floor(id/4)]+'</small><h3>'+vt(item[0],item[1])+'</h3><span class="status246">'+status246(mine,on)+'</span></div></div><div class="items24"></div>'
  if(id===15)host.querySelector('.fit24 div').insertAdjacentHTML('beforeend','<p>'+vt('Includes a separate crown in Hats.','Incluye una corona separada en Sombreros.')+'</p>')
  const zoom=button194(host.querySelector('.fit24 div'),vt('Closer look','Ver de cerca'),()=>{
-  let art=dress24({...s.prefs.avatar,bg:'none'},category246[id]==='bg'?preview:preview.filter(i=>category246[i]!=='bg'))
+  let art=artwork281
 
 
   let dialog=modal17(vt(item[0],item[1]),'<div class="pan247" tabindex="0">'+art+'</div><div class="zoom247"><button data-delta="-25" aria-label="'+vt('Zoom out','Alejar')+'">−</button><input type="range" aria-label="Zoom" min="100" max="300" step="25" value="100"><button data-delta="25" aria-label="'+vt('Zoom in','Acercar')+'">+</button><output></output></div>')
