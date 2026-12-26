@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pioneer Cloud • Retry test</title>
+<style>*{box-sizing:border-box}body{background:#14121c;color:#fff6fb;min-height:95vh;display:grid;place-items:center;font:16px/1.55 system-ui}main{width:min(92vw,420px);background:#292338;padding:32px;border-radius:28px;text-align:center}small{color:#ffdc83;letter-spacing:2px}h1{color:#ffacd1;margin:12px 0}button{border:none;border-radius:40px;background:white;color:#281832;font:700 16px system-ui;padding:16px;width:100%;cursor:pointer}button:disabled{opacity:.45}output{display:block;color:#95f4cb;margin:12px 0}footer{font-size:13px;color:#d2c8df}</style>
+<main><small>☁　PIONEER CLOUD　/　TEST</small><div id="account191"><h1>Try signing in twice</h1><p>Click the button, use your browser’s Back arrow, then click the same button again.</p><button hidden></button><p id="accountStatus191"></p></div>
+<div id="away" hidden><h1>Simulated sign-in</h1><p>Use your browser’s Back arrow to return to Pioneer Cloud.</p></div><output id="result"></output><footer>Offline simulation · No Google connection or account access. Back simulates a restored page.</footer></main>
+<script>
+const $=id=>document.getElementById(id),vt=x=>x
+let authBusy=false,attempts=0
+const client19={auth:{signInWithOAuth:async()=>{attempts++;location.hash='away';return {error:null}}}}
+let googleCheck29
+// Browser Back can restore the disabled button from the page cache.
+window.addEventListener('pageshow',()=>{
+ if(authBusy)return
+ const button=document.querySelector('#account191 .google29')
+ if(button)button.disabled=false
+})
+async function google29(d,mode){
+ const marker=mode==='welcome'?d.querySelector('button'):d.querySelector('form')
+ if(!marker||!client19)return
+ try{
+  googleCheck29??=fetch(cloudURL19+'/auth/v1/settings',{headers:{apikey:cloudKey19},cache:'no-store',signal:AbortSignal.timeout(7500)}).then(async r=>r.ok&&(await r.json()).external?.google===true)
+  if(!await googleCheck29){googleCheck29=null;return}
+  if(!marker.isConnected||!d.contains(marker)||d.querySelector('.google29'))return
+  let b=document.createElement('button');b.type='button';b.className='google29';b.textContent=vt('Sign in with Google','Iniciar sesión con Google')
+  marker.before(b)
+  b.onclick=async()=>{
+   if(authBusy||b.disabled)return
+   b.disabled=true
+   try{
+    let {error}=await client19.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/',queryParams:{prompt:'select_account'}}})
+    if(error)throw error
+   }catch{b.disabled=false;let el=$('accountStatus191');if(el)el.textContent=vt('Google sign-in is unavailable. Try email.','No se pudo acceder con Google. Prueba con tu correo.')}
+  }
+ }catch{googleCheck29=null}
+}
+
+googleCheck29=true
+function screenTest(){
+ const away=location.hash==='#away'
+ $('account191').hidden=away;$('away').hidden=!away
+ if(!away)window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}))
+ $('result').textContent=attempts>=2?'✓ Retry worked · '+attempts+' attempts':'Attempts · '+attempts
+}
+window.addEventListener('hashchange',screenTest)
+google29($('account191'),'welcome').then(screenTest)
+</script></html>
