@@ -1,7 +1,7 @@
 
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="theme-color" content="#151218"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pioneer Cloud"><meta name="mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" sizes="180x180" href="./pioneer-icon-180.png"><link rel="icon" href="./pioneer-icon-192.png"><link rel="manifest" href="./pioneer.webmanifest"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>
 .hair194{display:flex;flex-wrap:wrap;gap:9px;padding:9px 3px}.hair194 input[type=radio]{appearance:none;width:30px!important;min-width:30px;height:30px;padding:0;border-radius:100%;border:1px solid #aaa;cursor:pointer}.hair194 input:checked{outline:3px solid var(--primary);outline-offset:2px}
-</style><meta name="pc-version" content="27.0"><style>#avBody18 .tools244 select{min-width:0;max-width:100%}
+</style><meta name="pc-version" content="28.0"><style>#avBody18 .tools244 select{min-width:0;max-width:100%}
 #verseRef{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px}
 .source27{display:inline-block;color:inherit!important;text-decoration:underline;font:600 12px system-ui;margin:4px}
 #verseRef button{margin:0;padding:6px 9px;font-size:12px;border:1px solid currentColor;background:#8881;color:inherit;border-radius:22px}
@@ -118,7 +118,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 </script><script>
 const months=['September','October','November','December','January','February','March','April','May','June','July','August'];const ym=i=>String(year222()+(i>=4?1:0))+'-'+String((i+8)%12+1).padStart(2,'0');const date=(i,d)=>ym(i)+'-'+String(d).padStart(2,'0');const types=['Regular ministry','Letter writing','Cart witnessing','SMPW','SMPW — Airport','Bible study','Return visits','Letter writing + regular ministry','Cart witnessing + regular ministry','Other'];function infer(d,h){return 'Other'};let id=0;function ev(i,d,h,status='planned',type){let dt=date(i,d);return {id:++id,date:dt,h,status,type:type||infer(dt,h)}}
 let initial={goal:600,targets:Array(12).fill(50),base:Array(12).fill(0),credit:Array(12).fill(0),events:[]};let s,loadError=false;let storageKey='pc194-guest';s=structuredClone(initial);function migrate(v){v.events.forEach(e=>{if(e.type==='SPW')e.type='SMPW';if(e.type==='Carts + regular ministry')e.type='Cart witnessing + regular ministry'});v.visits=Array.isArray(v.visits)?v.visits:[];v.studies=Array.isArray(v.studies)?v.studies:[];return v} s=migrate(s);let m=(new Date().getMonth()+4)%12,selected='',editId=null;const $=x=>document.getElementById(x);const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const sum=a=>a.reduce((x,y)=>x+y,0);const fmt=n=>Number(n.toFixed(2));const events=i=>s.events.filter(e=>e.date.startsWith(ym(i)));const completed=i=>events(i).filter(e=>e.status==='completed');const actual=i=>Math.max(s.base[i],sum(completed(i).map(e=>e.h)))+Math.max(s.credit[i],sum(completed(i).map(e=>e.credit||0)));const scope=()=>s.pioneer==='auxiliary'?[m]:all();const goalNow=()=>s.pioneer==='auxiliary'?auxTarget212(m):s.goal;const targetAt=i=>s.pioneer==='auxiliary'?auxTarget212(i):s.targets[i];const future=(i,t=true)=>sum(events(i).filter(e=>e.status==='planned'||t&&e.status==='tentative').map(e=>e.h+(e.credit||0)));const projected=(i,t=true)=>actual(i)+future(i,t);const all=()=>months.map((_,i)=>i);function savedStatus(){ $('saved').textContent=loadError?'⚠ Storage could not be read — restore a backup before saving':s.lastSaved?'✓ Saved on this device · '+new Date(s.lastSaved).toLocaleString():'Automatic saving enabled'; }function save(){let y=window.scrollY,opened=[...document.querySelectorAll('#app details,#extra details')].map(d=>d.open);if(loadError){alert('Storage could not be read. Export or restore a backup before saving.');return}let previous=s.lastSaved;s.lastSaved=new Date().toISOString();try{localStorage.setItem(storageKey,JSON.stringify(s));if(localStorage.getItem(storageKey)!==JSON.stringify(s))throw Error('Verification failed')}catch(e){s.lastSaved=previous;$('saved').textContent=bilingual('⚠ Saving failed — download a backup now','⚠ Error al guardar — descarga una copia');alert(bilingual('Saving failed. Export a backup now.','Error al guardar. Exporta una copia ahora.'));return}render();[...document.querySelectorAll('#app details,#extra details')].forEach((d,i)=>{if(opened[i])d.open=true});window.scrollTo(0,y);savedStatus();translateUI()};function metric(a,b){return `<div class="metric"><small>${a}</small><b>${b}</b></div>`}const activityPalette={'SMPW':'#A78BFA','SMPW — Airport':'#60A5FA','Letter writing':'#FF83C4','Regular ministry':'#63D69A','Cart witnessing':'#FFAA55','Bible study':'#40C9C6','Return visits':'#E66B6B','Other':'#A0A0AA'};const defaultActivityPalette={...activityPalette};function setActivityColor(k,v){s.prefs.activityColors={...s.prefs.activityColors,[k]:v};save()}function setActivityName(k,v){s.prefs.activityNames={...s.prefs.activityNames,[k]:v.trim()};save()}
-function plannerColors(){return `<section><h2>${bilingual('Planner customization','Personalización de la agenda')}</h2><div class="fields">${Object.entries(defaultActivityPalette).map(([k,v])=>`<div class="activity-custom"><label>${esc(names[k]?.[s.prefs.lang==='es'?1:0]||k)}<input type="text" maxlength="60" value="${esc(activityName(k))}" onchange="setActivityName('${k}',this.value)"></label><div class="swatches">${[...new Set([...Object.values(defaultActivityPalette),'#ff9bd0','#ffe36c','#93bfff','#a8d5ba','#c4a1ed','#f4b183','#f4f4f4','#e88383','#65cfc3','#b5e5e0'])].map(c=>`<button type="button" aria-pressed="${activityPalette[k].toLowerCase()===c.toLowerCase()}" ${taken222(k,c)?'disabled':''} title="${esc(taken222(k,c)?activityName(taken222(k,c)):c)}" aria-label="${esc(taken222(k,c)?activityName(taken222(k,c)):c)}" style="background:${c};width:34px;height:34px;border:2px solid ${activityPalette[k].toLowerCase()===c.toLowerCase()?'var(--primary)':'transparent'}" onclick="setActivityColor('${k}','${c}')">${activityPalette[k].toLowerCase()===c.toLowerCase()?'✓':''}</button>`).join('')}</div><details><summary>${bilingual('Custom color','Color personalizado')}</summary><input type="color" value="${activityPalette[k]}" onchange="setActivityColor('${k}',this.value)"></details><button type="button" onclick="swap222('${k}')">${vt('Swap colors','Intercambiar colores')}</button></div>`).join('')}</div><p class="muted">${bilingual('Combined activities use both individual colors.','Las actividades combinadas usan ambos colores.')}</p><button onclick="s.prefs.activityColors={};save()">${vt('Reset colors only','Restablecer solo colores')}</button> <button onclick="s.prefs.activityColors={};s.prefs.activityNames={};save()">${bilingual('Restore default activities','Restaurar actividades originales')}</button></section>`}function activityColors(type){return type==='Letter writing + regular ministry'?[activityPalette['Letter writing'],activityPalette['Regular ministry']]:type==='Cart witnessing + regular ministry'?[activityPalette['Cart witnessing'],activityPalette['Regular ministry']]:[activityPalette[type]||activityPalette.Other]}function activityDots(es){return [...new Set(es.flatMap(e=>activityColors(e.type)))].map(c=>`<i class="activity-dot" style="background:${c}"></i>`).join('')}function activityLegend(){return `<div class="activity-legend">${Object.entries(activityPalette).map(([n,c])=>`<span><i class="activity-dot" style="background:${c}"></i>${esc(activityName(n))}</span>`).join('')}</div>`}function activityStripe(type){let cs=activityColors(type);return cs.length===1?cs[0]:`linear-gradient(to bottom,${cs[0]} 0%,${cs[0]} 50%,${cs[1]} 50%,${cs[1]} 100%)`}function priority(e){if(['completed','skipped'].includes(e.status))return ['#aaa','',e.status];let i=all().find(i=>e.date.startsWith(ym(i)));let end=i;let start=0;let target=sum(s.targets.slice(start,end+1));let firm=sum(all().slice(start,end+1).map(j=>projected(j,false)));let possible=sum(all().slice(start,end+1).map(j=>projected(j)));let f=firm-(e.status==='planned'?e.h:0),p=possible-e.h;if(f>=target)return ['#65ad86','green','Flexible — firm plan covers goal'];if(p>=target)return ['#d5b64d','yellow','Flexible if unconfirmed plans happen'];if(possible>=target)return ['#e5a34d','orange',`Replace ${fmt(target-p)} hrs if skipped`];return ['#d65c5c','red',`Needed — ${fmt(target-p)} hrs short without it`]};function render(){let a=sum(scope().map(actual)),p=sum(scope().map(i=>projected(i))),t=targetAt(m),pr=projected(m),list=events(m).sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);let first=new Date(ym(m)+'-01T12:00:00').getDay(),days=new Date(Number(ym(m).slice(0,4)),Number(ym(m).slice(5)),0).getDate();$('app').innerHTML=`<section class="overview"><label>${bilingual("Pioneer type","Tipo de precursor")} <select onchange="s.pioneer=this.value;save()"><option value="regular" ${s.pioneer!=="auxiliary"?"selected":""}>${bilingual("Regular pioneer","Precursor regular")}</option><option value="auxiliary" ${s.pioneer==="auxiliary"?"selected":""}>${bilingual("Auxiliary pioneer","Precursor auxiliar")}</option></select></label>${s.pioneer==="auxiliary"?`<label> ${bilingual("Monthly goal","Meta mensual")} <select onchange="setAux212(this.value)">${[30,15].map(n=>`<option ${n===auxTarget212(m)?"selected":""}>${n}</option>`).join("")}</select></label>`:""}<div class="row spread"><div><small>${s.pioneer==='auxiliary'?bilingual('MONTHLY OVERVIEW','RESUMEN MENSUAL'):'SERVICE YEAR OVERVIEW'}</small><h2>Actual progress</h2></div><span class="tag">${goalNow()}-hour goal</span></div><div class="grid">${metric('Hours completed (including credit)',fmt(a)+' / '+goalNow())}${metric('Hours remaining',fmt(Math.max(0,goalNow()-a))+' hrs')}</div><div class="bar"><div style="width:${Math.min(100,a/goalNow()*100)}%"></div></div><small>Monthly logged totals are inclusive of calendar sessions; the larger total is used for each category.</small><h2>${bilingual('Looking ahead','Proyección')} · ${months[m]}</h2><div class="grid">${metric('By end of '+months[m],fmt(sum(scope().filter(i=>i<=m).map(i=>projected(i))))+' hrs')}${metric('Confirmed projection',fmt(sum(scope().filter(i=>i<=m).map(i=>projected(i,false))))+' hrs')}${metric('Remaining after '+months[m],fmt(Math.max(0,goalNow()-sum(scope().filter(i=>i<=m).map(i=>projected(i)))))+' hrs')}</div><p class="muted">Projections include planned and unconfirmed sessions.</p><div class="grid">${metric(s.pioneer==='auxiliary'?'Monthly target':'Annual target',goalNow()+' hrs')}${s.pioneer==='auxiliary'?metric(bilingual('Remaining to schedule this month','Horas por programar este mes'),fmt(Math.max(0,goalNow()-p))+' hrs'):metric(bilingual('Personal monthly goal','Meta personal mensual')+' · '+months[m],fmt(t)+' hrs')+metric('Still to schedule this year',fmt(Math.max(0,goalNow()-p))+' hrs')}</div><div class="row" style="margin-top:16px"><button onclick="exportData()">Export backup</button><button onclick="document.getElementById('import').click()">Import backup</button><input id="import" type="file" accept=".json" hidden onchange="importData(this)"></div><div class="manage-plan"><h2>${bilingual('Manage your monthly plan ♡','Organiza tu plan mensual ♡')}</h2><p>${bilingual('Personalize goals and record ministry and credit hours.','Personaliza tus metas y registra horas de predicación y crédito.')}</p><details><summary>${bilingual('Edit monthly goals, logged hours & credit','Editar metas mensuales, horas y crédito')}<small>${bilingual('Click to view and edit','Pulsa para ver y editar')}</small></summary><div class="scroll"><table><tr><th>Month</th>${s.pioneer==='auxiliary'?'':'<th>Target</th>'}<th>Logged ministry (total)</th><th>Credit</th><th>Projected total</th></tr>${scope().map(i=>`<tr><td>${months[i]}</td>${(s.pioneer==='auxiliary'?['base','credit']:['targets','base','credit']).map(k=>`<td><input type="number" min="0" step="0.5" value="${s[k][i]}" onchange="change('${k}',${i},this.value)"></td>`).join('')}<td>${fmt(projected(i))}</td></tr>`).join('')}</table></div></details></div></section><section><div class="row spread"><button onclick="move(-1)">‹</button><h2>${months[m]} ${ym(m).slice(0,4)}</h2><button onclick="move(1)">›</button><select onchange="m=+this.value;selected='';render()">${months.map((n,i)=>`<option value="${i}" ${i===m?'selected':''}>${n}</option>`).join('')}</select></div><div class="grid">${metric('Actually logged (incl. credit)',fmt(actual(m)))}${metric('Planned',fmt(future(m,false)))}${metric('Not confirmed',fmt(future(m)-future(m,false)))}${metric('Projected / monthly goal',fmt(pr)+' / '+t)}</div><p class="${pr>=t?'green':'orange'}">${pr>=t?fmt(pr-t)+' hours above target':fmt(t-pr)+' hours below target'}</p>${active==='planner'&&selected!==today22()&&season222()===year222()?'<button type="button" class="today248" onclick="m=(new Date().getMonth()+4)%12;selected=today22();editId=null;render()">'+bilingual('Go to today','Ir a hoy')+'</button>':''}${activityLegend()}<div class="legend29">${categories29().map(([name,c])=>'<span><i style="background:'+c+'"></i>'+name+'</span>').join('')}</div><div class="calendar">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<small>${d}</small>`).join('')}${'<div></div>'.repeat(first)}${Array.from({length:days},(_,j)=>{let d=date(m,j+1),h=sum(list.filter(e=>e.date===d&&e.status!=='skipped').map(e=>e.h+(e.credit||0)));return `<button class="day ${d===today22()?"now27":""} ${s.events.some(e=>e.date===d&&e.status==="completed")?"logged27":""} ${selected===d?'active':''}" onclick="selected=selected==='${d}'?'':'${d}';render()"><b>${j+1}</b><span>${h?fmt(h)+'h':''}</span><div class="activity-dots">${activityDots(list.filter(e=>e.date===d&&e.status!=='skipped'))}</div>${summary29(d,list)}</button>`}).join('')}</div></section><section><details id="sessions18" ${selected?'open':''}><summary>${selected||bilingual('Monthly activities','Actividades del mes')} (${list.filter(e=>!selected||e.date===selected).length+plans29().filter(x=>selected?x.date===selected:x.date.slice(0,7)===ym(m)).length})</summary>${personal29()}<small>Priority is based on your scheduled hours and goals.</small><p><span class="green">● Flexible</span> · <span class="yellow">● Conditional</span> · <span class="orange">● Replace</span> · <span class="red">● Needed</span></p>${list.filter(e=>!selected||e.date===selected).map(e=>{let [c,cl,txt]=priority(e);return `<div class="event ${e.status==='skipped'?'skipped':''}" style="border-left:0;background-color:#19191c;background-image:${activityColors(e.type).length===1?`linear-gradient(${activityColors(e.type)[0]},${activityColors(e.type)[0]})`:activityStripe(e.type)};background-position:left;background-size:5px 100%;background-repeat:no-repeat;padding-left:17px"><div class="desc"><small>${e.date} · ${e.status==='tentative'?'Not confirmed':esc(e.status)}</small><br><b>${esc(activityName(e.type))} · ${e.h}h${e.credit?` + ${e.credit}h credit`:""}${e.partner?`<br><small>${esc(e.partner)}</small>`:''}</b><br><small class="priority-label ${cl}">${txt}</small></div><button onclick="edit(${e.id})">Edit</button><button onclick="window.setSessionStatus(${e.id},'${e.status==='completed'?'planned':'completed'}')">${e.status==='completed'?'Undo':'Complete'}</button><button onclick="window.setSessionStatus(${e.id},'${e.status==='skipped'?'planned':'skipped'}')">${e.status==='skipped'?'Restore':'Skip'}</button></div>`}).join('')||'<p class="muted">'+bilingual('No ministry sessions.','No hay sesiones de predicación.')+'</p>'}</details><h2 id="formTitle">${bilingual("Add to calendar","Añadir a la agenda")}</h2>${choose29()}<form onsubmit="saveSession(event)"><div class="row"><div><label>Date</label><input id="dt" type="date" required value="${selected||(new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0')===ym(m)?date(m,new Date().getDate()):date(m,1))}"></div><div><label>Hours</label><div class="dur27"><input hidden id="hrs" type="number" min="0" step="any" required value="3" style="width:80px">${hours27('hrs')}</div></div><div><label>${bilingual("Credit hours","Horas de crédito")}</label><div class="dur27"><input hidden id="sessionCredit" type="number" min="0" step="any" required value="0" style="width:80px">${hours27('sessionCredit')}</div></div><div><label>Activity</label><select id="type" required><option value="" disabled selected>Choose activity</option>${types.map(x=>`<option value="${x}">${esc(activityName(x))}</option>`).join('')}</select></div><div><label>Status</label><select id="st">${['completed','planned','tentative','skipped'].map(x=>`<option value="${x}">${x==='tentative'?'Not confirmed':x[0].toUpperCase()+x.slice(1)}</option>`).join('')}</select></div><div><label>Ministry partner(s) (optional)</label><input id="partner" placeholder="Name(s)"></div></div><p class="row"><button class="primary" type="submit">Save session</button><button type="button" onclick="editId=null;render()">Clear</button><button id="del" type="button" hidden onclick="removeEvent()">Delete session</button></p></form><small>Changes save in this browser. Export backups before moving devices. </small></section>`}function move(n){m=Math.max(0,Math.min(11,m+n));selected='';editId=null;render()}function change(k,i,v){edit251(k,i,v)}function setSessionStatus(id,st){s.events.find(e=>e.id===id).status=st;saveItem251("events",id)}function edit(id){let e=s.events.find(e=>e.id===id);editId=id;$('dt').value=e.date;duration28('hrs',e.h);duration28('sessionCredit',e.credit||0);$('type').value=e.type;$('st').value=e.status;$('partner').value=e.partner||'';$('formTitle').textContent='Edit session';$('del').hidden=false;$('formTitle').scrollIntoView({behavior:'smooth'})}function saveSession(event){event.preventDefault();let d=$('dt').value,h=+$('hrs').value,credit=+$('sessionCredit').value,i=all().find(i=>d.startsWith(ym(i)));if(i===undefined)return alert('Choose a date in this service year.');if(!Number.isFinite(h)||h<0||!Number.isFinite(credit)||credit<0||h+credit<=0||!types.includes($('type').value))return;let e={id:editId??Math.max(0,...s.events.map(e=>e.id))+1,date:d,h,credit,type:$('type').value==='auto'?infer(d,h):$('type').value,status:$('st').value,partner:$('partner').value.trim()};s.events=s.events.filter(x=>x.id!==e.id);s.events.push(e);editId=null;m=i;selected=e.date;saveItem251("events",e.id)}function removeEvent(){if(editId!==null&&confirm('Delete this session?')){s.events=s.events.filter(e=>e.id!==editId);editId=null;save()}}function setGoal(v){if(Number(v)>0&&Number.isFinite(Number(v))){s.goal=Number(v);save()}}function exportData(){s.lastBackup=new Date().toISOString();save();let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));a.download='pioneer-backup.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}async function importData(el){try{let v=migrate(JSON.parse(await el.files[0].text()));if(!['targets','base','credit'].every(k=>Array.isArray(v[k])&&v[k].length===12&&v[k].every(n=>Number.isFinite(n)&&n>=0))||!Array.isArray(v.events)||(!Number.isFinite(v.goal)||v.goal<=0)||!v.events.every(e=>typeof e.date==='string'&&Number.isFinite(e.h)&&e.h>=0&&Number.isFinite(e.credit||0)&&(e.credit||0)>=0&&e.h+(e.credit||0)>0&&types.includes(e.type)&&['planned','tentative','completed','skipped'].includes(e.status)))throw Error();if(confirm('Replace current planner with this backup?')){s=v;loadError=false;save()}}catch{alert('Invalid backup file.')}}
+function plannerColors(){return `<section><h2>${bilingual('Planner customization','Personalización de la agenda')}</h2><div class="fields">${Object.entries(defaultActivityPalette).map(([k,v])=>`<div class="activity-custom"><label>${esc(names[k]?.[s.prefs.lang==='es'?1:0]||k)}<input type="text" maxlength="60" value="${esc(activityName(k))}" onchange="setActivityName('${k}',this.value)"></label><div class="swatches">${[...new Set([...Object.values(defaultActivityPalette),'#ff9bd0','#ffe36c','#93bfff','#a8d5ba','#c4a1ed','#f4b183','#f4f4f4','#e88383','#65cfc3','#b5e5e0'])].map(c=>`<button type="button" aria-pressed="${activityPalette[k].toLowerCase()===c.toLowerCase()}" ${taken222(k,c)?'disabled':''} title="${esc(taken222(k,c)?activityName(taken222(k,c)):c)}" aria-label="${esc(taken222(k,c)?activityName(taken222(k,c)):c)}" style="background:${c};width:34px;height:34px;border:2px solid ${activityPalette[k].toLowerCase()===c.toLowerCase()?'var(--primary)':'transparent'}" onclick="setActivityColor('${k}','${c}')">${activityPalette[k].toLowerCase()===c.toLowerCase()?'✓':''}</button>`).join('')}</div><details><summary>${bilingual('Custom color','Color personalizado')}</summary><input type="color" value="${activityPalette[k]}" onchange="setActivityColor('${k}',this.value)"></details><button type="button" onclick="swap222('${k}')">${vt('Swap colors','Intercambiar colores')}</button></div>`).join('')}</div><p class="muted">${bilingual('Combined activities use both individual colors.','Las actividades combinadas usan ambos colores.')}</p><button onclick="s.prefs.activityColors={};save()">${vt('Reset colors only','Restablecer solo colores')}</button> <button onclick="s.prefs.activityColors={};s.prefs.activityNames={};save()">${bilingual('Restore default activities','Restaurar actividades originales')}</button></section>`}function activityColors(type){return type==='Letter writing + regular ministry'?[activityPalette['Letter writing'],activityPalette['Regular ministry']]:type==='Cart witnessing + regular ministry'?[activityPalette['Cart witnessing'],activityPalette['Regular ministry']]:[activityPalette[type]||activityPalette.Other]}function activityDots(es){return [...new Set(es.flatMap(e=>activityColors(e.type)))].map(c=>`<i class="activity-dot" style="background:${c}"></i>`).join('')}function activityLegend(){return `<div class="activity-legend">${Object.entries(activityPalette).map(([n,c])=>`<span><i class="activity-dot" style="background:${c}"></i>${esc(activityName(n))}</span>`).join('')}</div>`}function activityStripe(type){let cs=activityColors(type);return cs.length===1?cs[0]:`linear-gradient(to bottom,${cs[0]} 0%,${cs[0]} 50%,${cs[1]} 50%,${cs[1]} 100%)`}function priority(e){if(['completed','skipped'].includes(e.status))return ['#aaa','',e.status];let i=all().find(i=>e.date.startsWith(ym(i)));let end=i;let start=0;let target=sum(s.targets.slice(start,end+1));let firm=sum(all().slice(start,end+1).map(j=>projected(j,false)));let possible=sum(all().slice(start,end+1).map(j=>projected(j)));let f=firm-(e.status==='planned'?e.h:0),p=possible-e.h;if(f>=target)return ['#65ad86','green','Flexible — firm plan covers goal'];if(p>=target)return ['#d5b64d','yellow','Flexible if unconfirmed plans happen'];if(possible>=target)return ['#e5a34d','orange',`Replace ${fmt(target-p)} hrs if skipped`];return ['#d65c5c','red',`Needed — ${fmt(target-p)} hrs short without it`]};function render(){let a=sum(scope().map(actual)),p=sum(scope().map(i=>projected(i))),t=targetAt(m),pr=projected(m),list=events(m).sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);let first=new Date(ym(m)+'-01T12:00:00').getDay(),days=new Date(Number(ym(m).slice(0,4)),Number(ym(m).slice(5)),0).getDate();$('app').innerHTML=`<section class="overview"><label>${bilingual("Pioneer type","Tipo de precursor")} <select onchange="s.pioneer=this.value;save()"><option value="regular" ${s.pioneer!=="auxiliary"?"selected":""}>${bilingual("Regular pioneer","Precursor regular")}</option><option value="auxiliary" ${s.pioneer==="auxiliary"?"selected":""}>${bilingual("Auxiliary pioneer","Precursor auxiliar")}</option></select></label>${s.pioneer==="auxiliary"?`<label> ${bilingual("Monthly goal","Meta mensual")} <select onchange="setAux212(this.value)">${[30,15].map(n=>`<option ${n===auxTarget212(m)?"selected":""}>${n}</option>`).join("")}</select></label>`:""}<div class="row spread"><div><small>${s.pioneer==='auxiliary'?bilingual('MONTHLY OVERVIEW','RESUMEN MENSUAL'):'SERVICE YEAR OVERVIEW'}</small><h2>Actual progress</h2></div><span class="tag">${goalNow()}-hour goal</span></div><div class="grid">${metric('Hours completed (including credit)',fmt(a)+' / '+goalNow())}${metric('Hours remaining',fmt(Math.max(0,goalNow()-a))+' hrs')}</div><div class="bar"><div style="width:${Math.min(100,a/goalNow()*100)}%"></div></div><small>Monthly logged totals are inclusive of calendar sessions; the larger total is used for each category.</small>${outlook28()}<div class="grid">${metric(s.pioneer==='auxiliary'?'Monthly target':'Annual target',goalNow()+' hrs')}${s.pioneer==='auxiliary'?metric(bilingual('Remaining to schedule this month','Horas por programar este mes'),fmt(Math.max(0,goalNow()-p))+' hrs'):metric(bilingual('Personal monthly goal','Meta personal mensual')+' · '+months[m],fmt(t)+' hrs')+metric('Still to schedule this year',fmt(Math.max(0,goalNow()-p))+' hrs')}</div><div class="row" style="margin-top:16px"><button onclick="exportData()">Export backup</button><button onclick="document.getElementById('import').click()">Import backup</button><input id="import" type="file" accept=".json" hidden onchange="importData(this)"></div><div class="manage-plan"><h2>${bilingual('Manage your monthly plan ♡','Organiza tu plan mensual ♡')}</h2><p>${bilingual('Personalize goals and record ministry and credit hours.','Personaliza tus metas y registra horas de predicación y crédito.')}</p><details><summary>${bilingual('Edit monthly goals, logged hours & credit','Editar metas mensuales, horas y crédito')}<small>${bilingual('Click to view and edit','Pulsa para ver y editar')}</small></summary><div class="scroll"><table><tr><th>Month</th>${s.pioneer==='auxiliary'?'':'<th>Target</th>'}<th>Logged ministry (total)</th><th>Credit</th><th>Projected total</th></tr>${scope().map(i=>`<tr><td>${months[i]}</td>${(s.pioneer==='auxiliary'?['base','credit']:['targets','base','credit']).map(k=>`<td><input type="number" min="0" step="0.5" value="${s[k][i]}" onchange="change('${k}',${i},this.value)"></td>`).join('')}<td>${fmt(projected(i))}</td></tr>`).join('')}</table></div></details></div></section><section><div class="row spread"><button onclick="move(-1)">‹</button><h2>${months[m]} ${ym(m).slice(0,4)}</h2><button onclick="move(1)">›</button><select onchange="m=+this.value;selected='';render()">${months.map((n,i)=>`<option value="${i}" ${i===m?'selected':''}>${n}</option>`).join('')}</select></div><div class="grid">${metric('Actually logged (incl. credit)',fmt(actual(m)))}${metric('Planned',fmt(future(m,false)))}${metric('Not confirmed',fmt(future(m)-future(m,false)))}${metric('Projected / monthly goal',fmt(pr)+' / '+t)}</div><p class="${pr>=t?'green':'orange'}">${pr>=t?fmt(pr-t)+' hours above target':fmt(t-pr)+' hours below target'}</p>${active==='planner'&&selected!==today22()&&season222()===year222()?'<button type="button" class="today248" onclick="m=(new Date().getMonth()+4)%12;selected=today22();editId=null;render()">'+bilingual('Go to today','Ir a hoy')+'</button>':''}${activityLegend()}<div class="legend29">${categories29().map(([name,c])=>'<span><i style="background:'+c+'"></i>'+name+'</span>').join('')}</div><div class="calendar">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<small>${d}</small>`).join('')}${'<div></div>'.repeat(first)}${Array.from({length:days},(_,j)=>{let d=date(m,j+1),h=sum(list.filter(e=>e.date===d&&e.status!=='skipped').map(e=>e.h+(e.credit||0)));return `<button class="day ${d===today22()?"now27":""} ${s.events.some(e=>e.date===d&&e.status==="completed")?"logged27":""} ${selected===d?'active':''}" onclick="selected=selected==='${d}'?'':'${d}';render()"><b>${j+1}</b><span>${h?fmt(h)+'h':''}</span><div class="activity-dots">${activityDots(list.filter(e=>e.date===d&&e.status!=='skipped'))}</div>${summary29(d,list)}</button>`}).join('')}</div></section><section><details id="sessions18" ${selected?'open':''}><summary>${selected||bilingual('Monthly activities','Actividades del mes')} (${list.filter(e=>!selected||e.date===selected).length+plans29().filter(x=>selected?x.date===selected:x.date.slice(0,7)===ym(m)).length})</summary>${personal29()}<small>Priority is based on your scheduled hours and goals.</small><p><span class="green">● Flexible</span> · <span class="yellow">● Conditional</span> · <span class="orange">● Replace</span> · <span class="red">● Needed</span></p>${list.filter(e=>!selected||e.date===selected).map(e=>{let [c,cl,txt]=priority(e);return `<div class="event ${e.status==='skipped'?'skipped':''}" style="border-left:0;background-color:#19191c;background-image:${activityColors(e.type).length===1?`linear-gradient(${activityColors(e.type)[0]},${activityColors(e.type)[0]})`:activityStripe(e.type)};background-position:left;background-size:5px 100%;background-repeat:no-repeat;padding-left:17px"><div class="desc"><small>${e.date} · ${e.status==='tentative'?'Not confirmed':esc(e.status)}</small><br><b>${esc(activityName(e.type))} · ${e.h}h${e.credit?` + ${e.credit}h credit`:""}${e.partner?`<br><small>${esc(e.partner)}</small>`:''}</b><br><small class="priority-label ${cl}">${txt}</small></div><button onclick="edit(${e.id})">Edit</button><button onclick="window.setSessionStatus(${e.id},'${e.status==='completed'?'planned':'completed'}')">${e.status==='completed'?'Undo':'Complete'}</button><button onclick="window.setSessionStatus(${e.id},'${e.status==='skipped'?'planned':'skipped'}')">${e.status==='skipped'?'Restore':'Skip'}</button></div>`}).join('')||'<p class="muted">'+bilingual('No ministry sessions.','No hay sesiones de predicación.')+'</p>'}</details><h2 id="formTitle">${bilingual("Add to calendar","Añadir a la agenda")}</h2>${choose29()}<form onsubmit="saveSession(event)"><div class="row"><div><label>Date</label><input id="dt" type="date" required value="${selected||(new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0')===ym(m)?date(m,new Date().getDate()):date(m,1))}"></div><div><label>Hours</label><div class="dur27"><input hidden id="hrs" type="number" min="0" step="any" required value="3" style="width:80px">${hours27('hrs')}</div></div><div><label>${bilingual("Credit hours","Horas de crédito")}</label><div class="dur27"><input hidden id="sessionCredit" type="number" min="0" step="any" required value="0" style="width:80px">${hours27('sessionCredit')}</div></div><div><label>Activity</label><select id="type" required><option value="" disabled selected>Choose activity</option>${types.map(x=>`<option value="${x}">${esc(activityName(x))}</option>`).join('')}</select></div><div><label>Status</label><select id="st">${['completed','planned','tentative','skipped'].map(x=>`<option value="${x}">${x==='tentative'?'Not confirmed':x[0].toUpperCase()+x.slice(1)}</option>`).join('')}</select></div><div><label>Ministry partner(s) (optional)</label><input id="partner" placeholder="Name(s)"></div></div><label>${bilingual('Notes · hidden on calendar','Notas · no se ven en el calendario')}<textarea id="sessionNotes28" maxlength="2400" rows="3" style="width:100%"></textarea></label><p class="row"><button class="primary" type="submit">Save session</button><button type="button" onclick="editId=null;render()">Clear</button><button id="del" type="button" hidden onclick="removeEvent()">Delete session</button></p></form><small>Changes save in this browser. Export backups before moving devices. </small></section>`}function move(n){m=Math.max(0,Math.min(11,m+n));selected='';editId=null;render()}function change(k,i,v){edit251(k,i,v)}function setSessionStatus(id,st){s.events.find(e=>e.id===id).status=st;saveItem251("events",id)}function edit(id){let e=s.events.find(e=>e.id===id);editId=id;$('dt').value=e.date;duration28('hrs',e.h);duration28('sessionCredit',e.credit||0);$('type').value=e.type;$('st').value=e.status;$('partner').value=e.partner||'';$('sessionNotes28').value=e.notes28||'';$('formTitle').textContent='Edit session';$('del').hidden=false;$('formTitle').scrollIntoView({behavior:'smooth'})}function saveSession(event){event.preventDefault();let d=$('dt').value,h=+$('hrs').value,credit=+$('sessionCredit').value,i=all().find(i=>d.startsWith(ym(i)));if(i===undefined)return alert('Choose a date in this service year.');if(!Number.isFinite(h)||h<0||!Number.isFinite(credit)||credit<0||h+credit<=0||!types.includes($('type').value))return;let e={id:editId??Math.max(0,...s.events.map(e=>e.id))+1,date:d,h,credit,type:$('type').value==='auto'?infer(d,h):$('type').value,status:$('st').value,partner:$('partner').value.trim(),notes28:$('sessionNotes28').value};s.events=s.events.filter(x=>x.id!==e.id);s.events.push(e);editId=null;m=i;selected=e.date;saveItem251("events",e.id)}function removeEvent(){if(editId!==null&&confirm('Delete this session?')){s.events=s.events.filter(e=>e.id!==editId);editId=null;save()}}function setGoal(v){if(Number(v)>0&&Number.isFinite(Number(v))){s.goal=Number(v);save()}}function exportData(){s.lastBackup=new Date().toISOString();save();let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));a.download='pioneer-backup.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}async function importData(el){try{let v=migrate(JSON.parse(await el.files[0].text()));if(!['targets','base','credit'].every(k=>Array.isArray(v[k])&&v[k].length===12&&v[k].every(n=>Number.isFinite(n)&&n>=0))||!Array.isArray(v.events)||(!Number.isFinite(v.goal)||v.goal<=0)||!v.events.every(e=>typeof e.date==='string'&&Number.isFinite(e.h)&&e.h>=0&&Number.isFinite(e.credit||0)&&(e.credit||0)>=0&&e.h+(e.credit||0)>0&&types.includes(e.type)&&['planned','tentative','completed','skipped'].includes(e.status)))throw Error();if(confirm('Replace current planner with this backup?')){s=v;loadError=false;save()}}catch{alert('Invalid backup file.')}}
 let active='home', recordId=null;
 const defaults={pinBadge:0,primary:'#ff9bd0',secondary:'#ffe36c',decor:'flower',ministry:'letter',lang:'en'};
 s.prefs={...defaults,...s.prefs};
@@ -412,7 +412,7 @@ function collect18(){return `<h2>${bilingual('My collectibles ♡','Mis coleccio
 function milestone18(i){let [p,n,en,es]=milestones18[i];modal17(bilingual(n,esBadges197[i]),`<p>${p}% · ${bilingual('Personal progress','Progreso personal')}</p><a target="_blank" rel="noopener" href="https://www.jw.org/${s.prefs.lang==='es'?'es/b%C3%BAsquedas':'en/search'}/?q=${encodeURIComponent(bilingual(en,es))}">${bilingual(en,es)} ↗</a>`)}
 function fold18(title,desc,html){return `<details class="fold18"><summary>${title}<br><small>${desc}</small></summary>${html}</details>`}
 function profileCard18(){return `<div class="profile18">${avatar18(s.prefs.avatar||{})}<div style="flex:1"><b>${bilingual('My pioneer journey ♡','Mi camino de precursor ♡')}</b><br><small>${bilingual(s.pioneer==='auxiliary'?'Auxiliary pioneer':'Regular pioneer',s.pioneer==='auxiliary'?'Precursor auxiliar':'Precursor regular')}</small></div><button onclick="tab('profile')">${bilingual('My profile','Mi perfil')} ›</button></div>`}
-const apply18=applyTab;applyTab=function(){apply18();let x=$('extra');if(active==='home'){let g=$('app').querySelector('.overview');g.insertAdjacentHTML('afterbegin',profileCard18());let sel=g.querySelector('select[onchange="s.pioneer=this.value;save()"]');if(sel){let card=g.querySelector('.profile18 div');card.querySelector('small').replaceWith(sel);g.querySelector('.profile18').insertAdjacentHTML('beforeend',`<button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>`);g.querySelectorAll('label').forEach(l=>{if(l.textContent.trim()===bilingual('Pioneer type','Tipo de precursor'))l.remove()})}}if(active==='profile'){x.innerHTML=`<button onclick="tab('home')">‹ ${bilingual('Home','Inicio')}</button><section><div class="profilePortrait182" style="width:80px;margin:auto">${avatar18(s.prefs.avatar||{})}</div><h2>${bilingual('My profile ♡','Mi perfil ♡')}</h2><button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>${fold18(bilingual('Personalization','Personalización'),bilingual('Colors, illustrations, background and activities','Colores, ilustraciones, fondo y actividades'),settings()+plannerColors())}${collect18()}</section>`}if(active==='settings'){let sections=[...x.querySelectorAll(':scope > section')],find=t=>sections.find(e=>t.test(e.querySelector('h2')?.textContent||''))?.outerHTML||'';let backup=find(/Your data|Tus datos/),privacy=privacy15(),help=feedback();x.innerHTML=profileCard18()+fold18(bilingual('Privacy & security','Privacidad y seguridad'),' ',privacy)+fold18(bilingual('Your data & backups','Tus datos y copias'),' ',backup)+fold18(bilingual('Help & discover','Ayuda y descubre'),' ',help+`<p>${bilingual('Pioneer Cloud · v27.0','Nube del Precursor · v27.0')}</p>`)} };
+const apply18=applyTab;applyTab=function(){apply18();let x=$('extra');if(active==='home'){let g=$('app').querySelector('.overview');g.insertAdjacentHTML('afterbegin',profileCard18());let sel=g.querySelector('select[onchange="s.pioneer=this.value;save()"]');if(sel){let card=g.querySelector('.profile18 div');card.querySelector('small').replaceWith(sel);g.querySelector('.profile18').insertAdjacentHTML('beforeend',`<button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>`);g.querySelectorAll('label').forEach(l=>{if(l.textContent.trim()===bilingual('Pioneer type','Tipo de precursor'))l.remove()})}}if(active==='profile'){x.innerHTML=`<button onclick="tab('home')">‹ ${bilingual('Home','Inicio')}</button><section><div class="profilePortrait182" style="width:80px;margin:auto">${avatar18(s.prefs.avatar||{})}</div><h2>${bilingual('My profile ♡','Mi perfil ♡')}</h2><button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>${fold18(bilingual('Personalization','Personalización'),bilingual('Colors, illustrations, background and activities','Colores, ilustraciones, fondo y actividades'),settings()+plannerColors())}${collect18()}</section>`}if(active==='settings'){let sections=[...x.querySelectorAll(':scope > section')],find=t=>sections.find(e=>t.test(e.querySelector('h2')?.textContent||''))?.outerHTML||'';let backup=find(/Your data|Tus datos/),privacy=privacy15(),help=feedback();x.innerHTML=profileCard18()+fold18(bilingual('Privacy & security','Privacidad y seguridad'),' ',privacy)+fold18(bilingual('Your data & backups','Tus datos y copias'),' ',backup)+fold18(bilingual('Help & discover','Ayuda y descubre'),' ',help+`<p>${bilingual('Pioneer Cloud · v28.0','Nube del Precursor · v28.0')}</p>`)} };
 // Recovery: never write during boot; check both stores and retain nonempty snapshots.
 const diagnostics18=[];let booting18=false;const log18=(msg)=>{diagnostics18.push(new Date().toISOString()+' '+msg);console.info('[Planner]',msg)};
 function meaningful18(v){return valid17(v)&&(v.events.length||v.base.some(Boolean)||v.credit.some(Boolean)||v.visits?.length||v.studies?.length||v.bin21?.length||v.targets.some(n=>n!==50)||v.prefs?.avatar||v.prefs?.scriptures?.length)}
@@ -686,7 +686,7 @@ save=function(){
  s.confirmedEmpty183=true
  }else if(recordContent182(s))delete s.confirmedEmpty183;
  const pos=scrollY,open=[...document.querySelectorAll('#app details,#extra details')].map(d=>d.open),scroll=[...document.querySelectorAll('.scroll')].map(d=>d.scrollLeft);
- const gifts=award212();badges22();mark21();persist194();enqueue21();if(gifts.length&&!simple251())reveal212(gifts);render();translateUI();document.querySelectorAll('#app details,#extra details').forEach((d,i)=>{if(open[i])d.open=true});document.querySelectorAll('.scroll').forEach((d,i)=>d.scrollLeft=scroll[i]||0);scrollTo(0,pos);
+ const priorCount=history23().length,previousIds=earned22(s).map(x=>x.id),gifts=award212();badges22();const justEarned=earned22(s).filter(x=>!previousIds.includes(x.id)&&(x.id<100||x.id>=200));mark21();persist194();enqueue21();if(gifts.length&&!simple251())reveal212(gifts);render();translateUI();document.querySelectorAll('#app details,#extra details').forEach((d,i)=>{if(open[i])d.open=true});document.querySelectorAll('.scroll').forEach((d,i)=>d.scrollLeft=scroll[i]||0);scrollTo(0,pos);;if(justEarned.length)announce28('✦ '+vt('Badge unlocked · ','Insignia nueva · ')+justEarned.map(x=>name22(x.id)).join(' · '));else if(history23().length>priorCount&&(!gifts.length||simple251()))announce28(gifts.length?'✦ '+name22(100+gifts[0]):vt('Surprise checked · No drop today','Sorteo realizado · Hoy sin premio'))
  if(user19){
  dirty194=signature19(safe19())!==base19;
  if(fresh196&&!conflict194&&dirty194){clearTimeout(timer19);timer19=setTimeout(()=>{if(fresh196&&!busy19)connect19('first')},450)}
@@ -709,7 +709,7 @@ function cloudFailure194(e){
 function applyRemote194(data){
  let v=safe19(data.data),local=ready17?s:copy194(initial);
  if(ready17){try{localStorage.setItem(storageKey+'-precloud',JSON.stringify(s))}catch{throw Error(t194('Export a backup first.','Exporta una copia primero.'))}}
- for(let e of v.events){let old=local.events.find(a=>a.id===e.id&&a.date===e.date);if(old)e.partner=old.partner||''}
+ for(let e of v.events){let old=local.events.find(a=>a.id===e.id&&a.date===e.date);if(old){e.partner=old.partner||'';if(old.notes28)e.notes28=old.notes28}}
  let merged={...local,pioneer:'regular',auxGoal:30,...v,plans29:v.plans29??[],arcade24:v.arcade24||local.arcade24,discovery23:v.discovery23||[],prefs:{...local.prefs,...v.prefs}};
  if(!recordContent182(merged))merged.confirmedEmpty183=true;else delete merged.confirmedEmpty183;
  rev19=data.revision;enabled19=true;conflict194=dirty194=false;
@@ -720,7 +720,7 @@ function tx253(kit,amount,ids=[],key=''){
  kit.tx253=[...(kit.tx253||[]),{id,amount,ids}].slice(-128)
 }
 function history253(items){
- return (Array.isArray(items)?items:[]).slice(-128).filter(x=>x&&typeof x.id==='string'&&/^[a-z0-9-]{1,72}$/i.test(x.id)&&Number.isSafeInteger(x.amount)&&Array.isArray(x.ids)).map(x=>({id:x.id,amount:x.amount,ids:x.ids.filter(i=>Number.isInteger(i)&&i>=0&&i<=20)}))
+ return (Array.isArray(items)?items:[]).slice(-128).filter(x=>x&&typeof x.id==='string'&&/^[a-z0-9-]{1,72}$/i.test(x.id)&&Number.isSafeInteger(x.amount)&&Array.isArray(x.ids)).map(x=>({id:x.id,amount:x.amount,ids:x.ids.filter(i=>Number.isInteger(i)&&i>=0&&i<catalogue24.length)}))
 }
 function wallet253(old,phone,cloud){
  const b=clean24(old),x=clean24(phone),y=clean24(cloud),same=(r,s)=>signature19(r)===signature19(s)
@@ -1682,8 +1682,8 @@ const labels211={Appearance:'Apariencia',Hair:'Cabello',Skin:'Piel',Eyes:'Ojos',
 function label211(k){return vt(k,labels211[k]||k)}
 gradients198.push(['bloom','Bloom','Floración',10],['wave','Tide','Marea',25],['orbit','Orbit','Órbita',50],['aurora','Aurora','Aurora',75],['gold','Jubilee','Júbilo',100]);
 function news211(){
- const d=modal17(vt('What’s new','Novedades')+' · 27.0',`
-<p>${vt('Plan personal activities alongside your ministry. Tap a date for details. Explore weekly JW.org resources, play Ember & Dew with a friend, and try Star Catch and Color Echo.','Planifica actividades junto con la predicación. Toca una fecha para ver los detalles. Consulta los recursos semanales de JW.org y prueba Brasa y Rocío en pareja, Atrapa estrellas y Eco de colores.')}</p>
+ const d=modal17(vt('What’s new','Novedades')+' · 28.0',`
+<p>${vt('Try the new Cup Pong challenge, play piano for a minute or explore a new maze. Updated games have fresh best scores. Your coins and wardrobe carry over.','Prueba el reto de vasos, toca el piano durante un minuto o explora un laberinto nuevo. Las marcas de los juegos actualizados empiezan de cero. Conservas tus monedas y tu ropa.')}</p><p>${vt('Add notes to calendar entries and find this week’s resources at the top of Resources.','Añade notas a tus planes y consulta los recursos de la semana al principio de Recursos.')}</p>
 
 
 
@@ -1707,16 +1707,16 @@ function news211(){
  <p style="color:var(--primary)">${vt('Made with love and Jah’s help','Con amor y la ayuda de Jah')} ♡ · CLOUD</p>`);
  d.querySelector('.cancel17').textContent=vt('Close','Cerrar');d.classList.add('news211');seen211()
 }
-function seen211(){try{localStorage.setItem(storageKey+'-news270','1')}catch{}$('welcome211')?.remove();$('bell211')?.classList.remove('new211')}
+function seen211(){try{localStorage.setItem(storageKey+'-news280','1')}catch{}$('welcome211')?.remove();$('bell211')?.classList.remove('new211')}
 const prev211=applyTab;
 applyTab=function(){
  prev211();$('welcome211')?.remove();$('bell211')?.remove();
  if(active==='resources'){
  let box=document.createElement('section');box.id='articles211';
- box.innerHTML=weekly29()+`<details><summary>${vt('Ministry articles','Artículos para el ministerio')} · JW.ORG</summary><div>${articles211.map(([en,es,a,b])=>`<a target="_blank" rel="noopener noreferrer" href="${vt(a,b)}">${vt(en,es)} <span>↗</span></a>`).join('')}</div></details>`;$('extra').append(box)
+ box.innerHTML=weekly29()+`<details><summary>${vt('Ministry articles','Artículos para el ministerio')} · JW.ORG</summary><div>${articles211.map(([en,es,a,b])=>`<a target="_blank" rel="noopener noreferrer" href="${vt(a,b)}">${vt(en,es)} <span>↗</span></a>`).join('')}</div></details>`;$('extra').prepend(box);let r=$('resources'),wrap=document.createElement('details');wrap.className='min28';wrap.innerHTML='<summary>'+vt('Ministry resources','Recursos para la predicación')+'</summary>';r.before(wrap);r.querySelector('h2')?.remove();wrap.append(r)
  }
  if(active!=='home'||!$('homeJump197'))return;
- let unread=true;try{unread=!localStorage.getItem(storageKey+'-news270')}catch{}
+ let unread=true;try{unread=!localStorage.getItem(storageKey+'-news280')}catch{}
  const host=$('homeJump197');
  const b=button194(host,'',news211);b.id='bell211';if(unread)b.className='new211';
  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11a7 7 0 0 1 14 0l2 6H3ZM10 20q2 3 4 0M12 2v2"/></svg>'+vt('What’s new','Novedades');
@@ -2523,13 +2523,15 @@ function home23(){
  dash.insertAdjacentHTML('beforeend',metrics23());
  button194(dash,vt('＋ Log hours','＋ Registrar horas'),()=>{tab('planner');$('hrs')?.focus();$('hrs')?.scrollIntoView({block:'center'})}).className='primary log23';
  if(manage){manage.className='fold23 edit23';manage.open=false;manage.querySelector('summary').innerHTML=vt('Monthly plan','Plan mensual')+'<small>'+vt('Edit goals, logged hours & credit','Editar metas, horas y crédito')+'</small>';if(aux)manage.querySelector('summary').after(aux.closest('label')||aux);dash.append(manage)}
- let more=fold23(vt('Progress & projections','Progreso y proyecciones'));
+ let more=fold23(vt('Hours left to reach my goal','Horas que me faltan'));
  for(let el of [...root.children]){if(el.matches('.profile18,.manage-plan,.insights22,.collection197,.show22,label,.week22,.rem22'))continue;if(el.querySelector('#import')){el.hidden=true;dash.append(el)}else more.append(el)}
  if(show){let wrap=document.createElement('div');wrap.className='case23';wrap.append(show);button194(wrap,vt('View collection ›','Ver colección ›'),()=>go197('badges197'));dash.append(wrap)}
  if(insight)dash.append(insight);if(weekly)more.append(weekly);dash.append(more)
  dash.insertAdjacentHTML('beforeend',years222());root.replaceChildren(dash);
  const nav=$('homeJump197');if(nav){let bell=$('bell211');if(bell){bell.removeAttribute('id');bell.className='bell23';bell.setAttribute('aria-label',vt('News','Novedades'));bell.textContent='🔔';bell.onclick=news211;row.append(bell)}nav.hidden=true}
 }
+let achievement28=''
+function announce28(message){achievement28=message;notice251(message);queueMicrotask(()=>{achievement28=''})}
 function notice251(message,undo){
  document.querySelectorAll('.undo222,.toast251').forEach(n=>n.remove())
  const box=document.createElement('div'),label=document.createElement('span'),gen=generation,yr=year222()
@@ -2544,7 +2546,7 @@ function notice251(message,undo){
  setTimeout(()=>{if(!box.matches(':focus-within'))box.remove()},undo?18000:5000)
 }
 function receipt251(label,undo){
- const seq=seq17,g=generation
+ const seq=seq17,g=generation;if(achievement28)label=achievement28+' · '+label
  const done=()=>{if(seq===seq17&&g===generation)notice251(local17||disk17?label+' · '+vt('Saved on device','Guardado en el dispositivo'):vt('Save failed. Export a backup now.','No se guardó. Exporta una copia ahora.'),undo)}
  if(local17)done();else pending194.then(done,done)
 }
@@ -2637,7 +2639,7 @@ return [
 ['Ministry records|Registros del ministerio','Choose Return visits or Bible studies. Add a record, enter only necessary details and save.|Elige Revisitas o Cursos bíblicos. Añade un registro, escribe solo lo necesario y guarda.','Tap a record for notes and dates. Map buttons share the address with your chosen map service.|Toca el registro para ver notas y fechas. Los mapas envían la dirección al servicio elegido.','Check the separate private backup status in Settings before switching devices.|Revisa el estado de la copia privada en Ajustes antes de cambiar de dispositivo.'],
 ['Resources|Recursos','Expand a topic to open scriptures or browse articles. Use Add a scripture to save your own reference.|Abre un tema para consultar textos o artículos. Usa Añadir texto para guardar tu propia referencia.','Choose an existing topic or create one. Personal notes are worth including in a device backup.|Elige un tema o crea uno. Incluye las notas personales en una copia de seguridad.'],
 ['Collection and showcase|Colección y vitrina','Regular milestones use hours. Auxiliary milestones use monthly goals. Open Collection to inspect badges.|Los logros regulares se basan en horas y los auxiliares en metas mensuales. Abre Colección para verlos.','Log completed ministry on its date for a daily chance. Surprises shows rarity odds. Repeats count as ×2 and higher.|Registra la predicación completada el mismo día para tener una oportunidad. Sorpresas muestra las probabilidades. Las repetidas cuentan como ×2 o más.','Tap My showcase to choose up to three favorites.|Toca Mi vitrina y elige hasta tres favoritas.'],
-['Cloud Arcade|Sala de juegos','Daily Word pays 300 in the first three tries and 150 afterward. Random wins pay 15. The first five piano tiles are free practice.|La palabra diaria da 300 en los primeros tres intentos y 150 después. Cada victoria extra vale 15. Las primeras cinco notas son de práctica.','In Sky Shuffle, select each pink puck and swipe to aim. Tap Launch. Face Nova in 30-second Sky Hoops. In Cup Pong take turns. In Darts throw three at a time and reach exactly zero.|En Discos celestes elige cada disco rosa y desliza para apuntar. Pulsa Lanzar. Juega contra Nova en Canastas durante 30 segundos. En Tiro al vaso alternen turnos. En Dardos lanza tres por turno y llega a cero exacto.'],
+['Cloud Arcade|Sala de juegos','Daily Word pays 400 on tries two and three and 250 afterward. Random wins pay 100. The first five piano tiles are free practice.|La palabra diaria da 400 en los intentos dos y tres y 250 después. Cada victoria extra vale 100. Las primeras cinco notas son de práctica.','In Sky Shuffle, select each pink puck and swipe to aim. Tap Launch. Face Nova in 30-second Sky Hoops. In Cup Pong take turns. In Darts throw three at a time and reach exactly zero.|En Discos celestes elige cada disco rosa y desliza para apuntar. Pulsa Lanzar. Juega contra Nova en Canastas durante 30 segundos. En Tiro al vaso alternen turnos. En Dardos lanza tres por turno y llega a cero exacto.'],
 ['Boutique|Tienda','Preview an item, then unlock it with coins. Equip purchases from Wardrobe or your avatar editor.|Mira el artículo y desbloquéalo con monedas. Equípalo desde el armario o el editor.','New items arrive Monday at 6 p.m. Eastern. A bundle saves 15%. Five completed ministry hours that day give 25% off until midnight Eastern.|Hay novedades el lunes a las 6 p. m. del Este. El paquete ahorra 15%. Cinco horas de predicación completadas ese día dan 25% hasta la medianoche del Este.'],
 ['Daily challenge|Reto diario','Save one gem (+25) and take the Bible quiz each day. References stay on this device.|Guarda una perla (+25) y contesta el reto bíblico cada día. Las referencias se quedan en este dispositivo.','Earn 20, 55 or 90 for 1, 2 or 3 correct answers. Resets at midnight Eastern.|Gana 20, 55 o 90 por 1, 2 o 3 aciertos. Se reinicia a medianoche del Este.'],
 ['Personalization|Personalización','Choose Customize to change colors, banner illustrations and activity colors. Tap your avatar to change hair or clothing. In Style, choose Accessories for bows, clips, headphones and scarves.|Elige Personalizar para cambiar colores, ilustraciones y actividades. Toca tu avatar para editar pelo o ropa. En Estilo, elige Accesorios para lazos, broches, audífonos y bufandas.','Check Rewards for exclusive items and boutique purchases. Save your changes.|Revisa Recompensas para ver objetos exclusivos y compras. Guarda tus cambios.'],
@@ -2743,8 +2745,8 @@ const catalogue24=[
  ['Midnight beats','Ritmo nocturno',475,'head'],['Indigo hoodie','Sudadera índigo',800,'top'],['Cloud beanie','Gorro nube',400,'head'],['Silver waves','Ondas de plata',700,'hair'],
  ['Daisy chain','Corona de flores',375,'head'],['Meadow denim','Peto de jardín',850,'top'],['Butterfly','Mariposa',350,'ears'],['Petal breeze','Brisa de pétalos',1100,'sky'],
  ['Stardust','Polvo de estrellas',1150,'sky'],['Moon clips','Lunas',400,'head'],['Aurora silk','Seda aurora',900,'top'],['Cloud couture','Alta costura',1050,'top'],
- ['Wonder Cloud','Nube maravilla',1800,'top'],['Storm Velvet','Terciopelo tormenta',1650,'top'],['Jade Guardian','Guardián jade',1550,'top'],['Solar Flare','Destello solar',1700,'top'],['Cloud crown','Corona de nube',0,'hat']]
-const category246=['earrings','glasses','hair','clothing','headphones','clothing','hat','hair','pin','clothing','earrings','bg','bg','pin','clothing','clothing','clothing','clothing','clothing','clothing','hat']
+ ['Wonder Cloud','Nube maravilla',1800,'top'],['Storm Velvet','Terciopelo tormenta',1650,'top'],['Jade Guardian','Guardián jade',1550,'top'],['Solar Flare','Destello solar',1700,'top'],['Cloud crown','Corona de nube',0,'hat'],['Misty · gray kitten','Niebla · gatita gris',650,'pet'],['Peach eclipse','Eclipse durazno',1050,'sky'],['Cherry café','Café cereza',875,'top']]
+const category246=['earrings','glasses','hair','clothing','headphones','clothing','hat','hair','pin','clothing','earrings','bg','bg','pin','clothing','clothing','clothing','clothing','clothing','clothing','hat','pet','bg','clothing']
 function without246(worn,key){
  return worn.filter(i=>category246[i]!==key&&!(key==='hairColor'&&category246[i]==='hair'))
 }
@@ -2755,7 +2757,7 @@ function clean24(v={}){
  if(owned.includes(15)&&!owned.includes(20))owned.push(20)
  let wear=[]
  for(let id of owned)if(v.wear?.includes?.(id)||(id===20&&!v.owned.includes(20)&&v.wear?.includes?.(15)))wear=fit24({wear},id)
- return {...(history253(v.tx253).length?{tx253:history253(v.tx253)}:{}),...(Number.isSafeInteger(v.styleTime253)?{styleTime253:v.styleTime253}:{}),...(cleanChallenge251(v.challenge251)?{challenge251:cleanChallenge251(v.challenge251)}:{}),...(/^\d{4}-\d\d-\d\d$/.test(v.gemDay27)?{gemDay27:v.gemDay27}:{}),coins:n(v.coins),owned,wear,daily249:dayWord249(v.daily249),wordDays248:[0,1].map(i=>String(v.wordDays248?.[i]||'').slice(0,10)),claims:Array.from({length:48},(_,i)=>n(v.claims?.[i])),scores:Array.from({length:63},(_,i)=>n(v.scores?.[i])),garden:Array.from({length:9},(_,i)=>Math.min(4,n(v.garden?.[i]))),rounds:n(v.rounds)}
+ return {...(history253(v.tx253).length?{tx253:history253(v.tx253)}:{}),...(Number.isSafeInteger(v.styleTime253)?{styleTime253:v.styleTime253}:{}),...(cleanChallenge251(v.challenge251)?{challenge251:cleanChallenge251(v.challenge251)}:{}),...(/^\d{4}-\d\d-\d\d$/.test(v.gemDay27)?{gemDay27:v.gemDay27}:{}),coins:n(v.coins),owned,wear,daily249:dayWord249(v.daily249),wordDays248:[0,1].map(i=>String(v.wordDays248?.[i]||'').slice(0,10)),claims:Array.from({length:48},(_,i)=>n(v.claims?.[i])),scores:Array.from({length:90},(_,i)=>n(v.scores?.[i])),garden:Array.from({length:9},(_,i)=>Math.min(4,n(v.garden?.[i]))),rounds:n(v.rounds)}
 }
 function kit24(){return clean24(s.arcade24||{})}
 function fit24(kit,i){return kit.wear.filter(j=>category246[i]!==category246[j]).concat(i)}
@@ -2782,7 +2784,7 @@ function dress24(v,wear){
  if(i===5)layer+=path('M28 110Q4 85 48 96L70 113L92 96Q136 85 112 110L70 120Z','#515994')+path('M60 117V132M80 117V132','none','white',2)
  if(i===9)layer+=path('M36 109L40 137H100L104 109L95 105L90 120H50L45 105Z','#234e86')+dot(46,121,3,'#ffd760')+dot(94,121,3,'#ffd760')
  if(i>=14)layer+=path('M18 129Q48 113 69 132Q101 111 123 130L126 137H14Z',i===14?'#6bdad8':'#fdf0ff')+star(70,120,10,'#fff098')+star(40,121,6,'white')+star(100,121,6,'white')
- 
+
  }
  if(i===20){a.hat='None';layer+=path('M46 23L40 5L57 14L70 2L83 14L100 5L94 23Z','#ffde74','#fff',2)+dot(70,15,4,'#f770a6')}
  if(i>=16&&i<20){
@@ -2799,9 +2801,12 @@ function dress24(v,wear){
   layer+=[star(70,118,6,fold),path('M73 110L64 119H70L67 125L77 116H71Z',fold),path('M63 116Q70 123 77 116Q70 131 63 116',fold),dot(70,118,5,fold)][i-16]
  }
  if(i===11||i===12){a.bg=i===11?'#ffe4db':'#393057';for(let j=0;j<10;j++)back+='<g class="drift24" style="animation-delay:-'+j*.3+'s">'+star(j%2?118+j%5:14+j%5,22+j*10,4+j%4,i===11?'#f4799e':'#ffeb91')+'</g>'}
+ if(i===22){a.bg='#503775';back+=dot(115,28,21,'#ffbc99')+dot(108,22,18,'#503775')+star(18,29,7,'#ffdf94')+star(128,63,5,'#ffefbe')+star(11,82,4,'#ffadc6')+path('M3 114Q8 95 17 101Q21 81 41 100L27 124Z M105 133L108 104Q117 86 123 99Q129 89 138 111Z','#ffa4ad')}
+ if(i===23){a.shirt='#9c193e';a.clothing='Shirt';layer+=path('M12 138Q18 104 53 102L70 114L87 102Q120 106 128 138Z','#9c193e')+path('M40 106L58 123L70 114L82 123L100 106L87 100L70 112L53 100Z','#fff1df')+path('M36 126L40 119L44 125','none','#8acf84',2)+dot(36,127,3,'#ff7384')+dot(44,126,3,'#ff7384')+dot(70,126,2,'#ffdbae')+dot(70,134,2,'#ffdbae')}
  }
  let base=basic24(a)
  if(a.scarf&&a.scarf!=='None')base=base.replace(/<path fill="[^"]+" d="M45 100Q[^>]+>/,p=>{layer+=p;return ''})
+ if(wear.includes(21))layer+='<g transform="translate(109 94)">'+path('M6 13Q20 17 17 4','none','#9292a5',4)+dot(0,8,10,'#8e90a0')+path('M-11 1L-11 -14L-4 -9Q0 -10 4 -9L11 -14L11 1Q9 10 0 9Q-10 9 -11 1Z','#bcbcca','#48475e',1.2)+path('M-9 -10L-6 -7L-9 -5ZM9 -10L6 -7L9 -5Z','#f399b5')+dot(-5,0,1.6,'#292339')+dot(5,0,1.6,'#292339')+dot(0,3,1.4,'#ee7d97')+dot(-5,14,3.4,'#e8e6ec')+dot(5,14,3.4,'#e8e6ec')+path('M-3 -8v3M0 -9v5M3 -8v3','none','#707387',1.4)+'</g>'
  return jewel244(base.replace('</svg>',back+layer+'</svg>'),a.reward244)
 }
 avatar18=function(v={},generic=false){return generic?basic24(v,true):dress24(v,kit24().wear)}
@@ -2813,21 +2818,21 @@ const games24=[
  ['Star Catch','Atrapa estrellas','★','Tap the falling stars. Avoid meteors. You have 30 seconds.','Toca las estrellas que caen. Evita los meteoros. Tienes 30 segundos.','#ada6ff','#53529e'],
  ['Cloud Bowling','Bolos en las nubes','●','Slide to aim, lock on gold, then time the power bar. Weak shots leave pins standing.','Apunta, fija la dirección en dorado y controla la fuerza. Un tiro débil deja bolos de pie.','#f5e6ba','#a4d19b'],
  ['Darts','Dardos','◎','Beat Nova to zero. You throw three pink darts, then Nova throws blue. Start at 200. Reach exactly zero in 18 darts. Going below zero resets your three-dart turn and reduces coins. On a phone, hold below the target. Drag to aim. Release to throw, or the timer throws for you.','Llega a cero antes que Nova. Lanza tres dardos rosas y luego Nova lanza los azules. Empieza en 200. Llega a cero en 18 dardos. Si te pasas, pierdes los puntos del turno de tres dardos y ganas menos monedas. En el móvil, toca debajo del blanco y arrastra para apuntar. Suelta para lanzar o el reloj lo hará por ti.','#ffb7ad','#e6819d'],
- ['Cup Pong','Tiro al vaso','●','Clear your six cups before Nova clears hers. Take turns. Drag up from the bottom. The ring shows where your throw will land. Steer the dotted arc and adjust power for distance. Watch the wind and avoid the rims or your ball will bounce away.','Vacía tus seis vasos antes que Nova. Jueguen por turnos. Desliza desde abajo. El aro marca dónde caerá la pelota. Ajusta la dirección y la fuerza según la distancia. Ten en cuenta el viento y evita los bordes para que no rebote la pelota.','#bbcdfb','#908ad4'],
+ ['Cup Pong','Tiro al vaso','●','Clear your six cups before Nova clears hers. Take turns. Drag up from the bottom. Aim with the dots and allow for wind. On Hard you have eight shots and no landing ring. Lead the moving cups.','Vacía tus seis vasos antes que Nova. Jueguen por turnos. Desliza desde abajo. Apunta con los puntos y ten en cuenta el viento. En Difícil tienes ocho tiros sin aro de ayuda. Anticipa el movimiento de los vasos.','#bbcdfb','#908ad4'],
  ['Four in a Row','Cuatro en línea','●','You play pink. Choose a column. Connect four horizontally, vertically or diagonally before the bot.','Juegas con rosa. Elige una columna. Conecta cuatro en horizontal, vertical o diagonal antes que el robot.','#fce590','#ffa381']]
 games24.push(
  ['Sky Shuffle','Discos celestes','◎','Select a pink puck, then swipe anywhere to set its direction and power. Plan each puck separately. Tap Launch to send both teams sliding at once.','Elige un disco rosa y desliza donde quieras para fijar la dirección y fuerza. Planea cada movimiento y pulsa Lanzar para mover los dos equipos a la vez.','#8de4e1','#99aaf5'],
- ['Daily Word','Palabra del día','A','Guess five letters. Blue means right spot, yellow means move it. One puzzle per day. Guesses 1–3 earn 300 coins and 4–6 earn 150.','Adivina cinco letras. Azul indica el lugar correcto y amarillo indica otra posición. Una partida al día. Intentos 1–3 ganan 300 monedas y 4–6 ganan 150.','#ffe69c','#ff9bc2'],
+ ['Daily Word','Palabra del día','A','Guess five letters. Blue means right spot, yellow means move it. One puzzle per day. Guesses 2–3 earn 400 coins and 4–6 earn 250.','Adivina cinco letras. Azul indica el lugar correcto y amarillo indica otra posición. Una partida al día. Intentos 2–3 ganan 400 monedas y 4–6 ganan 250.','#ffe69c','#ff9bc2'],
  ['Sky Hoops','Canastas','◉','Can you outscore Nova in 30 seconds? Swipe up to shoot. Follow the dots. The hoop moves on Medium and speeds up on Hard.','¿Puedes superar a Nova en 30 segundos? Desliza hacia arriba y sigue los puntos. El aro se mueve en Medio y acelera en Difícil.','#ffc08a','#dc8cba'])
 games24.push(
- ['Creation Trivia','Preguntas de la creación','?', 'Pick a theme. Answer five questions and explore the Bible references. Higher levels add more choices.','Elige un tema. Contesta cinco preguntas y explora las citas bíblicas. Los niveles más altos añaden opciones.','#83dfce','#83b5ef'],
+ ['Creation Trivia','Preguntas de la creación','?', 'New order at midnight Eastern. Pick a theme. Answer five questions and explore the Bible references. Higher levels add more choices.','El orden cambia a medianoche del Este. Elige un tema. Contesta cinco preguntas y explora las citas bíblicas. Los niveles más altos añaden opciones.','#83dfce','#83b5ef'],
  ['Cloud Piano','Piano de nubes','♫','Tap the lowest colored tile before it falls off. Use A S D F or touch. Three misses end the song.','Toca la ficha de color más baja antes de que se caiga. Usa A S D F o toca la pantalla. Tres fallos terminan la canción.','#ddafff','#fc91aa'])
 
-games24[13].splice(3,2,'Tap to begin. Play the outlined note with A S D F or tap its column. The first five notes cost no hearts.','Toca para empezar. Toca la columna marcada o usa A S D F. Las primeras cinco notas no cuestan vidas.')
+games24[13].splice(3,2,'Tap to begin. Play the outlined note with A S D F or tap its column. Race for 60 seconds or play until you lose three hearts. Five protected notes.','Toca para empezar. Toca la columna marcada o usa A S D F. Juega 60 segundos o hasta perder tres vidas. Cinco notas protegidas.')
 games24.push(
- ['Ember & Dew','Brasa y Rocío','☀','Race to your color’s star, then its flag. Ember loses in water, Dew loses in fire. Play three rounds.','Corre a tu estrella y luego a tu bandera. Brasa pierde en el agua y Rocío en el fuego. Juega tres rondas.','#ffb07e','#7898ed'],
+ ['Ember & Dew','Brasa y Rocío','☀','Race to your color’s star, then its flag. Ember loses in water, Dew loses in fire. Hard remixes each maze and gives Dew a perfect route.','Corre a tu estrella y luego a tu bandera. Brasa pierde en el agua y Rocío en el fuego. En Difícil cambia el laberinto y Rocío toma la ruta perfecta.','#ffb07e','#7898ed'],
  ['Dots & Boxes','Puntos y cajas','▪','Tap a line. Close a square to claim it and play again. You’re pink, Nova is blue.','Toca una línea. Cierra un cuadro para ganarlo y repetir turno. Tú juegas en rosa y Nova en azul.','#ffb1d3','#93b9ff'],
- ['Ministry Word Hunt','Busca palabras','A','Spell ministry words in a straight line, including diagonals. Swipe in spelling order or tap each letter, then press Enter.','Forma palabras de predicación en línea recta, incluso en diagonal. Desliza en orden o toca cada letra y pulsa Enviar.','#afe3c5','#67acb3'])
+ ['Ministry Word Hunt','Busca palabras','A','Find any 3 dictionary words in a straight line, including diagonals. Swipe in spelling order or tap each letter, then press Enter.','Forma 3 palabras del diccionario en línea recta, incluso en diagonal. Desliza en orden o toca cada letra y pulsa Enviar.','#afe3c5','#67acb3'])
 games24.push(['Color Echo','Eco de colores','♫','Watch the sequence, then repeat it. Each round adds a step.','Mira la secuencia y repítela. Cada ronda añade un paso.','#ffb6d7','#79c2da'])
 const lex27=[["JOY", "LOVE", "FAITH", "HOPE", "PEACE", "KIND", "GIVE", "TELL", "PRAY", "TEACH", "LEARN", "READ", "HEAR", "HELP", "GOOD", "NEWS", "TRUTH", "SHARE", "TRUST", "MEEK", "LIGHT", "HEART", "SING", "SONG", "DOOR", "VISIT", "CALL", "CARE", "WORD", "GIFT", "WISE", "GRACE", "LOYAL", "SERVE", "STUDY", "BOOK", "PAGE", "MEET", "WALK", "TALK", "SOUL", "LAMP", "LIFE", "SEED", "FRUIT", "VINE", "TREE", "FIELD", "EARTH", "SKY", "RAIN", "CLOUD", "WATER", "BREAD", "FISH", "SEA", "PATH", "WAY", "CALM", "REST", "JUST", "PURE", "HOLY", "KING", "SHEEP", "FLOCK", "GUIDE", "ROCK", "FEAR", "HAPPY", "SMILE", "OBEY", "GLORY", "ANGEL", "POWER", "MERCY", "LAW", "TIME", "DAYS", "HAND", "WORK", "NAME", "VOICE", "ZEAL", "FRIEND", "PRAISE", "PREACH", "LETTER", "PRAYER", "BIBLE", "WISDOM", "SPIRIT", "GOSPEL", "LISTEN"], ["PAZ", "AMOR", "VIDA", "GOZO", "LUZ", "LEER", "DAR", "ORAR", "GUIAR", "O\u00cdR", "VER", "VOZ", "MANO", "FIEL", "BIEN", "ALMA", "SENDA", "CAMPO", "FLOR", "SOL", "LUNA", "CASA", "AGUA", "PAN", "PEZ", "MAR", "NUBE", "CIELO", "TIERRA", "REINO", "REY", "OVEJA", "LIBRO", "\u00c1NIMO", "AMIGO", "AYUDA", "CARTA", "HABLAR", "SANTO", "\u00c1RBOL", "FRUTO", "VALOR", "LECHE", "CANTO", "CANTAR", "VIVIR", "SERVIR", "OBRA", "DON", "FELIZ", "SABER", "LEY", "ROCA", "JUSTO", "BONDAD", "CREER", "CALMA", "TRATO", "DIOS", "\u00c1NGEL", "PODER", "VERDAD", "TEMOR", "PADRE", "D\u00cdA", "GENTE", "CAMINO", "BIBLIA"]]
 function source27(ref){
@@ -2968,10 +2973,10 @@ function wordMenu26(){
   }
   box.insertAdjacentHTML('beforeend','<p>'+vt('Daily round finished. Come back tomorrow.','Partida diaria terminada. Vuelve mañana.')+'</p>')
  }else{
-  box.insertAdjacentHTML('beforeend','<p>'+vt('300 coins on guesses 1–3, 150 on 4–6.','300 monedas en intentos 1–3, 150 en 4–6.')+'</p>')
+  box.insertAdjacentHTML('beforeend','<p>'+vt('400 coins on guesses 2–3, 250 on 4–6.','400 monedas en intentos 2–3, 250 en 4–6.')+'</p>');box.insertAdjacentHTML('beforeend','<p>⏱ '+['2:00','1:30','1:00'][level24]+vt(' per guess. Time up uses a try.',' por intento. Si se agota, pierdes un intento.')+'</p>')
   button194(box,w?vt('Resume','Continuar'):vt('Play daily','Partida diaria'),()=>user19?checkWord250():play24(10,true)).className='primary'
  }
- box.insertAdjacentHTML('beforeend','<hr><p>'+vt('Unlimited rounds · 15 coins per win','Partidas ilimitadas · 15 monedas por victoria')+'</p>')
+ box.insertAdjacentHTML('beforeend','<hr><p>'+vt('Unlimited rounds · 100 coins per win','Partidas ilimitadas · 100 monedas por victoria')+'</p>')
  button194(box,vt('Random word','Palabra al azar'),()=>play24(10,true,true)).className='primary'
  button194(box,vt('All games','Todos los juegos'),()=>{section24=0;arcade24()})
  box.scrollIntoView({block:'center'})
@@ -3404,7 +3409,7 @@ creación de este diccionario. Se agradece especialmente a:
 */
 function dayWord249(raw){
  if(!raw||!/^\d{4}-\d\d-\d\d$/.test(raw.date)||!Array.isArray(raw.rows))return null
- return {date:raw.date,lang:raw.lang===1?1:0,rows:raw.rows.filter(x=>typeof x==='string'&&/^[A-ZÑ]{5}$/.test(x)).slice(0,6),done:raw.done===true||raw.rows.length>=6}
+ return {date:raw.date,lang:raw.lang===1?1:0,rows:raw.rows.filter(x=>typeof x==='string'&&/^[A-ZÑ-]{5}$/.test(x)).slice(0,6),done:raw.done===true||raw.rows.length>=6}
 }
 function currentWord249(k=kit24()){
  let date=eastern250()
@@ -3413,7 +3418,7 @@ function currentWord249(k=kit24()){
 }
 function wordLabel249(){
  let w=currentWord249()
- return w?.done?vt('Results · Random words','Resultados · Palabras al azar'):w?vt('Resume · ','Continuar · ')+(w.lang?'ES':'EN')+' · '+w.rows.length+'/6':vt('Once daily · 150 or 300 coins','Una vez al día · 150 o 300 monedas')
+ return w?.done?vt('Results · Random words','Resultados · Palabras al azar'):w?vt('Resume · ','Continuar · ')+(w.lang?'ES':'EN')+' · '+w.rows.length+'/6':vt('Once daily · 250 or 400 coins','Una vez al día · 250 o 400 monedas')
 }
 let dayTimer249
 function rollover249(){
@@ -3452,9 +3457,9 @@ function zoom247(dialog){
  dialog.querySelectorAll('[data-delta]').forEach(b=>b.onclick=()=>resize(+range.value+Number(b.dataset.delta)))
  resize(100)
 }
-const slot242=j=>[0,21,6,9,57,18,24,27,30,33,36,39,42,45,48,51,54,60][j]
+const slot242=j=>[0,21,6,9,63,18,24,87,30,33,66,69,72,75,78,51,81,84][j]
 const targets242=[35,80,96,60,12,100,135,60,100,80,100,60,4,24,3,5,5,5]
-const target242=(j,l)=>j===15?[3,5,9][l]:j===16?[4,5,6][l]:j===5?[125,145,160][l]:j===6?200:targets242[j]
+const target242=(j,l)=>j===15?[3,5,9][l]:j===16?3:j===5?[125,145,160][l]:j===6?200:targets242[j]
 const creator242=[]
 const studio242=false
 function benchmark242(i){
@@ -3466,7 +3471,7 @@ function goal242(j,l){
  return vt('Target ','Meta ')+goal+' · '+coin24(3*(l+1)*bonus247(j))+(b?'　'+vt('Beat CLOUD','Supera a CLOUD')+' · '+b+' ×2':'')
 }
 function reward242(j,l,v,k){
- if(j===10)return [dailyPay29(1),300,150].includes(v)?v:0
+ if(j===10)return [dailyPay29(1),400,250].includes(v)?v:0
  let b=benchmark242(slot242(j)+l),goal=target242(j,l)
  let n=v<goal/4?0:v<goal/2?1:v<goal?2:3
  if(v>=goal*4)n=4;else if(v>=goal*2)n=3.5
@@ -3485,8 +3490,8 @@ function rules242(host){
  ['¼ target → ⅓ reward · ½ target → ⅔ reward','¼ de la meta → ⅓ del premio · ½ meta → ⅔ del premio'],
  ['Double the target for an extra ⅙, quadruple it for an extra ⅓. Up to 60 coins.','Duplica la meta para un ⅙ extra o cuadriplícala para un ⅓ extra. Hasta 60 monedas.'],
  ['Against Nova, your own score counts.','Contra Nova cuenta tu puntuación.'],
- ['Daily Word · 300 on guesses 1–3, 150 on 4–6.','Palabra diaria · 300 en intentos 1–3, 150 en 4–6.'],
- ['Random words · 15 per win, unlimited rounds.','Palabras al azar · 15 por victoria, sin límite.'],
+ ['Daily Word · 400 on guesses 2–3, 250 on 4–6.','Palabra diaria · 400 en intentos 2–3, 250 en 4–6.'],
+ ['Random words · 100 per win, unlimited rounds.','Palabras al azar · 100 por victoria, sin límite.'],
  ['Tap your coins for the daily challenge.','Toca tus monedas para el reto diario.']
  ].map(p=>'<li>'+vt(...p)+'</li>').join('')+'</ul>'
  host.append(d)
@@ -3550,10 +3555,10 @@ function tile24(i){
 }
 function type253(i){
  if(i>=16&&i<=19)return vt('Weekly hero','Héroe semanal')
- return ({bg:vt('Background','Fondo'),hair:vt('Hair','Pelo'),clothing:vt('Outfit','Ropa'),hat:vt('Hat','Sombrero')})[category246[i]]||vt('Accessory','Accesorio')
+ return ({pet:vt('Shoulder pet','Mascota de hombro'),bg:vt('Background','Fondo'),hair:vt('Hair','Pelo'),clothing:vt('Outfit','Ropa'),hat:vt('Hat','Sombrero')})[category246[i]]||vt('Accessory','Accesorio')
 }
 function piece253(i){
- const v={...s.prefs.avatar,bg:'none',reward244:null,hat:'None',earrings:'None',pin:'None',glasses:false,headphones:false,scarf:'None',bow:false}
+ const v={...s.prefs.avatar,bg:'none',reward244:null,hat:'None',earrings:'None',pin:'None',glasses:false,headphones:false,scarf:'None',bow:false};if(i===22)return dress24(v,[22])
  if(category246[i]==='bg'){
   const night=i===12
   return '<svg viewBox="0 0 140 140" aria-hidden="true"><rect x="6" y="6" width="128" height="128" rx="28" fill="'+(night?'#393057':'#ffe4db')+'"/>'+Array.from({length:10},(_,k)=>'<path transform="translate('+(k%2?109+k:18+k)+' '+(22+k*10)+') scale('+(0.55+k%4*.15)+')" fill="'+(night?'#ffeb91':'#f4799e')+'" d="M0-10Q1-1 9 0Q1 1 0 10Q-1 1-9 0Q-1-1 0-10"/>').join('')+'</svg>'
@@ -3591,7 +3596,7 @@ function arcade24(){
  const price=cost247(id,sale)
  let preview=on?kit.wear:fit24(kit,id)
  if(id===15&&!mine)preview=fit24({wear:preview},20)
- host.innerHTML='<div class="fit24">'+dress24({...s.prefs.avatar,bg:'none'},category246[id]==='bg'?preview:preview.filter(i=>category246[i]!=='bg'))+'<div><small>'+type253(id)+' · '+['Sweetheart','Streetwear','Garden','Dream Cloud',vt('Cloud Heroes','Héroes de nube'),vt('Cloud couture','Alta costura')][Math.floor(id/4)]+'</small><h3>'+vt(item[0],item[1])+'</h3><span class="status246">'+status246(mine,on)+'</span></div></div><div class="items24"></div>'
+ host.innerHTML='<div class="fit24">'+dress24({...s.prefs.avatar,bg:'none'},category246[id]==='bg'?preview:preview.filter(i=>category246[i]!=='bg'))+'<div><small>'+type253(id)+' · '+['Sweetheart','Streetwear','Garden','Dream Cloud',vt('Cloud Heroes','Héroes de nube'),vt('Moon Café','Café lunar')][Math.floor(id/4)]+'</small><h3>'+vt(item[0],item[1])+'</h3><span class="status246">'+status246(mine,on)+'</span></div></div><div class="items24"></div>'
  if(id===15)host.querySelector('.fit24 div').insertAdjacentHTML('beforeend','<p>'+vt('Includes a separate crown in Hats.','Incluye una corona separada en Sombreros.')+'</p>')
  const zoom=button194(host.querySelector('.fit24 div'),vt('Closer look','Ver de cerca'),()=>{
   let art=dress24({...s.prefs.avatar,bg:'none'},category246[id]==='bg'?preview:preview.filter(i=>category246[i]!=='bg'))
@@ -3660,7 +3665,9 @@ function monday241(date=new Date()){
  for(let j=0;j<2;j++)instant+=wanted-wall(instant)
  const hero=16+(w+1)%4,bg=w%2?11:12,hair=w%2?7:2,accessory=[0,1,4,10][w%4]
  const bundle=[hero,bg,hair,accessory]
- const items=[...new Set([...bundle,...Array.from({length:8},(_,i)=>4*Math.floor(i/2)+(w*2+i%2)%4).filter(i=>category246[i]!=='bg')])]
+ const rotation=[...new Set([...bundle,...Array.from({length:8},(_,i)=>4*Math.floor(i/2)+(w*2+i%2)%4).filter(i=>category246[i]!=='bg')])]
+ // Keep the original ten until Monday at 6 pm Eastern.
+ const items=w===2972?[0,8,13,1,4,2,5,9,12,17,21,22]:[...new Set([...bundle,21,22,...(w>2972&&w%2?[23]:[]),...rotation,3,5,9,14,15])].slice(0,12)
  return {w,next:new Date(instant),items,bundle}
 }
 let dropTimer241
@@ -3814,7 +3821,7 @@ function play24(game,replay=false,practice=false){
  if(game===10&&!practice&&currentWord249()?.done)return wordMenu26()
  stop24()
  let host=$('body24'),level=level24,score=0,ended=false,kit=kit24(),timers=[],frame,idx=slot242(game)+level
- host.innerHTML='<div class="stage24"><h3>'+gameTitle24(game)+(game===13?' · '+song27()[0]:'')+'</h3>'+verse247(game)+(game===10?'<small class="note29">'+vt('For encouragement only · Not a word hint','Solo para animarte · No es una pista')+'</small>':'')+'<p>'+(practice?vt('Five letters. Blue means right spot. Yellow means move it.','Cinco letras. Azul indica el lugar correcto. Amarillo indica otra posición.'):vt(...games24[game].slice(3,5)))+'</p><div class="goal242">'+(practice?vt('Random · 15 coins per win','Al azar · 15 monedas por victoria'):goal242(game,level))+'</div><div class="row spread"><b id="score24"></b><span id="left24"></span></div><div id="play24"></div><div class="row spread" id="exit24"></div></div>'
+ host.innerHTML='<div class="stage24"><h3>'+gameTitle24(game)+(game===13?' · '+song27()[0]:'')+'</h3>'+verse247(game)+(game===10?'<small class="note29">'+vt('For encouragement only · Not a word hint','Solo para animarte · No es una pista')+'</small>':'')+'<p>'+(practice?vt('Five letters. Blue means right spot. Yellow means move it.','Cinco letras. Azul indica el lugar correcto. Amarillo indica otra posición.'):vt(...games24[game].slice(3,5)))+'</p><div class="goal242">'+(practice?vt('Random · 100 coins per win','Al azar · 100 monedas por victoria'):goal242(game,level))+'</div><div class="row spread"><b id="score24"></b><span id="left24"></span></div><div id="play24"></div><div class="row spread" id="exit24"></div></div>'
  let board=$('play24'),left=$('left24'),key=()=>{},live=true
  if(game!==10){let meter=document.createElement('progress');meter.className='progress27';meter.max=target242(game,level);meter.value=0;meter.setAttribute('aria-label',vt('Target progress','Progreso'));board.before(meter)}
  let busts250=0,recap='',daily=null,typing=null
@@ -3855,7 +3862,7 @@ function play24(game,replay=false,practice=false){
  }if(recap){let p=document.createElement('p');p.textContent=recap;result.querySelector('h2').after(p)}if(game!==10)button194(result,vt('Play again','Otra vez'),()=>play24(game,true)).className='primary'
  if(game===10){
   if(!practice)button194(result,vt('View results','Ver resultados'),wordMenu26)
-  button194(result,vt('Random word · 15 coins','Palabra al azar · 15 monedas'),()=>play24(10,true,true)).className='primary'
+  button194(result,vt('Random word · 100 coins','Palabra al azar · 100 monedas'),()=>play24(10,true,true)).className='primary'
  }
  button194(result,vt('All games','Todos los juegos'),()=>{section24=0;arcade24()})
  result.scrollIntoView({block:'center'})
@@ -3879,21 +3886,34 @@ function play24(game,replay=false,practice=false){
  board.innerHTML='<div class="letters248"></div><div class="keys248"></div>'
  let grid=board.firstElementChild,keys=board.lastElementChild
  if(practice)grid.classList.add('practice26');left.setAttribute('role','status')
+ const clock=document.createElement('strong'),limit=[120,90,60][level]*1000,clockKey=storageKey+'-guess-'+date
+ left.before(clock)
+ let until=Date.now()+limit
+ function reset28(){until=Date.now()+limit;if(!practice)try{localStorage.setItem(clockKey,JSON.stringify([daily.rows.length,until]))}catch{}}
+ if(!practice){try{const rec=JSON.parse(localStorage.getItem(clockKey));if(rec?.[0]===daily.rows.length&&Number.isFinite(rec[1]))until=Math.min(until,rec[1]);else reset28()}catch{}}
+ function tick28(){
+ if(done||!live)return
+ let n=Math.max(0,Math.ceil((until-Date.now())/1000))
+ clock.textContent='⏱ '+Math.floor(n/60)+':'+String(n%60).padStart(2,'0')
+ clock.style.color=n<=10?'#f56475':'var(--primary)'
+ if(!n&&!verifying){word='-----';press('Enter',false,false,true)}
+ if(live&&!done)later(tick28,150)
+ }
  function draw(){
  grid.innerHTML=Array.from({length:max},(_,i)=>'<div>'+Array.from({length:5},(_,j)=>'<b data-state="'+(rows[i]?.marks[j]||0)+'">'+(rows[i]?.word[j]||(i===rows.length?word[j]:'')||'')+'</b>').join('')+'</div>').join('')
  for(let k in buttons)buttons[k].dataset.state=seen[k]||0
  left.textContent=done?answer:(rows.length+1)+' / '+max
  }
  let verifying=false
- function press(k,restore=false,checked=false){
+ function press(k,restore=false,checked=false,expired=false){
  if(verifying)return true
- if(done||!live)return false
+ if(done||!live)return false;if(!restore&&!expired&&!checked&&Date.now()>=until)return true
  if(k==='Backspace')word=word.slice(0,-1)
  else if(k==='Enter'){
  if(!practice&&(date!==eastern250()||currentWord249()?.done)){tab('arcade');return true}
  if(word.length<5){left.textContent=vt('Use 5 letters','Usa 5 letras');return true}
- if(!restore&&!lex26[lang].has(word)){left.textContent=vt('Word not found · Try again','Palabra no válida · Intenta otra');return true}
- if(!practice&&!restore&&user19&&!checked){
+ if(!restore&&!expired&&!lex26[lang].has(word)){left.textContent=vt('Word not found · Try again','Palabra no válida · Intenta otra');return true}
+ if(!practice&&!restore&&!expired&&user19&&!checked){
   verifying=true;left.textContent=vt('Checking…','Comprobando…')
   const gen=generation
   ;(async()=>{
@@ -3921,9 +3941,9 @@ function play24(game,replay=false,practice=false){
  }
  rows.push({word,marks})
  if(!restore){
- daily.rows.push(word)
+ daily.rows.push(word);reset28()
  if(word===answer||rows.length===max){
- done=true;score=word===answer?(practice?15:dailyPay29(rows.length)):0
+ done=true;score=word===answer?(practice?100:dailyPay29(rows.length)):0
  recap=answer+' · '+rows.length+'/6 · '+(score?vt('Solved!','¡Acertaste!'):vt('Out of tries','Sin intentos'))
  finish();return true
  }
@@ -3944,7 +3964,7 @@ function play24(game,replay=false,practice=false){
  let b=button194(line,k==='!'?'↵':k==='<'?'⌫':k,()=>press(val));buttons[k]=b
  b.setAttribute('aria-label',k==='!'?vt('Submit','Enviar'):k==='<'?vt('Delete','Borrar'):k)}
  }
- draw()
+ draw();tick28()
  }
  function ice249(){
  const c=document.createElement('canvas'),g=c.getContext('2d')
@@ -4107,16 +4127,16 @@ function play24(game,replay=false,practice=false){
  let c=document.createElement('canvas'),g=c.getContext('2d')
  c.width=640;c.height=700;g.scale(2,2);board.append(c)
  let drag=null,aim=null,wait=false,shots=0,ball=null,last=performance.now(),t=0
- const end251=last+30000,duel=duel252(),cpu=document.createElement('canvas'),bot=cpu.getContext('2d')
- cpu.width=640;cpu.height=700;bot.scale(2,2);board.append(cpu);board.classList.add('court252')
+ const end251=last+30000,duel=duel252()
+
  let made251=0,other=0,nextShot=.5,cpuBall=null;duel.draw(0,0);later(endHoops251,30000)
  function hoop(z){return 160+(level===0?0:level===1?Math.sin(z*.96)*60:Math.sin(z*1.52+.75*Math.sin(z*1.35))*83+12*Math.sin(z*2.5))}
  function opponent(dt,rim,wide){
-  bot.fillStyle='#204574';bot.fillRect(0,0,320,350)
-  bot.fillStyle='#457ab3';bot.fillRect(0,260,320,90)
-  bot.strokeStyle='#d5f7ff';bot.lineWidth=3;bot.strokeRect(rim-49,46,98,59);bot.strokeRect(rim-22,73,44,29)
-  for(let j=-3;j<=3;j++){bot.beginPath();bot.moveTo(rim+j*wide/3,105);bot.lineTo(rim-j*6,143);bot.stroke()}
-  bot.fillStyle='#66dcff';bot.fillRect(rim-wide,102,wide*2,7)
+
+
+
+
+
   if(t>=nextShot&&!cpuBall){
    let time=1.1,miss=(Math.random()-.5)*[184,90,57][level]
    cpuBall={x:160,y:303,v:-198/time-425*time,u:(hoop(t+time)-160+miss)/time}
@@ -4128,8 +4148,8 @@ function play24(game,replay=false,practice=false){
    if(prev<105&&b.y>=105&&Math.abs(b.x-rim)<wide-8){other++;duel.draw(made251,other)}
    if(b.y>365)cpuBall=null
   }
-  bot.fillStyle=blue;bot.beginPath();bot.arc(b.x,b.y,14,0,Math.PI*2);bot.fill();bot.stroke()
-  bot.fillStyle=white;bot.font='bold 18px system-ui';bot.textAlign='center';bot.fillText('NOVA',160,27)
+  if(cpuBall){g.save();g.globalAlpha=.46;circle(b.x,b.y,14,white);circle(b.x,b.y,12,blue);line(b.x-12,b.y,b.x+12,b.y,2,ink);g.restore()}
+
  }
  function endHoops251(){duel.end(made251,other,' · '+made251+'/'+shots+' · '+Math.round(100*made251/Math.max(1,shots))+'%')}
  const clamp=(x,a,b)=>Math.max(a,Math.min(x,b)),pink='#fb719f',blue='#59dbea',white='#fff9ed',ink='#2b284c'
@@ -4157,11 +4177,11 @@ function play24(game,replay=false,practice=false){
  if(now>=end251)return endHoops251()
  let dt=Math.min(.045,(now-last)/1000);last=now;t+=dt
  let grad=g.createLinearGradient(0,0,0,350);grad.addColorStop(0,'#fc9a83');grad.addColorStop(1,'#8750a5');g.fillStyle=grad;g.fillRect(0,0,320,350)
- let rim=hoop(t),wide=39-level*4;opponent(dt,rim,wide)
+ let rim=hoop(t),wide=39-level*4
  for(let j=0;j<11;j++)circle((j*97)%320,20+(j*53)%170,2,'#fff8')
  g.fillStyle='#ffffff55';g.fillRect(rim-49,46,98,59);g.strokeStyle=white;g.lineWidth=3;g.strokeRect(rim-49,46,98,59);g.strokeRect(rim-22,73,44,29)
  for(let j=-3;j<=3;j++){line(rim+j*wide/3,105,rim-j*6,143,1.6,white);line(rim+j*wide/3,105,rim+j*6,143,1.6,white)}
- line(rim-wide,105,rim+wide,105,6,'#ae324b')
+ line(rim-wide,105,rim+wide,105,6,'#ae324b');opponent(dt,rim,wide)
  if(ball){
  let b=ball,y=b.y;b.v+=850*dt;b.y+=b.v*dt;b.x+=b.u*dt
  if(y<105&&b.y>=105&&Math.abs(b.x-rim)<wide-8){b.made=true;made251++;duel.draw(made251,other);score+=15;show()}
@@ -4293,7 +4313,7 @@ function play24(game,replay=false,practice=false){
  left.textContent=vt('Darts · ','Dardos · ')+shots.length+'/18'
  }
  }else if(mode===7){
- let cups=[],attempts=[14,11,9][level],flight=null,wind,run=0,dx=0,dy=0,bounce=null
+ let cups=[],attempts=[13,10,8][level],flight=null,wind,run=0,dx=0,dy=0,bounce=null
  for(let j=0;j<3;j++)for(let i=0;i<3-j;i++)cups.push([160+(i-1+j/2)*56,68+50*j])
  const duel=duel252(),rack=cups.map(p=>p.slice());let novaTurn=false,novaFlight=null
  duel.draw(0,0)
@@ -4305,7 +4325,7 @@ function play24(game,replay=false,practice=false){
   if(!cups.length)return nextCup()
   novaTurn=true
   note.textContent=vt('Nova throws','Lanza Nova')
-  const i=random(rack.length),[a,b]=rack[i],error=[41,24,17][level]
+  const i=random(rack.length),[a,b]=rack[i],error=[36,22,14.8][level]
   novaFlight={k:0,x:a+(Math.random()*2-1)*error,y:b+(Math.random()*2-1)*error}
  }
  function breeze(){wind=(random(13)-6)*(level+1)*2.25;left.textContent=attempts+vt(' throws',' tiros')}
@@ -4317,7 +4337,7 @@ function play24(game,replay=false,practice=false){
  rect(21,13,278,324,28,'#fff0cc');rect(25,17,270,316,24,'#377e99')
  for(let y=43;y<330;y+=37)line(26,y,294,y,'#ffffff0e',16)
  line(26,205,294,205,'#fffa',2);line(160,18,160,332,'#ffffff47')
- let shift=level*10*Math.sin(t*(.8+level*.34))
+ let shift=level===2?32*Math.sin(1.88*t)+7*Math.sin(3.21*t):level*14*Math.sin(1.24*t)
  for(let [x,y] of (novaTurn?rack:cups)){x+=shift;rect(x-20,y,40,26,9,'#bb345b');disk(x,y,24,'#fff0df');disk(x,y,21,novaTurn?'#60cfff':'#f75b82');disk(x,y,17,novaTurn?'#13436c':'#8a2e55');disk(x,y+4,12,novaTurn?'#286c9c':'#bf3e67')}
  if(novaTurn){
   label('NOVA',160,238,'#aeeeff',19)
@@ -4337,8 +4357,8 @@ function play24(game,replay=false,practice=false){
  if(wind){let end=160+wind;line(160,242,end,242,'#fff',3);for(let j of [-1,1])line(end,242,end-Math.sign(wind)*6,242+j*5,'#fff',2)}
  if(!locked&&aim){
  let [a,b]=aimAt()
- for(let k=1;k<=12;k++)disk(160+a*k/12+wind*(k/12)**2,307-b*k/12,2.6,'#fff')
- ctx.beginPath();ctx.arc(160+a+wind,307-b,11,0,tau);ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke()
+ for(let k=1;k<=[12,10,7][level];k++)disk(160+a*k/12+wind*(k/12)**2,307-b*k/12,2.6,'#fff')
+ if(level<2){ctx.beginPath();ctx.arc(160+a+wind,307-b,11,0,tau);ctx.lineWidth=3;ctx.strokeStyle=level?'#ffffff85':'#fff';ctx.stroke()}
  note.textContent=vt('Power ','Fuerza ')+Math.round(b/2.9)+'%'
  }
  if(bounce){
@@ -4348,7 +4368,7 @@ function play24(game,replay=false,practice=false){
  }else if(flight!=null){
  flight=Math.min(1,flight+dt/.85);let u=flight,x=160+u*dx+wind*u*u,y=307-u*dy
  disk(x,y,9,'#18143150');ball(x,y-64*4*u*(1-u),10+7*Math.sin(pi*u))
- if(u>=1){flight=null;let ix=cups.findIndex(([a,b])=>dist(x-a-shift,y-b)<[16,14,12][level])
+ if(u>=1){flight=null;let ix=cups.findIndex(([a,b])=>dist(x-a-shift,y-b)<[15,13,10][level])
  if(ix>=0){cups.splice(ix,1);score+=20+run++*3;show();note.textContent=vt('In!','¡Dentro!')}else{run=0;note.textContent=vt('Miss','Fallaste')}
  if(ix<0){
  let rim=cups.map(([a,b])=>[x-a-shift,y-b]).sort((a,b)=>dist(...a)-dist(...b))[0],d=dist(...rim)
@@ -4586,8 +4606,8 @@ function play24(game,replay=false,practice=false){
     show()
    })
    b.setAttribute('aria-label',bad?vt('Meteor','Meteoro'):vt('Star','Estrella'))
-   b.className=bad?'bad29':'good29';b.style.left=random(83)+'%'
-   let ms=[2350,1800,1430][level]
+   b.className=bad?'bad29':'good29';b.style.left=random(76)+'%';b.style.cssText+=';width:clamp(58px,20%,88px);height:78px;font-size:43px;cursor:crosshair';b.onpointerdown=e=>{e.preventDefault();b.click()}
+   let ms=[3250,2650,2050][level]
    let h=sky.clientHeight||300
    b.animate([{transform:'translateY(-45px)'},{transform:'translateY('+h+'px)'}],{duration:ms,easing:'linear',fill:'forwards'})
    later(()=>b.remove(),ms);later(spawn,[740,610,525][level])
@@ -4617,7 +4637,7 @@ function play24(game,replay=false,practice=false){
   function flash(i,ms){let b=pads[i];b.classList.add('flash29');later(()=>b.classList.remove('flash29'),ms)}
   function round(){
    pos=0;showing=true;left.textContent=vt('Watch','Mira')+' · '+(score+1)
-   while(sequence.length<score+2+level)sequence.push(random(4))
+   while(sequence.length<score+1)sequence.push(random(4))
    let speed=[735,590,455][level]
    sequence.forEach((v,i)=>later(()=>flash(v,speed*.68),speed*i+275))
    later(()=>{showing=false;left.textContent=vt('Your turn','Tu turno')},speed*sequence.length+245)
@@ -4663,7 +4683,10 @@ function play24(game,replay=false,practice=false){
 
 
 
- function piano26(){
+ function piano26(timed=null){
+ if(timed===null){for(let mode of [true,false])button194(board,mode?vt('⏱ 60 seconds','⏱ 60 segundos'):vt('∞ Unlimited · 3 hearts','∞ Sin límite · 3 vidas'),()=>{board.replaceChildren();piano26(mode)}).className=mode?'primary':'';return}
+ let remaining=60000
+ function time28(){left.textContent='⏱ '+Math.ceil(remaining/1000)+' s'}
   const [name,bpm,notes,bass]=song27()
   let ctx,idx=0,miss=0,paused=false,last=performance.now(),elapsed=0,locked=0,played=0,started=false
   try{ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});ctx.resume().catch(()=>{})}catch{}
@@ -4704,23 +4727,23 @@ function play24(game,replay=false,practice=false){
   function draw(){
    rows.forEach((el,i)=>{let col=lane(i+idx);el.style.left=col*25+'%';el.style.background=colors[col];el.className=i?'':'next26';el.textContent='ASDF'[col]})
    pads.forEach((b,i)=>{b.style.background=i===lane(idx)?colors[i]:'';b.style.color=i===lane(idx)?'#22172c':''})
-   left.textContent=idx<5?vt('Shield · ','Protección · ')+(5-idx):'♥'.repeat(3-miss)+'♡'.repeat(miss)
+   if(timed)time28();else    left.textContent=idx<5?vt('Shield · ','Protección · ')+(5-idx):'♥'.repeat(3-miss)+'♡'.repeat(miss)
   }
   function step(hit){
    if(hit){
-    started=true;if(ctx?.state==='suspended')ctx.resume().catch(()=>{});const p=notes[played++%notes.length]
+    if(!started)last=performance.now();started=true;if(ctx?.state==='suspended')ctx.resume().catch(()=>{});const p=notes[played++%notes.length]
     tone(p,0,.14,.92);tone(p+12,.001,.032,.4);tone(p+19,.002,.009,.17)
-    if(idx>=5){score++;show()}
-   }else if(idx>=5&&++miss===3){stopAudio();return finish()}
+    if(timed||idx>=5){score++;show()}
+   }else if(!timed&&idx>=5&&++miss===3){stopAudio();return finish()}
    idx++;elapsed=0;locked=performance.now()+55;draw()
   }
   function stopAudio(){if(ctx&&ctx.state!=='closed')ctx.close().catch(()=>{})}
-  function tap(i){if(!live||paused||performance.now()<locked)return;if(i!==lane(idx)&&idx<5)return;step(i===lane(idx))}
+  function tap(i){if(!live||paused||performance.now()<locked)return;if(i!==lane(idx)&&(idx<5||timed))return;step(i===lane(idx))}
   track.onpointerdown=e=>{const r=track.getBoundingClientRect();tap(Math.floor(4*(e.clientX-r.left)/r.width))}
   typing=k=>{let i=['a','s','d','f'].indexOf(k.toLowerCase());if(i<0)return false;tap(i);return true}
-  button194($('exit24'),vt('Pause','Pausa'),e=>{paused=!paused;if(ctx){if(paused)ctx.suspend().catch(()=>{});else ctx.resume().catch(()=>{})}e.currentTarget.textContent=paused?vt('Resume','Seguir'):vt('Pause','Pausa')})
+  button194($('exit24'),vt('Pause','Pausa'),e=>{paused=!paused;last=performance.now();if(ctx){if(paused)ctx.suspend().catch(()=>{});else ctx.resume().catch(()=>{})}e.currentTarget.textContent=paused?vt('Resume','Seguir'):vt('Pause','Pausa')})
   function tick(t){
-   if(!live)return
+   if(!live)return;if(timed&&started&&!paused&&!document.hidden){remaining-=Math.max(0,t-last);time28();if(remaining<=0){stopAudio();return finish()}}
    if(started&&!paused&&!document.hidden)elapsed+=Math.max(0,Math.min(60,t-last))
    last=t
    let duration=(60000/bpm)*(idx<5?2.6:[1.85,1.35,1][level])*[1,1,.8,1.2][idx%4]
@@ -4819,12 +4842,29 @@ function play24(game,replay=false,practice=false){
     ['..w..SF','.#f.#..','..S.T..','..#.w#.','WT..f..'],
     ['.w.S#.F','..#...f','.f...w.','w...#..','W.#T.f.']
    ][round].join('')
+   if(level===2){
+    // Mirror the two routes and swap elements for equal shortest paths.
+    
+    for(let attempt=0;attempt<150;attempt++){
+     let cells=Array(35).fill('.');cells[6]='F';cells[28]='W'
+     let picks=Array.from({length:17},(_,k)=>k).filter(k=>k!==6)
+     for(let c of 'S###ffww'){
+      let p=picks.splice(random(picks.length),1)[0]
+      cells[p]=c;cells[34-p]=({S:'T',f:'w',w:'f','#':'#'})[c]
+     }
+     layout=cells.join('')
+     function dist(from,to){let q=new Map([[from,0]]);for(let [p,d] of q){if(p===to)return d;for(let j=0;j<4;j++){let z=legal(p,j);if(!q.has(z)&&layout[z]!=='w')q.set(z,d+1)}}return Infinity}
+     let star=cells.indexOf('S'),len=dist(28,star)+dist(star,6)
+     if(len>=12&&len<=18)break
+     layout=['S..#..F','.w...f.','..#.#..','.w...f.','W..#..T'].join('')
+    }
+   }
    positions=[28,6];states=['',''];stars=[false,false]
    buttons.forEach((b,j)=>{
     let c=layout[j];b.className='c'+c.replace('#','wall').replace('.','path')
     b.textContent=({'#':'✿',f:'🔥',w:'💧',F:'⚑',W:'⚑',S:'★',T:'★'})[c]||''
    })
-   ready=false;start=performance.now()+1400;deadline=start+[41000,31000,23000][level];stepAt=start+900
+   ready=false;start=performance.now()+1400;deadline=start+[41000,31000,9500][level];stepAt=start+(level===2?290:900)
    showWorld();tick()
   }
   function showWorld(){
@@ -4848,7 +4888,7 @@ function play24(game,replay=false,practice=false){
   function bot(){
    let queue=new Map([[positions[1],[]]]),target=stars[1]?'W':'T'
    for(let [p,path] of queue){
-    if(layout[p]===target&&path.length){move(1,random(100)<[14,7,3][level]?random(4):path[0]);return}
+    if(layout[p]===target&&path.length){move(1,random(100)<[14,7,0][level]?random(4):path[0]);return}
     for(let i=0;i<4;i++){let z=legal(p,i);if(!queue.has(z)&&layout[z]!=='f')queue.set(z,path.concat(i))}
    }
   }
@@ -4856,13 +4896,13 @@ function play24(game,replay=false,practice=false){
    let t=performance.now()
    ready=t>=start
    left.textContent=(round+1)+'/3 · '+(ready?Math.max(0,Math.ceil((deadline-t)/1000))+' s':vt('Ready…','Listos…'))
-   if(ready&&!duo&&!states[1]&&t>=stepAt){bot();stepAt=t+[1300,850,540][level]}
+   if(ready&&!duo&&!states[1]&&t>=stepAt){bot();stepAt=t+[1100,630,205][level]}
    if(t>=deadline){states=states.map(v=>v||'lost');showWorld()}
    if(states.every(Boolean)){
     ready=false
     left.textContent=states.includes('won')?names[states.indexOf('won')]+vt(' wins!',' gana'):vt('Both out','Ambos fuera')
     later(()=>{round++;if(round<3)next();else{recap=names[0]+' '+points[0]+' · '+names[1]+' '+points[1];finish()}},1250)
-   }else later(tick,95)
+   }else later(tick,32)
   }
  }
 
@@ -4930,7 +4970,7 @@ function play24(game,replay=false,practice=false){
 
 
  async function hunt27(){
-  const lang=vt(0,1),goal=target242(16,level)
+  const lang=vt(0,1),goal=[4,5,6][level]
   board.textContent=vt('Mixing letters…','Mezclando letras…')
   let dict
   try{dict=await dictionary28(lang)}catch{if(live)board.textContent=vt('Open this game in an up-to-date browser to load the dictionary.','Actualiza tu navegador para cargar el diccionario.');return}
@@ -5015,10 +5055,10 @@ function play24(game,replay=false,practice=false){
    if(found.has(w))return reject(vt('Already found','Ya encontrada'))
    found.add(w)
    const main=placed.includes(w)
-   if(main)score++;else bonus++
+   score++;if(!main)bonus++
    show();redraw();paint([],(main?'★ ':'✓ '+vt('Extra · ','Extra · '))+w)
    p.forEach(i=>buttons[i].animate([{background:'#8fefbb',transform:'scale(.93)'},{transform:'scale(1)'}],{duration:280}))
-   if(score===placed.length){done=true;later(()=>{done=false;end()},620)}
+   if(score-bonus===placed.length){done=true;later(()=>{done=false;end()},620)}
   }
   function tap(i){
    if(done||performance.now()<missUntil)return
@@ -5100,10 +5140,10 @@ function play24(game,replay=false,practice=false){
 
 
   button194(bar,vt('Finish','Terminar'),end).className='primary'
-  let foot=document.createElement('small');foot.textContent=vt('★ Hidden ministry words count toward the target. Other dictionary words go in your extra list.','★ Las palabras ocultas de predicación cuentan para la meta. Las demás se guardan como extras.');board.append(foot)
+  let foot=document.createElement('small');foot.textContent=vt('Every unique word scores. Find any 3 for the regular reward. ★ marks ministry words.','Cada palabra cuenta una vez. Encuentra 3 para el premio normal. ★ indica palabras de predicación.');board.append(foot)
   paint([]);redraw()
   let deadline=performance.now()+[120,90,70][level]*1000
-  function tick(){let t=Math.ceil((deadline-performance.now())/1000);if(t<=0)return end();left.textContent=t+' s · '+score+'/'+placed.length+' ★ · '+bonus+' extra';later(tick,250)}
+  function tick(){let t=Math.ceil((deadline-performance.now())/1000);if(t<=0)return end();left.textContent=t+' s · '+score+' / 3 · ★ '+(score-bonus)+'/'+placed.length;later(tick,250)}
   tick();board.scrollIntoView({block:'center'})
  }
 
@@ -5195,27 +5235,27 @@ function play24(game,replay=false,practice=false){
  ['Genesis 9:13|Génesis 9:13','What sign appeared in the clouds?|¿Qué señal apareció en las nubes?','Rainbow,Flame,Comet,Star|Arcoíris,Llama,Cometa,Estrella'],
  ['Isaiah 55:10|Isaías 55:10','What falls along with rain in this verse?|¿Qué cae además de la lluvia en este versículo?','Snow,Dust,Leaves,Ash|Nieve,Polvo,Hojas,Ceniza'],
  ['Genesis 2:10|Génesis 2:10','What flowed out of Eden to water the garden?|¿Qué salía de Edén para regar el jardín?','A river,A well,The ocean,A lake|Un río,Un pozo,El océano,Un lago'],
- ['Job 26:7','What does the earth hang on?|¿Sobre qué está suspendida la Tierra?','Nothing,Rock,Water,Mountains|Nada,Roca,Agua,Montañas']
+ ['Job 26:7','What does the earth hang on?|¿Sobre qué está suspendida la Tierra?','Nothing,Rock,Water,Mountains|Nada,Roca,Agua,Montañas'],["Genesis 1:9|Génesis 1:9","What appeared when the waters gathered?|¿Qué apareció al juntarse las aguas?","Dry land,Stars,Birds,Fish|Tierra seca,Estrellas,Aves,Peces"],["Genesis 1:11|Génesis 1:11","What did the fruit contain?|¿Qué tenían los frutos?","Seeds,Stones of gold,Salt,Feathers|Semillas,Oro,Sal,Plumas"],["Psalm 104:10|Salmo 104:10","Where do the springs flow?|¿Por dónde corren los manantiales?","Between mountains,Across the sky,Inside stars,Above the clouds|Entre montañas,Por el cielo,Dentro de estrellas,Sobre las nubes"],["Job 38:22","What is stored alongside hail in this question?|¿Qué se menciona junto al granizo?","Snow,Grain,Oil,Wind|Nieve,Grano,Aceite,Viento"]
  ],[
  ['Proverbs 6:6|Proverbios 6:6','Which insect teaches diligence?|¿Qué insecto nos enseña a ser trabajadores?','Ant,Bee,Cricket,Beetle|Hormiga,Abeja,Grillo,Escarabajo'],
  ['Genesis 8:11|Génesis 8:11','Which bird brought an olive leaf?|¿Qué ave trajo una hoja de olivo?','Dove,Raven,Eagle,Sparrow|Paloma,Cuervo,Águila,Gorrión'],
  ['Jonah 1:17|Jonás 1:17','What swallowed Jonah?|¿Qué se tragó a Jonás?','A huge fish,A lion,A bear,A snake|Un gran pez,Un león,Un oso,Una serpiente'],
  ['Daniel 6:22','Whose mouths did the angel shut?|¿A qué animales les cerró la boca el ángel?','Lions,Wolves,Bears,Snakes|Leones,Lobos,Osos,Serpientes'],
  ['1 Kings 17:6|1 Reyes 17:6','Which birds fed Elijah?|¿Qué aves alimentaron a Elías?','Ravens,Doves,Eagles,Swallows|Cuervos,Palomas,Águilas,Golondrinas'],
- ['Isaiah 40:31|Isaías 40:31','Which birds illustrate renewed strength?|¿Qué aves ilustran las fuerzas renovadas?','Eagles,Sparrows,Ravens,Storks|Águilas,Gorriones,Cuervos,Cigüeñas']
+ ['Isaiah 40:31|Isaías 40:31','Which birds illustrate renewed strength?|¿Qué aves ilustran las fuerzas renovadas?','Eagles,Sparrows,Ravens,Storks|Águilas,Gorriones,Cuervos,Cigüeñas'],["Psalm 104:11|Salmo 104:11","Which animals drink from the springs here?|¿Qué animales beben de los manantiales aquí?","Wild donkeys,Lions,Dolphins,Foxes|Burros salvajes,Leones,Delfines,Zorros"],["Psalm 104:17|Salmo 104:17","Which bird makes its home in juniper trees?|¿Qué ave vive en los enebros?","Stork,Raven,Dove,Owl|Cigüeña,Cuervo,Paloma,Búho"],["Psalm 104:18|Salmo 104:18","Which creatures live high in the mountains?|¿Quiénes viven en las montañas altas?","Mountain goats,Camels,Whales,Horses|Cabras monteses,Camellos,Ballenas,Caballos"],["Psalm 104:21|Salmo 104:21","Which young animals roar for food?|¿Qué animales jóvenes rugen por comida?","Lions,Wolves,Bulls,Bears|Leones,Lobos,Toros,Osos"]
  ],[
  ['Psalm 147:4|Salmo 147:4','What does Jehovah count and call by name?|¿Qué cuenta Jehová y llama por nombre?','Stars,Mountains,Clouds,Seas|Estrellas,Montañas,Nubes,Mares'],
  ['Joshua 10:12|Josué 10:12','What did Joshua ask to stand still over Gibeon?|¿Qué pidió Josué que se detuviera sobre Gabaón?','Sun,Moon,Wind,Earth|Sol,Luna,Viento,Tierra'],
  ['Psalm 104:19|Salmo 104:19','What marks appointed times in this psalm?|¿Qué marca los tiempos señalados en este salmo?','Moon,Venus,Mars,Rain|Luna,Venus,Marte,Lluvia'],
  ['Genesis 1:16|Génesis 1:16','How many great lights are mentioned?|¿Cuántas grandes lumbreras se mencionan?','2,3,4,7'],
  ['Genesis 15:5|Génesis 15:5','What did Abraham try to count in the sky?|¿Qué intentó contar Abrahán en el cielo?','Stars,Birds,Clouds,Planets|Estrellas,Aves,Nubes,Planetas'],
- ['Psalm 19:1|Salmo 19:1','What declares God’s glory in this verse?|¿Qué declara la gloria de Dios en este versículo?','The heavens,The forests,The rivers,The cities|Los cielos,Los bosques,Los ríos,Las ciudades']
+ ['Psalm 19:1|Salmo 19:1','What declares God’s glory in this verse?|¿Qué declara la gloria de Dios en este versículo?','The heavens,The forests,The rivers,The cities|Los cielos,Los bosques,Los ríos,Las ciudades'],["Genesis 1:5|Génesis 1:5","What name did God give the darkness?|¿Cómo llamó Dios a la oscuridad?","Night,Evening,Dawn,Day|Noche,Tarde,Amanecer,Día"],["Genesis 1:8|Génesis 1:8","When was the expanse named Heaven?|¿En qué día se llamó cielo a la expansión?","2,1,4,6"],["Genesis 1:14|Génesis 1:14","What would the lights help mark besides days and years?|Además de días y años, ¿qué marcarían las lumbreras?","Seasons,Distances,Mountains,Water levels|Estaciones,Distancias,Montañas,Niveles de agua"],["Job 38:7","What cried out joyfully in this poetic description?|¿Quiénes gritaron de alegría en esta descripción poética?","Morning stars,Planets,Clouds,Comets|Estrellas de la mañana,Planetas,Nubes,Cometas"]
  ]]
  function mix(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=random(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
  const tr=v=>v.split('|')[vt(0,1)]||v
  board.className='quiz26'
  ;['🌍 Earth|🌍 Tierra','🐦 Animals|🐦 Animales','🪐 Universe|🪐 Universo','✨ Mixed|✨ Mezcla'].forEach((label,i)=>button194(board,tr(label),()=>{
-  let qs=mix(data[i]||data.flat()).slice(0,5),n=0
+  let qs=quizDeck28(data[i]||data.flat()),n=0
   function ask(){
    board.replaceChildren()
    let [ref,q,list]=qs[n].map(tr),opts=list.split(','),right=opts[0]
@@ -5517,7 +5557,22 @@ async function challenge251(){
   if(await write({date,kind:'quiz',reward:0,due:Date.now()+15000}))ask()
  }).className='primary'
 }
-function dailyPay29(n){return n===1?800:n<=3?300:150}
+function quizDeck28(pool){
+ const key=storageKey+'-trivia28',day=eastern250()
+ let history=[]
+ try{let v=JSON.parse(localStorage.getItem(key));if(Array.isArray(v))history=v}catch{}
+ const rank=q=>history.lastIndexOf(q[0])
+ const qs=pool.slice().sort((x,y)=>rank(x)-rank(y)||hash23(day+x[0])-hash23(day+y[0])).slice(0,5)
+ for(let r of qs)history=history.filter(k=>k!==r[0]).concat(r[0])
+ try{localStorage.setItem(key,JSON.stringify(history))}catch{}
+ return qs.sort((x,y)=>hash23(day+x[1])-hash23(day+y[1]))
+}
+function dailyPay29(n){return n===1?800:n<=3?400:250}
+function outlook28(){
+ let months28=scope().filter(i=>i<=m),total=fn=>sum(months28.map(i=>fn(i))),done=total(actual),plan=total(i=>future(i,false)),maybe=total(i=>future(i,true))-plan
+ const left=n=>fmt(Math.max(0,goalNow()-n))+' h'
+ return '<h2>'+vt('Through ','Hasta ')+months[m]+'</h2><div class="grid">'+metric(vt('Logged','Registradas'),fmt(done)+' h')+metric(vt('Planned','Programadas'),fmt(plan)+' h')+metric(vt('Still unconfirmed','Sin confirmar'),fmt(maybe)+' h')+'</div><p>'+vt('If you finish your plans, you’ll have ','Si completas tus planes, tendrás ' )+'<b>'+fmt(done+plan)+' / '+fmt(goalNow())+' h</b> · '+left(done+plan)+vt(' left.',' pendientes.')+'</p>'+(maybe?'<p>'+vt('If unconfirmed sessions also happen, you’ll have ','Si también haces las sesiones sin confirmar, te quedarán ')+left(done+plan+maybe)+vt(' left.',' pendientes.')+'</p>':'')
+}
 function straight29(a,b,n){
  if(a==null||b==null||a<0||b<0||a>=n*n||b>=n*n)return []
  let x=b%n-a%n,y=Math.floor(b/n)-Math.floor(a/n)
@@ -5525,6 +5580,12 @@ function straight29(a,b,n){
  return Array.from({length:Math.max(Math.abs(x),Math.abs(y))+1},(_,i)=>a+i*(Math.sign(x)+n*Math.sign(y)))
 }
 let googleCheck29
+// Browser Back can restore the disabled button from the page cache.
+window.addEventListener('pageshow',()=>{
+ if(authBusy)return
+ const button=document.querySelector('#account191 .google29')
+ if(button)button.disabled=false
+})
 async function google29(d,mode){
  const marker=mode==='welcome'?d.querySelector('button'):d.querySelector('form')
  if(!marker||!client19)return
@@ -5548,14 +5609,14 @@ function categories29(){return [
  [vt('Chores','Tareas de casa'),'#ff927a'],[vt('Homework','Estudios'),'#a599ff'],[vt('Work','Trabajo'),'#56cedc'],[vt('Activities','Actividades'),'#e6bb48']
 ]}
 function plans29(v=s){
- return (Array.isArray(v?.plans29)?v.plans29:[]).filter(x=>x&&Number.isSafeInteger(x.id)&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&[0,1,2,3].includes(x.kind)&&typeof x.title==='string').map(({id,date,kind,title,done,time})=>({id,date,kind,title:title.slice(0,90),done:!!done,time:/^\d\d:\d\d$/.test(time)?time:''}))
+ return (Array.isArray(v?.plans29)?v.plans29:[]).filter(x=>x&&Number.isSafeInteger(x.id)&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&[0,1,2,3].includes(x.kind)&&typeof x.title==='string').map(({id,date,kind,title,done,time,notes})=>({id,date,kind,notes:String(notes||"").slice(0,2400),title:title.slice(0,90),done:!!done,time:/^\d\d:\d\d$/.test(time)?time:''}))
 }
 function summary29(date,list){
  let tasks=plans29().filter(x=>x.date===date),ministry=list.filter(e=>e.date===date&&e.status!=='skipped')
- const names=[...ministry.map(e=>activityName(e.type)),...tasks.map(x=>x.title)]
+ const names=[...ministry.map(e=>((e.partner||'').trim().slice(0,1).toUpperCase()?e.partner.trim()[0].toUpperCase()+'. ':'')+activityName(e.type)),...tasks.map(x=>x.title)]
  if(!names.length)return ''
  let dots=[...new Set(tasks.map(x=>x.kind))].map(k=>'<i style="background:'+categories29()[k][1]+'"></i>').join('')
- return '<small class="day29" title="'+esc(names.join(' · '))+'">'+dots+esc(names.length===1?names[0]:names.length+vt(' plans',' planes'))+'</small>'
+ return '<small class="day29" title="'+esc(names.join(' · '))+'">'+dots+esc(names[0]+(names.length>1?' +'+(names.length-1):''))+'</small>'
 }
 function personal29(){
  const list=plans29().filter(x=>selected?x.date===selected:x.date.slice(0,7)===ym(m)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))
@@ -5563,15 +5624,15 @@ function personal29(){
 }
 function togglePlan29(id){s.plans29=plans29().map(x=>x.id===id?{...x,done:!x.done}:x);save()}
 function choose29(){
- return '<label class="choose29">'+vt('Plan','Planificar')+'<select onchange="let i=this.value;this.value=\'min\';if(i!==\'min\')planDialog29(+i)"><option value="min">'+vt('Preaching','Predicación')+'</option>'+categories29().map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('')+'</select></label>'
+ return '<label class="choose29">'+vt('Plan','Planificar')+'<select onchange="let i=this.value;this.value=\'min\';if(i!==\'min\')planDialog29(+i)"><option value="min">'+vt('Preaching','Predicación')+'</option><optgroup label="'+vt('Personal plans','Planes personales')+'">'+categories29().map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('')+'</optgroup></select></label>'
 }
 function planDialog29(kind,id){
  let current=plans29().find(x=>x.id===id),gen=generation
  if(id&&!current)return
  const opts=categories29(),suggestions=vt(['Clean room','Clean bathroom','Clean house'],['Limpiar el cuarto','Limpiar el baño','Limpiar la casa'])
- let d=modal17(vt('Personal plan','Plan personal'),'<form class="task29"><label>'+vt('Category','Categoría')+'<select name="kind">'+opts.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('')+'</select></label><label>'+vt('Date','Fecha')+'<input name="date" type="date" required></label><label>'+vt('Time (optional)','Hora (opcional)')+'<input name="time" type="time"></label><div class="presets29"></div><label>'+vt('What are you planning?','¿Qué vas a hacer?')+'<input name="label29" maxlength="90" required></label><small>'+vt('Calendar only. Signed-in accounts sync these titles. No ministry hours are added.','Solo agenda. Los títulos se sincronizan al iniciar sesión. No suman horas de predicación.')+'</small><button class="primary">'+vt('Save plan','Guardar plan')+'</button></form>')
+ let d=modal17(vt('Personal plan','Plan personal'),'<form class="task29"><label>'+vt('Category','Categoría')+'<select name="kind">'+opts.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('')+'</select></label><label>'+vt('Date','Fecha')+'<input name="date" type="date" required></label><label>'+vt('Time (optional)','Hora (opcional)')+'<input name="time" type="time"></label><div class="presets29"></div><label>'+vt('What are you planning?','¿Qué vas a hacer?')+'<input name="label29" maxlength="90" required></label><label>'+vt('Notes · hidden on calendar','Notas · no se ven en el calendario')+'<textarea rows="4" maxlength="2400" name="notes"></textarea></label><small>'+vt('Calendar only. Signed-in accounts sync titles and notes. No ministry hours are added.','Solo agenda. Los títulos y las notas se sincronizan al iniciar sesión. No suman horas de predicación.')+'</small><button class="primary">'+vt('Save plan','Guardar plan')+'</button></form>')
  const f=d.querySelector('form'),el=f.elements
- el.kind.value=kind;el.date.value=current?.date||selected||$('dt')?.value||today22();el.time.value=current?.time||'';el.label29.value=current?.title||''
+ el.kind.value=kind;el.date.value=current?.date||selected||$('dt')?.value||today22();el.time.value=current?.time||'';el.label29.value=current?.title||'';el.notes.value=current?.notes||''
  const bar=f.querySelector('.presets29')
  for(let item of suggestions)button194(bar,item,()=>{el.label29.value=item})
  el.kind.onchange=()=>{bar.hidden=el.kind.value!=='0';f.style.borderColor=opts[+el.kind.value][1]};el.kind.onchange()
@@ -5580,7 +5641,7 @@ function planDialog29(kind,id){
   e.preventDefault();if(gen!==generation)return
   let date=el.date.value,title=el.label29.value.trim(),index=all().find(i=>ym(i)===date.slice(0,7))
   if(!title||index===undefined){d.querySelector('.error17').textContent=vt('Enter a title and a date in this service year.','Escribe un título y una fecha de este año de servicio.');return}
-  s.plans29=plans29().filter(x=>x.id!==id).concat({id:id??Date.now()*1024+Math.floor(Math.random()*1024),kind:+el.kind.value,date,time:el.time.value,title,done:current?.done||false})
+  s.plans29=plans29().filter(x=>x.id!==id).concat({id:id??Date.now()*1024+Math.floor(Math.random()*1024),kind:+el.kind.value,date,time:el.time.value,title,notes:el.notes.value,done:current?.done||false})
   m=index;selected=date;editId=null;d.close();save()
  }
 }
@@ -5618,14 +5679,14 @@ function weekly29(day=today22()){
 }
 function recent29(){
  const h=history23().slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,7)
- return '<details><summary>'+vt('Recent surprise checks','Últimos sorteos')+' · '+h.length+'</summary>'+h.map(x=>'<p>'+x.date+' · '+(x.id<0?vt('No drop','Sin premio'):name22(x.id+100)+(count23(x.id)>1?' ×'+count23(x.id):''))+'</p>').join('')+'<small>'+vt('One chance when you log completed ministry for today. Credit alone does not count. Repeats increase your collection count.','Una oportunidad al registrar predicación completada hoy. El crédito solo no cuenta. Las repeticiones aumentan tu contador.')+'</small></details>'
+ return '<details open><summary>'+vt('Recent surprise checks','Últimos sorteos')+' · '+h.length+'</summary>'+h.map(x=>'<p>'+x.date+' · '+(x.id<0?vt('No drop','Sin premio'):name22(x.id+100)+(count23(x.id)>1?' ×'+count23(x.id):''))+'</p>').join('')+'<small>'+vt('One chance when you log completed ministry for today. Credit alone does not count. Repeats increase your collection count.','Una oportunidad al registrar predicación completada hoy. El crédito solo no cuenta. Las repeticiones aumentan tu contador.')+'</small></details>'
 }
 
 initCloud19();
 
 
 
-</script><style>
+</script><style>.min28,#articles211 details{padding:14px!important;margin:8px 0;border:1px solid color-mix(in srgb,var(--primary) 38%,transparent);border-radius:18px}.min28 summary,#articles211 summary,#add241 summary{color:var(--primary)!important;font-weight:750;cursor:pointer}#articles211 details:first-child{background:color-mix(in srgb,var(--primary) 11%,transparent)}.task29 textarea{width:100%;resize:vertical}.sky29{cursor:crosshair}.task29 textarea,#sessionNotes28{font:inherit;color:inherit;background:transparent;border:1px solid #8888;border-radius:12px;padding:10px}#articles211 details summary{list-style:revert}
 .note29{display:block;font:500 11px system-ui;opacity:.76;margin:-2px 0 8px}
 #account191 button.google29{background:white;color:#283141;font-weight:600;border:1px solid #ccc;border-radius:22px}
 #app .calendar .day{overflow:hidden;min-width:0}
@@ -5652,7 +5713,7 @@ initCloud19();
 .hero29{position:absolute;width:14.2857%;height:20%;transition:top .1s,left .1s;pointer-events:none;display:grid;place-items:end center}
 .hero29 svg{height:110%;width:100%;overflow:visible;filter:drop-shadow(0 2px 2px #3b183a55)}
 .sky29{width:min(100%,375px);height:clamp(220px,44dvh,420px);margin:auto;position:relative;overflow:hidden;border-radius:20px;background:radial-gradient(circle at 80% 17%,#fff4cb 0 8%,transparent 8.3%),linear-gradient(#31295b,#846cba 70%,#f79db7);touch-action:none}
-#play24 .sky29 button{position:absolute;width:17%;max-width:60px;padding:0;top:0;margin:0;aspect-ratio:1;background:transparent;color:#ffe365;font-size:38px;text-shadow:0 2px 6px #774825;line-height:1;box-shadow:none;border:0}
+#play24 .sky29 button{position:absolute;width:17%;max-width:88px;padding:0;top:0;margin:0;aspect-ratio:1;background:transparent;color:#ffe365;font-size:38px;text-shadow:0 2px 6px #774825;line-height:1;box-shadow:none;border:0}
 #play24 .sky29 .bad29{color:#ff947c;text-shadow:1px 1px 2px #681932}
 .echo29{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:min(100%,42dvh,350px);margin:auto}
 #play24.echo29 button{margin:0;font-size:34px;aspect-ratio:1.16;color:#2a1841;border-radius:24px;opacity:.62;transition:opacity .1s,transform .1s}
