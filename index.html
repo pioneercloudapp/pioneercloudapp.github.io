@@ -5525,6 +5525,12 @@ function straight29(a,b,n){
  return Array.from({length:Math.max(Math.abs(x),Math.abs(y))+1},(_,i)=>a+i*(Math.sign(x)+n*Math.sign(y)))
 }
 let googleCheck29
+// Browser Back can restore the disabled button from the page cache.
+window.addEventListener('pageshow',()=>{
+ if(authBusy)return
+ const button=document.querySelector('#account191 .google29')
+ if(button)button.disabled=false
+})
 async function google29(d,mode){
  const marker=mode==='welcome'?d.querySelector('button'):d.querySelector('form')
  if(!marker||!client19)return
