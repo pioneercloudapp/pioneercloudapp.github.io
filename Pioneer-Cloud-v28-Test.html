@@ -656,6 +656,7 @@ boot18=async function(){
  if(bad&&!older.length)return loadError194()
  }
  if(user19){return connect19(true)}
+ if(!older.length){setup194(copy194(initial));save();return}
  overlay183(t194('Pioneer Cloud · Local test only. Plan ministry, track hours and try the arcade.','Pioneer Cloud · Prueba local. Organiza la predicación, registra horas y prueba los juegos.'),true);
  let seen=new Set();
  for(let v of older.sort((a,b)=>(Date.parse(b.lastSaved)||0)-(Date.parse(a.lastSaved)||0))){
@@ -5578,7 +5579,13 @@ function straight29(a,b,n){
  return Array.from({length:Math.max(Math.abs(x),Math.abs(y))+1},(_,i)=>a+i*(Math.sign(x)+n*Math.sign(y)))
 }
 let googleCheck29
-async function google29(d,mode){
+// Browser Back can restore the disabled button from the page cache.
+window.addEventListener('pageshow',()=>{
+ if(authBusy)return
+ const button=document.querySelector('#account191 .google29')
+ if(button)button.disabled=false
+})
+async function google29(d,mode,client19=null){
  const marker=mode==='welcome'?d.querySelector('button'):d.querySelector('form')
  if(!marker||!client19)return
  try{
@@ -5674,7 +5681,24 @@ function recent29(){
  return '<details open><summary>'+vt('Recent surprise checks','Últimos sorteos')+' · '+h.length+'</summary>'+h.map(x=>'<p>'+x.date+' · '+(x.id<0?vt('No drop','Sin premio'):name22(x.id+100)+(count23(x.id)>1?' ×'+count23(x.id):''))+'</p>').join('')+'<small>'+vt('One chance when you log completed ministry for today. Credit alone does not count. Repeats increase your collection count.','Una oportunidad al registrar predicación completada hoy. El crédito solo no cuenta. Las repeticiones aumentan tu contador.')+'</small></details>'
 }
 
-overlay183('Pioneer Cloud');guestMode191();
+function previewStart28(){
+ const d=account191
+ overlay183('Pioneer Cloud')
+ const away=location.search==='?demo=1'
+ if(away){
+ d.innerHTML='<h2>Google sign-in simulation</h2><p>Use your browser’s Back arrow to return. Then click the Google button again to check that it works twice.</p><small>No Google account or password needed.</small>'
+ button194(d,'← Back to test',()=>history.back())
+ }else{
+ d.innerHTML='<small style="color:#ffcd72;font-weight:700;letter-spacing:2px">LOCAL TEST　/　V28</small><h2 style="color:#ff9dc8">Pioneer Cloud</h2><p>Plan your week, track ministry hours and play the updated arcade. Test entries stay in this browser.</p>'
+ let enter=button194(d,'Open test planner',()=>{d.close();d.replaceChildren();guestMode191()});enter.className='primary'
+ d.insertAdjacentHTML('beforeend','<hr style="margin:20px 0;opacity:.2"><strong>Google Back-button test</strong><p>Try the button below, go Back, then try it again. This simulates the trip to Google without signing you in.</p><div id="retry28"></div><p id="accountStatus191"></p>')
+ const slot=$('retry28');slot.innerHTML='<button hidden></button>'
+ googleCheck29=true
+ google29(slot,'welcome',{auth:{signInWithOAuth:async()=>{location.search='?demo=1';return {error:null}}}}).then(()=>{let btn=slot.querySelector('.google29');if(btn)btn.textContent='Sign in with Google · Simulation'})
+ }
+ d.showModal()
+}
+previewStart28();
 
 
 
