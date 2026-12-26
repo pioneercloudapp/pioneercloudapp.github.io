@@ -1,7 +1,7 @@
 
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="theme-color" content="#151218"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pioneer Cloud"><meta name="mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" sizes="180x180" href="./pioneer-icon-180.png"><link rel="icon" href="./pioneer-icon-192.png"><link rel="manifest" href="./pioneer.webmanifest"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>
 .hair194{display:flex;flex-wrap:wrap;gap:9px;padding:9px 3px}.hair194 input[type=radio]{appearance:none;width:30px!important;min-width:30px;height:30px;padding:0;border-radius:100%;border:1px solid #aaa;cursor:pointer}.hair194 input:checked{outline:3px solid var(--primary);outline-offset:2px}
-</style><meta name="pc-version" content="28.1"><style>#avBody18 .tools244 select{min-width:0;max-width:100%}
+</style><meta name="pc-version" content="28.1.1"><style>#avBody18 .tools244 select{min-width:0;max-width:100%}
 #verseRef{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px}
 .source27{display:inline-block;color:inherit!important;text-decoration:underline;font:600 12px system-ui;margin:4px}
 #verseRef button{margin:0;padding:6px 9px;font-size:12px;border:1px solid currentColor;background:#8881;color:inherit;border-radius:22px}
@@ -426,7 +426,7 @@ function collect18(){return `<h2>${bilingual('My collectibles ♡','Mis coleccio
 function milestone18(i){let [p,n,en,es]=milestones18[i];modal17(bilingual(n,esBadges197[i]),`<p>${p}% · ${bilingual('Personal progress','Progreso personal')}</p><a target="_blank" rel="noopener" href="https://www.jw.org/${s.prefs.lang==='es'?'es/b%C3%BAsquedas':'en/search'}/?q=${encodeURIComponent(bilingual(en,es))}">${bilingual(en,es)} ↗</a>`)}
 function fold18(title,desc,html){return `<details class="fold18"><summary>${title}<br><small>${desc}</small></summary>${html}</details>`}
 function profileCard18(){return `<div class="profile18">${avatar18(s.prefs.avatar||{})}<div style="flex:1"><b>${bilingual('My pioneer journey ♡','Mi camino de precursor ♡')}</b><br><small>${bilingual(s.pioneer==='auxiliary'?'Auxiliary pioneer':'Regular pioneer',s.pioneer==='auxiliary'?'Precursor auxiliar':'Precursor regular')}</small></div><button onclick="tab('profile')">${bilingual('My profile','Mi perfil')} ›</button></div>`}
-const apply18=applyTab;applyTab=function(){apply18();let x=$('extra');if(active==='home'){let g=$('app').querySelector('.overview');g.insertAdjacentHTML('afterbegin',profileCard18());let sel=g.querySelector('select[onchange="s.pioneer=this.value;save()"]');if(sel){let card=g.querySelector('.profile18 div');card.querySelector('small').replaceWith(sel);g.querySelector('.profile18').insertAdjacentHTML('beforeend',`<button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>`);g.querySelectorAll('label').forEach(l=>{if(l.textContent.trim()===bilingual('Pioneer type','Tipo de precursor'))l.remove()})}}if(active==='profile'){x.innerHTML=`<button onclick="tab('home')">‹ ${bilingual('Home','Inicio')}</button><section><div class="profilePortrait182" style="width:80px;margin:auto">${avatar18(s.prefs.avatar||{})}</div><h2>${bilingual('My profile ♡','Mi perfil ♡')}</h2><button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>${fold18(bilingual('Personalization','Personalización'),bilingual('Colors, illustrations, background and activities','Colores, ilustraciones, fondo y actividades'),settings()+plannerColors())}${collect18()}</section>`}if(active==='settings'){let sections=[...x.querySelectorAll(':scope > section')],find=t=>sections.find(e=>t.test(e.querySelector('h2')?.textContent||''))?.outerHTML||'';let backup=find(/Your data|Tus datos/),privacy=privacy15(),help=feedback();x.innerHTML=profileCard18()+fold18(bilingual('Privacy & security','Privacidad y seguridad'),' ',privacy)+fold18(bilingual('Your data & backups','Tus datos y copias'),' ',backup)+fold18(bilingual('Help & discover','Ayuda y descubre'),' ',help+`<p>${bilingual('Pioneer Cloud · v28.1','Nube del Precursor · v28.1')}</p>`)} };
+const apply18=applyTab;applyTab=function(){apply18();let x=$('extra');if(active==='home'){let g=$('app').querySelector('.overview');g.insertAdjacentHTML('afterbegin',profileCard18());let sel=g.querySelector('select[onchange="s.pioneer=this.value;save()"]');if(sel){let card=g.querySelector('.profile18 div');card.querySelector('small').replaceWith(sel);g.querySelector('.profile18').insertAdjacentHTML('beforeend',`<button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>`);g.querySelectorAll('label').forEach(l=>{if(l.textContent.trim()===bilingual('Pioneer type','Tipo de precursor'))l.remove()})}}if(active==='profile'){x.innerHTML=`<button onclick="tab('home')">‹ ${bilingual('Home','Inicio')}</button><section><div class="profilePortrait182" style="width:80px;margin:auto">${avatar18(s.prefs.avatar||{})}</div><h2>${bilingual('My profile ♡','Mi perfil ♡')}</h2><button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>${fold18(bilingual('Personalization','Personalización'),bilingual('Colors, illustrations, background and activities','Colores, ilustraciones, fondo y actividades'),settings()+plannerColors())}${collect18()}</section>`}if(active==='settings'){let sections=[...x.querySelectorAll(':scope > section')],find=t=>sections.find(e=>t.test(e.querySelector('h2')?.textContent||''))?.outerHTML||'';let backup=find(/Your data|Tus datos/),privacy=privacy15(),help=feedback();x.innerHTML=profileCard18()+fold18(bilingual('Privacy & security','Privacidad y seguridad'),' ',privacy)+fold18(bilingual('Your data & backups','Tus datos y copias'),' ',backup)+fold18(bilingual('Help & discover','Ayuda y descubre'),' ',help+`<p>${bilingual('Pioneer Cloud · v28.1.1','Nube del Precursor · v28.1.1')}</p>`)} };
 // Recovery: never write during boot; check both stores and retain nonempty snapshots.
 const diagnostics18=[];let booting18=false;const log18=(msg)=>{diagnostics18.push(new Date().toISOString()+' '+msg);console.info('[Planner]',msg)};
 function meaningful18(v){return valid17(v)&&(v.events.length||v.base.some(Boolean)||v.credit.some(Boolean)||v.visits?.length||v.studies?.length||v.bin21?.length||v.targets.some(n=>n!==50)||v.prefs?.avatar||v.prefs?.scriptures?.length)}
@@ -1704,7 +1704,7 @@ const labels211={Appearance:'Apariencia',Hair:'Cabello',Skin:'Piel',Eyes:'Ojos',
 function label211(k){return vt(k,labels211[k]||k)}
 gradients198.push(['bloom','Bloom','Floración',10],['wave','Tide','Marea',25],['orbit','Orbit','Órbita',50],['aurora','Aurora','Aurora',75],['gold','Jubilee','Júbilo',100]);
 function news211(){
- const d=modal17(vt('What’s new','Novedades')+' · 28.1',`
+ const d=modal17(vt('What’s new','Novedades')+' · 28.1.1',`
 <p>${vt('Try the new Cup Pong challenge, play piano for a minute or explore a new maze. Updated games have fresh best scores. Your coins and wardrobe carry over.','Prueba el reto de vasos, toca el piano durante un minuto o explora un laberinto nuevo. Las marcas de los juegos actualizados empiezan de cero. Conservas tus monedas y tu ropa.')}</p><p>${vt('Add notes to calendar entries and find this week’s resources at the top of Resources.','Añade notas a tus planes y consulta los recursos de la semana al principio de Recursos.')}</p>
 <p>${vt('Sort the arcade by coins, find pets under Style → Accessories, and open Pioneer Cloud at the top to check your email.','Ordena los juegos por monedas, busca las mascotas en Estilo → Accesorios y abre Pioneer Cloud arriba para ver tu correo.')}</p>
 
@@ -2855,7 +2855,7 @@ games24.push(
  ['Creation Trivia','Preguntas de la creación','?', 'New order at midnight Eastern. Pick a theme. Answer five questions and explore the Bible references. Higher levels add more choices.','El orden cambia a medianoche del Este. Elige un tema. Contesta cinco preguntas y explora las citas bíblicas. Los niveles más altos añaden opciones.','#83dfce','#83b5ef'],
  ['Cloud Piano','Piano de nubes','♫','Tap the lowest colored tile before it falls off. Use A S D F or touch. Three misses end the song.','Toca la ficha de color más baja antes de que se caiga. Usa A S D F o toca la pantalla. Tres fallos terminan la canción.','#ddafff','#fc91aa'])
 
-games24[13].splice(3,2,'Tap to begin. Play the outlined note with A S D F or tap its column. Race for 60 seconds or play until you lose three hearts. Five protected notes.','Toca para empezar. Toca la columna marcada o usa A S D F. Juega 60 segundos o hasta perder tres vidas. Cinco notas protegidas.')
+games24[13].splice(3,2,'Tap to begin. Play the outlined note with A S D F or tap its column. The first five notes are protected. After that, a wrong key or skipped note costs a heart. Both modes end at three misses. Timed play also ends at 60 seconds.','Toca para empezar. Toca la columna marcada o usa A S D F. Las primeras cinco notas están protegidas. Después, cada error u omisión cuesta una vida. Ambos modos terminan al tercer fallo. Con reloj también terminas al llegar a 60 segundos.')
 games24.push(
  ['Ember & Dew','Brasa y Rocío','☀','Race to your color’s star, then its flag. Ember loses in water, Dew loses in fire. Hard remixes each maze and gives Dew a perfect route.','Corre a tu estrella y luego a tu bandera. Brasa pierde en el agua y Rocío en el fuego. En Difícil cambia el laberinto y Rocío toma la ruta perfecta.','#ffb07e','#7898ed'],
  ['Dots & Boxes','Puntos y cajas','▪','Tap a line. Close a square to claim it and play again. You’re pink, Nova is blue.','Toca una línea. Cierra un cuadro para ganarlo y repetir turno. Tú juegas en rosa y Nova en azul.','#ffb1d3','#93b9ff'],
@@ -4729,9 +4729,12 @@ function play24(game,replay=false,practice=false){
 
 
  function piano26(timed=null){
- if(timed===null){for(let mode of [true,false])button194(board,mode?vt('⏱ 60 seconds','⏱ 60 segundos'):vt('∞ Unlimited · 3 hearts','∞ Sin límite · 3 vidas'),()=>{board.replaceChildren();piano26(mode)}).className=mode?'primary':'';return}
+ if(timed===null){for(let mode of [true,false])button194(board,mode?vt('⏱ 60 seconds · 3 hearts','⏱ 60 segundos · 3 vidas'):vt('∞ Unlimited · 3 hearts','∞ Sin límite · 3 vidas'),()=>{board.replaceChildren();piano26(mode)}).className=mode?'primary':'';return}
  let remaining=60000
- function time28(){left.textContent='⏱ '+Math.ceil(remaining/1000)+' s'}
+ function time28(){
+  const status=idx<5?vt('Shield · ','Protección · ')+(5-idx):'♥'.repeat(3-miss)+'♡'.repeat(miss)
+  left.textContent=(timed?'⏱ '+Math.max(0,Math.ceil(remaining/1000))+' s · ':'')+status
+ }
   const [name,bpm,notes,bass]=song27()
   let ctx,idx=0,miss=0,paused=false,last=performance.now(),elapsed=0,locked=0,played=0,started=false
   try{ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});ctx.resume().catch(()=>{})}catch{}
@@ -4772,23 +4775,23 @@ function play24(game,replay=false,practice=false){
   function draw(){
    rows.forEach((el,i)=>{let col=lane(i+idx);el.style.left=col*25+'%';el.style.background=colors[col];el.className=i?'':'next26';el.textContent='ASDF'[col]})
    pads.forEach((b,i)=>{b.style.background=i===lane(idx)?colors[i]:'';b.style.color=i===lane(idx)?'#22172c':''})
-   if(timed)time28();else    left.textContent=idx<5?vt('Shield · ','Protección · ')+(5-idx):'♥'.repeat(3-miss)+'♡'.repeat(miss)
+   time28()
   }
   function step(hit){
    if(hit){
     if(!started)last=performance.now();started=true;if(ctx?.state==='suspended')ctx.resume().catch(()=>{});const p=notes[played++%notes.length]
     tone(p,0,.14,.92);tone(p+12,.001,.032,.4);tone(p+19,.002,.009,.17)
     if(timed||idx>=5){score++;show()}
-   }else if(!timed&&idx>=5&&++miss===3){stopAudio();return finish()}
+   }else if(idx>=5&&++miss===3){time28();recap=vt('Out of hearts','Sin vidas');stopAudio();return finish()}
    idx++;elapsed=0;locked=performance.now()+55;draw()
   }
   function stopAudio(){if(ctx&&ctx.state!=='closed')ctx.close().catch(()=>{})}
-  function tap(i){if(!live||paused||performance.now()<locked)return;if(i!==lane(idx)&&(idx<5||timed))return;step(i===lane(idx))}
+  function tap(i){if(!live||paused||performance.now()<locked)return;if(i!==lane(idx)&&idx<5)return;step(i===lane(idx))}
   track.onpointerdown=e=>{const r=track.getBoundingClientRect();tap(Math.floor(4*(e.clientX-r.left)/r.width))}
   typing=k=>{let i=['a','s','d','f'].indexOf(k.toLowerCase());if(i<0)return false;tap(i);return true}
   button194($('exit24'),vt('Pause','Pausa'),e=>{paused=!paused;last=performance.now();if(ctx){if(paused)ctx.suspend().catch(()=>{});else ctx.resume().catch(()=>{})}e.currentTarget.textContent=paused?vt('Resume','Seguir'):vt('Pause','Pausa')})
   function tick(t){
-   if(!live)return;if(timed&&started&&!paused&&!document.hidden){remaining-=Math.max(0,t-last);time28();if(remaining<=0){stopAudio();return finish()}}
+   if(!live)return;if(timed&&started&&!paused&&!document.hidden){remaining-=Math.max(0,t-last);time28();if(remaining<=0){recap=vt('Time’s up','Se acabó el tiempo');stopAudio();return finish()}}
    if(started&&!paused&&!document.hidden)elapsed+=Math.max(0,Math.min(60,t-last))
    last=t
    let duration=(60000/bpm)*(idx<5?2.6:[1.85,1.35,1][level])*[1,1,.8,1.2][idx%4]
