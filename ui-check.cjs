@@ -76,7 +76,21 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  await age();let result=await game(1,'finish',{token:session.token,score:gameid===12?2:100});bonus+=result.milestone}
  assert.equal(bonus,200)
  console.log('Social interactions, private intersection, wallet, challenge and milestones passed')
-  const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']})
+  if(process.env.GITHUB_SHA && process.env.GITHUB_REF_NAME==='pioneer-v29-review' && require('node:child_process').execFileSync('git',['log','-1','--pretty=%s'],{encoding:'utf8'}).trim()==='Verify published v30 files and repeat regression tests'){
+ for(let attempt=0;attempt<5;attempt++){
+ try{
+  for (let file of ["qr32.js","planner32.js","circle32.js","friends32.js","index.html"]) {
+ let res=await fetch('https://pioneercloudapp.github.io/'+file+'?verify=3eea22853658',{cache:'no-store'})
+ assert.equal(res.status,200,file)
+ assert.ok(Buffer.from(await res.arrayBuffer()).equals(fs.readFileSync(file)),file+' content mismatch')
+ console.log(file,'live bytes passed')
+ }
+
+ break
+ }catch(err){if(attempt===4)throw err;await new Promise(done=>setTimeout(done,6000))}
+ }
+ }
+ const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']})
  try{
  for(const width of [390,1366]){
  const page=await b.newPage({viewport:{width,height:840},hasTouch:width<600})
