@@ -1,5 +1,13 @@
 const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('node:assert/strict')
 ;(async()=>{
+ if(fs.readFileSync('index.html','utf8').includes('<meta name="pc-version" content="29.0">')&&process.env.GITHUB_SHA){
+ const response=await fetch('https://pioneercloudapp.github.io/?release=ed24e32f1',{cache:'no-store'})
+ assert.ok(response.ok,'Public site unavailable')
+ const live=await response.text()
+ assert.ok(live.includes('<meta name="pc-version" content="29.0">'),'Unexpected live version')
+ assert.ok(live===fs.readFileSync('index.html','utf8'),'Public HTML differs from tested release')
+ console.log('Live HTML matches the tested 29.0 release')
+ }
  const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']})
  try{
  for(const width of [390,1366]){
