@@ -3739,7 +3739,7 @@ function arcade24(){
  action.disabled=true;kit.styleTime253=Date.now();kit.wear=on?kit.wear.filter(i=>i!==id):preview;if(user19&&!mine){if(!await buy30(kit,action))return}else{s.arcade24=kit;save()}
  if(action.isConnected&&active==='arcade')arcade24()
  })
- if(!mine)action.innerHTML=vt('Unlock · ','Desbloquear · ')+coin24(price);action.disabled=!mine&&kit.coins<price;action.className='primary';if(!wardrobe)return
+ if(!mine)action.innerHTML=vt('Unlock · ','Desbloquear · ')+coin24(price);action.disabled=!mine&&kit.coins<price;action.className='primary';if(!wardrobe){if(user19&&local30('participate',false))button194(discountHost,vt('Gift to a friend','Regalar a un amigo'),()=>pickFriend32(x=>gift32(x,id)));return}
  for(let j of available){
  let b=button194(host.querySelector('.items24'),'',()=>{pick24=j;arcade24();$('body24').querySelector('.fit24')?.scrollIntoView({block:'center'})});b.className='item24';b.setAttribute('aria-pressed',id===j)
  b.innerHTML='<small class="type253">'+type253(j)+'</small>'+piece253(j)+'<strong>'+vt(...catalogue24[j].slice(0,2))+'</strong><small>'+(kit.owned.includes(j)?status246(true,kit.wear.includes(j)):(sale?'<s>'+catalogue24[j][2]+'</s> ':'')+coin24(cost247(j,sale)))+'</small>'
@@ -3929,7 +3929,9 @@ async function checkWord250(){
  play24(10,true)
  }finally{checking250=false}
 }
-function play24(game,replay=false,practice=false){
+function play24(game,replay=false,practice=false,session=null){
+ if(user19&&replay&&(practice||game!==10)&&!session)return begin32(game,practice)
+ 
  if(game!==10&&!lineup30.includes(game))return
  if(!replay&&game!==10)return chooseGame31(game)
  if(game===10&&!practice&&currentWord249()?.done)return wordMenu26()
@@ -3954,7 +3956,7 @@ function play24(game,replay=false,practice=false){
  stop24=stop;window.addEventListener('keydown',keys)
  let start=()=>{
  board.replaceChildren();rememberGame30(game)
- if(game>=18)mini30(game,level,board,left,{get live(){return live},set keys(fn){typing=fn},get score(){return score},set score(n){score=n;show()},end(n,text='',bonus=0){if(!live||ended)return;score=n;recap=text;speed30=bonus;finish()},later})
+ if(game>=18)mini30(game,level,board,left,{session,get live(){return live},set keys(fn){typing=fn},get score(){return score},set score(n){score=n;show()},end(n,text='',bonus=0){if(!live||ended)return;score=n;recap=text;speed30=bonus;finish()},later})
  else if(game===0||game===3)runner(game===0)
  else if(game===2)memory()
  else if(game===5)bowling()
@@ -3963,12 +3965,23 @@ function play24(game,replay=false,practice=false){
  else if(game===10)words248();else if(game===11)court248();else table(game)
  show();requestAnimationFrame(()=>{if(live)board.scrollIntoView({block:'center'})})
  }
- function finish(){
+ async function finish(){
  if(!live||ended)return
  ended=true;stop();kit=kit24();let previous27=kit.scores[idx],gain=practice?score:reward242(game,level,score),milestone=0
  if(daily&&!practice&&!remote30){
  if(daily.date!==eastern250()||currentWord249(kit)?.done)return tab('arcade')
  kit.daily249={...daily,done:true};kit.wordDays248=[daily.date,daily.date]
+ }
+ let award32=0
+ if(session&&user19){
+ let board32=$('body24')
+ board32.textContent=vt('Checking score…','Comprobando puntuación…')
+ try{
+ let report=await wallet32('finish',{token:session.token,moves:session.moves,score,speed:speed30})
+ kit=kit24();gain=report.pay;milestone=report.milestone;speed30=report.speed;award32=report.award
+ remote30=true
+ if(!board32.isConnected)return
+ }catch{if(board32.isConnected){board32.textContent=vt('Score not confirmed. Sync your balance before retrying.','Puntuación sin confirmar. Sincroniza antes de volver a jugar.');button194(board32,vt('Games','Juegos'),()=>{section24=0;tab('arcade');connect19(true)})}return}
  }
  if(!remote30){
  if(game!==10&&score>=target242(game,level))milestone=mark30(kit,game)
@@ -3977,12 +3990,16 @@ function play24(game,replay=false,practice=false){
  kit.coins+=gain+speed30+milestone;kit.rounds++;kit.scores[idx]=Math.max(kit.scores[idx],score)
  s.arcade24=kit;save()
  }
- let box=$('body24');box.innerHTML='<div class="stage24">'+tile24(game)+'<h2>'+gameTitle24(game)+'</h2><p>'+vt('Score','Puntos')+' · '+score+'　'+vt('Best','Récord')+' · '+kit.scores[idx]+'</p><h3>＋ '+coin24(gain+speed30+milestone)+' '+vt('Cloud Coins','Monedas de Nubes')+'</h3><small>'+[game!==10?vt('Target ','Meta ')+target242(game,level):'',speed30?vt('Speed +20','Rapidez +20'):'',milestone?vt('Milestone +','Logro +')+milestone:'',game!==10&&gain>base30(game,level)?vt('Performance +','Rendimiento +')+(gain-base30(game,level)):''].filter(Boolean).join(' · ')+'</small></div>'
+ let box=$('body24');box.innerHTML='<div class="stage24">'+tile24(game)+'<h2>'+gameTitle24(game)+'</h2><p>'+vt('Score','Puntos')+' · '+score+'　'+vt('Best','Récord')+' · '+kit.scores[idx]+'</p><h3>＋ '+coin24(gain+speed30+milestone+award32)+' '+vt('Cloud Coins','Monedas de Nubes')+'</h3><small>'+[game!==10?vt('Target ','Meta ')+target242(game,level):'',award32?'Cloud Circle +'+award32:'',speed30?vt('Speed +20','Rapidez +20'):'',milestone?vt('Milestone +','Logro +')+milestone:'',game!==10&&gain>base30(game,level)?vt('Performance +','Rendimiento +')+(gain-base30(game,level)):''].filter(Boolean).join(' · ')+'</small></div>'
  if(game===10&&score===800&&!practice)celebrate30(box.firstElementChild)
  if(game===19&&score)mazeVerse30(box.firstElementChild)
 
 
- let result=box.firstElementChild;if(game!==10&&score>previous27){
+ let result=box.firstElementChild
+ if(session&&!session.event&&[17,18].includes(game)&&user19&&local30('participate',false)){
+ const match={token:session.token,owner:user19.id,game,level,score};lastRound32=match
+ button194(result,vt('Challenge a friend','Retar a un amigo'),()=>pickFriend32(x=>challenge32(x,match)))}
+ if(game!==10&&score>previous27){
  let el=document.createElement('p');el.textContent='✦ '+vt('Personal best','Récord personal')+(previous27?' · +'+(score-previous27):'');el.style.color='var(--primary)';result.querySelector('h2').after(el)
  }if(recap){let p=document.createElement('p');p.textContent=recap;result.querySelector('h2').after(p)}if(game!==10)button194(result,vt('Play again','Otra vez'),()=>play24(game,true)).className='primary'
  if(game===10){
@@ -4777,7 +4794,7 @@ show();host.scrollIntoView({block:'start'})
   const pads=[0,1,2,3].map(i=>{
    let b=button194(board,['♥','★','◆','☁'][i],()=>{
     if(!live||showing)return
-    flash(i,145)
+    if(session)session.moves+=i;flash(i,145)
     if(sequence[pos++]!==i){
      showing=true;left.textContent=vt('Missed','Fallaste');later(finish,460);return
     }
@@ -4789,7 +4806,7 @@ show();host.scrollIntoView({block:'start'})
   function flash(i,ms){let b=pads[i];b.classList.add('flash29');later(()=>b.classList.remove('flash29'),ms)}
   function round(){
    pos=0;showing=true;left.textContent=vt('Watch','Mira')+' · '+(score+1)
-   while(sequence.length<score+1)sequence.push(random(4))
+   while(sequence.length<score+1)sequence.push(session?(session.seed=session.seed*48271%2147483647)%4:random(4))
    let speed=[735,590,455,362][level]
    sequence.forEach((v,i)=>later(()=>flash(v,speed*.68),speed*i+275))
    later(()=>{showing=false;left.textContent=vt('Your turn','Tu turno')},speed*sequence.length+245)
@@ -5930,6 +5947,7 @@ function availability30(){
  let message='☁️ '+vt('My availability','Mi disponibilidad')+' — '+label+'\n\n'+times30(slots,1).map(v=>'• '+v).join('\n')
  try{await navigator.clipboard.writeText(message);copy.textContent=vt('✓ Copied','✓ Copiado')}catch{let field=node30('textarea',root);field.value=message;field.select()}})
  copy.className='primary'
+ if(user19&&local30('participate',false))button194(root,vt('Share with a friend','Compartir con un amigo'),()=>sharePicker32(day))
  function sync(){let av=times30(slots,1);copy.disabled=!av.length;summary.replaceChildren();for(let j of [1,2])node30('p',summary,'',names[j]+' · '+(times30(slots,j).join(', ')||'—'));node30('small',summary,'',put30(key,slots)?vt('Private · Saved on this device','Privado · Guardado en este dispositivo'):vt('Storage unavailable','No se pudo guardar'))}
  sync();rail.scrollLeft=960
 }
@@ -5962,7 +5980,7 @@ function ledger30(){
  node30('b',list,'',k.coins+' '+vt('coins','monedas')+'  ·  '+k.extra30.points+' '+vt('points','puntos'))
  let rows=(k.tx253||[]).filter(x=>x.amount).reverse()
  if(!rows.length)node30('p',list,'',vt('Your next reward or purchase will appear here.','Aquí verás tu próximo premio o compra.'))
- for(let x of rows){let [kind,i]=x.id.split('-'),title=x.ids.length?x.ids.map(j=>vt(...catalogue24[j].slice(0,2))).join(' + '):kind==='game'&&games24[i]?gameTitle24(+i):kind==='word'?gameTitle24(10):kind==='milestone'?vt('Daily milestone','Meta diaria'):kind==='gem'?vt('Gem','Perla'):kind==='quiz'?vt('Challenge','Reto'):vt('Arcade','Juegos')
+ for(let x of rows){let [kind,i]=x.id.split('-'),title=x.ids.length?x.ids.map(j=>vt(...catalogue24[j].slice(0,2))).join(' + '):kind==='game'&&games24[i]?gameTitle24(+i):kind==='word'?gameTitle24(10):kind==='milestone'?vt('Daily milestone','Meta diaria'):kind==='rival'?vt('Circle bonus','Bono de Circle'):kind==='gift'?vt('Gift','Regalo')+' · '+vt(...catalogue24[+i].slice(0,2)):kind==='gem'?vt('Gem','Perla'):kind==='quiz'?vt('Challenge','Reto'):vt('Arcade','Juegos')
  let row=node30('div',list,'row spread');node30('span',row,'',title);node30('b',row,'',(x.amount>0?'+':'')+x.amount);if(x.at)node30('small',row,'',new Date(x.at).toLocaleDateString(vt('en-US','es-ES')))}
 }
 function favorite30(key,i){let x=local30(key,[]);put30(key,x.includes(i)?x.filter(v=>v!==i):x.concat(i))}
@@ -6077,11 +6095,11 @@ function snake31(stage,hint,l,api,directions){
  for(let dy of [-5,5]){dot(3,dy,4,'white');dot(5,dy,2,'#291f48')}ctx.restore()
  }
  function loop(now){if(!api.live)return
- if(now-last>=period()){dir=queue.shift()??dir;old=body.slice();last=now
+ if(now-last>=period()){dir=queue.shift()??dir;if(api.session)api.session.moves+=dir;old=body.slice();last=now
  let q=body[0]+[-14,1,14,-1][dir]
  if(q<0||q>=196||Math.abs(q%14-body[0]%14)>1||body.slice(0,-1).includes(q))return api.end(api.score)
  body.unshift(q)
- if(q===food){api.score++;let free=Array.from({length:196},(_,i)=>i).filter(i=>!body.includes(i));if(!free.length)return api.end(api.score);food=free[Math.floor(Math.random()*free.length)]}else body.pop()
+ if(q===food){api.score++;let free=Array.from({length:196},(_,i)=>i).filter(i=>!body.includes(i));if(!free.length)return api.end(api.score);food=free[api.session?(api.session.seed=api.session.seed*48271%2147483647)%free.length:Math.floor(Math.random()*free.length)]}else body.pop()
  }paint((now-last)/period());requestAnimationFrame(loop)}
  directions(i=>{let prev=queue.at(-1)??dir;if(i===(prev+2)%4)return
  if(i!==prev&&queue.length<2)queue.push(i)
@@ -6216,6 +6234,9 @@ function book30(){
  add('🧭',vt('Arcade Explorer','Exploración total'),v.wins.length===lineup30.length,v.wins.length+'/'+lineup30.length+' · '+vt('Reach every regular target','Alcanza cada meta normal'))
  add(v.gold?'🌟':'✦',v.gold?vt('Golden Word','Palabra dorada'):'???',v.gold,v.gold?vt('Daily Word jackpot','Premio de la palabra diaria'):vt('Secret discovery','Hallazgo secreto'))
  }else if(i===1){
+ if(user19&&local30('participate',false)){
+ add('🎁',vt('Little Kindness','Pequeño detalle'),local30('kindness',false),vt('Send a gift','Envía un regalo'))
+ add('🎯',vt('Friendly Rival','Rival amistoso'),local30('rival',false),vt('Complete a friendly challenge','Completa un reto entre amigos'))}
  add('🛍️',vt('First find','Primera compra'),!!k.owned.length,Math.min(1,k.owned.length)+'/1 · '+vt('Own a shop item','Consigue un artículo'))
  add('🧥',vt('Stylist','Estilista'),k.owned.length>=4,Math.min(4,k.owned.length)+'/4 · '+vt('Collect four items','Consigue cuatro artículos'))
  add('❄️',vt('Winter glow','Brillo de invierno'),v.season,vt('Reach a game target Dec 28 – Jan 31, 2027. Unlocks the snow pin.','Logra una meta del 28 dic. al 31 ene. de 2027. Desbloquea el broche de nieve.'))
@@ -6440,7 +6461,11 @@ function tour30(){
 
 async function buy30(kit,btn){
  const gen=generation
- try{await commit251(kit,true);return true}catch{
+ try{
+ let previous=kit24(),tx=kit.tx253.at(-1),bundle=btn.closest('.pack248'),coupon=kit.extra30.spent.find(x=>!previous.extra30.spent.includes(x))
+ await wallet32(bundle?'bundle':'buy',{price:-tx.amount,item:tx.ids[0],coupon})
+ let actual=kit24();actual.wear=kit.wear.filter(x=>actual.owned.includes(x));actual.styleTime253=kit.styleTime253||Date.now();s.arcade24=actual;save();return true
+ }catch{
  if(gen===generation){
  btn.disabled=true
  alert(vt('Unable to confirm this purchase. Sync your balance before trying again.','No se pudo confirmar la compra. Sincroniza el saldo antes de volver a intentarlo.'))
@@ -6451,7 +6476,7 @@ async function buy30(kit,btn){
  }
 }
 
-</script><script src="planner32.js"></script><script src="qr32.js"></script><script src="circle32.js"></script><script>
+</script><script src="planner32.js"></script><script src="qr32.js"></script><script src="circle32.js"></script><script src="friends32.js"></script><script>
 initCloud19();
 
 
