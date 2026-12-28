@@ -14,27 +14,58 @@ const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('nod
 
  async function shot(name,loc=page){let buf=await loc.screenshot({type:'jpeg',quality:68});let data=buf.toString('base64');for(let i=0;i<data.length;i+=3000)console.log('SHOT'+name+' '+data.slice(i,i+3000))}
  await page.evaluate(()=>{
- const ok=(v,k)=>{if(!v)throw Error(k)}
- const old=monday241(new Date("2026-12-28T22:59:59Z")),drop=monday241(new Date("2026-12-28T23:00:00Z"))
- ok(drop.items.length===12&&drop.items.filter(i=>old.items.includes(i)).join()==='21','rotation')
- ok(listPrice30(21,drop)===3000&&listPrice30(21,old)===1500&&drop.bundle.every(i=>drop.items.includes(i)&&i!==21),'price')
- const orig=monday241;monday241=()=>({...drop,next:new Date(Date.now()+200000)})
- const k=kit24();k.coins=20000;k.owned=[21,0];s.arcade24=k;save();section24=1;pick24=null;tab('arcade')
- ok(document.querySelectorAll('.store30 article').length===12,'grid')
- pick24=21;arcade24();document.querySelector('.fit24 button.primary').click();ok(kit24().coins===20000&&kit24().wear.includes(21),'Misty')
- window.confirm=()=>true
- for(let i of drop.items.slice(1)){pick24=i;arcade24();let btn=document.querySelector('.fit24 button.primary');btn.click();btn.click();ok(kit24().owned.filter(x=>x===i).length===1,'purchase '+i)}
- ok(kit24().coins===20000-drop.items.slice(1).reduce((s,i)=>s+listPrice30(i,drop),0),'charges')
- pick24=null;arcade24()
- if(innerWidth<600)ok(document.documentElement.scrollWidth<=innerWidth,'overflow')
- let sample=document.createElement('div');sample.id='sample';sample.style='display:grid;grid-template-columns:repeat(4,1fr);background:#201829;width:760px;padding:10px;gap:8px'
- for(let j=0;j<8;j++){let v={...avatarDefaults18,hairColor:j%2?'#9c5742':'#57312c',reward244:[0,1,100,201,200,101,1,0][j]};sample.insertAdjacentHTML('beforeend',dress24(v,[j%2?26:25,j%2?31:32,j%3?33:34,j%3?24:21,27,28,29,30]))}
- for(let i of [21,24,33,34])sample.insertAdjacentHTML('beforeend',piece253(i))
- if(innerWidth>600)document.body.prepend(sample)
+ let ok=(x,msg)=>{if(!x)throw Error(msg)}
+ tab('home')
+ const dash=document.querySelector('.dash23')
+ ok(dash.querySelector('.score23').getBoundingClientRect().top<dash.querySelector('.hub30').getBoundingClientRect().top,'home order')
+ tab('planner');ok($('dt').form.hidden,'collapsed');document.querySelector('.plans30 button').click();ok(!$('dt').form.hidden,'ministry')
+ document.querySelectorAll('.plans30 button')[1].click();ok($('dt').form.hidden,'other')
+ tab('home');editAvatar18()
+ let root=document.querySelector('.studio30'),cat=i=>root.querySelectorAll('.categories30 button')[i].click()
+ ok(root.querySelectorAll('.categories30 button').length===6,'categories')
+ cat(3);let sub=root.querySelector('select')
+ ok(!/snow|tint|color/i.test(sub.textContent),'compact menu')
+ for(let k of ['bow','glasses','pin','hat','headphones','scarf']){
+ let menu=root.querySelector('select');menu.value=k;menu.onchange()
+ let b=[...root.querySelectorAll('.options30 button')].filter(b=>!b.disabled).at(-1)
+ b.click();ok(root.querySelector('.swatch31 button'),'palette '+k)
+ let a=root.querySelector('.portrait30').innerHTML;root.querySelectorAll('.swatch31 button')[2].click()
+ ok(root.querySelector('.portrait30').innerHTML!==a,'color '+k)
+ }
+ cat(2);[...root.querySelectorAll('.options30 button')].find(b=>b.textContent.includes('Polka')).click()
+ ok(s.prefs.avatar.clothing==='Dots','shirt')
  })
- if(width>600)await shot('pets',page.locator('#sample'))
- else await shot('mobile',page.locator('.store30'))
- await page.reload();await page.waitForSelector('.dash23');assert.equal(await page.evaluate(()=>kit24().owned.length),13)
+ if(width===390)await shot('style')
+ await page.evaluate(()=>{document.querySelector('.full30').close();tab('home');scrollTo(0,0)})
+ if(width===390)await shot('dash')
+ await page.evaluate(()=>{
+ tab('arcade')
+ if(lineup30.length!==18||lineup30.includes(20)||document.querySelector('.order30'))throw Error('lineup')
+ for(let j of lineup30){
+ for(let i=0;i<4;i++){
+ play24(j);document.querySelectorAll('.choices31 button')[i].click()
+ if(!$('play24')||choice31!==i)throw Error('start '+j)
+ for(let [r,x] of [[.25,0],[.5,.25],[.75,.5],[1,1],[1.5,1.25],[2,1.5]])if(reward242(j,i,target242(j,i)*r)!==Math.round(tiers30[i]*x))throw Error('reward '+j)
+ stop24()}}
+ for(let n=3;n<=8;n++)for(let j=0;j<80;j++){let {a,steps}=mix31(n,j+3)
+ for(let [p,q] of steps){let c=a[p].at(-1);while(a[p].length&&a[p].at(-1)===c&&a[q].length<4)a[q].push(a[p].pop())}
+ if(a.some(x=>x.length&&new Set(x).size!==1))throw Error('unsolvable')}
+ for(let n of [9,13,17,21])for(let j=0;j<30;j++){let a=maze30(n),q=new Set([n+1]);for(let p of q)for(let d of [-n,1,n,-1])if(a[p+d]===0)q.add(p+d);if(!q.has(n*n-n-2))throw Error('maze')}
+ tab('home');tour30();let count=0;while(document.querySelector('.tip30')&&count++<17)document.querySelector('.tip30 button:last-child').click()
+ if(count!==14)throw Error('tour '+count)
+ tab('arcade')
+ })
+ if(width===390){
+ for(const g of [21,22,18,19]){
+ await page.evaluate(g=>{play24(g);document.querySelectorAll('.choices31 button')[1].click()},g)
+ await page.waitForTimeout(240)
+ await shot('game'+g,page.locator('.playing31'))
+ if(g===21)await page.locator('.city31').tap()
+ if(g===22)await page.locator('.glass31 button').first().tap()
+ if(g===18||g===19)await page.locator('.center30 button').last().tap()
+ }
+ }
+ await page.reload();await page.waitForSelector('.dash23');assert.equal(await page.evaluate(()=>s.prefs.avatar.clothing),'Dots')
  assert.deepEqual(errors,[])
  console.log(width,'passed')
  await page.close()
