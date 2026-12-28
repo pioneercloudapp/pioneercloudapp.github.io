@@ -116,6 +116,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  assert.equal(await page.evaluate(()=>kit24().scores[90]),1)
  await page.evaluate(()=>{share32({name:'Alicia',code:'test'},'share',today22());clearDialogs32();user19=null})
  
+
 assert.deepEqual(errors,[])
  console.log(width,'passed')
  await page.close()
