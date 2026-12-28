@@ -67,7 +67,46 @@ end;$$;
 create function pc_circle.replay32(g int,seed bigint,moves text,elapsed numeric,l int) returns int language plpgsql immutable set search_path='' as $$
 declare body1 int[]:=array[88,87,86,85];food int:=92;dir int:=1;q int;score int:=0;t int;i int;d int;free int[];pattern text:='';cnt int:=0;required numeric:=0;
 begin
- if moves is null or moves !~ '^[0123]{0,8192}$' then raise exception 'replay';end if;
+ if moves is null or length(moves)>8192 or moves !~ '^[0123]* then raise exception 'replay';end if;
+ if g=18 then
+ for i in 1..length(moves) loop
+ d:=substr(moves,i,1)::int;
+ if (dir+2)%4=d then raise exception 'direction';end if;
+ if i>1 then required:=required+greatest(85,(array[234,192,155,122])[l+1]-score*5);end if;
+ dir:=d;q:=body1[1]+(array[-14,1,14,-1])[d+1];
+ if q<0 or q>=196 or abs(q%14-body1[1]%14)>1 or q=any(body1[1:cardinality(body1)-1]) then exit;end if;
+ if q=food then
+ score:=score+1;body1:=q||body1;seed:=(seed*48271)%2147483647;
+ select array_agg(j order by j) into free from generate_series(0,195) j where not j=any(body1);
+ food:=free[1+seed%cardinality(free)];
+ else body1:=q||body1[1:cardinality(body1)-1];end if;
+ end loop;
+ elsif g=17 then
+ while cnt<length(moves) loop
+ seed:=(seed*48271)%2147483647;pattern:=pattern||(seed%4)::text;
+ required:=required+length(pattern)*(array[735,590,455,362])[l+1]+245;
+ if substr(moves,cnt+1,length(pattern))<>pattern then exit;end if;
+ cnt:=cnt+length(pattern);score:=score+1;required:=required+680;
+ end loop;
+ end if;
+ if required>elapsed*1000+275 then raise exception 'invalid timing';end if;
+ return score;
+end;$$;
+create function pc_circle.guard32() returns trigger language plpgsql security definer set search_path='' as $$
+declare k jsonb:=coalesce(new.data->'arcade24','{}');prev jsonb;key text;
+begin
+ if tg_op='INSERT' then prev:='{}';else prev:=coalesce(old.data->'arcade24','{}');end if;
+ if exists(select 1 from pc_circle.active32 where player=new.user_id) or tg_op='INSERT' then
+ if coalesce((prev->>'coins')::int,0)<>coalesce((k->>'coins')::int,0) or not (coalesce(prev->'owned','[]') @> coalesce(k->'owned','[]') and coalesce(k->'owned','[]') @> coalesce(prev->'owned','[]')) then raise exception 'use wallet';end if;
+ foreach key in array array['wins','passes','spent','today'] loop
+ if not (coalesce(prev->'extra30'->key,'[]') @> coalesce(k->'extra30'->key,'[]') and coalesce(k->'extra30'->key,'[]') @> coalesce(prev->'extra30'->key,'[]')) then raise exception 'use wallet';end if;
+ end loop;
+ if coalesce(prev#>>'{extra30,day}','')<>coalesce(k#>>'{extra30,day}','') or coalesce(prev#>>'{extra30,gold}','false')<>coalesce(k#>>'{extra30,gold}','false') or coalesce(prev#>>'{extra30,season}','false')<>coalesce(k#>>'{extra30,season}','false') then raise exception 'use wallet';end if;
+ end if;
+ return new;
+end;$$;
+create trigger protect_coins32 before insert or update on public.pioneer_data for each row when(current_user in ('authenticated','anon')) execute function pc_circle.guard32();
+ then raise exception 'replay';end if;
  if g=18 then
  for i in 1..length(moves) loop
  d:=substr(moves,i,1)::int;
