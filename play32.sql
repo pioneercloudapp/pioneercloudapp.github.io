@@ -158,7 +158,7 @@ begin
  elsif op='revoke' and e.sender=u and e.kind in ('meet','share') or op='decline' and e.recipient=u and e.status='pending' then
  delete from pc_circle.events32 where id=e.id;return '{"ok":true}';
  elsif op='challenge' then
- select * into source1 from pc_circle.sessions32 where id=(args->>'token')::uuid and player=u and g in(17,18) and finalized>now()-interval '24 hours' and reply is null and score is not null;
+ select * into source1 from pc_circle.sessions32 where id=(args->>'token')::uuid and player=u and sessions32.g in(17,18) and finalized>now()-interval '24 hours' and reply is null and score>0;
  if not found then raise exception 'no verified result';end if;
  insert into pc_circle.events32(sender,recipient,ref,kind,expiry) values(u,v,source1.id,op,now()+interval '48 hours');return '{"ok":true}';
  end if;
