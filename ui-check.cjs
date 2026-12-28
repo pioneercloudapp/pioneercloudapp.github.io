@@ -130,6 +130,8 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  for(const lang of ['es','en']){
  await page.evaluate(lang=>{s.prefs.lang=lang;theme();tab('home');scrollTo(0,0)},lang)
  await page.waitForTimeout(250)
+ assert.equal(await page.locator('.hero .offer30').count(),0)
+ assert.ok((await page.locator('.hero').boundingBox()).height<515)
  await shot('hero'+lang+width,page.locator('.hero'))
  assert.ok(await page.locator('#face22').isVisible())
  assert.ok(await page.locator('#verse').isVisible())
