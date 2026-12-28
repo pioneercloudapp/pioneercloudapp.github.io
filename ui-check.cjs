@@ -76,7 +76,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  await age();let result=await game(1,'finish',{token:session.token,score:gameid===12?2:100});bonus+=result.milestone}
  assert.equal(bonus,200)
  console.log('Social interactions, private intersection, wallet, challenge and milestones passed')
-  if(process.env.GITHUB_SHA && process.env.GITHUB_REF_NAME==='pioneer-v29-review' && require('node:child_process').execFileSync('git',['log','-1','--pretty=%s'],{encoding:'utf8'}).trim()==='Verify published v30 files and repeat regression tests'){
+  if(process.env.GITHUB_SHA && process.env.GITHUB_REF_NAME==='pioneer-v29-review' && require('node:child_process').execFileSync('git',['log','-1','--pretty=%s'],{encoding:'utf8'}).trim()==='Check signed Snake best against the server for random cherry placements'){
  for(let attempt=0;attempt<5;attempt++){
  try{
   for (let file of ["qr32.js","planner32.js","circle32.js","friends32.js","index.html"]) {
@@ -211,7 +211,9 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  await page.keyboard.press('ArrowRight')
  await page.waitForTimeout(1800)
  await page.waitForSelector('#body24 .stage24 h2')
- assert.equal(await page.evaluate(()=>kit24().scores[90]),1)
+ const verifiedScore=await page.evaluate(async()=>[kit24().scores[90],(await window.myAccount()).data.arcade24.scores[90]])
+ assert.ok(verifiedScore[0]>=1 && verifiedScore[0]<=3)
+ assert.equal(verifiedScore[0],verifiedScore[1])
  await page.evaluate(()=>{share32({name:'Alicia',code:'test'},'share',today22());clearDialogs32();user19=null})
  assert.deepEqual(errors,[])
  console.log(width,'passed')
