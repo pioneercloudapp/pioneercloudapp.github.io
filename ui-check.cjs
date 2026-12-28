@@ -127,10 +127,32 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  })
  if(width===390)await shot('style')
  await page.evaluate(()=>{document.querySelector('.full30').close();tab('home');scrollTo(0,0)})
- if(width===390)await shot('dash')
+ for(const lang of ['es','en']){
+ await page.evaluate(lang=>{s.prefs.lang=lang;theme();tab('home');scrollTo(0,0)},lang)
+ await page.waitForTimeout(250)
+ await shot('hero'+lang+width,page.locator('.hero'))
+ assert.ok(await page.locator('#face22').isVisible())
+ assert.ok(await page.locator('#verse').isVisible())
+ assert.ok(await page.evaluate(()=>!categories29()[4][0].includes('🏋')))
+ }
+ await page.locator('#circleLink').click()
+ await page.waitForSelector('dialog.circle32[open]')
+ await page.evaluate(()=>{document.querySelector('.circle32').close();section24=0;tab('arcade')})
+ await page.locator('#arc24').scrollIntoViewIfNeeded()
+ await page.evaluate(()=>document.querySelector('#arc24').scrollIntoView())
+ await page.waitForTimeout(350)
+ if(width===390)await shot('lobby')
+ await page.locator('#menu24 button').nth(1).click()
+ await page.locator('.store30 article button').first().click()
+ await page.waitForTimeout(550)
+ if(width===390)await shot('shop')
+ await page.locator('.fit24>svg').click()
+ await page.waitForSelector('.pan247')
+ await page.evaluate(()=>{document.querySelector('.pan247').closest('dialog').close();section24=0;pick24=null;tab('home')})
+
  await page.evaluate(()=>{
  tab('arcade')
- if(lineup30.length!==18||lineup30.includes(20)||document.querySelector('.order30'))throw Error('lineup')
+ if(lineup30.length!==18||lineup30.includes(20)||!document.querySelector('.order30')||document.querySelectorAll('.cards30 .card30').length!==18)throw Error('lineup')
  for(let j of lineup30){
  for(let i=0;i<4;i++){
  play24(j);document.querySelectorAll('.choices31 button')[i].click()
