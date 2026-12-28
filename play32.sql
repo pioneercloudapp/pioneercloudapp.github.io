@@ -96,13 +96,16 @@ create function pc_circle.guard32() returns trigger language plpgsql security de
 declare k jsonb:=coalesce(new.data->'arcade24','{}');prev jsonb;key text;
 begin
  if tg_op='INSERT' then prev:='{}';else prev:=coalesce(old.data->'arcade24','{}');end if;
- if exists(select 1 from pc_circle.active32 where player=new.user_id) or tg_op='INSERT' then
+ if coalesce(prev->'owned','[]') @> '[15]' and not coalesce(prev->'owned','[]') @> '[20]' and k->'owned' @> '[20]' then prev:=prev||jsonb_build_object('owned',(prev->'owned')||'[20]'::jsonb);end if;
+ foreach key in array array['wins','today'] loop
+ if prev->'extra30'->key @> '[20]' and not coalesce(k->'extra30'->key,'[]') @> '[20]' then
+ prev:=jsonb_set(prev,array['extra30',key],coalesce((select jsonb_agg(elem) from jsonb_array_elements(prev->'extra30'->key) elem where elem<>'20'::jsonb),'[]'));end if;
+ end loop;
  if coalesce((prev->>'coins')::int,0)<>coalesce((k->>'coins')::int,0) or not (coalesce(prev->'owned','[]') @> coalesce(k->'owned','[]') and coalesce(k->'owned','[]') @> coalesce(prev->'owned','[]')) then raise exception 'use wallet';end if;
  foreach key in array array['wins','passes','spent','today'] loop
  if not (coalesce(prev->'extra30'->key,'[]') @> coalesce(k->'extra30'->key,'[]') and coalesce(k->'extra30'->key,'[]') @> coalesce(prev->'extra30'->key,'[]')) then raise exception 'use wallet';end if;
  end loop;
  if coalesce(prev#>>'{extra30,day}','')<>coalesce(k#>>'{extra30,day}','') or coalesce(prev#>>'{extra30,gold}','false')<>coalesce(k#>>'{extra30,gold}','false') or coalesce(prev#>>'{extra30,season}','false')<>coalesce(k#>>'{extra30,season}','false') then raise exception 'use wallet';end if;
- end if;
  return new;
 end;$$;
 create trigger protect_coins32 before insert or update on public.pioneer_data for each row when(current_user in ('authenticated','anon')) execute function pc_circle.guard32();
@@ -179,7 +182,7 @@ begin
  g:=source1.g;l:=source1.l;
  update pc_circle.events32 set status='playing' where id=e.id;
  else g:=(args->>'game')::int;l:=(args->>'level')::int;end if;
- if g is null or g not in(0,1,2,3,5,6,7,8,10,11,12,13,15,16,17,18,19,21,22) or l not between 0 and 3 then raise exception 'unknown game';end if;
+ if g is null or g not in(0,1,2,3,5,6,7,8,10,11,12,13,15,16,17,18,19,21,22) or l is null or l not between 0 and 3 then raise exception 'unknown game';end if;
  if exists(select 1 from pc_circle.sessions32 where player=u and started>clock_timestamp()-interval '750 milliseconds') then raise exception 'too soon';end if;
  update pc_circle.sessions32 set finalized=clock_timestamp(),score=null where player=u and finalized is null;
  insert into pc_circle.sessions32(player,g,l,seed,reply) values(u,g,l,coalesce(source1.seed,1+floor(random()*2147483645)::bigint),e.id) returning * into r;
