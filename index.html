@@ -250,7 +250,7 @@ function jewel244(svg,id){
  const col=['#ff90b9','#9ae7b2','#a6dcff','#ffce68','#dec1ff','#ffae84','#98ebe0','#ffe9ac','#ffc3de','#c9cbff','#a1e8d6','#fff4db'][id%100]
  let emblem=icon22(id).replace(/^<svg[^>]*>/,m=>'<g transform="translate(-9 -9) scale('+(id>=100&&id<200 ? .225 : .5625)+')" color="#412941" '+m.slice(4,-1).replace(/ (viewBox|width|height)="[^"]*"/g,'')+'>').replace('</svg>','</g>')
  let pin='<circle cy="1" r="12" fill="#604060" opacity=".5"/><circle r="11" fill="'+col+'" stroke="#fff1c5" stroke-width="2"/>'+emblem
- let art=id>=200?'<g transform="translate(117 22) rotate(12) scale(.57)"><path fill="'+col+'" stroke="#fff" d="M-2 4Q-27 21-21-9Q-20-15 0-5Q22-18 21-6Q25 17 4 4L12 26 1 21-8 28Z"/>'+pin+'</g>':id>=100?'<g transform="translate(117 25) scale(.73)"><path fill="'+col+'" d="M-4-23l3 6 6 2-6 2-3 7-2-7-6-2 6-2ZM-96-4l2 7 7 2-7 2-2 7-3-7-6-2 6-2Z"/><g transform="scale(1.42)">'+emblem+'</g><circle cy="21" r="3" fill="'+col+'"/></g>':'<g transform="translate(20 32) scale(.76)"><path fill="'+col+'" stroke="#664353" d="M-8 3L-9 18 0 13 9 18 8 3Z"/>'+pin+'</g>'
+ let art=id>=200?'<g transform="translate(117 22) rotate(12) scale(.57)"><path fill="'+col+'" stroke="#fff" d="M-2 4Q-27 21-21-9Q-20-15 0-5Q22-18 21-6Q25 17 4 4L12 26 1 21-8 28Z"/>'+pin+'</g>':id>=100?'<g transform="translate(117 25) scale(.73)"><path fill="'+col+'" d="M-4-23l3 6 6 2-6 2-3 7-2-7-6-2 6-2ZM-96-4l2 7 7 2-7 2-2 7-3-7-6-2 6-2Z"/><g transform="scale(1.42)">'+emblem+'</g><circle cy="21" r="3" fill="'+col+'"/></g>':'<g transform="translate(16 18) scale(.73)"><path fill="'+col+'" stroke="#664353" d="M-8 3L-9 18 0 13 9 18 8 3Z"/>'+pin+'</g>'
  return svg.replace(/<\/svg>$/,art+'</svg>')
 }
 function editAvatar18(){studio30()}
@@ -3635,14 +3635,16 @@ function type253(i){
  return ({pet:vt('Shoulder pet','Mascota de hombro'),bg:vt('Background','Fondo'),hair:vt('Hair','Pelo'),clothing:vt('Outfit','Ropa'),hat:vt('Hat','Sombrero')})[category246[i]]||vt('Accessory','Accesorio')
 }
 function piece253(i){
- const v={...s.prefs.avatar,bg:'none',reward244:null,hat:'None',earrings:'None',pin:'None',glasses:false,headphones:false,scarf:'None',bow:false}
+ const v={...s.prefs.avatar,bg:'none',reward244:null,hat:'None',earrings:'None',pin:'None',glasses:'None',headphones:false,scarf:'None',bow:false}
  if(i===21)return kitten30()
  if(i===24)return '<svg viewBox="86 70 50 48"><circle cx="111" cy="94" r="23" fill="#ffebce"/>'+sunny31()+'</svg>'
  if(category246[i]==='bg')return dress24({},[i],true)
 
 
 
- return dress24(v,i===15?[15,20]:[i])
+ let art=dress24(v,i===15?[15,20]:[i])
+ const crop={27:'12 15 64 64',28:'11 53 57 57',29:'24 23 92 92',30:'33 70 74 74',31:'7 30 126 126',32:'7 30 126 126'}
+ return crop[i]?art.replace('0 0 140 140',crop[i]):art
 }
 function arcade24(){
  rollover249()
