@@ -1,7 +1,7 @@
 
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="theme-color" content="#151218"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pioneer Cloud"><meta name="mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" sizes="180x180" href="./pioneer-icon-180.png"><link rel="icon" href="./pioneer-icon-192.png"><link rel="manifest" href="./pioneer.webmanifest"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>
 .hair194{display:flex;flex-wrap:wrap;gap:9px;padding:9px 3px}.hair194 input[type=radio]{appearance:none;width:30px!important;min-width:30px;height:30px;padding:0;border-radius:100%;border:1px solid #aaa;cursor:pointer}.hair194 input:checked{outline:3px solid var(--primary);outline-offset:2px}
-</style><meta name="pc-version" content="30.0"><style>#avBody18 .tools244 select{min-width:0;max-width:100%}
+</style><meta name="pc-version" content="30.1"><style>#avBody18 .tools244 select{min-width:0;max-width:100%}
 #verseRef{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px}
 .source27{display:inline-block;color:inherit!important;text-decoration:underline;font:600 12px system-ui;margin:4px}
 #verseRef button{margin:0;padding:6px 9px;font-size:12px;border:1px solid currentColor;background:#8881;color:inherit;border-radius:22px}
@@ -426,7 +426,7 @@ function collect18(){return `<h2>${bilingual('My collectibles ♡','Mis coleccio
 function milestone18(i){let [p,n,en,es]=milestones18[i];modal17(bilingual(n,esBadges197[i]),`<p>${p}% · ${bilingual('Personal progress','Progreso personal')}</p><a target="_blank" rel="noopener" href="https://www.jw.org/${s.prefs.lang==='es'?'es/b%C3%BAsquedas':'en/search'}/?q=${encodeURIComponent(bilingual(en,es))}">${bilingual(en,es)} ↗</a>`)}
 function fold18(title,desc,html){return `<details class="fold18"><summary>${title}<br><small>${desc}</small></summary>${html}</details>`}
 function profileCard18(){return `<div class="profile18">${avatar18(s.prefs.avatar||{})}<div style="flex:1"><b>${bilingual('My pioneer journey ♡','Mi camino de precursor ♡')}</b><br><small>${bilingual(s.pioneer==='auxiliary'?'Auxiliary Pioneer':'Regular Pioneer',s.pioneer==='auxiliary'?'Precursor Auxiliar':'Precursor Regular')}</small></div><button onclick="tab('profile')">${bilingual('My profile','Mi perfil')} ›</button></div>`}
-const apply18=applyTab;applyTab=function(){apply18();let x=$('extra');if(active==='home'){let g=$('app').querySelector('.overview');g.insertAdjacentHTML('afterbegin',profileCard18());let sel=g.querySelector('select[onchange="s.pioneer=this.value;save()"]');if(sel){let card=g.querySelector('.profile18 div');card.querySelector('small').replaceWith(sel);g.querySelector('.profile18').insertAdjacentHTML('beforeend',`<button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>`);g.querySelectorAll('label').forEach(l=>{if(l.textContent.trim()===bilingual('Pioneer type','Tipo de precursor'))l.remove()})}}if(active==='profile'){x.innerHTML=`<button onclick="tab('home')">‹ ${bilingual('Home','Inicio')}</button><section><div class="profilePortrait182" style="width:80px;margin:auto">${avatar18(s.prefs.avatar||{})}</div><h2>${bilingual('My profile ♡','Mi perfil ♡')}</h2><button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>${fold18(bilingual('Personalization','Personalización'),bilingual('Colors, illustrations, background and activities','Colores, ilustraciones, fondo y actividades'),settings()+plannerColors())}${collect18()}</section>`}if(active==='settings'){let sections=[...x.querySelectorAll(':scope > section')],find=t=>sections.find(e=>t.test(e.querySelector('h2')?.textContent||''))?.outerHTML||'';let backup=find(/Your data|Tus datos/),privacy=privacy15(),help=feedback();x.innerHTML=profileCard18()+fold18(bilingual('Privacy & security','Privacidad y seguridad'),' ',privacy)+fold18(bilingual('Your data & backups','Tus datos y copias'),' ',backup)+fold18(bilingual('Help & discover','Ayuda y descubre'),' ',help+`<p>${bilingual('Pioneer Cloud · v30.0','Nube del Precursor · v30.0')}</p>`)} };
+const apply18=applyTab;applyTab=function(){apply18();let x=$('extra');if(active==='home'){let g=$('app').querySelector('.overview');g.insertAdjacentHTML('afterbegin',profileCard18());let sel=g.querySelector('select[onchange="s.pioneer=this.value;save()"]');if(sel){let card=g.querySelector('.profile18 div');card.querySelector('small').replaceWith(sel);g.querySelector('.profile18').insertAdjacentHTML('beforeend',`<button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>`);g.querySelectorAll('label').forEach(l=>{if(l.textContent.trim()===bilingual('Pioneer type','Tipo de precursor'))l.remove()})}}if(active==='profile'){x.innerHTML=`<button onclick="tab('home')">‹ ${bilingual('Home','Inicio')}</button><section><div class="profilePortrait182" style="width:80px;margin:auto">${avatar18(s.prefs.avatar||{})}</div><h2>${bilingual('My profile ♡','Mi perfil ♡')}</h2><button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>${fold18(bilingual('Personalization','Personalización'),bilingual('Colors, illustrations, background and activities','Colores, ilustraciones, fondo y actividades'),settings()+plannerColors())}${collect18()}</section>`}if(active==='settings'){let sections=[...x.querySelectorAll(':scope > section')],find=t=>sections.find(e=>t.test(e.querySelector('h2')?.textContent||''))?.outerHTML||'';let backup=find(/Your data|Tus datos/),privacy=privacy15(),help=feedback();x.innerHTML=profileCard18()+fold18(bilingual('Privacy & security','Privacidad y seguridad'),' ',privacy)+fold18(bilingual('Your data & backups','Tus datos y copias'),' ',backup)+fold18(bilingual('Help & discover','Ayuda y descubre'),' ',help+`<p>${bilingual('Pioneer Cloud · v30.1','Nube del Precursor · v30.1')}</p>`)} };
 // Recovery: never write during boot; check both stores and retain nonempty snapshots.
 const diagnostics18=[];let booting18=false;const log18=(msg)=>{diagnostics18.push(new Date().toISOString()+' '+msg);console.info('[Planner]',msg)};
 function meaningful18(v){return valid17(v)&&(v.events.length||v.base.some(Boolean)||v.credit.some(Boolean)||v.visits?.length||v.studies?.length||v.bin21?.length||v.targets.some(n=>n!==50)||v.prefs?.avatar||v.prefs?.scriptures?.length)}
@@ -3709,6 +3709,7 @@ function arcade24(){
   zoom247(dialog)
   dialog.querySelector('.cancel17').textContent=vt('Close','Cerrar')
  });zoom.className='zoomBtn246'
+ const artButton=host.querySelector('.fit24>svg');if(artButton)artButton.onclick=()=>zoom.click()
  if(!wardrobe){
  host.insertAdjacentHTML('afterbegin','<div class="sale247">'+(sale?vt('25% off until midnight ET · Prices include your discount','25% de descuento hasta la medianoche del Este · Precios ya rebajados'):vt('Complete at least 5 ministry hours today for 25% off until midnight.','Completa al menos 5 horas de predicación hoy para obtener un 25% de descuento hasta la medianoche.'))+'</div>') 
  drops241(host,drop)
@@ -5779,7 +5780,7 @@ async function google29(d,mode){
  }catch{googleCheck29=null}
 }
 function categories29(){return [
- [vt('Chores','Tareas de casa'),'#ff927a'],[vt('Homework','Estudios'),'#a599ff'],[vt('Work','Trabajo'),'#56cedc'],[vt('Activities','Actividades'),'#e6bb48'],['🏋️ '+vt('Workout','Ejercicio'),'#49b9a5'],[vt('Other','Otro'),'#ad93d9']
+ [vt('Chores','Tareas de casa'),'#ff927a'],[vt('Homework','Estudios'),'#a599ff'],[vt('Work','Trabajo'),'#56cedc'],[vt('Activities','Actividades'),'#e6bb48'],[vt('Workout','Ejercicio'),'#49b9a5'],[vt('Other','Otro'),'#ad93d9']
 ]}
 function plans29(v=s){
  return (Array.isArray(v?.plans29)?v.plans29:[]).filter(x=>x&&Number.isSafeInteger(x.id)&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&[0,1,2,3,4,5].includes(x.kind)&&typeof x.title==='string').map(({id,date,kind,title,done,time,notes,remind32,series30,repeat30})=>({series30,repeat30,remind32,id,date,kind,notes:String(notes||"").slice(0,2400),title:title.slice(0,90),done:!!done,time:/^\d\d:\d\d$/.test(time)?time:''}))
@@ -5991,14 +5992,26 @@ function browse30(host,k){
  button194(bar,vt('▤ Collection','▤ Colección'),book30)
  let daily=button194(host,'',wordMenu26);daily.className='daily30';daily.innerHTML=tile24(10)+'<div><strong>'+gameTitle24(10)+'</strong><br>'+wordLabel249()+'<br><small>✦ '+vt('Mystery reward','Premio sorpresa')+'</small></div>'
  let prog=node30('div',host,'track30');prog.innerHTML='<b>'+vt('Different games','Juegos distintos')+' · '+n+'</b>'+[3,5,10].map((m,i)=>'<span>'+(n>=m?'✓ ':'')+m+' → '+[50,100,200][i]+'</span>').join('')+'<progress max="10" value="'+Math.min(10,n)+'"></progress>'
- let fold=node30('details',host,'moreGames31'),sum=node30('summary',fold,'',vt('Daily milestones','Metas diarias')+' · '+Math.min(n,10)+'/10')
- fold.append(prog)
- node30('h3',host,'',section24===3?vt('Personal bests','Marcas personales'):vt('All games','Todos los juegos'))
+ let cats=node30('div',host,'chips30'),levels=node30('div',host,'chips30')
+ let high=local30('high',false)
+ let order=button194(host,'',()=>{high=!high;put30('high',high);paint()});order.className='order30'
  let grid=node30('div',host,'cards30')
- for(let j of lineup30){
- let card=node30('article',grid,'card30'),b=button194(card,'',()=>play24(j)),best=[0,1,2,3].map(l=>k.scores[idx31(j,l)]||0)
- b.innerHTML=tile24(j)+'<strong>'+gameTitle24(j)+'</strong>'+(section24===3?best.map((x,l)=>'<small>'+labels30()[l]+' · '+x+'</small>').join(''):'<small>'+vt('Best','Récord')+' · '+Math.max(...best)+'</small>')
- }
+ function paint(){
+ let fav=local30('games',[]),recent=local30('recent',[])
+ const groups=[lineup30,fav,recent,[2,12,19,22],[1,5,6,7,11],[0,3,13,17,18,21],[16],[8,15,22]]
+ cats.replaceChildren();levels.replaceChildren();grid.replaceChildren()
+ vt(['All','♥ Favorites','Recent','Puzzles','Sports','Reflexes','Words','Strategy'],['Todos','♥ Favoritos','Recientes','Puzles','Deportes','Reflejos','Palabras','Estrategia']).forEach((l,i)=>chip30(cats,l,()=>{category30=i;paint()},category30===i))
+ ;[vt('Any level','Todo nivel'),...labels30()].forEach((l,i)=>chip30(levels,l,()=>{difficulty30=i-1;paint()},difficulty30===i-1))
+ order.textContent=high?vt('Coins ↓ Most first','Monedas ↓ Más primero'):vt('Coins ↑ Fewest first','Monedas ↑ Menos primero')
+ let ids=lineup30.filter(i=>groups[category30].includes(i)&&(difficulty30<0||tier30(i)===difficulty30))
+ if(category30===2)ids.sort((a,b)=>recent.indexOf(a)-recent.indexOf(b));else ids.sort((a,b)=>(tier30(a)-tier30(b))*(high?-1:1))
+ if(!ids.length)node30('p',grid,'wide30',vt('Nothing here yet. Try All or tap a heart.','Todavía no hay juegos aquí. Prueba Todos o pulsa un corazón.'))
+ for(let j of ids){
+ let card=node30('article',grid,'card30'),b=button194(card,'',()=>play24(j)),best=Math.max(...[0,1,2,3].map(l=>k.scores[idx31(j,l)]||0))
+ b.innerHTML=tile24(j)+'<strong>'+gameTitle24(j)+'</strong><span>'+labels30()[tier30(j)]+' · '+coin24(base30(j,tier30(j)))+'</span><small>'+vt('Best','Récord')+' · '+best+'</small>'
+ let heart=chip30(card,fav.includes(j)?'♥':'♡',()=>{favorite30('games',j);paint()},fav.includes(j));heart.className='heart30';heart.setAttribute('aria-label',vt('Favorite ','Favorito ')+gameTitle24(j))
+ }}
+ paint()
 }
 let choice31=0
 function chooseGame31(game){
@@ -6206,7 +6219,7 @@ function shop30(host,k,drop){
  let type=({hair:4,clothing:2,bg:5,pet:6})[category246[id]]||3
  if(shopFilter30>1&&shopFilter30<7&&type!==shopFilter30)continue
  let card=node30('article',grid,'card30'),mine=k.owned.includes(id),inShop=drop.items.includes(id),sale=discount247(),name=vt(...catalogue24[id].slice(0,2))
- let b=button194(card,'',()=>{if(!inShop&&!mine)return;if(!inShop)section24=2;pick24=id;arcade24();$('body24').scrollIntoView({block:'start'})})
+ let b=button194(card,'',()=>{if(!inShop&&!mine)return;if(!inShop)section24=2;pick24=id;arcade24();$('body24').querySelector('.fit24')?.scrollIntoView({block:'center'})})
  b.innerHTML=piece253(id)+'<strong>'+esc(name)+'</strong><span>'+(mine?(k.wear.includes(id)?vt('Equipped','En uso'):vt('Owned','En tu armario')):!inShop?vt('Locked · Off rotation','Bloqueado · Fuera de rotación'):(sale?'<s>'+listPrice30(id)+'</s> ':'')+coin24(cost247(id,sale)))+'</span>'
  if(!mine&&!inShop)b.disabled=true
  if(return30(id,drop))node30('small',b,'return30',vt('Returning item','Artículo de regreso'))
@@ -6377,6 +6390,7 @@ function option(art,label,on,fn,locked=false,collect=false){
 function dashboard30(){
  let root=document.querySelector('.dash23')
  if(!root||root.querySelector('.hub30'))return
+ if(!$('circleLink'))button194(document.querySelector('.hero-copy'),'Cloud Circle',()=>circle32()).id='circleLink'
  let today=today22(),tasks=[...s.events.filter(x=>x.date===today&&x.status!=='skipped').map(x=>[activityName(x.type)+(x.partner?' · '+x.partner.slice(0,1)+'.':''),x.status==='completed']),...plans29().filter(x=>x.date===today).map(x=>[(x.time?x.time+' · ':'')+x.title,x.done])]
  function planner(){let i=all().find(i=>ym(i)===today.slice(0,7));if(i!=null)m=i;tab('planner');document.querySelector('.dates30')?.scrollIntoView({block:'center'})}
  const names=vt(['▦ Planner','☑ Daily challenge','✧ Resources','▤ Records','☺ Avatar','♢ Boutique','✦ Collection','◷ Availability','♜ Arcade','◐ Appearance'],['▦ Agenda','☑ Reto diario','✧ Recursos','▤ Registros','☺ Avatar','♢ Boutique','✦ Colección','◷ Disponibilidad','♜ Juegos','◐ Apariencia'])
@@ -6385,11 +6399,11 @@ function dashboard30(){
  let custom=local30('quick',[0,1,4,2]).filter(show)
  let hub=node30('div',root,'hub30'),daily=node30('div',hub,'today30'),links=node30('div',hub,'today30')
  root.querySelector('.log23').after(hub);hub.prepend(links)
- const verse=node30('section',root,'encourage31')
- verse.innerHTML='<em>'+esc($('verse').textContent)+'</em><br>'
- const ref=$('verseRef');if(ref.querySelector('a'))verse.append(ref.querySelector('a').cloneNode(true))
- button194(verse,'⋯',()=>ref.querySelector('button')?.click()).setAttribute('aria-label',vt('Select scripture','Elegir texto'))
- hub.after(verse)
+
+
+
+
+
  button194(daily,vt('Today','Hoy')+'  ·  '+tasks.length+'  ›',planner)
  for(let [t,done] of tasks.slice(0,3))node30('div',daily,'', (done?'✓ ':'○ ')+t)
  if(tasks.length>3)button194(daily,'+ '+(tasks.length-3),planner)
@@ -6824,22 +6838,22 @@ body .tip30{isolation:isolate}
 @media(prefers-reduced-motion:reduce){body .confetti30{display:none}body .drift24{animation:none!important}}
 </style><style>body main #cloud19:has(details:not([open])){margin:0 0 8px!important;padding:4px 10px!important;min-height:0!important}
 body main #cloud19 summary{min-height:35px!important;padding:0!important}
-body main .hero{padding:8px 14px!important;min-height:0!important;margin:0!important;border-radius:18px}
-body main .hero .hero-copy{width:100%}
-body main .hero .hero-art{width:80px!important;right:5px}
-body main .hero .eyebrow,body main .hero #face22,body main .hero .hero-pill,body main .hero h1 br,body main .hero #badge198{display:none!important}
-body main .hero h1 em{margin-left:5px}body main .hero h1{margin:4px 0!important;font-size:24px!important;gap:5px;line-height:1.08}
-body main .hero #seek32,body main .hero #lang{font-size:11px;padding:5px;min-height:28px}
+
+
+
+
+
+body main .hero :is(#seek32,#circleLink){font-size:14px;padding:7px 11px;min-height:36px;margin:3px 4px 0 0;color:inherit;background:#8882;border:1px solid #8887;border-radius:20px}body main .hero #face22{flex:none}body main .hero .hero-copy{min-width:0}#arc24 .fit24>svg{cursor:zoom-in}
 body .dash23 .score23>div strong{font-size:36px}
 body .dash23 .score23 progress{width:100%;accent-color:var(--primary)}
-body main .dash23 .journey23{padding:7px!important}
+
 body .glass31{justify-content:space-evenly!important}
 body .glass31:has(button:nth-child(6)) button{width:20%!important;max-width:25%!important}
 body .glass31:has(button:nth-child(7)) button{width:18%!important}
 body .glass31:has(button:nth-child(9)) button{width:14%!important}
 body .studio30 .options30{margin-bottom:7px}
 body .categories30 button{overflow-wrap:normal!important}
-body[data-page223=home] p:has(>#verse){display:none!important}
+
 body main #tabs button{min-width:0;overflow-wrap:anywhere;white-space:normal}
 body main .dash23{display:flex!important;flex-flow:column;gap:12px}
 body main .dash23>*{order:0!important;margin-block:0!important}
