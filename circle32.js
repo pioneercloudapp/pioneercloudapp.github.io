@@ -27,9 +27,11 @@ async function circle32(){
  let row=node30('div',p,'row32')
  button194(row,vt('+ Add friend','+ Añadir amigo'),add)
  let pending=me.links.filter(x=>x.status!=='friends')
- if(pending.length)button194(row,vt('Requests','Solicitudes')+' · '+pending.length,()=>{
+ button194(row,vt('Requests','Solicitudes')+(pending.length?' · '+pending.length:''),()=>{
  let [t,c]=sheet32(vt('Requests','Solicitudes'))
+ if(!pending.length)node30('p',c,'',vt('No pending requests.','No hay solicitudes pendientes.'))
  for(let x of pending){
+ node30('small',c,'',x.status==='sent'?vt('Sent','Enviada'):vt('Received','Recibida'))
  node30('b',c,'',x.name+' · '+x.code);let line=node30('div',c,'row32')
  for(let [op,n] of x.status==='sent'?[['cancel',vt('Cancel','Cancelar')]]:[['accept',vt('Accept','Aceptar')],['decline',vt('Decline','Rechazar')],['block',vt('Block','Bloquear')]])button194(line,n,()=>{t.close();run(op,{code:x.code})})}})
  button194(row,'•••',settings).setAttribute('aria-label',vt('Preferences','Preferencias'))
