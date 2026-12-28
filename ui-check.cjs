@@ -43,7 +43,58 @@ const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('nod
  await page.waitForSelector('.dash23')
  assert.equal(await page.evaluate(()=>s.events.length),3)
  assert.equal(await page.evaluate(()=>kit24().owned.includes(21)),true)
- // more tests
+ await page.evaluate(async()=>{
+ const check=(ok,msg)=>{if(!ok)throw Error(msg)}
+ const click=selector=>{const btn=document.querySelector(selector);check(btn,selector);btn.click()}
+ const key=k=>window.dispatchEvent(new KeyboardEvent('keydown',{key:k}))
+ for(const t of ['home','planner','visits','resources','arcade','settings']){
+ tab(t);check(document.documentElement.scrollWidth<=innerWidth+2,'overflow '+t+' '+document.documentElement.scrollWidth)}
+ tab('home')
+ check(document.querySelector('.hub30'),'home')
+ tour30();let count=0;while(document.querySelector('.tip30')&&count++<16)click('.tip30 button:last-child')
+ check(count===14,'tour '+count)
+ editAvatar18()
+ let root=document.querySelector('.studio30')
+ let btn=root.querySelectorAll('.chips30 button')
+ btn[1].click();btn[0].click();btn[2].click()
+ for(let i=0;i<8;i++)root.querySelectorAll('.categories30 button')[i].click()
+ check(root.querySelector('.options30 button'),'saved outfits');click('.portrait30');document.querySelector('.zoom30').close();root.closest('dialog').close()
+ tab('planner');click('.dates30 button:nth-child(2)');check(document.querySelector('.calendar.dots30'),'color only')
+ availability30();click('.rail30 button:nth-child(19)');click('.rail30 button:nth-child(20)');click('.avail30 .chips30 button:nth-child(2)');click('.rail30 button:nth-child(21)')
+ document.querySelector('.avail30').closest('dialog').close();availability30()
+ check(document.querySelectorAll('.rail30 [data-mark="1"]').length===2,'available dates')
+ check(document.querySelectorAll('.rail30 [data-mark="2"]').length===1,'busy dates')
+ document.querySelector('.avail30').closest('dialog').close()
+ let k=kit24(),bonus=0
+ for(let j of lineup30){
+ let level=j===19?2:control30(j),target=target242(j,level),base=base30(j,level)
+ for(let [ratio,mult] of [[0,0],[.5,.25],[.75,.5],[1,1],[1.5,1.25],[2,1.5]])check(reward242(j,level,target*ratio)===Math.round(base*mult),'reward '+j)
+ bonus+=mark30(k,j);check(!mark30(k,j),'double')}
+ check(bonus===200,'milestones')
+ let prev=monday241(new Date('2026-12-28T22:59:59Z')),next=monday241(new Date('2026-12-28T23:00:00Z'))
+ check(listPrice30(21,next)===2*listPrice30(21,prev)&&next.items.includes(21),'return price')
+ tab('arcade')
+ for(let n of [9,13,17])for(let i=0;i<40;i++){
+ let cells=maze30(n),q=new Set([n+1]);for(let p of q)for(let d of [-1,1,n,-n])if(!cells[p+d])q.add(p+d)
+ check(q.has(n*n-n-2),'maze exit')}
+ play24(19,true)
+ let maze=[...document.querySelectorAll('.board30 div')],n=Math.sqrt(maze.length),paths=new Map([[n+1,[]]])
+ for(let [p,path] of paths)for(let [i,d] of [-n,1,n,-1].entries())if(!paths.has(p+d)&&!maze[p+d].className)paths.set(p+d,[...path,i])
+ let coins=kit24().coins
+ for(let i of paths.get(n*n-n-2))key(['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'][i])
+ check(kit24().coins===coins+80,'timed maze '+kit24().coins+' '+coins)
+ for(let lv=0;lv<3;lv++){
+ play24(20,true)
+ const move=(i,n)=>{click('.park30 button:nth-child('+(i+1)+')');for(let j=0;j<Math.abs(n);j++)key(n<0?'ArrowLeft':'ArrowRight')}
+ if(lv){move(3,-2);move(2,-2)}
+ move(1,2);move(0,4);check(!$('play24'),'parking '+lv)
+ play24(22,true)
+ const pour=(a,b)=>{for(let j of [a,b])click('.bottles30 button:nth-child('+(j+1)+')')}
+ let count=lv+2;pour(0,count);for(let j=count-1;j>0;j--)pour(j,(j+1)%count)
+ pour(count,1);check(!$('play24'),'sort '+lv)
+ }
+ console.log('extended checks passed',innerWidth)
+ })
  assert.deepEqual(errors,[])
  await page.close()
  }
