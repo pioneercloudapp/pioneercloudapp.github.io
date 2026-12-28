@@ -61,10 +61,10 @@ const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('nod
  check(root.querySelector('.options30 button'),'saved outfits');click('.portrait30');document.querySelector('.zoom30').close();root.closest('dialog').close()
  tab('planner');click('.dates30 button:nth-child(2)');check(document.querySelector('.calendar.dots30'),'color only')
  availability30();click('.rail30 button:nth-child(19)');click('.rail30 button:nth-child(20)');click('.avail30 .chips30 button:nth-child(2)');click('.rail30 button:nth-child(21)')
- document.querySelector('.avail30').closest('dialog').close();availability30()
- check(document.querySelectorAll('.rail30 [data-mark="1"]').length===2,'available dates')
- check(document.querySelectorAll('.rail30 [data-mark="2"]').length===1,'busy dates')
- document.querySelector('.avail30').closest('dialog').close()
+ document.querySelector('dialog[open] .avail30').closest('dialog').close();availability30()
+ check(document.querySelectorAll('dialog[open] .rail30 [data-mark="1"]').length===2,'available dates')
+ check(document.querySelectorAll('dialog[open] .rail30 [data-mark="2"]').length===1,'busy dates')
+ document.querySelector('dialog[open] .avail30').closest('dialog').close()
  let k=kit24(),bonus=0
  for(let j of lineup30){
  let level=j===19?2:control30(j),target=target242(j,level),base=base30(j,level)
@@ -93,6 +93,15 @@ const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('nod
  let count=lv+2;pour(0,count);for(let j=count-1;j>0;j--)pour(j,(j+1)%count)
  pour(count,1);check(!$('play24'),'sort '+lv)
  }
+ let prevBal=kit24().coins
+ play24(10,true)
+ const lang=vt(0,1),bank=bank26(lang)
+ for(const letter of bank[Math.floor(Date.parse(eastern250())/86400000)%bank.length])key(letter)
+ key('Enter')
+ await new Promise(ok=>setTimeout(ok,1050))
+ check(kit24().coins===prevBal+800&&currentWord249()?.done,'word completion '+(kit24().coins-prevBal))
+ play24(10,true);check(kit24().coins===prevBal+800&&!$('play24'),'duplicate word')
+ check(kit24().extra30.passes.length===1,'reward')
  console.log('extended checks passed',innerWidth)
  })
  assert.deepEqual(errors,[])
