@@ -1,7 +1,7 @@
 
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="theme-color" content="#151218"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pioneer Cloud"><meta name="mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" sizes="180x180" href="./pioneer-icon-180.png"><link rel="icon" href="./pioneer-icon-192.png"><link rel="manifest" href="./pioneer.webmanifest"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>
 .hair194{display:flex;flex-wrap:wrap;gap:9px;padding:9px 3px}.hair194 input[type=radio]{appearance:none;width:30px!important;min-width:30px;height:30px;padding:0;border-radius:100%;border:1px solid #aaa;cursor:pointer}.hair194 input:checked{outline:3px solid var(--primary);outline-offset:2px}
-</style><meta name="pc-version" content="30.1"><style>#avBody18 .tools244 select{min-width:0;max-width:100%}
+</style><meta name="pc-version" content="30.2"><style>#avBody18 .tools244 select{min-width:0;max-width:100%}
 #verseRef{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px}
 .source27{display:inline-block;color:inherit!important;text-decoration:underline;font:600 12px system-ui;margin:4px}
 #verseRef button{margin:0;padding:6px 9px;font-size:12px;border:1px solid currentColor;background:#8881;color:inherit;border-radius:22px}
@@ -426,7 +426,7 @@ function collect18(){return `<h2>${bilingual('My collectibles ♡','Mis coleccio
 function milestone18(i){let [p,n,en,es]=milestones18[i];modal17(bilingual(n,esBadges197[i]),`<p>${p}% · ${bilingual('Personal progress','Progreso personal')}</p><a target="_blank" rel="noopener" href="https://www.jw.org/${s.prefs.lang==='es'?'es/b%C3%BAsquedas':'en/search'}/?q=${encodeURIComponent(bilingual(en,es))}">${bilingual(en,es)} ↗</a>`)}
 function fold18(title,desc,html){return `<details class="fold18"><summary>${title}<br><small>${desc}</small></summary>${html}</details>`}
 function profileCard18(){return `<div class="profile18">${avatar18(s.prefs.avatar||{})}<div style="flex:1"><b>${bilingual('My pioneer journey ♡','Mi camino de precursor ♡')}</b><br><small>${bilingual(s.pioneer==='auxiliary'?'Auxiliary Pioneer':'Regular Pioneer',s.pioneer==='auxiliary'?'Precursor Auxiliar':'Precursor Regular')}</small></div><button onclick="tab('profile')">${bilingual('My profile','Mi perfil')} ›</button></div>`}
-const apply18=applyTab;applyTab=function(){apply18();let x=$('extra');if(active==='home'){let g=$('app').querySelector('.overview');g.insertAdjacentHTML('afterbegin',profileCard18());let sel=g.querySelector('select[onchange="s.pioneer=this.value;save()"]');if(sel){let card=g.querySelector('.profile18 div');card.querySelector('small').replaceWith(sel);g.querySelector('.profile18').insertAdjacentHTML('beforeend',`<button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>`);g.querySelectorAll('label').forEach(l=>{if(l.textContent.trim()===bilingual('Pioneer type','Tipo de precursor'))l.remove()})}}if(active==='profile'){x.innerHTML=`<button onclick="tab('home')">‹ ${bilingual('Home','Inicio')}</button><section><div class="profilePortrait182" style="width:80px;margin:auto">${avatar18(s.prefs.avatar||{})}</div><h2>${bilingual('My profile ♡','Mi perfil ♡')}</h2><button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>${fold18(bilingual('Personalization','Personalización'),bilingual('Colors, illustrations, background and activities','Colores, ilustraciones, fondo y actividades'),settings()+plannerColors())}${collect18()}</section>`}if(active==='settings'){let sections=[...x.querySelectorAll(':scope > section')],find=t=>sections.find(e=>t.test(e.querySelector('h2')?.textContent||''))?.outerHTML||'';let backup=find(/Your data|Tus datos/),privacy=privacy15(),help=feedback();x.innerHTML=profileCard18()+fold18(bilingual('Privacy & security','Privacidad y seguridad'),' ',privacy)+fold18(bilingual('Your data & backups','Tus datos y copias'),' ',backup)+fold18(bilingual('Help & discover','Ayuda y descubre'),' ',help+`<p>${bilingual('Pioneer Cloud · v30.1','Nube del Precursor · v30.1')}</p>`)} };
+const apply18=applyTab;applyTab=function(){apply18();let x=$('extra');if(active==='home'){let g=$('app').querySelector('.overview');g.insertAdjacentHTML('afterbegin',profileCard18());let sel=g.querySelector('select[onchange="s.pioneer=this.value;save()"]');if(sel){let card=g.querySelector('.profile18 div');card.querySelector('small').replaceWith(sel);g.querySelector('.profile18').insertAdjacentHTML('beforeend',`<button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>`);g.querySelectorAll('label').forEach(l=>{if(l.textContent.trim()===bilingual('Pioneer type','Tipo de precursor'))l.remove()})}}if(active==='profile'){x.innerHTML=`<button onclick="tab('home')">‹ ${bilingual('Home','Inicio')}</button><section><div class="profilePortrait182" style="width:80px;margin:auto">${avatar18(s.prefs.avatar||{})}</div><h2>${bilingual('My profile ♡','Mi perfil ♡')}</h2><button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>${fold18(bilingual('Personalization','Personalización'),bilingual('Colors, illustrations, background and activities','Colores, ilustraciones, fondo y actividades'),settings()+plannerColors())}${collect18()}</section>`}if(active==='settings'){let sections=[...x.querySelectorAll(':scope > section')],find=t=>sections.find(e=>t.test(e.querySelector('h2')?.textContent||''))?.outerHTML||'';let backup=find(/Your data|Tus datos/),privacy=privacy15(),help=feedback();x.innerHTML=profileCard18()+fold18(bilingual('Privacy & security','Privacidad y seguridad'),' ',privacy)+fold18(bilingual('Your data & backups','Tus datos y copias'),' ',backup)+fold18(bilingual('Help & discover','Ayuda y descubre'),' ',help+`<p>${bilingual('Pioneer Cloud · v30.2','Nube del Precursor · v30.2')}</p>`)} };
 // Recovery: never write during boot; check both stores and retain nonempty snapshots.
 const diagnostics18=[];let booting18=false;const log18=(msg)=>{diagnostics18.push(new Date().toISOString()+' '+msg);console.info('[Planner]',msg)};
 function meaningful18(v){return valid17(v)&&(v.events.length||v.base.some(Boolean)||v.credit.some(Boolean)||v.visits?.length||v.studies?.length||v.bin21?.length||v.targets.some(n=>n!==50)||v.prefs?.avatar||v.prefs?.scriptures?.length)}
@@ -1705,8 +1705,8 @@ const labels211={Appearance:'Apariencia',Hair:'Cabello',Skin:'Piel',Eyes:'Ojos',
 function label211(k){return vt(k,labels211[k]||k)}
 gradients198.push(['bloom','Bloom','Floración',10],['wave','Tide','Marea',25],['orbit','Orbit','Órbita',50],['aurora','Aurora','Aurora',75],['gold','Jubilee','Júbilo',100]);
 function news211(){
- const d=modal17(vt('What’s new','Novedades')+' · 30.0',`
-<p>${vt('Repeat activities, copy your free hours and save favorite looks. Try five new games and check your coin history by tapping your balance.','Repite actividades, copia tus horas libres y guarda tus conjuntos favoritos. Prueba cinco juegos nuevos y toca tu saldo para ver tus movimientos.')}</p>
+ const d=modal17(vt('What’s new','Novedades')+' · 30.2',`
+<p>${vt('Tap a game to choose a level. Try on boutique items without leaving the grid. Open Cloud Circle on Home to add friends and see requests.','Toca un juego para elegir el nivel. Prueba artículos sin salir de la tienda. Abre Cloud Circle en Inicio para añadir amigos y ver solicitudes.')}</p>
 
 
 
@@ -1715,18 +1715,18 @@ function news211(){
 
 
  <details><summary>${vt('My achievements','Mis logros')} · ${owned22().length}</summary><p>${owned22().map(name22).join(' · ')||'—'}</p></details>
- <details><summary>${vt('Since December 9 · V12','Desde el 9 de diciembre · V12')}</summary><ul>${[
- ['Home now highlights your journey, progress, reminders and monthly recap. Use the quick tour or switch on Simple mode.','Inicio destaca tu camino, progreso, recordatorios y resumen mensual. Prueba la guía rápida o el modo sencillo.'],
- ['Regular and auxiliary plans, monthly goals, credit, scheduled sessions and calendar colors. Undo recent entries.','Planes regulares y auxiliares, metas mensuales, crédito, sesiones y colores. Puedes deshacer cambios recientes.'],
- ['One Records tab for visits and studies with maps, history, private backup, a PIN and recently deleted records.','Una pestaña para revisitas y cursos con mapas, historial, copia privada, PIN y eliminados recientes.'],
- ['English and Spanish resources include scriptures, your own topics and ministry articles.','Recursos en inglés y español con textos, temas personales y artículos para la predicación.'],
- ['Account sync, device backups, transfer tools, conflict review and update notices.','Sincronización de cuenta, copias, transferencias, revisión de cambios y avisos de actualización.'],
- ['Personalize colors, illustrations, your avatar, outfits and a nickname with a small symbol.','Personaliza colores, ilustraciones, avatar, ropa y apodo con un símbolo.'],
- ['Milestones, mystery discoveries, duplicate counters, exclusive rewards and a showcase for three favorites.','Logros, sorpresas, contadores de repetidas, premios exclusivos y una vitrina para tres favoritas.'],
- ['Fourteen games, difficulty rewards, Daily Word, the daily gem or Bible quiz, and matches against Nova.','Catorce juegos, premios por dificultad, palabra diaria, perla o preguntas bíblicas y partidas contra Nova.'],
- ['Weekly boutique drops, bundles and a daily discount for five completed ministry hours.','Novedades semanales en la tienda, paquetes y descuento diario por cinco horas de predicación completadas.']
- ].map(x=>'<li>'+vt(...x)+'</li>').join('')}</ul></details>
- <details><summary>${vt('Coming soon','Próximamente')}</summary><p>${vt('Add friends by username and compare banners and avatars. Your hours, addresses and notes will stay private.','Agrega amigos por nombre de usuario y compara portadas y avatares. Tus horas, direcciones y notas seguirán siendo privadas.')}</p></details>
+
+
+
+
+
+
+
+
+
+
+
+<details><summary>${vt('Coming soon','Próximamente')}</summary><p>${vt('More games for friend challenges.','Más juegos para retar a tus amigos.')}</p></details>
  <p style="color:var(--primary)">${vt('Made with love and Jah’s help','Con amor y la ayuda de Jah')} ♡ · CLOUD</p>`);
  d.querySelector('.cancel17').textContent=vt('Close','Cerrar');d.classList.add('news211');seen211()
 }
@@ -3649,6 +3649,7 @@ function piece253(i){
 }
 function arcade24(){
  rollover249()
+ document.querySelector('.details34[open]')?.close()
  let x=$('extra'),kit=kit24(),es=s.prefs.lang==='es'
  x.innerHTML='<section id="arc24"><div class="row spread"><h2>'+vt('Cloud Arcade','Sala de juegos')+'</h2><button class="balance24" onclick="ledger30()">'+coin24(kit.coins)+' '+vt('History','Historial')+' ›</button></div><div class="segment24" id="menu24"></div><div id="body24"></div></section>'
  let host=$('body24');if(section24!==0&&section24!==3)button194(x.querySelector('#arc24>.row'),vt('✦ Challenge','✦ Reto'),challenge251)
@@ -3689,15 +3690,18 @@ function arcade24(){
 
 
  let wardrobe=section24===2
- let drop=monday241(),sale=discount247(),available=(wardrobe?kit.owned:drop.items).slice().sort((a,b)=>catalogue24[a][2]-catalogue24[b][2]);if(!wardrobe&&pick24==null)return shop30(host,kit,drop)
+ let drop=monday241(),sale=discount247(),available=(wardrobe?kit.owned:drop.items).slice().sort((a,b)=>catalogue24[a][2]-catalogue24[b][2]);if(!wardrobe)return shop30(host,kit,drop)
+ return itemPane34(host,kit,wardrobe,drop,sale,available,pick24)
+}
+function itemPane34(host,kit,wardrobe,drop,sale,available,chosen34){
  if(!available.length){host.innerHTML='<p>'+vt('Your wardrobe is ready for its first outfit.','Tu armario espera su primer conjunto.')+'</p>';button194(host,vt('Visit boutique','Visitar tienda'),()=>{section24=1;arcade24()});return}
- let id=available.includes(pick24)?pick24:available[0],item=catalogue24[id],on=kit.wear.includes(id),mine=kit.owned.includes(id)
+ let id=available.includes(chosen34)?chosen34:available[0],item=catalogue24[id],on=kit.wear.includes(id),mine=kit.owned.includes(id)
  let price=cost247(id,sale),ticket=kit.extra30.passes.find(x=>!kit.extra30.spent.includes(x)),redeem=false
  let preview=on?kit.wear:fit24(kit,id)
  if(id===15&&!mine)preview=fit24({wear:preview},20)
  const artwork281=['pet','bg'].includes(category246[id])?piece253(id):dress24({...s.prefs.avatar,bg:'none'},preview.filter(i=>category246[i]!=='bg'))
  host.innerHTML='<div class="fit24">'+artwork281+'<div><small>'+type253(id)+' · '+(id>=24?vt('Café at dusk','Café al atardecer'):['Sweetheart','Streetwear','Garden','Dream Cloud',vt('Cloud Heroes','Héroes de nube'),vt('Moon Café','Café lunar')][Math.floor(id/4)])+'</small><h3>'+vt(item[0],item[1])+'</h3><span class="status246">'+status246(mine,on)+'</span></div></div><div class="items24"></div>'
- let back=button194(host,'‹ '+vt('All items','Artículos'),()=>{pick24=null;arcade24()});host.prepend(back)
+ if(wardrobe){ let back=button194(host,'‹ '+vt('All items','Artículos'),()=>{pick24=null;arcade24()});host.prepend(back)}
  if(return30(id,drop)&&!wardrobe)node30('p',host.querySelector('.fit24 div'),'return30',vt('Returning item · Twice its original price of ','Artículo de regreso · El doble de su precio original de ')+catalogue24[id][2])
  if(id===21||id===24)button194(host.querySelector('.fit24 div'),vt('Try on','Probar'),()=>{let p=modal17(item[0],dress24(s.prefs.avatar||{},preview));p.classList.add('zoom30');p.querySelector('.cancel17').textContent=vt('‹ Back','‹ Atrás')})
  if(id===15)host.querySelector('.fit24 div').insertAdjacentHTML('beforeend','<p>'+vt('Includes a separate crown in Hats.','Incluye una corona separada en Sombreros.')+'</p>')
@@ -3712,7 +3716,7 @@ function arcade24(){
  const artButton=host.querySelector('.fit24>svg');if(artButton)artButton.onclick=()=>zoom.click()
  if(!wardrobe){
  host.insertAdjacentHTML('afterbegin','<div class="sale247">'+(sale?vt('25% off until midnight ET · Prices include your discount','25% de descuento hasta la medianoche del Este · Precios ya rebajados'):vt('Complete at least 5 ministry hours today for 25% off until midnight.','Completa al menos 5 horas de predicación hoy para obtener un 25% de descuento hasta la medianoche.'))+'</div>') 
- drops241(host,drop)
+ 
  let missing=drop.bundle.filter(i=>!kit.owned.includes(i))
  if(missing.length>=2){
  let full=missing.reduce((n,i)=>n+cost247(i,sale),0),price=Math.round(full*.85)
@@ -5985,6 +5989,14 @@ function ledger30(){
  let row=node30('div',list,'row spread');node30('span',row,'',title);node30('b',row,'',(x.amount>0?'+':'')+x.amount);if(x.at)node30('small',row,'',new Date(x.at).toLocaleDateString(vt('en-US','es-ES')))}
 }
 function favorite30(key,i){let x=local30(key,[]);put30(key,x.includes(i)?x.filter(v=>v!==i):x.concat(i))}
+function friendPlay34(){
+ let [d,p]=sheet32(vt('Play with a friend','Jugar con un amigo'))
+ node30('p',p,'',vt('Play a round, then tap Challenge a friend on your result. Your friend has 48 hours to beat your score on the same level.','Juega una partida y toca Retar a un amigo al terminar. Tu amigo tiene 48 horas para superar tu puntuación en el mismo nivel.'))
+ if(user19&&local30('participate',false)){
+ for(let game of [18,17])action32(p,gameTitle24(game)+' ›',()=>{d.close();play24(game)})
+ }else node30('p',p,'',vt('Join Cloud Circle for Cherry Snake and Color Echo challenges.','Activa Cloud Circle para jugar retos de Cherry Snake y Color Echo.'))
+ action32(p,vt('Cloud Circle · Friends & inbox','Cloud Circle · Amigos y bandeja'),()=>{d.close();circle32()})
+}
 function browse30(host,k){
  const v=k.extra30,n=v.day===eastern250()?v.today.length:0
  let bar=node30('div',host,'chips30 dailybar30')
@@ -5992,26 +6004,15 @@ function browse30(host,k){
  button194(bar,vt('▤ Collection','▤ Colección'),book30)
  let daily=button194(host,'',wordMenu26);daily.className='daily30';daily.innerHTML=tile24(10)+'<div><strong>'+gameTitle24(10)+'</strong><br>'+wordLabel249()+'<br><small>✦ '+vt('Mystery reward','Premio sorpresa')+'</small></div>'
  let prog=node30('div',host,'track30');prog.innerHTML='<b>'+vt('Different games','Juegos distintos')+' · '+n+'</b>'+[3,5,10].map((m,i)=>'<span>'+(n>=m?'✓ ':'')+m+' → '+[50,100,200][i]+'</span>').join('')+'<progress max="10" value="'+Math.min(10,n)+'"></progress>'
- let cats=node30('div',host,'chips30'),levels=node30('div',host,'chips30')
- let high=local30('high',false)
- let order=button194(host,'',()=>{high=!high;put30('high',high);paint()});order.className='order30'
+ if(section24===0)button194(host,vt('Play with a friend ›','Jugar con un amigo ›'),friendPlay34).className='pair34'
+ let fold=node30('details',host,'moreGames31'),sum=node30('summary',fold,'',vt('Daily milestones','Metas diarias')+' · '+Math.min(n,10)+'/10')
+ fold.append(prog)
+ node30('h3',host,'',section24===3?vt('Personal bests','Marcas personales'):vt('All games','Todos los juegos'))
  let grid=node30('div',host,'cards30')
- function paint(){
- let fav=local30('games',[]),recent=local30('recent',[])
- const groups=[lineup30,fav,recent,[2,12,19,22],[1,5,6,7,11],[0,3,13,17,18,21],[16],[8,15,22]]
- cats.replaceChildren();levels.replaceChildren();grid.replaceChildren()
- vt(['All','♥ Favorites','Recent','Puzzles','Sports','Reflexes','Words','Strategy'],['Todos','♥ Favoritos','Recientes','Puzles','Deportes','Reflejos','Palabras','Estrategia']).forEach((l,i)=>chip30(cats,l,()=>{category30=i;paint()},category30===i))
- ;[vt('Any level','Todo nivel'),...labels30()].forEach((l,i)=>chip30(levels,l,()=>{difficulty30=i-1;paint()},difficulty30===i-1))
- order.textContent=high?vt('Coins ↓ Most first','Monedas ↓ Más primero'):vt('Coins ↑ Fewest first','Monedas ↑ Menos primero')
- let ids=lineup30.filter(i=>groups[category30].includes(i)&&(difficulty30<0||tier30(i)===difficulty30))
- if(category30===2)ids.sort((a,b)=>recent.indexOf(a)-recent.indexOf(b));else ids.sort((a,b)=>(tier30(a)-tier30(b))*(high?-1:1))
- if(!ids.length)node30('p',grid,'wide30',vt('Nothing here yet. Try All or tap a heart.','Todavía no hay juegos aquí. Prueba Todos o pulsa un corazón.'))
- for(let j of ids){
- let card=node30('article',grid,'card30'),b=button194(card,'',()=>play24(j)),best=Math.max(...[0,1,2,3].map(l=>k.scores[idx31(j,l)]||0))
- b.innerHTML=tile24(j)+'<strong>'+gameTitle24(j)+'</strong><span>'+labels30()[tier30(j)]+' · '+coin24(base30(j,tier30(j)))+'</span><small>'+vt('Best','Récord')+' · '+best+'</small>'
- let heart=chip30(card,fav.includes(j)?'♥':'♡',()=>{favorite30('games',j);paint()},fav.includes(j));heart.className='heart30';heart.setAttribute('aria-label',vt('Favorite ','Favorito ')+gameTitle24(j))
- }}
- paint()
+ for(let j of lineup30){
+ let card=node30('article',grid,'card30'),b=button194(card,'',()=>play24(j)),best=[0,1,2,3].map(l=>k.scores[idx31(j,l)]||0)
+ b.innerHTML=tile24(j)+'<strong>'+gameTitle24(j)+'</strong>'+(section24===3?best.map((x,l)=>'<small>'+labels30()[l]+' · '+x+'</small>').join(''):'<small>'+vt('Best','Récord')+' · '+Math.max(...best)+'</small>')
+ }
 }
 let choice31=0
 function chooseGame31(game){
@@ -6208,6 +6209,30 @@ function listPrice30(id,d=monday241()){return catalogue24[id][2]*(return30(id,d)
 function kitten30(){return '<svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="59" fill="#dcd4fc"/><g transform="translate(-253 -215) scale(2.9)">'+dress24({},[21]).match(/<g transform="translate\(109 94\)">[\s\S]*?<\/g>/)?.[0]+'</g></svg>'}
 function shop30(host,k,drop){
  drops241(host,drop)
+ const mirror=button194(host,'',()=>{
+ if(selectedItem==null){let d=modal17(vt('My look','Mi estilo'),dress24(s.prefs.avatar||{},k.wear));d.classList.add('zoom30');d.querySelector('.cancel17').textContent=vt('Close','Cerrar');return}
+ let id=selectedItem
+ if(!drop.items.includes(id)&&!k.owned.includes(id))return
+ let d=modal17(vt(...catalogue24[id].slice(0,2)),'');d.classList.add('details34')
+ d.querySelector('.cancel17').textContent=vt('Close','Cerrar')
+ let pane=node30('div',d,'itemPane34')
+ d.querySelector('.cancel17').before(pane)
+ itemPane34(pane,kit24(),false,drop,discount247(),[id],id)
+ pane.querySelector('.items24')?.remove()
+ pane.querySelector('.drops241')?.remove()
+ })
+ mirror.className='mirror34'
+ let selectedItem=null
+ function preview(id){
+ selectedItem=id
+ let look=id==null?k.wear:fit24(k,id)
+ if(id===15&&!k.owned.includes(id))look=fit24({wear:look},20)
+ let title=id==null?vt('My look','Mi estilo'):vt(...catalogue24[id].slice(0,2))
+ mirror.innerHTML=dress24(s.prefs.avatar||{},look)+'<span><strong>'+esc(title)+'</strong><small>'+(id==null?vt('Tap an item to try it on','Toca un artículo para probarlo'):vt('View item ›','Ver artículo ›'))+'</small></span>'
+ for(let el of host.querySelectorAll('[data-fit34]'))el.setAttribute('aria-pressed',id!==null&&+el.dataset.fit34===id)
+ }
+ preview(null)
+
  let cats=node30('select',host,'filter31');cats.setAttribute('aria-label',vt('Shop category','Categoría de tienda'))
  let labels=vt(['All items','♥ Wishlist','Clothing','Accessories','Hair','Backgrounds','Pets','Owned'],['Todo','♥ Deseos','Ropa','Accesorios','Pelo','Fondos','Mascotas','En mi armario'])
  let grid=node30('div',host,'cards30 store30')
@@ -6219,7 +6244,7 @@ function shop30(host,k,drop){
  let type=({hair:4,clothing:2,bg:5,pet:6})[category246[id]]||3
  if(shopFilter30>1&&shopFilter30<7&&type!==shopFilter30)continue
  let card=node30('article',grid,'card30'),mine=k.owned.includes(id),inShop=drop.items.includes(id),sale=discount247(),name=vt(...catalogue24[id].slice(0,2))
- let b=button194(card,'',()=>{if(!inShop&&!mine)return;if(!inShop)section24=2;pick24=id;arcade24();$('body24').querySelector('.fit24')?.scrollIntoView({block:'center'})})
+ let b=button194(card,'',()=>preview(id));b.dataset.fit34=id;b.setAttribute('aria-pressed',id===selectedItem)
  b.innerHTML=piece253(id)+'<strong>'+esc(name)+'</strong><span>'+(mine?(k.wear.includes(id)?vt('Equipped','En uso'):vt('Owned','En tu armario')):!inShop?vt('Locked · Off rotation','Bloqueado · Fuera de rotación'):(sale?'<s>'+listPrice30(id)+'</s> ':'')+coin24(cost247(id,sale)))+'</span>'
  if(!mine&&!inShop)b.disabled=true
  if(return30(id,drop))node30('small',b,'return30',vt('Returning item','Artículo de regreso'))
@@ -6490,7 +6515,7 @@ async function buy30(kit,btn){
  }
 }
 
-</script><script src="planner32.js"></script><script src="qr32.js"></script><script src="circle32.js"></script><script src="friends32.js"></script><script>
+</script><script src="planner32.js"></script><script src="qr32.js"></script><script src="circle32.js?v=302"></script><script src="friends32.js"></script><script>
 initCloud19();
 
 
@@ -6882,6 +6907,11 @@ body .dailybar30 button{color:var(--head30);border:0;background:none;min-height:
 .moreGames31 summary{font-size:14px;text-align:center;padding:10px;cursor:pointer}
 body .choices31{display:grid;gap:9px;max-width:450px;margin:auto}
 body .choices31 button{display:flex;justify-content:space-between;align-items:center;padding:14px 17px;background:var(--wash30);color:var(--ink30);border:1px solid var(--line30);border-radius:18px}
+body #arc24 .mirror34{display:flex;align-items:center;justify-content:center;gap:16px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;width:100%;height:clamp(115px,19dvh,180px);margin:0 0 10px;padding:8px;background:linear-gradient(125deg,var(--wash30),transparent),var(--paper30);color:var(--ink30);border:1px solid var(--line30);border-radius:20px;box-shadow:0 6px 18px #0002}
+body #arc24 .mirror34>svg{height:100%;width:auto;max-width:48%;border-radius:15px}
+.mirror34 span{display:grid;gap:7px;text-align:left;white-space:normal}.mirror34 small{color:var(--head30)}
+.details34 .fit24{display:grid;justify-items:center;text-align:center;padding:8px;gap:5px}.details34 .fit24>svg{width:min(230px,70%)!important;max-width:100%}.details34 .fit24 button{margin:5px}.details34 .fit24 h3{margin:4px}
+body #arc24 .pair34{display:block;margin:5px auto;color:var(--head30);background:transparent;border:0;font-size:14px;min-height:38px}
 body #arc24 .playing31{border:0;padding:3px}
 .playing31 .goal242{font-size:13px}
 .playing31 #exit24{margin:5px auto}
