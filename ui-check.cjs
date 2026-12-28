@@ -1,6 +1,34 @@
 const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('node:assert/strict')
 ;(async()=>{
- const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']})
+require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-save','playwright@1.56.1','@electric-sql/pglite@0.3.14'])
+ const {PGlite}=require('@electric-sql/pglite')
+ const db=new PGlite()
+ const auth=i=>'aaaabbbb-0000-4000-8000-00000000000'+i
+ const as=async i=>db.exec("set app.uid='"+auth(i)+"'")
+ const exec=async(sql)=>{try{await db.exec(sql)}catch(e){throw Error(e.message+' at '+e.position+' '+(e.where||'')+' '+sql.slice(+e.position-60,+e.position+60))}}
+ await exec("create role anon;create role authenticated;create schema auth;create table auth.users(id uuid primary key);create function auth.uid() returns uuid language sql as $$ select current_setting('app.uid')::uuid $$;create table public.pioneer_data(user_id uuid primary key,data jsonb,revision bigint,updated_at timestamptz);")
+ for(let i of [1,2,3])await exec("insert into auth.users values('"+auth(i)+"');insert into public.pioneer_data values('"+auth(i)+"','"+JSON.stringify({events:[{secret:'private'}],prefs:{avatar:{skin:'#eec099',nickname248:'private',reward244:4,hair:'Long'}},arcade24:{coins:9000,owned:[21],wear:[21],extra30:{wins:[13]}}})+"',1,now());")
+ await exec(fs.readFileSync('circle32.sql','utf8'))
+ const rpc=async(i,op,args={},name='pc_circle32')=>{await as(i);try{return (await db.query('select public.'+name+'($1,$2::jsonb) as answer',[op,args])).rows[0].answer}catch(e){throw Error(op+': '+e.message+' '+e.where)}}
+ await exec('set role authenticated')
+ let a=await rpc(1,'join',{name:'A'}),z=await rpc(2,'join',{name:'A'}),third=await rpc(3,'join',{name:'C'})
+ assert.ok(a.code!==z.code)
+ let to={code:z.code},from={code:a.code}
+ await rpc(1,'request',to);await rpc(1,'accept',to)
+ assert.ok((await rpc(1,'profile',to)).unavailable)
+ await rpc(2,'accept',from)
+ assert.ok((await rpc(1,'profile',to)).look.wear.includes(21))
+ assert.ok(!/private|reward244|coins|events/.test(JSON.stringify(await rpc(1,'profile',to))))
+ assert.ok((await rpc(3,'profile',to)).unavailable)
+ await rpc(2,'block',from);assert.ok((await rpc(1,'profile',to)).unavailable)
+ await rpc(2,'unblock',from);await rpc(2,'update',{requests:false,name:'D'})
+ assert.ok((await rpc(1,'request',to)).unavailable)
+ await rpc(2,'update',{requests:true,name:'Alicia'})
+ assert.equal((await rpc(2,'list')).code,z.code)
+ await rpc(1,'request',to);await rpc(2,'accept',from)
+ await assert.rejects(db.query('select * from pc_circle.members'))
+ console.log('Circle permissions passed')
+  const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']})
  try{
  for(const width of [390,1366]){
  const page=await b.newPage({viewport:{width,height:840},hasTouch:width<600})
