@@ -276,7 +276,7 @@ function utilities32(){
  let actions=document.createElement('div');actions.className='row32'
  document.querySelector('.plans30').after(actions)
  button194(actions,vt('Templates','Plantillas'),templates32)
- let menu=select32(actions,vt('Options','Opciones'),vt(['•••','Recently deleted','Export calendar'],['•••','Eliminados','Exportar calendario']),i=>{menu.value=0;if(i===1)trash32();if(i===2)export32()})
+ let menu=select32(actions,vt('Options','Opciones'),vt(['•••','Recently deleted','Export calendar','Partners & notes'],['•••','Eliminados','Exportar calendario','Compañeros y notas']),i=>{menu.value=0;if(i===1)trash32();if(i===2)export32();if(i===3)recoverText34()})
  }
  if(active==='settings'){
  let p=node30('section',$('extra'),'util32')
@@ -287,3 +287,52 @@ function utilities32(){
  }
 }
 const previous32=applyTab;applyTab=function(){previous32();utilities32()}
+
+// Private planner text stays on this device. Recovery only fills fields selected by the owner.
+async function recoverText34(){
+ const [d,p]=sheet32(vt('Partners & notes','Compañeros y notas')),gen=generation,owner=storageKey
+ const current=()=>d.open&&generation===gen&&storageKey===owner&&ready17&&!loadError
+ node30('p',p,'',vt('Partner names and ministry notes stay on the device where you entered them. Select missing text to restore. Hours and existing text stay unchanged.','Los nombres y notas de predicación se guardan en el dispositivo donde los escribiste. Elige lo que falta para recuperarlo. Se conservan las horas y el texto actual.'))
+ const info=node30('p',p),list=node30('div',p),options=[]
+ const apply=action32(p,vt('Restore selected','Restaurar selección'),()=>{
+ if(!current())return
+ const use=options.filter(x=>x.b.checked)
+ if(!use.length||!confirm(vt('Fill selected blank fields only?','¿Rellenar solo los campos vacíos seleccionados?')))return
+ let count=0
+ for(let {id,date,type,field,value} of use){
+ let a=s.events.find(x=>x.id===id&&x.type===type&&x.date===date)
+ if(a&&!String(a[field]||'').trim()){a[field]=value;count++}
+ }
+ if(count){d.close();save();alert(vt('Restored fields · ','Campos restaurados · ')+count)}
+ })
+ apply.disabled=true
+ const toggle=()=>{apply.disabled=!options.some(x=>x.b.checked)}
+ function scan(data,manual=false){
+ if(!current()||!Array.isArray(data?.events)||data._cloud194?.owner&&data._cloud194.owner!==owner194)return
+ let matches=new Map()
+ for(let x of s.events){const key=JSON.stringify([x.date,x.type,x.h,x.credit||0]);if(!matches.has(key))matches.set(key,[]);matches.get(key).push(x)}
+ for(let old of data.events){
+ if(!old||typeof old.type!=='string')continue
+ let group=matches.get(JSON.stringify([old.date,old.type,old.h,old.credit||0]))||[]
+ let a=group.find(x=>x.id===old.id)
+ if(!a&&group.length===1&&Number.isSafeInteger(old.id))a=group[0]
+ if(!a)continue
+ for(let field of ['partner','notes28']){
+ let value=old[field]
+ if(typeof value!=='string'||!value.trim()||String(a[field]||'').trim()||options.some(x=>x.id===a.id&&x.field===field&&x.value===value))continue
+ let label=node30('label',list,'item32'),b=node30('input',label);b.type='checkbox';b.style.width='auto'
+ label.append(document.createTextNode(' '+a.date+' · '+title32(a)+' · '+a.h+' h · '+(field==='partner'?vt('Partner','Compañero'):vt('Notes','Notas'))))
+ const txt=node30('div',label,'note30',value);txt.style.whiteSpace='pre-wrap'
+ b.onchange=()=>{if(b.checked)for(let x of options)if(x.id===a.id&&x.field===field&&x.b!==b)x.b.checked=false;toggle()}
+ options.push({id:a.id,date:a.date,type:a.type,field,value,b})
+ }
+ }
+ }
+ const show=()=>{info.textContent=options.length?vt('Review each match before restoring.','Revisa cada coincidencia antes de restaurar.'):vt('No missing text found in these copies. Try the original device or load a backup below.','No hay texto recuperable en estas copias. Prueba el dispositivo original o abre una copia abajo.')}
+ for(let key of ['-precloud','-previous','-recovery','-beforeUpdate','-last-good182','-archive18',''])try{scan(JSON.parse(localStorage.getItem(owner+key)))}catch{}
+ if(db17)for(let k of ['previous','latest'])try{if(current())scan(JSON.parse(await readKey18(k)))}catch{}
+ if(!current())return
+ show()
+ let file=field32(p,vt('Check a personal backup (.json)','Revisar copia personal (.json)'),'file');file.accept='.json,application/json'
+ file.onchange=async()=>{if(!file.files.length)return;try{let v=JSON.parse(await file.files[0].text());if(!Array.isArray(v?.events))throw Error();scan(v,true);show()}catch{info.textContent=vt('Could not read this backup.','No se pudo leer esta copia.')}}
+}
