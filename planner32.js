@@ -1,0 +1,289 @@
+// Planner utilities. Personal-only state stays inside this account's local storage partition.
+function sheet32(title){
+ let d=modal17(title,'<div class="util32"></div>');d.querySelector('.cancel17').textContent=vt('‹ Back','‹ Atrás')
+ return [d,d.querySelector('.util32')]
+}
+function field32(p,label,type,value=''){
+ let wrap=node30('label',p,'',label),el=node30('input',wrap)
+ el.type=type;if(type==='checkbox')el.checked=!!value;else el.value=value;return el
+}
+function select32(p,label,names,fn){
+ let sel=node30('select',p);sel.setAttribute('aria-label',label)
+ names.forEach((name,i)=>sel.add(new Option(name,i)));sel.onchange=()=>fn(+sel.value);return sel
+}
+function action32(p,name,fn){let b=button194(p,name,fn);b.className='item32';return b}
+function stamp32(date,n){let d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+function title32(x){return x.type?activityName(x.type):x.title}
+function entries32(){return [...s.events,...plans29()].sort((a,b)=>a.date.localeCompare(b.date))}
+function data32(f){
+ let e=f.elements
+ return f.classList.contains('task29')?{kind:+e.kind.value,time:e.time.value,title:e.label29.value.trim(),notes:e.notes.value}:{type:$('type').value,h:+$('hrs').value,credit:+$('sessionCredit').value,partner:$('partner').value,notes28:$('sessionNotes28').value,time:f.querySelector('[name=time32]').value}
+}
+function populate32(x,date,template){
+ if(x.type){openMin31();$('type').value=x.type;duration28('hrs',x.h);duration28('sessionCredit',x.credit||0);$('partner').value=x.partner||'';$('sessionNotes28').value=x.notes28||'';$('st').value='planned';$('dt').value=date}
+ else planDialog29(x.kind)
+ let f=x.type?$('dt').form:[...document.querySelectorAll('dialog[open] form.task29')].at(-1)
+ if(!x.type){let e=f.elements;e.date.value=date;e.label29.value=x.title;e.time.value=x.time||'';e.notes.value=x.notes||''}
+ f._template=template;f._clone=true;f._remind=x.remind32
+ if(x.type)f.elements.time32.value=x.time||''
+ if(template?.edit){let b=f.querySelector('button.primary');b.textContent=vt('Update template','Actualizar plantilla');f.onsubmit=e=>{e.preventDefault();saveTemplate32(f,template.id);f.closest('dialog')?.close();render()}}
+ f.scrollIntoView({block:'center'})
+}
+function saveTemplate32(f,id){
+ let data=data32(f),list=local30('templates',[]),orig=list.find(v=>v.id===id)
+ if(!data.type&&!data.title||data.type&&!data.h&&!data.credit)return alert(vt('Enter an activity and duration first.','Indica la actividad y su duración.'))
+ let name=orig?.name||prompt(vt('Template name','Nombre de plantilla'),title32(data))?.trim()
+ if(!name)return
+ put30('templates',list.filter(x=>x.id!==id).concat({id:id||crypto.randomUUID(),name,data:{...data,remind32:f._remind}}))
+ receipt251(vt('Template','Plantilla'))
+}
+function templates32(){
+ let [d,p]=sheet32(vt('Templates','Plantillas'))
+ let list=local30('templates',[])
+ if(!list.length)node30('p',p,'',vt('Fill in an activity, then use More → Save template.','Completa una actividad y elige Más → Guardar plantilla.'))
+ function update(){put30('templates',list);d.close();templates32()}
+ for(let x of list){
+ let row=node30('div',p,'row32')
+ function load(edit){d.close();if(active!=='planner'||editId!=null)tab('planner');populate32(x.data,selected||$('dt').value,{id:x.id,edit})}
+ action32(row,x.name,()=>load(false))
+ select32(row,x.name,vt(['•••','Rename','Edit','Duplicate','Delete'],['•••','Renombrar','Editar','Duplicar','Eliminar']),i=>{
+ if(i===1)x.name=prompt(vt('Name','Nombre'),x.name)?.trim()||x.name
+ if(i===2)return load(true)
+ if(i===3)list.push({...x,id:crypto.randomUUID(),name:x.name+' (2)'})
+ if(i===4&&confirm(vt('Delete template?','¿Eliminar plantilla?')))list=list.filter(y=>y!==x)
+ update()})}
+}
+function dates32(f){
+ let x=data32(f),start=f.elements.date?.value||$('dt').value,chosen=new Set(f._multi||[]),i=Math.max(0,all().findIndex(j=>ym(j)===start.slice(0,7)))
+ let [d,p]=sheet32(vt('Multiple dates','Varias fechas')),bar=node30('div',p,'row32'),cal=node30('div',p,'dates32')
+ const color=x.type?activityColors(x.type)[0]:categories29()[x.kind][1]
+ cal.style.setProperty('--mark',color)
+ const days=vt(['Su','Mo','Tu','We','Th','Fr','Sa'],['Do','Lu','Ma','Mi','Ju','Vi','Sá'])
+ const extra=node30('details',p);node30('summary',extra,'',vt('Select weekdays in a range','Elegir días de un período'))
+ const from=field32(extra,vt('From','Desde'),'date',start),to=field32(extra,vt('Through','Hasta'),'date',ym(11)+'-31')
+ let picks=node30('div',extra,'weekdays30'),set=new Set()
+ days.forEach((name,j)=>chip30(picks,name,e=>{if(set.has(j))set.delete(j);else set.add(j);e.currentTarget.setAttribute('aria-pressed',set.has(j))}))
+ action32(extra,vt('Add matching days','Añadir días'),()=>{for(let day=ym(0)+'-01';day<=ym(11)+'-31';day=stamp32(day,1))if(day>=from.value&&day<=to.value&&set.has(new Date(day+'T12:00').getDay()))chosen.add(day);draw()})
+ let count=node30('p',p),ok=button194(p,vt('Use dates','Usar fechas'),()=>{
+ f._multi=[...chosen].sort();f.elements.freq30.value=0;cycle30(f.elements.freq30)
+ if(f._multi.length){(f.elements.date||$('dt')).value=f._multi[0];if(x.type)$('st').value='planned'}
+ summary32(f);d.close()});ok.className='primary'
+ function draw(){
+ bar.replaceChildren();cal.replaceChildren()
+ button194(bar,'‹',()=>{i--;draw()}).disabled=i===0;node30('b',bar,'',month212(i)+' '+ym(i).slice(0,4));button194(bar,'›',()=>{i++;draw()}).disabled=i===11
+ for(let t of days)node30('small',cal,'',t)
+ let first=ym(i)+'-01';for(let n=0;n<new Date(first+'T12:00').getDay();n++)node30('span',cal)
+ for(let day=first;day.startsWith(ym(i));day=stamp32(day,1))chip30(cal,+day.slice(-2),()=>{if(chosen.has(day))chosen.delete(day);else chosen.add(day);draw()},chosen.has(day))
+ count.textContent=chosen.size+vt(' dates',' fechas')+(x.type?' · '+fmt((x.h+x.credit)*chosen.size)+' h':'')
+ }
+ draw()
+}
+function summary32(f){
+ let x=data32(f),n=f._multi?.length||0
+ f.querySelector('.summary32').textContent=(n?n+vt(' dates',' fechas')+(x.type?' · '+fmt((x.h+x.credit)*n)+' h':''):'')+(f._remind?' ◷ '+f._remind.min+' min':'')
+}
+function enhance32(f,x){
+ if(!f)return
+ let old=f.querySelector('.tools32');old?.remove()
+ let box=document.createElement('div');box.className='tools32';f.querySelector('.repeat30').before(box)
+ f._multi=null;f._remind=x?.remind32
+ if(!f.classList.contains('task29'))field32(box,vt('Start time (optional)','Hora de inicio (opcional)'),'time',x?.time||'').name='time32'
+ let row=node30('div',box,'row32')
+ if(!x)button194(row,vt('Multiple dates','Varias fechas'),()=>dates32(f))
+ const freq=f.elements.freq30,field=f.querySelector('.repeat30');field.hidden=!x?.series30
+ if(!x?.series30)button194(row,vt('Repeat','Repetir'),()=>{field.hidden=!field.hidden;if(!field.hidden){f._multi=null;summary32(f);freq.focus()}else{freq.value=0;cycle30(freq)}})
+ let more=select32(row,vt('More','Más'),[vt('More…','Más…'),vt('Save template','Guardar plantilla'),vt('Reminder','Recordatorio'),...(x?[vt('Duplicate','Duplicar'),vt('Export','Exportar')]:[])],i=>{
+ more.value=0
+ if(i===1)saveTemplate32(f)
+ if(i===2)reminder32(f)
+ if(i===3){let draft={...data32(f),remind32:f._remind};f.closest('dialog')?.close();editId=null;render();populate32(draft,x.date)}
+ if(i===4)export32(x)
+ })
+ node30('small',box,'summary32');f.oninput=()=>summary32(f);summary32(f)
+}
+function bin32(){
+ let list=local30('trash',[]).filter(x=>x.at>Date.now()-2592e6);put30('trash',list);return list
+}
+function trash32(){
+ let [d,p]=sheet32(vt('Recently deleted · 30 days','Eliminados · 30 días')),list=bin32(),picked=new Set()
+ if(!list.length)return node30('p',p,'',vt('No deleted activities.','No hay actividades eliminadas.'))
+ for(let rec of list){let b=field32(p,rec.x.date+' · '+title32(rec.x),'checkbox');b.onchange=()=>b.checked?picked.add(rec):picked.delete(rec)}
+ function apply(mode){
+ let take=mode===2?list:[...picked]
+ if(!take.length||mode&&!confirm(vt('Permanently delete these activities?','¿Eliminar para siempre?')))return
+ if(!mode)for(let {key,x} of take){s[key]??=[];if(!s[key].some(v=>v.id===x.id))s[key].push(x)}
+ put30('trash',list.filter(x=>!take.includes(x)));d.close();if(!mode)save()
+ }
+ ;vt(['Restore selected','Delete permanently','Empty trash'],['Restaurar selección','Eliminar definitivamente','Vaciar papelera']).forEach((v,i)=>action32(p,v,()=>apply(i)))
+}
+function carry32(){
+ for(let key of ['events','plans29']){
+ let list=s[key]||[],active=new Map(),end=ym(11)+'-31'
+ for(let x of list)if(x.series30&&x.repeat30?.open32&&x.repeat30.end<end&&(!active.has(x.series30)||active.get(x.series30).date<x.date))active.set(x.series30,x)
+ for(let x of active.values()){
+ const cfg={...x.repeat30,end},first=ym(0)+'-01',anchor=cfg.freq===3?ym(0)+'-'+String(Math.min(30,+(cfg.anchor||x.date.slice(-2)))).padStart(2,'0'):first
+ for(let date of dates30(anchor,cfg))if(!list.some(v=>v.series30===x.series30&&v.date===date))list.push({...x,date,repeat30:cfg,id:Math.floor(Date.now()*1024)+list.length,...(x.type?{status:'planned'}:{done:false})})
+ }
+ }
+}
+
+function reminder32(f){
+ let [d,p]=sheet32(vt('Reminder','Recordatorio')),values=[-1,0,15,30,60,1440,-2]
+ let choice=select32(p,d.querySelector('h2').textContent,vt(['Off','At start','15 min before','30 min before','1 hour before','1 day before','Custom'],['No','Al comenzar','15 min antes','30 min antes','1 hora antes','1 día antes','Personalizado']),i=>custom.parentElement.hidden=i!==6)
+ let custom=field32(p,vt('Minutes before','Minutos antes'),'number',f._remind?.min||10)
+ choice.value=f._remind?values.includes(f._remind.min)?values.indexOf(f._remind.min):6:0;choice.onchange()
+ let show=field32(p,vt('Show activity name','Mostrar nombre'),'checkbox',f._remind?.show)
+ node30('p',p,'',vt('Requires a start time. Web reminders run while this page is active. Export to Calendar for alerts when closed.','Requiere hora. Los avisos web funcionan con esta página activa. Exporta al calendario para recibir avisos con la app cerrada.'))
+ action32(p,vt('Apply','Aplicar'),async()=>{
+ let min=+choice.value===6?Math.round(+custom.value):values[choice.value]
+ if(+choice.value&&(!data32(f).time||min<0||min>43200||!Number.isFinite(min)))return alert(vt('Check the time and minutes.','Revisa la hora y los minutos.'))
+ if(min>=0&&window.Notification?.permission==='default')try{await Notification.requestPermission()}catch{}
+ f._remind=min<0?null:{min,show:show.checked};summary32(f);d.close()})
+}
+function alert32(kind,id,msg,ref){
+ if(local30('mute',[]).includes(kind))return
+ let items=local30('alerts',[]),seen=local30('seen',[])
+ if(seen.includes(id))return
+ put30('seen',seen.concat(id).slice(-2000));put30('alerts',[{kind,id,msg,ref,at:Date.now()},...items].slice(0,160))
+ if(kind==='reminder'&&window.Notification?.permission==='granted')try{new Notification('Pioneer Cloud',{body:msg,tag:id})}catch{}
+}
+function due32(){
+ if(!ready17||loadError)return
+ bin32()
+ for(let x of entries32())if(x.remind32&&x.time&&!x.done&&!['skipped','completed'].includes(x.status)){
+ let when=Date.parse(x.date+'T'+x.time)-x.remind32.min*60000
+ if(when<=Date.now()&&Date.now()-when<3600000)alert32('reminder',x.id+'-'+when,x.remind32.show?title32(x):vt('Upcoming activity','Actividad próxima'),x.date)
+ }
+ const w=monday241().w
+ if(local30('week32',w)!==w&&local30('shopNews',false))alert32('shop','shop-'+w,vt('New boutique collection','Nueva colección'))
+ put30('week32',w)
+}
+setInterval(due32,30000)
+function notices32(){
+ due32();let [d,p]=sheet32(vt('Notifications','Avisos')),items=local30('alerts',[])
+ function update(){put30('alerts',items);draw()}
+ function draw(){
+ p.replaceChildren()
+ if(!items.length)node30('p',p,'',vt('All caught up.','Todo al día.'))
+ for(let x of items){
+ let row=node30('div',p,'row32')
+ action32(row,(x.read?'':'● ')+x.msg+' · '+new Date(x.at).toLocaleString(vt('en','es')),()=>{
+ x.read=true;update();d.close();if(x.ref)goDate32(x.ref);else if(x.kind==='shop'){section24=1;pick24=null;tab('arcade')}else if(x.kind==='circle'&&typeof circle32==='function')circle32();else book30()})
+ button194(row,'✓',()=>{x.read=true;update()});button194(row,'×',()=>{items=items.filter(v=>v!==x);update()})}
+ if(items.some(v=>v.read))action32(p,vt('Clear read','Borrar leídos'),()=>{items=items.filter(v=>!v.read);update()})
+ }draw()
+}
+function prefs32(){
+ let [d,p]=sheet32(vt('Notification preferences','Preferencias de avisos'))
+ for(let [k,name] of Object.entries({reminder:vt('Reminders','Recordatorios'),collect:vt('Collectibles','Coleccionables'),shop:vt('Boutique updates','Novedades de tienda'),circle:'Cloud Circle'})){
+ let b=field32(p,name,'checkbox',k==='shop'?local30('shopNews',false):!local30('mute',[]).includes(k))
+ b.onchange=()=>{put30('mute',local30('mute',[]).filter(v=>v!==k).concat(b.checked?[]:[k]));if(k==='shop')put30('shopNews',b.checked)}
+ }}
+function goDate32(day){let i=all().find(i=>ym(i)===day.slice(0,7));if(i==null)return;m=i;tab('planner');selected=day;render();$('sessions18').open=true;$('sessions18').scrollIntoView({block:'center'})}
+function download32(text,name,type){
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)
+}
+function ics32(list,notes){
+ const clean=v=>String(v||'').replaceAll('\\','\\\\').replace(/\r?\n|\r/g,'\\n').replace(/[,;]/g,c=>'\\'+c)
+ const compact=d=>d.replaceAll('-',''),clock=t=>t.replace(':','')+'00'
+ let lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Pioneer Cloud//Planner 30//EN','CALSCALE:GREGORIAN']
+ for(let x of list){
+ lines.push('BEGIN:VEVENT','UID:'+(x.type?'m':'p')+x.id+'@pioneercloudapp.github.io','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','SUMMARY:'+clean(title32(x)))
+ if(x.time)lines.push('DTSTART:'+compact(x.date)+'T'+clock(x.time),'DURATION:PT'+Math.max(1,Math.round((+x.h||1)*60))+'M')
+ else lines.push('DTSTART;VALUE=DATE:'+compact(x.date),'DTEND;VALUE=DATE:'+compact(stamp32(x.date,1)))
+ if(notes&&(x.notes28||x.notes))lines.push('DESCRIPTION:'+clean(x.notes28||x.notes))
+ if(x.remind32&&x.time)lines.push('BEGIN:VALARM','TRIGGER:-PT'+Math.max(0,Math.round(+x.remind32.min||0))+'M','ACTION:DISPLAY','DESCRIPTION:'+clean(x.remind32.show?title32(x):vt('Reminder','Aviso')),'END:VALARM')
+ lines.push('END:VEVENT')}
+ lines.push('END:VCALENDAR','')
+ return lines.map(line=>{let bytes=0,out='';for(let c of line){let n=new TextEncoder().encode(c).length;if(bytes+n>74){out+='\r\n ';bytes=1}out+=c;bytes+=n}return out}).join('\r\n')
+}
+function export32(single){
+ let [d,p]=sheet32(vt('Export calendar','Exportar calendario')),anchor=single?.date||selected||ym(m)+'-01',list=entries32().filter(x=>x.status!=='skipped')
+ node30('p',p,'',vt('Import the .ics file into Apple Calendar or Google Calendar. Reimporting may create duplicates.','Importa el archivo .ics en Apple Calendar o Google Calendar. Repetirlo puede crear duplicados.'))
+ let mode=select32(p,vt('Period','Período'),vt(['Selected dates','Week','Month'],['Fechas elegidas','Semana','Mes']),paint);mode.value=single?0:2
+ let day=field32(p,vt('Date','Fecha'),'date',anchor);day.onchange=paint
+ let filters=node30('details',p),labels=[...new Set(list.map(x=>x.type?title32(x):categories29()[x.kind][0]))],allowed=new Set(labels);node30('summary',filters,'',vt('Categories','Categorías'))
+ for(let l of labels){let b=field32(filters,l,'checkbox',true);b.onchange=()=>{b.checked?allowed.add(l):allowed.delete(l);paint()}}
+ let rows=node30('div',p,'scroll32'),picked=new Set(single?[single.id]:[]),notes=field32(p,vt('Include private notes','Incluir notas privadas'),'checkbox'),data
+ let out=action32(p,'',()=>download32(ics32(data,notes.checked),'Pioneer-Cloud.ics','text/calendar'))
+ function paint(){rows.replaceChildren();day.parentNode.hidden=mode.value==='0';if(!day.value)return
+ let monday=stamp32(day.value,-((new Date(day.value+'T12:00').getDay()+6)%7))
+ let group=list.filter(x=>allowed.has(x.type?title32(x):categories29()[x.kind][0])&&(mode.value==='2'?x.date.startsWith(day.value.slice(0,7)):mode.value==='1'?x.date>=monday&&x.date<=stamp32(monday,6):true))
+ if(mode.value==='0')for(let x of group){let b=field32(rows,x.date+' · '+title32(x),'checkbox',picked.has(x.id));b.onchange=()=>{b.checked?picked.add(x.id):picked.delete(x.id);refresh()}}
+ function refresh(){data=mode.value==='0'?group.filter(v=>picked.has(v.id)):group;out.disabled=!data.length;out.textContent=vt('Download','Descargar')+' .ics · '+data.length}refresh()}
+ paint()
+}
+function search32(){
+ let [d,p]=sheet32(vt('Search','Buscar')),q=field32(p,vt('Search on this device','Buscar en este dispositivo'),'search'),result=node30('div',p)
+ let groups=[
+ [vt('Features','Funciones'),[[vt('Planner · hours','Agenda · horas'),()=>tab('planner')],[vt('Appearance · theme · colors','Apariencia · tema · colores'),()=>go197('style197')],[vt('Settings · language','Ajustes · idioma'),()=>tab('settings')],[vt('Records · Bible studies · return visits','Registros · cursos · revisitas'),()=>tab('visits')],[vt('Resources · Bible · JW.org','Recursos · Biblia · JW.org'),()=>tab('resources')],[vt('Avatar · hair · clothes','Avatar · cabello · ropa'),editAvatar18],[vt('Collection · achievements','Colección · logros'),book30],[vt('Availability','Disponibilidad'),()=>{tab('planner');availability30()}],[vt('Recently deleted','Eliminados'),trash32],[vt('Backup','Copia'),backup32],[vt('Notifications','Avisos'),notices32],[vt('Export calendar','Exportar calendario'),()=>export32()],['Cloud Circle',()=>typeof circle32==='function'&&circle32()]]],
+ [vt('Activities','Actividades'),entries32().map(x=>[title32(x)+' · '+x.date,()=>goDate32(x.date)])],
+ [vt('Templates','Plantillas'),local30('templates',[]).map(x=>[x.name,()=>{tab('planner');populate32(x.data,selected||$('dt').value)}])],
+ [vt('Games','Juegos'),[10,...lineup30].map(j=>[gameTitle24(j),()=>{section24=0;tab('arcade');j===10?wordMenu26():play24(j)}])],
+ [vt('Boutique','Tienda'),[...new Set([...monday241().items,...kit24().owned])].map(j=>[vt(...catalogue24[j].slice(0,2)),()=>{section24=monday241().items.includes(j)?1:2;pick24=j;tab('arcade')}])],
+ [vt('Collectibles','Coleccionables'),order212.map(j=>[name22(j),()=>info222(j)])]
+ ]
+ let resources=document.createElement('div');resources.innerHTML=weekly29();groups.push([vt('Resources','Recursos'),[...resources.querySelectorAll('a')].map(a=>[a.textContent,()=>window.open(a.href,'_blank','noopener')])])
+ const norm=v=>v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+ q.oninput=()=>{result.replaceChildren();let term=norm(q.value.trim());if(!term)return
+ for(let [h,rows] of groups){let matches=rows.filter(x=>norm(x[0]).includes(term));if(matches.length){node30('h3',result,'',h);for(let [l,fn] of matches.slice(0,20))action32(result,l,()=>{d.close();fn()})}}
+ if(!result.childElementCount)node30('p',result,'',vt('No matches','Sin resultados'))}
+ q.focus()
+}
+
+function pack32(){
+ let settings={}
+ for(let key of Object.keys(localStorage))if(key.startsWith(storageKey+'-29-')){
+ const k=key.slice((storageKey+'-29-').length)
+ if(/^(hours-\d{4}-\d\d-\d\d|templates|trash|mute|quick|wish|games|outfits|symbols|dots|shopNews)$/.test(k))settings[k]=local30(k,null)
+ }
+ let v=copy194(s);delete v._cloud194;delete v.privatePending21;v.private32=settings;return v
+}
+function unpack32(data){
+ let old=pack32().private32
+ const clean=key=>/^(hours-\d{4}-\d\d-\d\d|templates|trash|mute|quick|wish|games|outfits|symbols|dots|shopNews)$/.test(key)
+ if(!data)return
+ for(let k of Object.keys(old))if(clean(k))localStorage.removeItem(storageKey+'-29-'+k)
+ for(let [k,v] of Object.entries(data))if(clean(k))put30(k,v)
+}
+exportData=function(){
+ if(!backupCheck182())return
+ let when=new Date().toISOString(),data=pack32();data.lastBackup=when
+ download32(JSON.stringify(data),'Pioneer-Cloud-'+today22()+'.json','application/json')
+ s.lastBackup=when;persist194()
+}
+function backup32(){
+ let [d,p]=sheet32(vt('Personal backup','Copia personal'))
+ node30('p',p,'',vt('Last export · ','Última exportación · ')+(s.lastBackup?new Date(s.lastBackup).toLocaleString():vt('None','Ninguna')))
+ node30('p',p,'',vt('Your file includes private records. Keep it safe. Restore replaces this device’s planner and pauses synchronization. Signed-in balances and purchases stay with your account.','El archivo contiene datos privados. Guárdalo bien. La restauración sustituye la agenda local y pausa la sincronización. Tu saldo y compras permanecen en tu cuenta.'))
+ action32(p,vt('Save file','Guardar archivo'),exportData);action32(p,vt('Restore from file','Restaurar archivo'),()=>{d.close();restorePicker.click()})
+}
+function safeRestore32(v){
+ if(user19){if(!enabled19||dirty194||conflict194||!navigator.onLine)throw Error('sync')
+ v.arcade24=kit24();for(let key of ['earned22','discovery23','drops212','show22','gems27'])v[key]=s[key]
+ }else{
+ let local=kit24(),incoming=clean24(v.arcade24||{})
+ v.arcade24=local.rounds||local.owned.length||local.coins||local.extra30.points||local.daily249?local:incoming
+ }
+}
+function utilities32(){
+ if(!ready17||loadError)return
+ if(!$('seek32')){let b=button194(document.querySelector('.hero-copy'),'⌕ '+vt('Search','Buscar'),search32);b.id='seek32'}
+ $('seek32').textContent='⌕ '+vt('Search','Buscar')
+ if(active==='planner'){
+ let f=$('dt').form
+ enhance32(f,s.events.find(x=>x.id===editId))
+ let actions=document.createElement('div');actions.className='row32'
+ document.querySelector('.plans30').after(actions)
+ button194(actions,vt('Templates','Plantillas'),templates32)
+ let menu=select32(actions,vt('Options','Opciones'),vt(['•••','Recently deleted','Export calendar'],['•••','Eliminados','Exportar calendario']),i=>{menu.value=0;if(i===1)trash32();if(i===2)export32()})
+ }
+ if(active==='settings'){
+ let p=node30('section',$('extra'),'util32')
+ node30('h3',p,'',vt('Planner tools','Herramientas'))
+ action32(p,vt('Backup & restore','Copia y restauración'),backup32)
+ action32(p,vt('Notifications','Avisos'),prefs32)
+ action32(p,vt('Update history','Historial de cambios'),news211)
+ }
+}
+const previous32=applyTab;applyTab=function(){previous32();utilities32()}
