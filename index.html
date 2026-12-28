@@ -4008,7 +4008,8 @@ function play24(game,replay=false,practice=false){
  const gen=generation,guess=word
  ;(async()=>{
  try{
- if(!await ready253(gen)||!live||gen!==generation)throw Error()
+ // checkWord250 synced before play. Do not reload the active board here.
+ if(!live||gen!==generation||!enabled19||conflict194||busy19||dirty194||!navigator.onLine||signature19(safe19())!==base19)throw Error()
  busy19=true
  try{
  const {data,error}=await limit23(client19.rpc('pc_guess29',{p_guess:guess,p_day:date,p_lang:lang,p_try:daily.rows.length,p_rev:rev19}))
@@ -4020,7 +4021,7 @@ function play24(game,replay=false,practice=false){
  if(daily.done){remote30=true;score=daily.paid;done=true;recap=daily.answer+' · '+daily.rows.length+'/6';finish()}
  else{reset28();play24(10,true)}
  }finally{if(gen===generation)busy19=false}
- }catch{if(live){word='';until=Date.now()+15000;left.textContent=vt('Sync and try again','Sincroniza y vuelve a intentar')}}
+ }catch{if(live){word='';until=Date.now()+15000;left.textContent=vt('Leave and resume to sync.','Sal y reanuda para sincronizar.')}}
  finally{verifying=false}
  })();return true
  }
