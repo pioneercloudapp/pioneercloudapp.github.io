@@ -3996,7 +3996,7 @@ function play24(game,replay=false,practice=false,session=null){
 
 
  let result=box.firstElementChild
- if(session&&!session.event&&[17,18].includes(game)&&user19&&local30('participate',false)){
+ if(session&&score>0&&!session.event&&[17,18].includes(game)&&user19&&local30('participate',false)){
  const match={token:session.token,owner:user19.id,game,level,score};lastRound32=match
  button194(result,vt('Challenge a friend','Retar a un amigo'),()=>pickFriend32(x=>challenge32(x,match)))}
  if(game!==10&&score>previous27){
