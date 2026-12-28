@@ -144,17 +144,29 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  await page.evaluate(()=>document.querySelector('#arc24').scrollIntoView())
  await page.waitForTimeout(350)
  if(width===390)await shot('lobby')
+ await page.locator('.pair34').click()
+ await page.evaluate(()=>{document.querySelector('dialog[open]').close();news211();if(document.querySelector('.news211').innerText.includes('December 9'))throw Error('news');document.querySelector('.news211').close()})
  await page.locator('#menu24 button').nth(1).click()
- await page.locator('.store30 article button').first().click()
+ assert.ok(await page.locator('.mirror34 svg').isVisible())
+ await page.evaluate(()=>document.querySelector('.store30 article:nth-child(5)').scrollIntoView({block:'center'}))
+ await page.waitForTimeout(500)
+ const coords=await page.evaluate(()=>{let y=scrollY,look=document.querySelector('.mirror34').innerHTML
+ for(let b of document.querySelectorAll('[data-fit34]')){b.click();if(y!==scrollY||!b.isConnected)throw Error('scroll changed')}
+ document.querySelectorAll('[data-fit34]')[4].click()
+ return [y,document.querySelector('.mirror34').getBoundingClientRect().top,look!==document.querySelector('.mirror34').innerHTML]})
+ console.log('coords',coords)
  await page.waitForTimeout(550)
  if(width===390)await shot('shop')
+ assert.ok(coords[1]>=-1&&coords[2])
+ assert.equal(coords[0],await page.evaluate(()=>scrollY))
+ await page.locator('.mirror34').click()
  await page.locator('.fit24>svg').click()
  await page.waitForSelector('.pan247')
- await page.evaluate(()=>{document.querySelector('.pan247').closest('dialog').close();section24=0;pick24=null;tab('home')})
+ await page.evaluate(()=>{document.querySelector('.pan247').closest('dialog').close();document.querySelector('.details34').close();section24=0;pick24=null;tab('home')})
 
  await page.evaluate(()=>{
  tab('arcade')
- if(lineup30.length!==18||lineup30.includes(20)||!document.querySelector('.order30')||document.querySelectorAll('.cards30 .card30').length!==18)throw Error('lineup')
+ if(lineup30.length!==18||lineup30.includes(20)||document.querySelector('.order30')||document.querySelectorAll('.cards30 .card30').length!==18)throw Error('lineup')
  for(let j of lineup30){
  for(let i=0;i<4;i++){
  play24(j);document.querySelectorAll('.choices31 button')[i].click()
@@ -214,6 +226,8 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
 ;await page.exposeFunction('apiTest',async (name,{op,args})=>({data:await rpc(1,op,args,name)}))
  await page.evaluate(async()=>{user19={id:'test'};client19={rpc:window.apiTest};await circle32()})
  await page.waitForSelector('.circle32 .id32')
+ await page.locator('.circle32 button').filter({hasText:'Requests'}).click()
+ await page.evaluate(()=>Array.from(document.querySelectorAll('dialog[open]')).at(-1).close())
  if(width===390)await shot('friends')
  await page.locator('.id32 button').click()
  await page.waitForSelector('dialog[open] .util32>svg')
