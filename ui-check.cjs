@@ -129,6 +129,27 @@ const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('nod
  s.prefs.mode='light';save()
  for(const t of ['home','planner','visits','resources','settings','arcade']){
  tab(t);check(document.documentElement.scrollWidth<=innerWidth+2,'light overflow '+t)}
+ section24=0;tab('arcade')
+ let blank=kit24();blank.daily249=null;blank.wordDays248=['',''];s.arcade24=blank
+ user19={id:'test-user'};rev19=8;enabled19=true;dirty194=false;conflict194=false;busy19=false;base19=signature19(safe19())
+ const first=bank[0],second=bank[1];let calls=0,issue=''
+ client19={rpc:async(name,args)=>{
+ const k=kit24(),i=calls++
+ if(name!=='pc_guess29'||args.p_try!==i||args.p_guess!==[first,second][i]||args.p_rev!==8+i)issue='rpc args'
+ k.daily249={date:eastern250(),lang,rows:[first,second].slice(0,i+1),marks:[[1,2,1,1,1],[3,3,3,3,3]].slice(0,i+1),done:i===1,paid:i===1?300:0,answer:i===1?second:null}
+ if(i===1){k.wordDays248=[eastern250(),eastern250()];k.coins+=300}
+ return {data:{kit:k,revision:args.p_rev+1}}
+ }}
+ const initial=kit24().coins
+ play24(10,true)
+ for(let word of [first,second]){
+ for(let char of word)key(char)
+ key('Enter');key('Enter')
+ await new Promise(r=>setTimeout(r,180))
+ if(word===first)check(calls===1&&currentWord249()?.rows.length===1&&document.querySelector('.letters248 [data-state="2"]'),'signed round resume '+calls+' '+$('left24')?.textContent)
+ }
+ check(!issue&&calls===2&&currentWord249()?.done&&kit24().coins===initial+300,'signed result '+calls+' '+issue)
+ user19=null
  console.log('extended checks passed',innerWidth)
  })
  assert.deepEqual(errors,[])
