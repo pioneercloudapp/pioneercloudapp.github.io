@@ -102,6 +102,33 @@ const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('nod
  check(kit24().coins===prevBal+800&&currentWord249()?.done,'word completion '+(kit24().coins-prevBal))
  play24(10,true);check(kit24().coins===prevBal+800&&!$('play24'),'duplicate word')
  check(kit24().extra30.passes.length===1,'reward')
+ section24=1;shopFilter30=0;pick24=null;arcade24()
+ let nextItem=monday241().items.find(i=>!kit24().owned.includes(i))
+ pick24=nextItem;arcade24()
+ click('.coupon30 input')
+ let before=kit24().coins,button=document.querySelector('.fit24 button.primary')
+ window.confirm=()=>true;button.click();button.click()
+ check(kit24().coins===before-Math.round(listPrice30(nextItem)/2),'one discounted purchase')
+ check(kit24().extra30.spent.length===1,'one redemption')
+ ledger30();check(document.querySelector('.ledger30 .row'),'history');document.querySelector('.ledger30').closest('dialog').close()
+ section24=0;tab('arcade')
+ await challenge251()
+ let quiz=document.querySelector('dialog[open] .quiz251')
+ quiz.querySelector('.gems27 input').value='Salmo 23:1'
+ await quiz.querySelector('.gems27 button').onclick()
+ let coinsNow=kit24().coins
+ check(kit24().extra30.points===100,'gem points')
+ await quiz.querySelector('button.primary').onclick()
+ await new Promise(resolve=>setTimeout(resolve,150))
+ let choices=picks251(eastern250(),'guest')[0].choices
+ await quiz.querySelectorAll('button')[choices.findIndex(i=>i.ok)].onclick()
+ check(kit24().extra30.points===200&&kit24().coins===coinsNow,'quiz points')
+ quiz.closest('dialog').close();await challenge251()
+ check(kit24().extra30.points===200&&kit24().challenge251.step===1,'challenge reopen')
+ document.querySelector('dialog[open] .quiz251').closest('dialog').close()
+ s.prefs.mode='light';save()
+ for(const t of ['home','planner','visits','resources','settings','arcade']){
+ tab(t);check(document.documentElement.scrollWidth<=innerWidth+2,'light overflow '+t)}
  console.log('extended checks passed',innerWidth)
  })
  assert.deepEqual(errors,[])
