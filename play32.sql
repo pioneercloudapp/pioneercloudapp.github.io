@@ -213,7 +213,7 @@ begin
  if points is null or points<0 or points>least(100000,elapsed*140+100) or (points>0 and elapsed<0.5) then raise exception 'score';end if;
  if g in(17,18) and points<>pc_circle.replay32(g,r.seed,args->>'moves',elapsed,l) then raise exception 'mismatch';end if;
  if g=10 and points not in (0,100) or g=19 and points>1 or g=12 and points>5 or g=22 and points>elapsed or g=21 and points>elapsed*5+1 or g=13 and points>elapsed*20+1 or g=6 and points>200 or g=15 and points>(l+2)^2 then raise exception 'invalid score';end if;
- target:=('[[16,22,30,42],[45,65,82,95],[48,72,90,100],[30,45,60,80],null,[55,75,95,110],[85,120,155,185],[40,60,80,100],[75,86,95,100],null,null,[30,45,60,75],[2,3,4,5],[10,16,24,32],null,[2,4,7,10],[3,4,5,6],[3,4,5,6],[4,6,8,11],[1,1,1,1],null,[5,7,10,13],[1,2,3,4]][j]'::jsonb->g->>l)::int;
+ target:=('[[16,22,30,42],[45,65,82,95],[48,72,90,100],[30,45,60,80],null,[55,75,95,110],[85,120,155,185],[40,60,80,100],[75,86,95,100],null,null,[30,45,60,75],[2,3,4,5],[10,16,24,32],null,[2,4,7,10],[3,4,5,6],[3,4,5,6],[4,6,8,11],[1,1,1,1],null,[5,7,10,13],[1,2,3,4]]'::jsonb->g->>l)::int;
  ratio:=points::numeric/coalesce(target,100);
  total:=case when g=10 then points else round((array[25,40,60,80])[l+1]*case when ratio<0.5 then 0 when ratio<0.75 then 0.25 when ratio<1 then 0.5 when ratio<1.5 then 1 when ratio<2 then 1.25 else 1.5 end) end;
  if g=19 and l>=2 and points=1 and elapsed<=(case when l=3 then 110 else 90 end) and args->>'speed'='20' then speed:=20;end if;
