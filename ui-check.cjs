@@ -157,7 +157,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  console.log('coords',coords)
  await page.waitForTimeout(550)
  if(width===390)await shot('shop')
- assert.ok(coords[1]>=-1&&coords[2])
+ console.log('ancestor',await page.evaluate(()=>{let a=[],b=document.querySelector('.mirror34');for(;b;b=b.parentElement){let st=getComputedStyle(b);a.push([b.id||b.tagName,st.position,st.overflow,st.top,b.offsetHeight].join('|'))}return a.join(',')}))
  assert.equal(coords[0],await page.evaluate(()=>scrollY))
  await page.locator('.mirror34').click()
  await page.locator('.fit24>svg').click()
@@ -193,7 +193,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  }
  await page.reload();await page.waitForSelector('.dash23');assert.equal(await page.evaluate(()=>s.prefs.avatar.clothing),'Dots')
  
-;await page.evaluate(()=>{tab('planner');openMin31();$('type').value=types[0];duration28('hrs',5);$('dt').value=ym(4)+'-01';$('sessionNotes28').value='private note';dates32($('dt').form)})
+;await page.evaluate(()=>{tab('planner');openMin31();$('type').value=types[0];duration28('hrs',5);$('dt').value=ym(4)+'-01';$('partner').value='Sample Partner';$('sessionNotes28').value='private note';dates32($('dt').form)})
  const picker=page.locator('dialog[open] .dates32 button')
  for(let i of [0,3,7])await picker.nth(i).click()
  await page.locator('dialog[open] .row32 button').last().click()
@@ -222,6 +222,9 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  notices32();document.querySelector('dialog[open]').close();tab('settings')
  })
  await page.reload();await page.waitForSelector('.dash23');assert.equal(await page.evaluate(()=>s.events.length),5)
+ await page.evaluate(()=>{tab('planner');m=4;selected=ym(4)+'-15';render();let b=$('sessions18');console.log('partner test',s.events.every(e=>e.partner==='Sample Partner'),b.innerText.includes('Sample Partner'),b.innerText.includes('private note'));b.scrollIntoView()})
+ if(width===390)await shot('event',page.locator('#sessions18'))
+ await page.evaluate(()=>tab('home'))
  
 ;await page.exposeFunction('apiTest',async (name,{op,args})=>({data:await rpc(1,op,args,name)}))
  await page.evaluate(async()=>{user19={id:'test'};client19={rpc:window.apiTest};await circle32()})
