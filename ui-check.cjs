@@ -158,7 +158,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  await page.waitForTimeout(550)
  if(width===390)await shot('shop')
  console.log('ancestor',await page.evaluate(()=>{let a=[],b=document.querySelector('.mirror34');for(;b;b=b.parentElement){let st=getComputedStyle(b);a.push([b.id||b.tagName,st.position,st.overflow,st.top,b.offsetHeight].join('|'))}return a.join(',')}))
- assert.equal(coords[0],await page.evaluate(()=>scrollY))
+ assert.ok(coords[1]>=-1&&coords[2]);assert.equal(coords[0],await page.evaluate(()=>scrollY))
  await page.locator('.mirror34').click()
  await page.locator('.fit24>svg').click()
  await page.waitForSelector('.pan247')
@@ -224,6 +224,19 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  await page.reload();await page.waitForSelector('.dash23');assert.equal(await page.evaluate(()=>s.events.length),5)
  await page.evaluate(()=>{tab('planner');m=4;selected=ym(4)+'-15';render();let b=$('sessions18');console.log('partner test',s.events.every(e=>e.partner==='Sample Partner'),b.innerText.includes('Sample Partner'),b.innerText.includes('private note'));b.scrollIntoView()})
  if(width===390)await shot('event',page.locator('#sessions18'))
+ await page.evaluate(async()=>{
+ if(!document.querySelector('.partner34')||!$('sessions18').innerText.includes('private note'))throw Error('missing partner')
+ const snap=JSON.stringify(s.events)
+ localStorage.setItem(storageKey+'-precloud',JSON.stringify(s))
+ s.events[0].partner='';s.events[1].notes28=''
+ await recoverText34()
+ const d=document.querySelector('dialog[open]')
+ if(d.querySelectorAll('input[type=checkbox]').length!==2)throw Error('restorable fields')
+ d.querySelectorAll('input[type=checkbox]').forEach(x=>x.click())
+ window.confirm=()=>true;window.alert=()=>{};d.querySelector('button.item32').click()
+ if(JSON.stringify(s.events)!==snap)throw Error('text-only recovery failed')
+ console.log('Partner names, note recovery and hours passed')
+ })
  await page.evaluate(()=>tab('home'))
  
 ;await page.exposeFunction('apiTest',async (name,{op,args})=>({data:await rpc(1,op,args,name)}))
