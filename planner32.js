@@ -17,42 +17,42 @@ function title32(x){return x.type?activityName(x.type):x.title}
 function entries32(){return [...s.events,...plans29()].sort((a,b)=>a.date.localeCompare(b.date))}
 function data32(f){
  let e=f.elements
- return f.classList.contains('task29')?{kind:+e.kind.value,time:e.time.value,title:e.label29.value.trim(),notes:e.notes.value}:{type:$('type').value,h:+$('hrs').value,credit:+$('sessionCredit').value,partner:$('partner').value,notes28:$('sessionNotes28').value,time:f.querySelector('[name=time32]').value}
+ return f.classList.contains('task29')?{end32:e.end32.value,kind:+e.kind.value,time:e.time.value,title:e.label29.value.trim(),notes:e.notes.value}:{end32:e.end32.value,type:$('type').value,h:+$('hrs').value,credit:+$('sessionCredit').value,partner:$('partner').value,notes28:$('sessionNotes28').value,time:f.querySelector('[name=time32]').value}
 }
-function populate32(x,date,template){
+function populate32(x,date){
  if(x.type){openMin31();$('type').value=x.type;duration28('hrs',x.h);duration28('sessionCredit',x.credit||0);$('partner').value=x.partner||'';$('sessionNotes28').value=x.notes28||'';$('st').value='planned';$('dt').value=date}
  else planDialog29(x.kind)
  let f=x.type?$('dt').form:[...document.querySelectorAll('dialog[open] form.task29')].at(-1)
  if(!x.type){let e=f.elements;e.date.value=date;e.label29.value=x.title;e.time.value=x.time||'';e.notes.value=x.notes||''}
- f._template=template;f._clone=true;f._remind=x.remind32
+ f._clone=true;f._remind=x.remind32;f.elements.end32.value=x.end32||''
  if(x.type)f.elements.time32.value=x.time||''
- if(template?.edit){let b=f.querySelector('button.primary');b.textContent=vt('Update template','Actualizar plantilla');f.onsubmit=e=>{e.preventDefault();saveTemplate32(f,template.id);f.closest('dialog')?.close();render()}}
+ f.elements.end32.dispatchEvent(new Event('input'))
  f.scrollIntoView({block:'center'})
 }
-function saveTemplate32(f,id){
- let data=data32(f),list=local30('templates',[]),orig=list.find(v=>v.id===id)
- if(!data.type&&!data.title||data.type&&!data.h&&!data.credit)return alert(vt('Enter an activity and duration first.','Indica la actividad y su duración.'))
- let name=orig?.name||prompt(vt('Template name','Nombre de plantilla'),title32(data))?.trim()
- if(!name)return
- put30('templates',list.filter(x=>x.id!==id).concat({id:id||crypto.randomUUID(),name,data:{...data,remind32:f._remind}}))
- receipt251(vt('Template','Plantilla'))
-}
-function templates32(){
- let [d,p]=sheet32(vt('Templates','Plantillas'))
- let list=local30('templates',[])
- if(!list.length)node30('p',p,'',vt('Fill in an activity, then use More → Save template.','Completa una actividad y elige Más → Guardar plantilla.'))
- function update(){put30('templates',list);d.close();templates32()}
- for(let x of list){
- let row=node30('div',p,'row32')
- function load(edit){d.close();if(active!=='planner'||editId!=null)tab('planner');populate32(x.data,selected||$('dt').value,{id:x.id,edit})}
- action32(row,x.name,()=>load(false))
- select32(row,x.name,vt(['•••','Rename','Edit','Duplicate','Delete'],['•••','Renombrar','Editar','Duplicar','Eliminar']),i=>{
- if(i===1)x.name=prompt(vt('Name','Nombre'),x.name)?.trim()||x.name
- if(i===2)return load(true)
- if(i===3)list.push({...x,id:crypto.randomUUID(),name:x.name+' (2)'})
- if(i===4&&confirm(vt('Delete template?','¿Eliminar plantilla?')))list=list.filter(y=>y!==x)
- update()})}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function dates32(f){
  let x=data32(f),start=f.elements.date?.value||$('dt').value,chosen=new Set(f._multi||[]),i=Math.max(0,all().findIndex(j=>ym(j)===start.slice(0,7)))
  let [d,p]=sheet32(vt('Multiple dates','Varias fechas')),bar=node30('div',p,'row32'),cal=node30('div',p,'dates32')
@@ -87,17 +87,17 @@ function enhance32(f,x){
  let old=f.querySelector('.tools32');old?.remove()
  let box=document.createElement('div');box.className='tools32';f.querySelector('.repeat30').before(box)
  f._multi=null;f._remind=x?.remind32
- if(!f.classList.contains('task29'))field32(box,vt('Start time (optional)','Hora de inicio (opcional)'),'time',x?.time||'').name='time32'
+ times35(f,box,x)
  let row=node30('div',box,'row32')
  if(!x)button194(row,vt('Multiple dates','Varias fechas'),()=>dates32(f))
  const freq=f.elements.freq30,field=f.querySelector('.repeat30');field.hidden=!x?.series30
  if(!x?.series30)button194(row,vt('Repeat','Repetir'),()=>{field.hidden=!field.hidden;if(!field.hidden){f._multi=null;summary32(f);freq.focus()}else{freq.value=0;cycle30(freq)}})
- let more=select32(row,vt('More','Más'),[vt('More…','Más…'),vt('Save template','Guardar plantilla'),vt('Reminder','Recordatorio'),...(x?[vt('Duplicate','Duplicar'),vt('Export','Exportar')]:[])],i=>{
+ let more=select32(row,vt('More','Más'),[vt('More…','Más…'),vt('Reminder','Recordatorio'),...(x?[vt('Duplicate','Duplicar'),vt('Export','Exportar')]:[])],i=>{
  more.value=0
- if(i===1)saveTemplate32(f)
- if(i===2)reminder32(f)
- if(i===3){let draft={...data32(f),remind32:f._remind};f.closest('dialog')?.close();editId=null;render();populate32(draft,x.date)}
- if(i===4)export32(x)
+
+ if(i===1)reminder32(f)
+ if(i===2){let draft={...data32(f),remind32:f._remind};f.closest('dialog')?.close();editId=null;render();populate32(draft,x.date)}
+ if(i===3)export32(x)
  })
  node30('small',box,'summary32');f.oninput=()=>summary32(f);summary32(f)
 }
@@ -189,7 +189,7 @@ function ics32(list,notes){
  let lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Pioneer Cloud//Planner 30//EN','CALSCALE:GREGORIAN']
  for(let x of list){
  lines.push('BEGIN:VEVENT','UID:'+(x.type?'m':'p')+x.id+'@pioneercloudapp.github.io','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','SUMMARY:'+clean(title32(x)))
- if(x.time)lines.push('DTSTART:'+compact(x.date)+'T'+clock(x.time),'DURATION:PT'+Math.max(1,Math.round((+x.h||1)*60))+'M')
+ if(x.time)lines.push('DTSTART:'+compact(x.date)+'T'+clock(x.time),validClock35(x.end32)?'DTEND:'+compact(x.end32<x.time?stamp32(x.date,1):x.date)+'T'+clock(x.end32):'DURATION:PT'+Math.max(1,Math.round((+x.h||1)*60))+'M')
  else lines.push('DTSTART;VALUE=DATE:'+compact(x.date),'DTEND;VALUE=DATE:'+compact(stamp32(x.date,1)))
  if(notes&&(x.notes28||x.notes))lines.push('DESCRIPTION:'+clean(x.notes28||x.notes))
  if(x.remind32&&x.time)lines.push('BEGIN:VALARM','TRIGGER:-PT'+Math.max(0,Math.round(+x.remind32.min||0))+'M','ACTION:DISPLAY','DESCRIPTION:'+clean(x.remind32.show?title32(x):vt('Reminder','Aviso')),'END:VALARM')
@@ -218,7 +218,7 @@ function search32(){
  let groups=[
  [vt('Features','Funciones'),[[vt('Planner · hours','Agenda · horas'),()=>tab('planner')],[vt('Appearance · theme · colors','Apariencia · tema · colores'),()=>go197('style197')],[vt('Settings · language','Ajustes · idioma'),()=>tab('settings')],[vt('Records · Bible studies · return visits','Registros · cursos · revisitas'),()=>tab('visits')],[vt('Resources · Bible · JW.org','Recursos · Biblia · JW.org'),()=>tab('resources')],[vt('Avatar · hair · clothes','Avatar · cabello · ropa'),editAvatar18],[vt('Collection · achievements','Colección · logros'),book30],[vt('Availability','Disponibilidad'),()=>{tab('planner');availability30()}],[vt('Recently deleted','Eliminados'),trash32],[vt('Backup','Copia'),backup32],[vt('Notifications','Avisos'),notices32],[vt('Export calendar','Exportar calendario'),()=>export32()],['Cloud Circle',()=>typeof circle32==='function'&&circle32()]]],
  [vt('Activities','Actividades'),entries32().map(x=>[title32(x)+' · '+x.date,()=>goDate32(x.date)])],
- [vt('Templates','Plantillas'),local30('templates',[]).map(x=>[x.name,()=>{tab('planner');populate32(x.data,selected||$('dt').value)}])],
+
  [vt('Games','Juegos'),[10,...lineup30].map(j=>[gameTitle24(j),()=>{section24=0;tab('arcade');j===10?wordMenu26():play24(j)}])],
  [vt('Boutique','Tienda'),[...new Set([...monday241().items,...kit24().owned])].map(j=>[vt(...catalogue24[j].slice(0,2)),()=>{section24=monday241().items.includes(j)?1:2;pick24=j;tab('arcade')}])],
  [vt('Collectibles','Coleccionables'),order212.map(j=>[name22(j),()=>info222(j)])]
@@ -275,13 +275,13 @@ function utilities32(){
  enhance32(f,s.events.find(x=>x.id===editId))
  let actions=document.createElement('div');actions.className='row32'
  document.querySelector('.plans30').after(actions)
- button194(actions,vt('Templates','Plantillas'),templates32)
+
  let menu=select32(actions,vt('Options','Opciones'),vt(['•••','Recently deleted','Export calendar','Partners & notes'],['•••','Eliminados','Exportar calendario','Compañeros y notas']),i=>{menu.value=0;if(i===1)trash32();if(i===2)export32();if(i===3)recoverText34()})
  }
  if(active==='settings'){
  let p=node30('section',$('extra'),'util32')
  node30('h3',p,'',vt('Planner tools','Herramientas'))
- action32(p,vt('Backup & restore','Copia y restauración'),backup32)
+
  action32(p,vt('Notifications','Avisos'),prefs32)
  action32(p,vt('Update history','Historial de cambios'),news211)
  }
@@ -336,3 +336,51 @@ async function recoverText34(){
  let file=field32(p,vt('Check a personal backup (.json)','Revisar copia personal (.json)'),'file');file.accept='.json,application/json'
  file.onchange=async()=>{if(!file.files.length)return;try{let v=JSON.parse(await file.files[0].text());if(!Array.isArray(v?.events))throw Error();scan(v,true);show()}catch{info.textContent=vt('Could not read this backup.','No se pudo leer esta copia.')}}
 }
+
+function validClock35(x){return typeof x==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(x)}
+function span35(x){return validClock35(x.time)?x.time+(validClock35(x.end32)?' – '+x.end32+(x.end32<x.time?' (+1)':''):''):''}
+function times35(f,box,x){
+ const personal=f.classList.contains('task29'),row=node30('div',box,'time35')
+ let start=personal?f.elements.time:field32(row,vt('From','Desde'),'time',x?.time||'')
+ if(personal)row.append(start.closest('label'));else start.name='time32'
+ let end=field32(row,vt('To','Hasta'),'time',x?.end32||'');end.name='end32'
+ let hint=node30('small',box)
+ function describe(){
+ hint.textContent=''
+ if(!start.value||!end.value)return
+ const mins=t=>Number(t.slice(0,2))*60+Number(t.slice(-2)),n=mins(end.value)-mins(start.value)
+ hint.textContent=n===0?vt('Check the end time','Revisa la hora final'):fmt(((n+1440)%1440)/60)+' h'+(n<0?vt(' · ends next day',' · termina al día siguiente'):'')
+ }
+ start.addEventListener('input',describe);end.addEventListener('input',describe);describe()
+}
+const closeCss35=document.createElement('style')
+closeCss35.textContent=`
+.time35{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+.time35 label,.time35 input{width:100%;min-width:0;box-sizing:border-box}
+dialog[open]>.exit35{display:flex!important;position:sticky!important;top:0;z-index:2147483646;width:100%;height:0;justify-content:flex-end;pointer-events:none;overflow:visible;grid-column:1/-1}
+dialog[open]>.exit35>span{display:grid;place-items:center;pointer-events:auto;cursor:pointer;width:40px;height:40px;border-radius:50%;background:var(--paper30);color:var(--ink30);border:1px solid var(--line30);font:25px/1 system-ui;box-shadow:0 2px 8px #0003;box-sizing:border-box}
+dialog:has(>.exit35)>h2{padding-right:46px}
+dialog.full30 .more31{margin-right:46px!important}
+@media(min-width:721px){body #arc24 .mirror34{top:74px}}
+`
+document.head.append(closeCss35)
+function exit35(d){
+ if(!d.open||d.querySelector(':scope > .exit35')||d.id==='account191'&&!ready17&&mode191==='welcome')return
+ let row=document.createElement('div');row.className='exit35'
+ let x=node30('span',row,'','×');x.setAttribute('role','button');x.setAttribute('aria-label',vt('Close','Cerrar'));x.tabIndex=0
+ x.onclick=()=>{
+ if(d.querySelector('.cancel17:disabled'))return
+ if(d.id==='account191'){if(authBusy)return;if(!ready17||mode191==='recover')return showAccount191('welcome')}
+ if(d.id!=='account191'&&d.querySelector('.cancel17'))d.querySelector('.cancel17').click()
+ else d.close()
+ }
+ x.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();x.click()}}
+ d.prepend(row)
+}
+const exits35=new MutationObserver(changes=>{
+ for(let m of changes){
+ if(m.target.tagName==='DIALOG')exit35(m.target)
+ for(let el of m.addedNodes)if(el.tagName==='DIALOG')exit35(el)
+ }
+})
+exits35.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open']})
