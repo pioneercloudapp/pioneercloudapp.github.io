@@ -3,6 +3,7 @@ create table pc_circle.sessions32(
  g int not null,l int not null check(l between 0 and 3),seed bigint not null default (1+floor(random()*2147483645)),
  started timestamptz not null default clock_timestamp(),finalized timestamptz,score integer,
  reply uuid, unique(player,id));
+alter table pc_circle.sessions32 add column grid36 smallint not null default 14 check(grid36 in (11,14));
 create index on pc_circle.sessions32(player,started);
 create table pc_circle.events32(
  id uuid primary key default gen_random_uuid(),sender uuid not null references pc_circle.members on delete cascade,
@@ -87,6 +88,27 @@ begin
  required:=required+length(pattern)*(array[735,590,455,362])[l+1]+245;
  if substr(moves,cnt+1,length(pattern))<>pattern then exit;end if;
  cnt:=cnt+length(pattern);score:=score+1;required:=required+680;
+ end loop;
+ end if;
+ if required>elapsed*1000+275 then raise exception 'invalid timing';end if;
+ return score;
+end;$$;
+create function pc_circle.snake36(g int,seed bigint,moves text,elapsed numeric,l int) returns int language plpgsql immutable set search_path='' as $$
+declare body1 int[]:=array[58,57,56,55];food int:=62;dir int:=1;q int;score int:=0;t int;i int;d int;free int[];pattern text:='';cnt int:=0;required numeric:=0;
+begin
+ if moves is null or length(moves)>8192 or moves ~ '[^0123]' then raise exception 'replay';end if;
+ if g=18 then
+ for i in 1..length(moves) loop
+ d:=substr(moves,i,1)::int;
+ if (dir+2)%4=d then raise exception 'direction';end if;
+ if i>1 then required:=required+greatest(85,(array[275,225,185,150])[l+1]-score*5);end if;
+ dir:=d;q:=body1[1]+(array[-11,1,11,-1])[d+1];
+ if q<0 or q>=121 or abs(q%11-body1[1]%11)>1 or q=any(body1[1:cardinality(body1)-1]) then exit;end if;
+ if q=food then
+ score:=score+1;body1:=q||body1;seed:=(seed*48271)%2147483647;
+ select array_agg(j order by j) into free from generate_series(0,120) j where not j=any(body1);
+ food:=free[1+seed%cardinality(free)];
+ else body1:=q||body1[1:cardinality(body1)-1];end if;
  end loop;
  end if;
  if required>elapsed*1000+275 then raise exception 'invalid timing';end if;
@@ -185,8 +207,8 @@ begin
  if g is null or g not in(0,1,2,3,5,6,7,8,10,11,12,13,15,16,17,18,19,21,22) or l is null or l not between 0 and 3 then raise exception 'unknown game';end if;
  if exists(select 1 from pc_circle.sessions32 where player=u and started>clock_timestamp()-interval '750 milliseconds') then raise exception 'too soon';end if;
  update pc_circle.sessions32 set finalized=clock_timestamp(),score=null where player=u and finalized is null;
- insert into pc_circle.sessions32(player,g,l,seed,reply) values(u,g,l,coalesce(source1.seed,1+floor(random()*2147483645)::bigint),e.id) returning * into r;
- return jsonb_build_object('token',r.id,'seed',r.seed,'game',g,'level',l);
+ insert into pc_circle.sessions32(player,g,l,seed,reply,grid36) values(u,g,l,coalesce(source1.seed,1+floor(random()*2147483645)::bigint),e.id,case when g=18 then coalesce(source1.grid36,case when args->>'edition'='36' then 11 else 14 end) else 14 end) returning * into r;
+ return jsonb_build_object('token',r.id,'seed',r.seed,'grid36',r.grid36,'game',g,'level',l);
  elsif op in ('gift','buy','bundle') then
  if op='bundle' then
  select array_agg(j) into ids from unnest(pc_circle.stock32(w,true)) j where not coalesce(k->'owned','[]') @> jsonb_build_array(j);
@@ -214,11 +236,14 @@ begin
  elsif op='finish' then
  g:=r.g;l:=r.l;points:=(args->>'score')::int;elapsed:=extract(epoch from clock_timestamp()-r.started);
  if points is null or points<0 or points>least(100000,elapsed*140+100) or (points>0 and elapsed<0.5) then raise exception 'score';end if;
- if g in(17,18) and points<>pc_circle.replay32(g,r.seed,args->>'moves',elapsed,l) then raise exception 'mismatch';end if;
+ if g=18 and r.grid36=11 then
+ if points<>pc_circle.snake36(g,r.seed,args->>'moves',elapsed,l) then raise exception 'mismatch';end if;
+ elsif g in(17,18) and points<>pc_circle.replay32(g,r.seed,args->>'moves',elapsed,l) then raise exception 'mismatch';end if;
  if g=10 and points not in (0,100) or g=19 and points>1 or g=12 and points>5 or g=22 and points>elapsed or g=21 and points>elapsed*5+1 or g=13 and points>elapsed*20+1 or g=6 and points>200 or g=15 and points>(l+2)^2 then raise exception 'invalid score';end if;
  target:=('[[16,22,30,42],[45,65,82,95],[48,72,90,100],[30,45,60,80],null,[55,75,95,110],[85,120,155,185],[40,60,80,100],[75,86,95,100],null,null,[30,45,60,75],[2,3,4,5],[10,16,24,32],null,[2,4,7,10],[3,4,5,6],[3,4,5,6],[4,6,8,11],[1,1,1,1],null,[5,7,10,13],[1,2,3,4]]'::jsonb->g->>l)::int;
  ratio:=points::numeric/coalesce(target,100);
  total:=case when g=10 then points else round((array[25,40,60,80])[l+1]*case when ratio<0.5 then 0 when ratio<0.75 then 0.25 when ratio<1 then 0.5 when ratio<1.5 then 1 when ratio<2 then 1.25 else 1.5 end) end;
+ if g<>10 and (points>0 or (args->>'attempt'='true' and elapsed>=2 and (g<>18 or length(args->>'moves')>=2))) then total:=greatest(total,20);end if;
  if g=19 and l>=2 and points=1 and elapsed<=(case when l=3 then 110 else 90 end) and args->>'speed'='20' then speed:=20;end if;
  if g<>10 and ratio>=1 then
  arr:=case when extra->>'day'=d::text then coalesce(extra->'today','[]') else '[]' end;
@@ -231,7 +256,7 @@ begin
  best:=coalesce(k->'scores','[]');while jsonb_array_length(best)<=idx loop best:=best||'[0]'::jsonb;end loop;
  best:=jsonb_set(best,array[idx::text],to_jsonb(greatest(points,(best->>idx)::int)));
  k:=k||jsonb_build_object('extra30',extra,'scores',best,'rounds',coalesce((k->>'rounds')::int,0)+1);
- k:=pc_circle.post32(k,total+speed,'{}','game-'||g);
+ k:=pc_circle.post32(k,total+speed,'{}',case when g=10 then 'random' else 'game-'||g end);
  if bonus>0 then k:=pc_circle.post32(k,bonus,'{}','milestone');end if;
  update pc_circle.sessions32 set finalized=clock_timestamp(),score=points where id=r.id;
  if v is not null then
