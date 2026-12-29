@@ -233,7 +233,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  for(const g of [golfId,6,11]){
  await page.evaluate(g=>{play24(g);document.querySelectorAll('.choices31 button')[3].click()},g)
  await page.waitForSelector('.playing31 canvas',{timeout:4000})
- assert.match(await page.locator('.match252').innerText,/Nova/)
+ assert.match(await page.locator('.match252').innerText(),/Nova/)
  const surface=page.locator(g===golfId?'.pad253':'.playing31 canvas').first()
  await surface.scrollIntoViewIfNeeded()
  const rc=await surface.boundingBox()
