@@ -237,11 +237,18 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  const surface=page.locator(g===golfId?'.pad253':'.playing31 canvas').first()
  await surface.scrollIntoViewIfNeeded()
  const rc=await surface.boundingBox()
+ if(g===6){
+ for(let dx of [.22,.36,.69]){
+ await page.mouse.move(rc.x+rc.width*dx,rc.y+rc.height*.54)
+ await page.mouse.down();await page.waitForTimeout(330);await page.mouse.up();await page.waitForTimeout(920)}
+ assert.match(await page.locator('.playing31').innerText(),/3\s*\/\s*18/)
+ await page.waitForTimeout(1100)
+ }else{
  await page.mouse.move(rc.x+rc.width*.42,rc.y+rc.height*.74)
  await page.mouse.down()
  await page.mouse.move(rc.x+rc.width*.48,rc.y+rc.height*.18,{steps:8})
  await page.mouse.up()
- await page.waitForTimeout(520)
+ await page.waitForTimeout(520)}
  await shot('nova'+g,page.locator('.playing31'))
  }
  for(const g of [21,22,18,19]){
