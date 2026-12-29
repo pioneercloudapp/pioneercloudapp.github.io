@@ -76,6 +76,10 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  let session=await game(1,'start',{game:gameid,level:0,rev:await rev(1)})
  await age();let result=await game(1,'finish',{token:session.token,score:gameid===12?2:100});bonus+=result.milestone}
  assert.equal(bonus,200)
+ for(let [g,score,attempt,pay] of [[12,0,true,20],[21,0,false,0],[21,0,true,20],[10,100,false,100],[10,100,false,100]]){
+ let {token}=await game(1,'start',{game:g,level:3,rev:await rev(1)});await age()
+ assert.equal((await game(1,'finish',{token,score,attempt})).pay,pay)
+ await assert.rejects(game(1,'finish',{token,score,attempt}))}
  console.log('Social interactions, private intersection, wallet, challenge and milestones passed')
   if(process.env.GITHUB_SHA && process.env.GITHUB_REF_NAME==='pioneer-v29-review' && require('node:child_process').execFileSync('git',['log','-1','--pretty=%s'],{encoding:'utf8'}).trim()==='Compare published v30.3 with the tested files and repeat regression checks'){
  for(let attempt=0;attempt<18;attempt++){
@@ -97,7 +101,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  const page=await b.newPage({viewport:{width,height:840},hasTouch:width<600})
  let errors=[];page.on("console",m=>{if(m.type()==="log")console.log(m.text())})
  page.on('pageerror',e=>{errors.push(e.message);console.error(e.stack)})
- await page.route('**/*',r=>/^http:\/\/localhost\/(planner32|circle32|friends32|qr32)\.js/.test(r.request().url())?r.fulfill({contentType:'text/javascript',body:fs.readFileSync(new URL(r.request().url()).pathname.slice(1),'utf8')}):r.request().url()==='http://localhost/'?r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('\ninitCloud19();','\noverlay183("Test");guestMode191();')}):r.abort())
+ await page.route('**/*',r=>/^http:\/\/localhost\/(planner32|circle32|friends32|qr32|arcade36)\.js/.test(r.request().url())?r.fulfill({contentType:'text/javascript',body:fs.readFileSync(new URL(r.request().url()).pathname.slice(1),'utf8')}):r.request().url()==='http://localhost/'?r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('\ninitCloud19();','\noverlay183("Test");guestMode191();')}):r.abort())
  page.setDefaultTimeout(6000)
  await page.goto('http://localhost/')
  await page.locator('#boot18 button').filter({hasText:'Start a new planner'}).click()
@@ -201,7 +205,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  for(let i=0;i<4;i++){
  play24(j);document.querySelectorAll('.choices31 button')[i].click()
  if(!$('play24')||choice31!==i)throw Error('start '+j)
- for(let [r,x] of [[.25,0],[.5,.25],[.75,.5],[1,1],[1.5,1.25],[2,1.5]])if(reward242(j,i,target242(j,i)*r)!==Math.round(tiers30[i]*x))throw Error('reward '+j)
+ for(let [r,x] of [[.25,0],[.5,.25],[.75,.5],[1,1],[1.5,1.25],[2,1.5]])if(reward242(j,i,target242(j,i)*r)!==Math.max(20,Math.round(tiers30[i]*x)))throw Error('reward '+j)
  stop24()}}
  for(let n=3;n<=8;n++)for(let j=0;j<80;j++){let {a,steps}=mix31(n,j+3)
  for(let [p,q] of steps){let c=a[p].at(-1);while(a[p].length&&a[p].at(-1)===c&&a[q].length<4)a[q].push(a[p].pop())}
@@ -218,7 +222,9 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  await shot('game'+g,page.locator('.playing31'))
  if(g===21)await page.locator('.city31').tap()
  if(g===22)await page.locator('.glass31 button').first().tap()
- if(g===18||g===19)await page.locator('.center30 button').last().tap()
+ if(g===22){await page.locator('.valid36').first().tap();await page.waitForTimeout(490);assert.equal(await page.locator('.valid36').count(),0)}
+ if(g===18)await page.keyboard.press('ArrowRight')
+ if(g===19)await page.locator('.center30 button').last().tap()
  }
  }
  await page.reload();await page.waitForSelector('.dash23');assert.equal(await page.evaluate(()=>s.prefs.avatar.clothing),'Dots')
@@ -269,7 +275,24 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  })
  await page.evaluate(()=>tab('home'))
  
-;await page.exposeFunction('apiTest',async (name,{op,args})=>({data:await rpc(1,op,args,name)}))
+
+ await page.evaluate(()=>{
+ let d=document.createElement('div');d.id='art36';d.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);background:#453248';document.body.prepend(d)
+ d.innerHTML=[[25,29,28,32],[26,28,24,35],[16],[17],[18],[19],[35,25,21],[25,27],[26]].map(w=>dress24({...avatarDefaults18},w)).join('')
+ if(d.querySelectorAll('.crown36').length!==6)throw Error('crowns')
+ })
+ if(width===390)await shot('wear',page.locator('#art36'))
+ await page.evaluate(()=>{document.getElementById('art36').remove();let k=kit24();k.coins=12000;k.owned=[];k.wear=[];s.arcade24=k;section24=1;tab('arcade');document.querySelector('.pack248 .primary').click()})
+ await page.waitForTimeout(250)
+ await page.evaluate(()=>{if(!monday241().bundle.every(i=>kit24().owned.includes(i)))throw Error('bundle missing');studio30()})
+ await page.locator('.purchased36').click()
+ await page.locator('.wear36').click()
+ await page.evaluate(()=>{if(!monday241().bundle.every(i=>kit24().wear.includes(i)))throw Error('wear missing')})
+ if(width===390)await shot('owned')
+ await page.evaluate(()=>document.querySelector('dialog[open]').close())
+ await page.reload();await page.waitForSelector('.dash23')
+ await page.evaluate(()=>{if(!monday241().bundle.every(i=>kit24().wear.includes(i)))throw Error('saved bundle missing')})
+ ;await page.exposeFunction('apiTest',async (name,{op,args})=>({data:await rpc(1,op,args,name)}))
  await page.evaluate(async()=>{user19={id:'test'};client19={rpc:window.apiTest};await circle32()})
  await page.waitForSelector('.circle32 .id32')
  await page.locator('.circle32 button').filter({hasText:'Requests'}).click()
@@ -293,11 +316,17 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  await page.locator('.choices31 button').first().click()
  await page.waitForSelector('.snake31')
  await page.keyboard.press('ArrowRight')
- await page.waitForTimeout(1800)
+ await page.waitForTimeout(2400);await page.locator('#exit24 .primary').click()
  await page.waitForSelector('#body24 .stage24 h2')
  const verifiedScore=await page.evaluate(async()=>[kit24().scores[90],(await window.myAccount()).data.arcade24.scores[90]])
  assert.ok(verifiedScore[0]>=1 && verifiedScore[0]<=3)
  assert.equal(verifiedScore[0],verifiedScore[1])
+ for(let n=0;n<2;n++){
+ let before=await page.evaluate(()=>{let v=kit24().coins;play24(10,true,true);return v})
+ await page.waitForSelector('.practice26',{timeout:4500})
+ let answer=await page.evaluate(()=>last26);await page.waitForTimeout(1100);await page.keyboard.type(answer);await page.keyboard.press('Enter')
+ await page.waitForSelector('#body24 .stage24 h2',{timeout:4500})
+ assert.deepEqual(await page.evaluate(async()=>[kit24().coins,(await window.myAccount()).data.arcade24.coins]),[before+100,before+100])}
  await page.evaluate(()=>{share32({name:'Alicia',code:'test'},'share',today22());clearDialogs32();user19=null})
  assert.deepEqual(errors,[])
  console.log(width,'passed')
