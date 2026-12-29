@@ -57,9 +57,9 @@ async function circle32(){
  }
  function settings(){
  let [t,c]=sheet32(vt('Circle preferences','Ajustes de Circle')),name=field32(c,vt('Display name','Nombre visible'),'text',me.name),requests=field32(c,vt('Allow requests','Recibir solicitudes'),'checkbox',me.requests)
- name.maxLength=30;const flags=['','sun','moon','rainbow','heart'],ids=[null,...kit24().extra30.wins.filter(x=>[13,18,19,21,22].includes(x))]
- let flag=select32(c,vt('Flag','Bandera'),[vt('No flag','Sin bandera'),'☀','☾','🌈','♥'],()=>{});flag.selectedIndex=Math.max(0,flags.indexOf(me.flag))
- let badge=select32(c,vt('Show badge','Mostrar insignia'),ids.map(j=>j?gameTitle24(j):vt('No badge','Sin insignia')),()=>{});badge.selectedIndex=Math.max(0,ids.indexOf(me.badge))
+ name.maxLength=30;const flags=['','sun','moon','strawberry','cherry','heart'],ids=[null,...kit24().extra30.wins.filter(x=>[13,18,19,21,22].includes(x))]
+ let flag=select32(c,vt('Decoration','Adorno'),[vt('None','Ninguno'),'☀','☾','🍓','🍒','♥'],()=>{});flag.selectedIndex=Math.max(0,flags.indexOf(me.flag==='rainbow'?'strawberry':me.flag))
+ let badge=select32(c,vt('Show badge','Mostrar insignia'),ids.map(j=>j?({13:'🎹',18:'🍒',19:'🗝️',21:'🏙️',22:'🎨'})[j]+' '+gameTitle24(j):vt('No badge','Sin insignia')),()=>{});badge.selectedIndex=Math.max(0,ids.indexOf(me.badge))
  action32(c,vt('Save','Guardar'),()=>{if(!name.value.trim())return;t.close();run('update',{name:name.value.trim(),requests:requests.checked,flag:flags[flag.selectedIndex],badge:ids[badge.selectedIndex]})})
  for(let code of me.blocked)action32(c,vt('Unblock ','Desbloquear ')+code,()=>{t.close();run('unblock',{code})})
  action32(c,vt('Leave Circle','Salir de Circle'),()=>{if(confirm(vt('Remove friendships and hide your profile?','¿Eliminar amistades y ocultar tu perfil?'))){t.close();run('leave')}})
@@ -75,7 +75,7 @@ function profile32(p,data,self=false){
  let value=['',data.name,data.code,data.name+' · '+data.code][i]
  try{await navigator.clipboard.writeText(value);copy.options[0].text='✓';setTimeout(()=>copy.options[0].text=vt('⧉ Copy','⧉ Copiar'),1400)}catch{prompt(vt('Copy','Copiar'),value)}})
  if(self)button194(row,'QR',()=>{let [t,c]=sheet32(data.code),q=qrcode(0,'M');q.addData(data.code);q.make();c.innerHTML=q.createSvgTag(8,32);c.firstChild.style='width:100%;height:auto;background:white'})
- let icon=({moon:'☾',sun:'☀',rainbow:'🌈',heart:'♥'})[data.flag]||''
+ let icon=({moon:'☾',sun:'☀',rainbow:'🍓',strawberry:'🍓',cherry:'🍒',heart:'♥'})[data.flag]||''
  if(icon||data.badge)node30('div',p,'flag32',icon+(data.badge?' ✦ '+gameTitle24(data.badge):''))
 }
 async function scan32(p,d,id){
