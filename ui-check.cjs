@@ -95,11 +95,11 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  assert.equal((await game(1,'finish',{token,score,attempt})).pay,pay)
  await assert.rejects(game(1,'finish',{token,score,attempt}))}
  console.log('Social interactions, private intersection, wallet, challenge and milestones passed')
-  if(process.env.GITHUB_SHA && process.env.GITHUB_REF_NAME==='pioneer-v29-review' && require('node:child_process').execFileSync('git',['log','-1','--pretty=%s'],{encoding:'utf8'}).trim()==='Compare published v30.3 with the tested files and repeat regression checks'){
+  if(process.env.GITHUB_SHA && process.env.GITHUB_REF_NAME==='pioneer-v29-review' && require('node:child_process').execFileSync('git',['log','-1','--pretty=%s'],{encoding:'utf8'}).trim()==='Compare published v30.4 with the tested files and repeat regression checks'){
  for(let attempt=0;attempt<18;attempt++){
  try{
-  for (let file of ["qr32.js","planner32.js","circle32.js","friends32.js","index.html"]) {
- let res=await fetch('https://pioneercloudapp.github.io/'+file+'?verify=bc75382748',{cache:'no-store'})
+  for (let file of ["arcade36.js","qr32.js","planner32.js","circle32.js","friends32.js","index.html"]) {
+ let res=await fetch('https://pioneercloudapp.github.io/'+file+'?verify=859747578e',{cache:'no-store'})
  assert.equal(res.status,200,file)
  assert.ok(Buffer.from(await res.arrayBuffer()).equals(fs.readFileSync(file)),file+' content mismatch')
  console.log(file,'live bytes passed')
