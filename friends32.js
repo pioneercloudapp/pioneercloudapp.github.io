@@ -21,7 +21,7 @@ async function begin32(j,practice,event){
  let gen=generation,requested=j===10?1:choice31
  try{
  if(!await ready253(gen)||active!=='arcade'||gen!==generation||$('play24'))throw Error()
- let session=await wallet32(event?'joinGame':'start',{game:j,level:requested,event})
+ let session=await wallet32(event?'joinGame':'start',{game:j,level:requested,event,edition:36})
  if(active!=='arcade'||gen!==generation)return
  choice31=session.level;session.moves='';session.event=event
  play24(session.game,true,practice,session)
