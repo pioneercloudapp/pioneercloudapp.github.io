@@ -55,7 +55,8 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  const rev=async i=>(await db.query("select revision from public.pioneer_data where user_id='"+auth(i)+"'")).rows[0].revision
  await exec('set role authenticated')
  await exec('reset role')
- const pack=(await db.query("with stock as (select floor(extract(epoch from ((now() at time zone 'America/New_York')-timestamp '1970-01-05 18:00'))/604800)::int w) select array_agg(j) ids,round(sum(pc_circle.price32(j,w))*.85)::int price from stock cross join lateral unnest(pc_circle.stock32(w,true)) j")).rows[0]
+ await exec("update public.pioneer_data set data=jsonb_set(data,'{events}',jsonb_build_array(jsonb_build_object('date',(now() at time zone 'America/New_York')::date,'h',5,'status','completed'))) where user_id='"+auth(3)+"'")
+ const pack=(await db.query("with stock as (select floor(extract(epoch from ((now() at time zone 'America/New_York')-timestamp '1970-01-05 18:00'))/604800)::int w) select array_agg(j) ids,round(sum(round(pc_circle.price32(j,w)*.75))*.85)::int price from stock cross join lateral unnest(pc_circle.stock32(w,true)) j")).rows[0]
  await exec('set role authenticated')
  let paid=await game(3,'bundle',{rev:await rev(3),price:pack.price})
  assert.equal(paid.kit.coins,9000-pack.price)
@@ -317,7 +318,12 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  if(d.querySelectorAll('.crown36').length!==6)throw Error('crowns')
  })
  if(width===390)await shot('wear',page.locator('#art36'))
- await page.evaluate(()=>{document.getElementById('art36').remove();let k=kit24();k.coins=12000;k.owned=[];k.wear=[];s.arcade24=k;section24=1;tab('arcade');document.querySelector('.pack248 .primary').click()})
+ await page.evaluate(()=>{document.getElementById('art36').remove();let k=kit24();k.coins=12000;k.owned=[];k.wear=[];s.arcade24=k;section24=1;tab('arcade');const date=eastern250(),old=s.events;s.events=[{date,h:5,status:'planned'}];arcade24()
+ if(discount247()||!document.querySelector('.offer36').innerText.includes('5 ministry hours'))throw Error('planned discount')
+ s.events=[{date,h:2,status:'completed'},{date,h:3,status:'completed'}];arcade24()
+ let pack=document.querySelector('.pack248'),price=Math.round(monday241().bundle.reduce((a,i)=>a+Math.round(listPrice30(i)*.75),0)*.85)
+ if(!discount247()||!pack.innerText.includes('25%')||!pack.innerText.includes('15%')||!pack.querySelector('.primary').textContent.includes(String(price))||pack.previousElementSibling!==document.querySelector('.store30'))throw Error('bundle placement or discount')
+ pack.querySelector('.primary').click();if(kit24().coins!==12000-price)throw Error('checkout');s.events=old})
  await page.waitForTimeout(250)
  await page.evaluate(()=>{if(!monday241().bundle.every(i=>kit24().owned.includes(i)))throw Error('bundle missing');studio30()})
  await page.locator('.purchased36').click()
