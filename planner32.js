@@ -276,9 +276,11 @@ function utilities32(){
  let actions=document.createElement('div');actions.className='row32'
  document.querySelector('.plans30').after(actions)
 
- let menu=select32(actions,vt('Options','Opciones'),vt(['•••','Recently deleted','Export calendar','Partners & notes'],['•••','Eliminados','Exportar calendario','Compañeros y notas']),i=>{menu.value=0;if(i===1)trash32();if(i===2)export32();if(i===3)recoverText34()})
+ let menu=select32(actions,vt('Options','Opciones'),vt(['•••','Recently deleted','Export calendar'],['•••','Eliminados','Exportar calendario']),i=>{menu.value=0;if(i===1)trash32();if(i===2)export32();})
  }
  if(active==='settings'){
+ const backups=[...$('extra').querySelectorAll('details')].find(b=>/Your data & backups|Tus datos y copias/i.test(b.querySelector('summary')?.textContent||''))
+ if(backups&&!backups.querySelector('.recover36'))action32(backups,vt('Recover missing names or notes','Recuperar nombres o notas'),recoverText34).classList.add('recover36')
  let p=node30('section',$('extra'),'util32')
  node30('h3',p,'',vt('Planner tools','Herramientas'))
 
