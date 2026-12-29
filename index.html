@@ -6264,7 +6264,7 @@ function draw(reset=false){
  if(group===3){let ix=[['hat','headphones'],['bow','pin'],['glasses'],['earrings','chain30'],['scarf']].findIndex(v=>v.includes(k));if(last!==ix){last=ix;holder=node30('optgroup',types31);holder.label=optNames[ix]}}
  holder.append(new Option(names[k],k,false,key===k))}
  types31.onchange=()=>{key=types31.value;draw(true)}
- }else if(group>5)node30('strong',subs,'',labels[group])
+ }else if(group>5&&group!==8)node30('strong',subs,'',labels[group])
  palette31.replaceChildren()
  let colorKey=({hair:'hairColor',clothing:'shirt',bow:'bowTint',glasses:'framesTint',pin:'pinTint',headphones:'phonesTint',hat:'hatTint',scarf:'scarfTint'})[key]
  const wornHere=worn.find(i=>category246[i]===key)
@@ -6284,7 +6284,7 @@ function option(art,label,on,fn,locked=false,collect=false){
  ownBtn.setAttribute('aria-pressed',group===8)
  if(group===8){
  const owned=kit24().owned,b=monday241().bundle
- if(b.length&&b.every(i=>owned.includes(i)))button194(subs,vt('Wear weekly bundle','Usar paquete semanal'),()=>commit(()=>{for(let id of b)worn=fit24({wear:worn},id)})).className='wear36'
+ outfits36(subs,owned,ids=>commit(()=>{for(let id of ids)worn=fit24({wear:worn},id)}))
  for(let id of [...new Set([...b.filter(i=>owned.includes(i)),...owned])])if(catalogue24[id]){
  let on=worn.includes(id);option(piece253(id),vt(...catalogue24[id].slice(0,2)),on,()=>{worn=on?worn.filter(i=>i!==id):fit24({wear:worn},id)})}
  }else if(group===7){looks.forEach((x,i)=>{option(dress24(x.draft,x.worn),vt('Outfit ','Conjunto ')+(i+1),false,()=>apply(x));let b=grid.lastChild;let wrap=node30('div',grid);wrap.append(b);button194(wrap,vt('Delete','Eliminar'),()=>{looks.splice(i,1);put30('outfits',looks);draw()})})}
