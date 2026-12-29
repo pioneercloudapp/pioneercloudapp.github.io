@@ -3785,8 +3785,13 @@ let dropTimer241
 function drops241(host,drop){
  let d=document.createElement('div');d.className='drops241'
  d.innerHTML='<strong>'+vt('Mondays · 6 PM ET','Lunes · 6 p. m. hora del Este')+'</strong><small>'+vt('Next refresh · ','Próxima selección · ')+drop.next.toLocaleString(vt('en-US','es-US'),{timeZone:'America/New_York',weekday:'long',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})+'</small>'
+ const sale=discount247()
+ const offer=node30('small',d,'offer36',sale?vt('✓ 25% off until midnight ET · Prices updated','✓ 25% de descuento hasta la medianoche del Este · Precios actualizados'):vt('Complete 5 ministry hours today for 25% off until midnight ET.','Completa 5 horas de predicación hoy para obtener un 25% de descuento hasta la medianoche del Este.'))
+ offer.style.flexBasis='100%'
  host.prepend(d)
- clearTimeout(dropTimer241);dropTimer241=setTimeout(()=>{if(active==='arcade'&&section24===1)arcade24()},Math.max(100,drop.next-Date.now()+50))
+ let now=Date.now(),next=now+27*3600000,day=eastern250(new Date(now))
+ while(next-now>500){let mid=Math.floor((now+next)/2);if(eastern250(new Date(mid))===day)now=mid;else next=mid}
+ clearTimeout(dropTimer241);dropTimer241=setTimeout(()=>{if(active==='arcade'&&section24===1)arcade24()},Math.max(100,Math.min(next,+drop.next)-Date.now()+50))
 }
 function openBackup241(){let el=document.querySelector('.private21');if(!el)return;for(let d=el.parentElement;d;d=d.parentElement)if(d.tagName==='DETAILS')d.open=true;el.scrollIntoView({block:'center'})}
 const base241=applyTab
@@ -6142,6 +6147,8 @@ function shop30(host,k,drop){
  if(!grid.children.length)node30('p',grid,'wide30',vt('No items yet. Tap a heart to keep a favorite.','Todavía no hay artículos. Toca el corazón para guardar uno.'))
  }
  paint();bundle36(host,k,drop,discount247())
+ const desc=host.querySelector('.pack248 > p')
+ if(desc&&host.querySelector('.pack248 summary'))desc.textContent=discount247()?vt('25% off today, then an extra 15% off the bundle. You only pay for missing pieces.','Hoy tienes un 25% de descuento y un 15% adicional por el paquete. Solo pagas las piezas que te faltan.'):vt('Save 15% on the pieces you don’t own.','Ahorra un 15% en las piezas que te faltan.')
 }
 function book30(){
  const k=kit24(),v=k.extra30,d=modal17(vt('My collection','Mi colección'),'<div class="book30"></div>'),p=d.querySelector('.book30')
