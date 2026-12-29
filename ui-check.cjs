@@ -229,6 +229,21 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  tab('arcade')
  })
  if(width===390){
+ const golfId=await page.evaluate(()=>games24.findIndex(x=>x?.[0]==='Mini Golf'))
+ for(const g of [golfId,6,11]){
+ await page.evaluate(g=>{play24(g);document.querySelectorAll('.choices31 button')[3].click()},g)
+ await page.waitForSelector('.playing31 canvas',{timeout:4000})
+ assert.match(await page.locator('.match252').innerText,/Nova/)
+ const surface=page.locator(g===golfId?'.pad253':'.playing31 canvas').first()
+ await surface.scrollIntoViewIfNeeded()
+ const rc=await surface.boundingBox()
+ await page.mouse.move(rc.x+rc.width*.42,rc.y+rc.height*.74)
+ await page.mouse.down()
+ await page.mouse.move(rc.x+rc.width*.48,rc.y+rc.height*.18,{steps:8})
+ await page.mouse.up()
+ await page.waitForTimeout(520)
+ await shot('nova'+g,page.locator('.playing31'))
+ }
  for(const g of [21,22,18,19]){
  await page.evaluate(g=>{play24(g);document.querySelectorAll('.choices31 button')[1].click()},g)
  await page.waitForTimeout(240)
