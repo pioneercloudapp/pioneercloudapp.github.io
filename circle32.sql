@@ -41,7 +41,7 @@ begin
  return jsonb_build_object('enabled',false);
  elsif op='update' then
  if nm is null or char_length(nm) not between 1 and 30 or nm ~ '[[:cntrl:]]' then raise exception 'name required';end if;
- update pc_circle.members set label=nm,requests=coalesce((args->>'requests')::boolean,false),flag=case when args->>'flag' in ('sun','moon','rainbow','heart') then args->>'flag' end,
+ update pc_circle.members set label=nm,requests=coalesce((args->>'requests')::boolean,false),flag=case when args->>'flag' in ('sun','moon','strawberry','cherry','heart') then args->>'flag' end,
  badge=case when (args->>'badge')::int in (13,18,19,21,22) and exists(select 1 from public.pioneer_data where user_id=u and (data#>'{arcade24,extra30,wins}') @> jsonb_build_array((args->>'badge')::int)) then (args->>'badge')::int end where id=u returning * into me;
  elsif op not in ('join','list') then
  if op='request' then
