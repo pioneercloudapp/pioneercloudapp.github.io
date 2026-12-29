@@ -56,7 +56,7 @@ function snake31(stage,hint,l,api,directions){
  const pos=i=>[12+i%n*24,12+Math.floor(i/n)*24]
  function dot(x,y,r,c){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
  function paint(t){
- for(let i=0;i<n*n;i++){let [x,y]=pos(i);ctx.fillStyle=(i+i/n|0)%2?'#c3e2c7':'#e8f7dc';ctx.fillRect(x-12,y-12,24,24)}
+ for(let i=0;i<n*n;i++){let [x,y]=pos(i);ctx.fillStyle=(i%n+Math.floor(i/n))%2?'#c3e2c7':'#e8f7dc';ctx.fillRect(x-12,y-12,24,24)}
  let [fx,fy]=pos(food);ctx.strokeStyle='#4d7443';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(fx-4,fy+4);ctx.quadraticCurveTo(fx,fy-14,fx+5,fy-8);ctx.lineTo(fx+5,fy+3);ctx.stroke()
  for(let dx of [-5,5]){dot(fx+dx,fy+4,6,dx<0?'#d53f60':'#fa5168');dot(fx+dx-2,fy+2,1.8,'white')}
  let points=body.map((v,i)=>pos(v).map((z,j)=>z*t+pos(old[i]??v)[j]*(1-t)))
@@ -212,6 +212,23 @@ const style36=document.createElement('style')
 style36.textContent='.mini30:has(.snake31){border:5px solid #45735b;box-sizing:border-box;overflow:hidden;border-radius:14px}.glass31 button.valid36{outline:3px solid #72e9bd;box-shadow:0 0 14px #52f3ac8c;border-radius:22px}.clock36{display:block;text-align:center;font-variant-numeric:tabular-nums;font-size:1.35rem}.pack248{margin:18px 0}.pack248>svg{width:110px;display:block;margin:auto}.purchased36{width:auto;font-size:14px;padding:5px 10px;margin:3px auto;display:block}.studioMain30:has(.purchased36){grid-template-rows:auto auto auto auto minmax(0,1fr) auto}'
 document.head.append(style36)
 
+function outfits36(subs,owned,apply){
+ const sets=new Map(),week=monday241()
+ function add(ids,label){
+ if(ids.length>1&&ids.every(i=>owned.includes(i))&&!sets.has(ids.join()))sets.set(ids.join(),{ids,label})
+ }
+ add(week.bundle,vt('Wear weekly bundle','Usar paquete semanal'))
+ for(let t of (kit24().tx253||[]).slice().reverse())if(t.amount<0&&t.ids.length>1&&t.ids.some(hero35)){
+ const full=t.at&&monday241(new Date(t.at)).bundle
+ const ids=full&&t.ids.every(i=>full.includes(i))&&full.every(i=>owned.includes(i))?full:t.ids
+ add(ids,vt(...catalogue24[ids.find(hero35)].slice(0,2)))
+ }
+ if(!sets.size)return
+ if(sets.size===1){const {ids,label}=sets.values().next().value;button194(subs,label,()=>apply(ids)).className='wear36';return}
+ const menu=node30('select',subs,'wear36');menu.add(new Option(vt('Wear a bundle…','Usar paquete…'),''));menu.setAttribute('aria-label',menu.options[0].text)
+ for(let [key,o] of sets)menu.add(new Option(o.label,key))
+ menu.onchange=()=>{if(menu.value)apply(sets.get(menu.value).ids)}
+}
 function bundle36(host,kit,drop,sale){
  let missing=drop.bundle.filter(i=>!kit.owned.includes(i))
  if(missing.length>=2){
