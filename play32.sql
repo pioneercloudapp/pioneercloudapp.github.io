@@ -27,7 +27,7 @@ create trigger pc_removed32 after delete on pc_circle.links for each row execute
 create function pc_circle.stock32(w int,pack boolean) returns int[] language plpgsql immutable set search_path='' as $$
 declare ids int[];j int;z int;
 begin
- if w=2973 then return case when pack then array[31,33,25,28] else array[21,24,25,26,27,28,29,30,31,32,33,34] end;end if;
+ if w=2973 then return case when pack then array[35,33,25,28] else array[21,24,25,26,27,28,29,30,32,33,34,35] end;end if;
  ids:=array[16+(w+1)%4,12-w%2,2+5*(w%2),(array[0,1,4,10])[1+w%4]];
  if pack then return ids;end if;
  if w=2972 then return array[0,8,13,1,4,2,5,9,12,17,21,22];end if;
@@ -38,7 +38,7 @@ begin
  return ids[1:12];
 end;$$;
 create function pc_circle.price32(i int,w int) returns int language sql immutable set search_path='' as $$
- select (array[325,425,650,825,475,800,400,750,375,850,350,1100,1100,400,900,1050,1800,1650,1550,1700,0,1500,1200,875,1500,750,700,375,400,425,475,800,850,1100,1200])[i+1]*case when w=2973 and i=21 then 2 else 1 end
+ select (array[325,425,650,825,475,800,400,750,375,850,350,1100,1100,400,900,1050,1800,1650,1550,1700,0,1500,1200,875,1500,750,700,375,400,425,475,800,850,1100,1200,1750])[i+1]*case when w=2973 and i=21 then 2 else 1 end
 $$;
 create function pc_circle.post32(k jsonb,amount int,items int[],reason text) returns jsonb language plpgsql set search_path='' as $$
 declare hist jsonb;bal int:=coalesce((k->>'coins')::int,0)+amount;
