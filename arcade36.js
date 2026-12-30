@@ -375,3 +375,101 @@ skin212=function(i){
  return (art?art+',':'')+skinOld37(i)
 }
 style36.textContent+=`.ownedSet37{min-width:0}.ownedSet37>button{width:100%}.ownedSet37 label{display:flex;align-items:center;gap:4px;font-size:13px}.ownedSet37 input{width:19px;height:19px}.ownedSet37 summary{padding:8px;font-size:14px;cursor:pointer}.premium37:empty{display:none}.paperView37 .cloneface22{width:70px;padding:0}.paperView37 .cloneface22 svg{width:100%}.paperView37 .clonelang{position:absolute;right:12px;bottom:14px;width:auto}`
+function contactFin37(v,h,c){
+ let y=h==='Long'?94:74
+ return (['Long','Medium'].includes(h)?'<path fill="'+c+'" d="M26 33Q21 49 20 '+y+'Q35 '+(y-2)+' 34 63L29 41M74 33Q79 49 80 '+y+'Q65 '+(y-2)+' 66 63L71 41"/>':'')+
+ '<g stroke="#453348" stroke-width="3" fill="none" stroke-linecap="round"><path d="M41 43v2m18-2v2m-14 9q5 4 10 0"/>'+({
+ Glasses:'<circle cx="40" cy="44" r="8"/><circle cx="60" cy="44" r="8"/><path d="M48 43h4"/>',
+ Bow:'<path d="M70 23q-21-17-15 4l15-4q20 15 14-7Z" fill="#ff82af"/>',
+ Hat:'<path fill="#f9c867" d="M29 28Q27 7 50 7T71 28Q105 42 50 39T29 28Z"/>',
+ Headband:'<path stroke="#fd99b9" stroke-width="6" d="M26 36Q50 4 74 36"/>',
+ Clip:'<path stroke="#ffc368" stroke-width="6" d="M28 31l12-6"/>'}[v.iconExtra]||'')+'</g>'
+}
+let other37=false
+function personalColors37(menu){other37=!!menu.selectedIndex;menu.nextElementSibling.style.display=other37?'none':'';menu.parentElement.querySelector('.colors37').hidden=!other37}
+function personalColorsHTML37(){
+ return '<div class="colors37" '+(other37?'':'hidden')+'>'+categories29().map(([n,c],i)=>'<label>'+(i===0?vt('Chores & cleaning','Tareas y limpieza'):i===5?vt('Other & custom','Otras y personalizadas'):n)+'<input type="color" value="'+c+'" onchange="s.prefs.activityColors={...s.prefs.activityColors,other'+i+':this.value};save()"></label>').join('')+'</div>'
+}
+function clock37(mins){
+ if(typeof mins==='string')mins=+mins.slice(0,2)*60+Number(mins.slice(-2))
+ const h=Math.floor(mins/60)%24
+ return (h%12||12)+':'+String(mins%60).padStart(2,'0')+' '+(h<12?vt('AM','a. m.'):vt('PM','p. m.'))
+}
+function pickerTime37(input){
+ input.type='hidden'
+ const row=node30('span',input.parentElement,'clock37')
+ function part(label,opts){
+ let sel=node30('select',row);sel.setAttribute('aria-label',label);opts.forEach(x=>sel.add(new Option(x,x)));return sel}
+ const h=part(vt('Hour','Hora'),['—',...Array.from({length:12},(_,i)=>i+1)]),m=part(vt('Minutes','Minutos'),Array.from({length:60},(_,i)=>String(i).padStart(2,'0'))),ap=part(vt('Period','Período'),vt(['AM','PM'],['a. m.','p. m.']))
+ function read(){let [a,b]=input.value.split(':');h.value=a?+a%12||12:'—';m.value=b||'00';ap.selectedIndex=+a>=12?1:0}
+ row.onchange=e=>{if(h.selectedIndex===0&&e.target!==h)h.value='12';input.value=h.selectedIndex?String(+h.value%12+12*ap.selectedIndex).padStart(2,'0')+':'+m.value:'';input.dispatchEvent(new Event('input',{bubbles:true}))}
+ input.addEventListener('input',read);input.form?.addEventListener('reset',()=>queueMicrotask(read));read()
+}
+function dot37(){
+ const unread=!local30('today37',false)||local30('alerts',[]).some(x=>!x.read)
+ for(let b of document.querySelectorAll('.bell23,#bell211')){b.classList.toggle('unread37',unread);b.setAttribute('aria-label',vt('Notifications','Avisos')+(unread?vt(' · New',' · Nuevas'):''))}
+}
+function announce37(p){
+ if(local30('today37',false))return
+ let box=node30('article',p,'card30 news37')
+ node30('strong',box,'',vt('What’s new today?','¿Qué hay de nuevo hoy?'))
+ node30('p',box,'',vt('Meet friends in Cloud Circle, send gifts and challenge each other. Mix hero accessories, try Home banners and choose colors for personal plans. Bowling and Cup Pong now show your aim.','Conecta con amigos en Cloud Circle, envía regalos y acepta retos. Combina accesorios, prueba portadas y elige colores para tus planes. Ahora puedes apuntar mejor en Bolos y Vasos.'))
+ button194(box,vt('Got it','Entendido'),()=>{put30('today37',true);box.remove();dot37()})
+}
+style36.textContent+=`
+.colors37:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:10px}.colors37 input{padding:2px;min-height:38px}
+body .clock37{display:grid;grid-template-columns:1fr 1fr 1.45fr;gap:4px}body .clock37 select{appearance:none;min-width:0;width:100%;padding:10px 3px;text-align:center;font-size:16px}
+@media(max-width:600px){.time35{grid-template-columns:1fr}}
+body .rail30>div>*{width:90px;touch-action:auto!important}
+.unread37{position:relative!important}.unread37:after{content:"";width:8px;height:8px;background:var(--primary);box-shadow:0 0 0 2px var(--paper30);border-radius:50%;position:absolute;right:3px;top:4px}
+dialog[open]:not(.full30){max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;scroll-padding-top:50px}
+`
+function privacy37(p){
+ let box=node30('details',p,'privacy37')
+ node30('summary',box,'',vt('How Cloud Circle works','Cómo funciona Cloud Circle'))
+ node30('p',box,'',vt('Approved friends see your name, ID, look and chosen game badge. Send gifts or challenges. Only free times you choose and confirm can be shared.','Tus amigos aprobados ven tu nombre, ID, estilo e insignia de juego elegida. Envía regalos o retos. Solo se comparten horarios libres que elijas y confirmes.'))
+ node30('p',box,'',vt('Hours, spiritual progress and badges, studies, visits, addresses, notes, calendar, busy times, balances and records stay private. Your bell shows personal alerts, gifts and requests.','Tus horas, progreso e insignias espirituales, estudios, visitas, direcciones, notas, agenda, horas ocupadas, saldos y registros son privados. Tu campana muestra avisos, regalos y solicitudes personales.'))
+ button194(box,vt('Quick tour','Guía rápida'),()=>{box.closest('dialog').close();tour30(true)})
+}
+function friendLook37(p,data,art){
+ const id=data.look?.wear?.find(isBanner37)
+ if(id)art.style.background=paper37(id)
+ art.tabIndex=0;art.role='button';art.setAttribute('aria-label',vt('Enlarge avatar','Ampliar avatar'))
+ art.onclick=()=>{let [d,b]=sheet32(data.name);d.classList.add('circle32','zoomFriend37');let copy=art.cloneNode(true);copy.removeAttribute('role');copy.removeAttribute('tabindex');b.append(copy);if(data.badge)node30('strong',b,'',gameTitle24(data.badge))}
+ art.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();art.click()}}
+}
+function links37(me){
+ let states=local30('links37',{})
+ for(let x of me.links)if(x.status==='friends'&&states[x.code]==='sent')alert32('circle','accepted-'+x.code+x.at,vt('Request accepted · ','Solicitud aceptada · ')+x.name)
+ put30('links37',Object.fromEntries(me.links.map(x=>[x.code,x.status])))
+}
+function gamePin37(){
+ const icons={13:'🎹',18:'🍒',19:'🗝️',21:'🏙️',22:'🎨'},ids=kit24().extra30.wins.filter(x=>icons[x])
+ const b=$('gamePin37')||button194(document.querySelector('header.hero'),'',()=>{
+ let d=modal17(vt('Arcade badge','Insignia de juegos'),'')
+ let box=node30('div',d,'chips30')
+ d.querySelector('.cancel17').before(box)
+ for(let j of [null,...kit24().extra30.wins.filter(x=>icons[x])])chip30(box,j?icons[j]+' '+gameTitle24(j):vt('None','Ninguna'),()=>{d.close();pref('gaming37',j||-1)},j===s.prefs.gaming37)
+ if(!kit24().extra30.wins.some(x=>icons[x]))button194(box,vt('See goals','Ver metas'),()=>{d.close();book30()})
+ })
+ b.id='gamePin37';b.hidden=simple251();b.textContent=ids.includes(s.prefs.gaming37)?icons[s.prefs.gaming37]:'♜'
+ b.setAttribute('aria-label',vt('Choose arcade badge','Elegir insignia de juegos'))
+}
+const theme37=theme
+theme=function(){
+ theme37()
+ const h=document.querySelector('header.hero'),id=kit24().wear.find(isBanner37)
+ if(id)h.style.setProperty('background',paper37(id),'important')
+ h.classList.toggle('premiumHome37',!!id)
+ let lang=$('lang');lang.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12H22"/></svg> '+vt('EN','ES');lang.setAttribute('aria-label',vt('Switch to Spanish','Cambiar a inglés'));h.append(lang)
+ gamePin37()
+}
+style36.textContent+=`
+.hero :is(#lang,.clonelang){position:absolute!important;right:13px;bottom:15px;width:auto!important;display:flex;align-items:center;gap:5px;padding:8px;font-size:13px;z-index:3}
+.hero :is(#gamePin37,.clonegamePin37,.clonebadge198){position:absolute;right:10px;top:50px;z-index:3;border-radius:100%;width:34px;height:34px;padding:0;font-size:20px;line-height:1;min-height:34px}
+.hero .clonebadge198{top:9px}.hero .clonebadge198 svg{width:100%}
+body main .hero #circleLink,.hero .clonecircleLink{display:block;width:max-content;padding:10px 14px;border-radius:14px;background:linear-gradient(120deg,color-mix(in srgb,var(--primary) 22%,var(--paper30)),var(--paper30));border:1px solid var(--primary);font-weight:700}
+.hero :is(#seek32,.cloneseek32){display:block;width:max-content;margin-top:6px}
+.hero.premiumHome37 :is(p,h1,.eyebrow){text-shadow:0 1px 4px var(--paper30)}
+.circle32 .look32{cursor:zoom-in;border-radius:18px}.zoomFriend37 .look32{width:min(74vh,100%)!important;max-width:none!important}.privacy37{margin-bottom:12px}.paperView37 .hero{display:flex;position:relative;overflow:hidden;padding:16px}.paperView37 .hero h1{display:flex;align-items:center}.paperView37 .hero-art{width:28%}
+`

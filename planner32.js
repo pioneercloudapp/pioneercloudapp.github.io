@@ -26,6 +26,7 @@ function populate32(x,date){
  if(!x.type){let e=f.elements;e.date.value=date;e.label29.value=x.title;e.time.value=x.time||'';e.notes.value=x.notes||''}
  f._clone=true;f._remind=x.remind32;f.elements.end32.value=x.end32||''
  if(x.type)f.elements.time32.value=x.time||''
+ ;(x.type?f.elements.time32:f.elements.time).dispatchEvent(new Event('input'))
  f.elements.end32.dispatchEvent(new Event('input'))
  f.scrollIntoView({block:'center'})
 }
@@ -145,6 +146,7 @@ function alert32(kind,id,msg,ref){
  let items=local30('alerts',[]),seen=local30('seen',[])
  if(seen.includes(id))return
  put30('seen',seen.concat(id).slice(-2000));put30('alerts',[{kind,id,msg,ref,at:Date.now()},...items].slice(0,160))
+ dot37();if(kind==='collect'||kind==='badge'||kind==='circle'&&/gift|regalo/i.test(msg))shine37()
  if(kind==='reminder'&&window.Notification?.permission==='granted')try{new Notification('Pioneer Cloud',{body:msg,tag:id})}catch{}
 }
 function due32(){
@@ -164,10 +166,11 @@ function notices32(){
  function update(){put30('alerts',items);draw()}
  function draw(){
  p.replaceChildren()
+ announce37(p);dot37()
  if(!items.length)node30('p',p,'',vt('All caught up.','Todo al día.'))
  for(let x of items){
  let row=node30('div',p,'row32')
- action32(row,(x.read?'':'● ')+x.msg+' · '+new Date(x.at).toLocaleString(vt('en','es')),()=>{
+ action32(row,(x.read?'':'● ')+x.msg+' · '+new Date(x.at).toLocaleString(vt('en-US','es-US'),{hour12:true}),()=>{
  x.read=true;update();d.close();if(x.ref)goDate32(x.ref);else if(x.kind==='shop'){section24=1;pick24=null;tab('arcade')}else if(x.kind==='circle'&&typeof circle32==='function')circle32();else book30()})
  button194(row,'✓',()=>{x.read=true;update()});button194(row,'×',()=>{items=items.filter(v=>v!==x);update()})}
  if(items.some(v=>v.read))action32(p,vt('Clear read','Borrar leídos'),()=>{items=items.filter(v=>!v.read);update()})
@@ -254,7 +257,7 @@ exportData=function(){
 }
 function backup32(){
  let [d,p]=sheet32(vt('Personal backup','Copia personal'))
- node30('p',p,'',vt('Last export · ','Última exportación · ')+(s.lastBackup?new Date(s.lastBackup).toLocaleString():vt('None','Ninguna')))
+ node30('p',p,'',vt('Last export · ','Última exportación · ')+(s.lastBackup?new Date(s.lastBackup).toLocaleString(vt('en-US','es-US'),{hour12:true}):vt('None','Ninguna')))
  node30('p',p,'',vt('Your file includes private records. Keep it safe. Restore replaces this device’s planner and pauses synchronization. Signed-in balances and purchases stay with your account.','El archivo contiene datos privados. Guárdalo bien. La restauración sustituye la agenda local y pausa la sincronización. Tu saldo y compras permanecen en tu cuenta.'))
  action32(p,vt('Save file','Guardar archivo'),exportData);action32(p,vt('Restore from file','Restaurar archivo'),()=>{d.close();restorePicker.click()})
 }
@@ -270,6 +273,7 @@ function utilities32(){
  if(!ready17||loadError)return
  if(!$('seek32')){let b=button194(document.querySelector('.hero-copy'),'⌕ '+vt('Search','Buscar'),search32);b.id='seek32'}
  $('seek32').textContent='⌕ '+vt('Search','Buscar')
+ dot37()
  if(active==='planner'){
  let f=$('dt').form
  enhance32(f,s.events.find(x=>x.id===editId))
@@ -340,7 +344,7 @@ async function recoverText34(){
 }
 
 function validClock35(x){return typeof x==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(x)}
-function span35(x){return validClock35(x.time)?x.time+(validClock35(x.end32)?' – '+x.end32+(x.end32<x.time?' (+1)':''):''):''}
+function span35(x){return validClock35(x.time)?clock37(x.time)+(validClock35(x.end32)?' – '+clock37(x.end32)+(x.end32<x.time?' (+1)':''):''):''}
 function times35(f,box,x){
  const personal=f.classList.contains('task29'),row=node30('div',box,'time35')
  let start=personal?f.elements.time:field32(row,vt('From','Desde'),'time',x?.time||'')
@@ -354,6 +358,7 @@ function times35(f,box,x){
  hint.textContent=n===0?vt('Check the end time','Revisa la hora final'):fmt(((n+1440)%1440)/60)+' h'+(n<0?vt(' · ends next day',' · termina al día siguiente'):'')
  }
  start.addEventListener('input',describe);end.addEventListener('input',describe);describe()
+ pickerTime37(start);pickerTime37(end)
 }
 const closeCss35=document.createElement('style')
 closeCss35.textContent=`

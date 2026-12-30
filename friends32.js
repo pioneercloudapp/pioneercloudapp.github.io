@@ -140,11 +140,13 @@ async function inbox32(p,me,d){
  }catch{box.textContent=vt('Inbox unavailable','Bandeja no disponible')}
 }
 async function refreshCircle32(){
- if(!user19||!ready17||document.hidden||!local30('participate',false))return
- try{let me=await call32('list');if(!me.enabled)return;let data=await social32('inbox')
+ if(!user19||!ready17||document.hidden)return
+ let gen=generation;try{let me=await call32('list');if(!me.enabled)return;let data=await social32('inbox')
+ if(gen!==generation)return;links37(me)
  for(let x of me.links)if(x.status==='received')alert32('circle',x.at+x.code,vt('Friend request','Solicitud de amistad'))
  for(let x of data.items)if(x.incoming||['done','accepted'].includes(x.status))alert32('circle',x.id+x.status,inboxItem32(x))
  put30('rival',data.rival);put30('kindness',data.kindness)
  }catch{}
 }
 setInterval(refreshCircle32,90000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCircle32()})

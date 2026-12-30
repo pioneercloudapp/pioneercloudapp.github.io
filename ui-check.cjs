@@ -95,7 +95,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  assert.equal((await game(1,'finish',{token,score,attempt})).pay,pay)
  await assert.rejects(game(1,'finish',{token,score,attempt}))}
  console.log('Social interactions, private intersection, wallet, challenge and milestones passed')
-  if(process.env.GITHUB_SHA && process.env.GITHUB_REF_NAME==='pioneer-v29-review' && require('node:child_process').execFileSync('git',['log','-1','--pretty=%s'],{encoding:'utf8'}).trim()==='Compare published v30.4 with the tested files and repeat regression checks'){
+  if(process.env.GITHUB_SHA && process.env.GITHUB_REF_NAME==='pioneer-v29-review' && require('node:child_process').execFileSync('git',['log','-1','--pretty=%s'],{encoding:'utf8'}).trim()==='Compare published v30.5 with the tested files and repeat regression checks'){
  for(let attempt=0;attempt<18;attempt++){
  try{
   for (let file of ["arcade36.js","qr32.js","planner32.js","circle32.js","friends32.js","index.html"]) {
@@ -175,10 +175,10 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  await page.locator('dialog[open] .exit35 span').click()
  await page.evaluate(()=>{section24=1;tab('arcade')
  let drop=monday241(new Date('2026-12-28T23:00Z'))
- if(drop.items.includes(31)||drop.items.length!==12||drop.items.at(-1)!==35||listPrice30(35,drop)!==1750)throw Error('hero')
+ if(drop.items.includes(31)||drop.items.length!==16||![35,36,37,40,41].every(id=>drop.items.includes(id))||listPrice30(35,drop)!==1750)throw Error('hero')
  let h=$('body24');h.replaceChildren();shop30(h,kit24(),drop)
  let last=h.querySelector('.store30 article:last-child button')
- if(+last.dataset.fit34!==35)throw Error('last hero')
+ if(+last.dataset.fit34!==21)throw Error('last hero')
  last.click();last.scrollIntoView({block:'center'})
  })
  await page.waitForTimeout(350)
@@ -225,8 +225,8 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  for(let [p,q] of steps){let c=a[p].at(-1);while(a[p].length&&a[p].at(-1)===c&&a[q].length<4)a[q].push(a[p].pop())}
  if(a.some(x=>x.length&&new Set(x).size!==1))throw Error('unsolvable')}
  for(let n of [9,13,17,21])for(let j=0;j<30;j++){let a=maze30(n),q=new Set([n+1]);for(let p of q)for(let d of [-n,1,n,-1])if(a[p+d]===0)q.add(p+d);if(!q.has(n*n-n-2))throw Error('maze')}
- tab('home');tour30();let count=0;while(document.querySelector('.tip30')&&count++<17)document.querySelector('.tip30 button:last-child').click()
- if(count!==14)throw Error('tour '+count)
+ tab('home');tour30();let count=0;while(document.querySelector('.tip30')&&count++<24)document.querySelector('.tip30 button:last-child').click()
+ if(count!==18)throw Error('tour '+count)
  tab('arcade')
  })
  if(width===390){
@@ -357,7 +357,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  await page.locator('.choices31 button').first().click()
  await page.waitForSelector('.snake31')
  await page.keyboard.press('ArrowRight')
- await page.waitForTimeout(2400);await page.locator('#exit24 .primary').click()
+ await page.waitForTimeout(2450)
  await page.waitForSelector('#body24 .stage24 h2')
  const verifiedScore=await page.evaluate(async()=>[kit24().scores[90],(await window.myAccount()).data.arcade24.scores[90]])
  assert.ok(verifiedScore[0]>=1 && verifiedScore[0]<=3)
