@@ -426,7 +426,7 @@ function collect18(){return `<h2>${bilingual('My collectibles ♡','Mis coleccio
 function milestone18(i){let [p,n,en,es]=milestones18[i];modal17(bilingual(n,esBadges197[i]),`<p>${p}% · ${bilingual('Personal progress','Progreso personal')}</p><a target="_blank" rel="noopener" href="https://www.jw.org/${s.prefs.lang==='es'?'es/b%C3%BAsquedas':'en/search'}/?q=${encodeURIComponent(bilingual(en,es))}">${bilingual(en,es)} ↗</a>`)}
 function fold18(title,desc,html){return `<details class="fold18"><summary>${title}<br><small>${desc}</small></summary>${html}</details>`}
 function profileCard18(){return `<div class="profile18">${avatar18(s.prefs.avatar||{})}<div style="flex:1"><b>${bilingual('My pioneer journey ♡','Mi camino de precursor ♡')}</b><br><small>${bilingual(s.pioneer==='auxiliary'?'Auxiliary Pioneer':'Regular Pioneer',s.pioneer==='auxiliary'?'Precursor Auxiliar':'Precursor Regular')}</small></div><button onclick="tab('profile')">${bilingual('My profile','Mi perfil')} ›</button></div>`}
-const apply18=applyTab;applyTab=function(){apply18();let x=$('extra');if(active==='home'){let g=$('app').querySelector('.overview');g.insertAdjacentHTML('afterbegin',profileCard18());let sel=g.querySelector('select[onchange="s.pioneer=this.value;save()"]');if(sel){let card=g.querySelector('.profile18 div');card.querySelector('small').replaceWith(sel);g.querySelector('.profile18').insertAdjacentHTML('beforeend',`<button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>`);g.querySelectorAll('label').forEach(l=>{if(l.textContent.trim()===bilingual('Pioneer type','Tipo de precursor'))l.remove()})}}if(active==='profile'){x.innerHTML=`<button onclick="tab('home')">‹ ${bilingual('Home','Inicio')}</button><section><div class="profilePortrait182" style="width:80px;margin:auto">${avatar18(s.prefs.avatar||{})}</div><h2>${bilingual('My profile ♡','Mi perfil ♡')}</h2><button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>${fold18(bilingual('Personalization','Personalización'),bilingual('Colors, illustrations, background and activities','Colores, ilustraciones, fondo y actividades'),settings()+plannerColors())}${collect18()}</section>`}if(active==='settings'){let sections=[...x.querySelectorAll(':scope > section')],find=t=>sections.find(e=>t.test(e.querySelector('h2')?.textContent||''))?.outerHTML||'';let backup=find(/Your data|Tus datos/),privacy=privacy15(),help=feedback();x.innerHTML=profileCard18()+fold18(bilingual('Privacy & security','Privacidad y seguridad'),' ',privacy)+fold18(bilingual('Your data & backups','Tus datos y copias'),' ',backup)+fold18(bilingual('Help & discover','Ayuda y descubre'),' ',help+`<p>${bilingual('Pioneer Cloud · v30.4','Nube del Precursor · v30.4')}</p>`)} };
+const apply18=applyTab;applyTab=function(){apply18();let x=$('extra');if(active==='home'){let g=$('app').querySelector('.overview');g.insertAdjacentHTML('afterbegin',profileCard18());let sel=g.querySelector('select[onchange="s.pioneer=this.value;save()"]');if(sel){let card=g.querySelector('.profile18 div');card.querySelector('small').replaceWith(sel);g.querySelector('.profile18').insertAdjacentHTML('beforeend',`<button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>`);g.querySelectorAll('label').forEach(l=>{if(l.textContent.trim()===bilingual('Pioneer type','Tipo de precursor'))l.remove()})}}if(active==='profile'){x.innerHTML=`<button onclick="tab('home')">‹ ${bilingual('Home','Inicio')}</button><section><div class="profilePortrait182" style="width:80px;margin:auto">${avatar18(s.prefs.avatar||{})}</div><h2>${bilingual('My profile ♡','Mi perfil ♡')}</h2><button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>${fold18(bilingual('Personalization','Personalización'),bilingual('Colors, illustrations, background and activities','Colores, ilustraciones, fondo y actividades'),settings()+plannerColors())}${collect18()}</section>`}if(active==='settings'){let sections=[...x.querySelectorAll(':scope > section')],find=t=>sections.find(e=>t.test(e.querySelector('h2')?.textContent||''))?.outerHTML||'';let backup=find(/Your data|Tus datos/),privacy=privacy15(),help=feedback();x.innerHTML=profileCard18()+fold18(bilingual('Privacy & security','Privacidad y seguridad'),' ',privacy)+fold18(bilingual('Your data & backups','Tus datos y copias'),' ',backup)+fold18(bilingual('Help & discover','Ayuda y descubre'),' ',help+`<p>${bilingual('Pioneer Cloud · v30.5','Nube del Precursor · v30.5')}</p>`)} };
 // Recovery: never write during boot; check both stores and retain nonempty snapshots.
 const diagnostics18=[];let booting18=false;const log18=(msg)=>{diagnostics18.push(new Date().toISOString()+' '+msg);console.info('[Planner]',msg)};
 function meaningful18(v){return valid17(v)&&(v.events.length||v.base.some(Boolean)||v.credit.some(Boolean)||v.visits?.length||v.studies?.length||v.bin21?.length||v.targets.some(n=>n!==50)||v.prefs?.avatar||v.prefs?.scriptures?.length)}
@@ -3024,9 +3024,17 @@ const lex26=["ABACK ABAFT ABASE ABASH ABATE ABBES ABBEY ABBOT ABEAM ABETS ABHOR 
 const pools26=['BEACH BRUSH BERRY SHINE SKATE CRANE NORTH CLEAR DRIVE FLUTE SWEET HONEY BROWN DANCE ROUND SPACE WATER WHITE HOUSE SWING PAINT GRAPE PLANT GREEN NIGHT SUNNY LEMON CHEST MANGO TOWER OCEAN TRAIN TRAIL BLACK FAITH HEART LIGHT CLOUD PEACH DREAM QUEEN SMILE MAGIC PIANO NOTES SOUND BRAVE APPLE RIVER STORM SUGAR TIGER BREAD SHELL TABLE PEACE GRASS PEARL BRAIN CLOCK ANGEL FRUIT CHAIR SLEEP SHEEP GUIDE MOUSE SHEET SKIRT SHARE LAUGH SMALL GLOVE ALIVE MUSIC QUIET CANDY CARRY SHIRT WRITE VOICE HAPPY SHOES HORSE EARTH SOUTH CROWN TEACH STORE WATER STORY FLAME FIELD LEARN TREES STARS GRAIN FROST CLEAN SMELL','FRESA NUBES PERRO CIELO SOLAR RELOJ CAMPO VERDE NOCHE FELIZ AMIGO FRUTA TORRE VERBO VIAJE TIGRE NUEVO MUNDO PLAYA LUCES LECHE RATON CANTO ARENA NEGRO CASAS ARBOL PERLA REINA AGUAS LINDO PAPEL LIBRO VIVIR MENTE SUEÑO TAREA BARCO PIANO NIÑOS GRUPO CAMAS CLASE PLATA GATOS CABRA ABEJA DULCE TIENE MONTE ESTAR VUELO COLOR OVEJA PANES HOJAS BRAZO MOVIL CLAVE DANZA FAROS GENTE BOLSA TAZAS LLAVE LLENO LARGO PECHO DEDOS BUENO LEYES NARIZ JOVEN SALTO SABER AYUDA PASOS REINO MIRAR AVION CALOR SIGLO ROCAS PUROS CINCO MUJER VELAS SUAVE FLOTA'].map((s,l)=>[...new Set(s.split(' ').filter(x=>lex26[l].has(x)))])
 let last26=''
 function randomWord26(l){
- const bank=bank26(l),today=bank[Math.floor(Date.parse(eastern250())/86400000)%bank.length]
- const p=pools26[l].filter(w=>w!==last26&&w!==today)
- return last26=p[Math.floor(Math.random()*p.length)]
+ const seen=local30('recentWord37'+l,[]),p=pools26[l].filter(w=>!bank26(l).includes(w)&&!seen.includes(w)&&w!==last26)
+ if(!p.length){put30('recentWord37'+l,[]);return last26=pools26[l].find(w=>!bank26(l).includes(w)&&w!==last26)}
+ last26=p[Math.floor(Math.random()*p.length)];put30('recentWord37'+l,[...seen,last26].slice(-40));return last26
+
+
+}
+function guestAnswer37(date,l,resume){
+ let key='guest37'+date+l,prior=local30(key,null),seen=local30('dailySeen37'+l,[]),pool=bank26(l).filter(w=>!seen.includes(w))
+ if(prior)return prior
+ let word=resume?.rows?.length?bank26(l)[Math.floor(Date.parse(date)/86400000)%bank26(l).length]:pool[Math.floor(Math.random()*pool.length)]
+ put30(key,word);put30('dailySeen37'+l,[...seen,word].slice(-24));return word
 }
 function wordMenu26(){
  stop24()
@@ -3035,7 +3043,7 @@ function wordMenu26(){
  const box=host.firstElementChild;box.classList.add("menu26")
  if(w?.done){
   if(w.rows?.length){
-   const b=bank26(w.lang),answer=w.answer||b[Math.floor(Date.parse(w.date)/86400000)%b.length],won=w.rows.at(-1)===answer
+   const b=bank26(w.lang),answer=w.answer||local30("guest37"+w.date+w.lang,null)||b[Math.floor(Date.parse(w.date)/86400000)%b.length],won=w.rows.at(-1)===answer
    let grid=document.createElement('div');grid.className='letters248'
    for(let row of w.rows){
     const a=[...answer],marks=[1,1,1,1,1]
@@ -4019,7 +4027,8 @@ function play24(game,replay=false,practice=false,session=null){
  button194(result,vt('Challenge a friend','Retar a un amigo'),()=>pickFriend32(x=>challenge32(x,match)))}
  if(game!==10&&score>previous27){
  let el=document.createElement('p');el.textContent='✦ '+vt('Personal best','Récord personal')+(previous27?' · +'+(score-previous27):'');el.style.color='var(--primary)';result.querySelector('h2').after(el)
- }if(recap){let p=document.createElement('p');p.textContent=recap;result.querySelector('h2').after(p)}if(game!==10)button194(result,vt('Play again','Otra vez'),()=>play24(game,true)).className='primary'
+ }if(recap){let p=document.createElement('p');p.textContent=recap;result.querySelector('h2').after(p)}if(game!==10)button194(result,vt('Play again','Otra vez'),()=>{choice31=level;play24(game,true)}).className='primary'
+ if(game!==10)button194(result,vt('Change level','Cambiar nivel'),()=>play24(game))
  if(game===10){
   if(!practice)button194(result,vt('View results','Ver resultados'),wordMenu26)
   button194(result,vt('Random word · 100 coins','Palabra al azar · 100 monedas'),()=>play24(10,true,true)).className='primary'
@@ -4033,7 +4042,14 @@ function play24(game,replay=false,practice=false,session=null){
  
 show();host.scrollIntoView({block:'start'})
  const random=n=>Math.floor(Math.random()*n),symbols=['✿','★','☁','♥','◆','☀','☂','☘','☕','♪','❀','☾'],colors=['#ffacc3','#ffe18a','#99dbff','#c7b0ff','#91debf','#ffb986']
- if(replay){start();return}
+ if(replay){
+ if([0,3,11,13,16].includes(game)){
+ let count=node30('div',board,'count37');count.role='status'
+ let list=['3','2','1',vt('Go!','¡Ya!')]
+ let tick=()=>{if(!list.length){started36=performance.now();start();return}count.textContent=list.shift();later(tick,list.length?720:370)}
+ tick()
+ }else start()
+ return}
  function cells(n,list,fn){
  board.className='board24';board.style.gridTemplateColumns='repeat('+n+',1fr)';board.replaceChildren()
  return list.map((v,i)=>{let b=button194(board,'',()=>fn(i));b.setAttribute('aria-label',String(i+1));return b})
@@ -4042,7 +4058,7 @@ show();host.scrollIntoView({block:'start'})
  const resume=practice?null:currentWord249(),lang=resume?.lang??vt(0,1),date=eastern250(),day=Math.floor(Date.parse(date)/86400000)
  daily={lang,date,rows:resume?.rows.slice()||[],done:false}
  const bank=bank26(lang)
- const answer=practice?randomWord26(lang):user19?null:bank[day%bank.length],max=6,rows=[],seen={},buttons={}
+ const answer=practice?randomWord26(lang):user19?null:guestAnswer37(date,lang,resume),max=6,rows=[],seen={},buttons={}
  let word='',done=false
  board.innerHTML='<div class="letters248"></div><div class="keys248"></div>'
  let grid=board.firstElementChild,keys=board.lastElementChild
@@ -4506,7 +4522,7 @@ show();host.scrollIntoView({block:'start'})
  duel.draw(0,0)
  function nextCup(){
   if(cups.length===0||rack.length===0||!attempts)return duel.end(6-cups.length,6-rack.length)
-  novaTurn=false;locked=false;breeze()
+  novaTurn=false;locked=false;breeze();send37.disabled=rail37.disabled=false
  }
  function cupNova(){
   if(!cups.length)return nextCup()
@@ -4516,9 +4532,15 @@ show();host.scrollIntoView({block:'start'})
   novaFlight={k:0,x:a+(Math.random()*2-1)*error,y:b+(Math.random()*2-1)*error}
  }
  function breeze(){wind=(random(13)-6)*(level+1)*2.25;left.textContent=attempts+vt(' throws',' tiros')}
- function aimAt(){let [a,b]=aim;return [clamp(a*1.35,-155,155),clamp(-b*(touch?2.25:1.75),5,290)]}
+ function aimAt(){let [a,b]=aim;return [fixed37?+rail37.value:clamp(a*1.35,-155,155),clamp(-b*(touch?2.25:1.75),5,290)]}
+ const rail37=node30('input',board,'cup37');rail37.type='range';rail37.min=-130;rail37.max=130;rail37.value=0;rail37.setAttribute('aria-label',vt('Aim left or right','Apunta a izquierda o derecha'))
+ let fixed37=false,depth37=189
+ const send37=button194(board,vt('Throw','Lanzar'),()=>{if(!locked&&!press)fire37(+rail37.value,depth37)})
+ function fire37(x,y){dx=x;dy=y;flight=0;locked=true;attempts--;send37.disabled=rail37.disabled=true}
+ rail37.oninput=()=>fixed37=true
+ note.textContent=vt('Slide to aim. Drag up on the court for distance.','Desliza para apuntar. Arrastra hacia arriba para ajustar la distancia.')
  breeze()
- shoot=()=>{if(aim[1]>-15)return;[dx,dy]=aimAt();flight=0;locked=true;attempts--}
+ shoot=()=>{if(aim[1]>-15)return;let [x,y]=aimAt();depth37=y;fire37(x,y)}
  draw=dt=>{
  sky('#493870','#957bc9')
  rect(21,13,278,324,28,'#fff0cc');rect(25,17,270,316,24,'#377e99')
@@ -4542,11 +4564,15 @@ show();host.scrollIntoView({block:'start'})
  }
  label(wind===0?vt('No wind','Sin viento'):wind<0?vt('Wind pushes left · Aim right','Viento a la izquierda · Apunta a la derecha'):vt('Wind pushes right · Aim left','Viento a la derecha · Apunta a la izquierda'),160,226,'#ffefae',12)
  if(wind){let end=160+wind;line(160,242,end,242,'#fff',3);for(let j of [-1,1])line(end,242,end-Math.sign(wind)*6,242+j*5,'#fff',2)}
- if(!locked&&aim){
- let [a,b]=aimAt()
- for(let k=1;k<=[12,10,7,6][level];k++)disk(160+a*k/12+wind*(k/12)**2,307-b*k/12,2.6,'#fff')
- if(level<2){ctx.beginPath();ctx.arc(160+a+wind,307-b,11,0,tau);ctx.lineWidth=3;ctx.strokeStyle=level?'#ffffff85':'#fff';ctx.stroke()}
- note.textContent=vt('Power ','Fuerza ')+Math.round(b/2.9)+'%'
+ if(!locked){
+ let [a,b]=aim?aimAt():[+rail37.value,depth37]
+ for(let j=1;j<=14;j++){let u=j/14;disk(160+a*u+wind*u*u,307-b*u-256*u*(1-u),2.3,'#ffffffca')}
+ ctx.beginPath();ctx.arc(160+a+wind,307-b,10,0,tau);ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.stroke()
+ if(aim)note.textContent=vt('Distance ','Distancia ')+Math.round(b/2.9)+'%'
+
+
+
+
  }
  if(bounce){
  let b=bounce,k=Math.min(1,(t-b.t)/.57),x=b.x+b.u*k,y=b.y+b.v*k+35*k*k
@@ -4734,7 +4760,7 @@ show();host.scrollIntoView({block:'start'})
  function bowling(){
  let rack=[],ball=0,round=1,rolling=false,lanes=[22,19,17],target=160
  board.className=''
- board.innerHTML='<svg class="bowl241" viewBox="0 0 320 338"><defs><linearGradient id="wood241" x2="0" y2="1"><stop stop-color="#fbe9c1"/><stop offset="1" stop-color="#edb785"/></linearGradient><radialGradient id="ball241" cx=".3" cy=".25" r=".8"><stop stop-color="#dba2ff"/><stop offset="1" stop-color="#5746a3"/></radialGradient></defs><rect width="320" height="338" rx="18" fill="#493561"/><path d="M12 338L68 12H252L308 338" fill="url(#wood241)" stroke="#b48679" stroke-width="8"/>'+Array.from({length:7},(_,i)=>'<path d="M'+(52+36*i)+' 338L'+(91+23*i)+' 12" stroke="#965f4130"/>').join('')+'<g id="rack241"></g><line id="aim241" x1="160" y1="292" x2="160" y2="55" stroke="#724683" stroke-dasharray="6 5" stroke-width="3"/><g id="ballGroup241" transform="translate(160 292)"><circle r="24" fill="url(#ball241)"/><g fill="#45346c"><circle cx="-7" cy="-9" r="3"/><circle cx="3" cy="-12" r="3"/><circle cy="0" r="3"/></g></g></svg><input aria-label="'+vt('Aim','Apuntar')+'" type="range" value="160" min="76" max="244">'
+ board.innerHTML='<svg class="bowl241" viewBox="0 0 320 338"><defs><linearGradient id="wood241" x2="0" y2="1"><stop stop-color="#fbe9c1"/><stop offset="1" stop-color="#edb785"/></linearGradient><radialGradient id="ball241" cx=".3" cy=".25" r=".8"><stop stop-color="#dba2ff"/><stop offset="1" stop-color="#5746a3"/></radialGradient></defs><rect width="320" height="338" rx="18" fill="#493561"/><path d="M12 338L68 12H252L308 338" fill="url(#wood241)" stroke="#b48679" stroke-width="8"/>'+Array.from({length:7},(_,i)=>'<path d="M'+(52+36*i)+' 338L'+(91+23*i)+' 12" stroke="#965f4130"/>').join('')+'<g id="rack241"></g><line id="aim241" x1="160" y1="292" x2="160" y2="51" stroke="#724683" stroke-dasharray="6 5" stroke-width="3"/><g id="ballGroup241" transform="translate(160 292)"><circle r="24" fill="url(#ball241)"/><g fill="#45346c"><circle cx="-7" cy="-9" r="3"/><circle cx="3" cy="-12" r="3"/><circle cy="0" r="3"/></g></g></svg><input aria-label="'+vt('Aim','Apuntar')+'" type="range" value="160" min="76" max="244">'
  let slider=board.querySelector('input'),roll=button194(board,vt('Roll','Lanzar'),launch)
  roll.className='primary'
  function reset(){slider.value=160+(random(2)?1:-1)*(35+random(44));slider.oninput();rack=[];for(let r=0;r<4;r++)for(let i=0;i<4-r;i++)rack.push({x:160+(i-(3-r)/2)*35,y:54+r*23});ball=0}
@@ -4751,24 +4777,24 @@ show();host.scrollIntoView({block:'start'})
  $('ballGroup241').setAttribute('transform','translate('+anchor+' 292)')
  $('aim241').setAttribute('x1',anchor)
  $('aim241').setAttribute('x2',target)
- info.textContent=vt('Aim for the front pin. Lock the white bar on gold.','Apunta al primer bolo. Fija la barra blanca en la zona dorada.')
+ info.textContent=vt('Lock the dotted line, then roll on gold for power.','Fija la línea y lanza en la zona dorada para dar fuerza.');meter.hidden=true
  roll.textContent=vt('Lock aim','Fijar dirección')
  }
  function launch(){
  if(rolling||!live)return
  if(!armed){
- armed=true;release=deviation();slider.disabled=true
+ armed=true;release=0;meter.hidden=false;slider.disabled=true
  $('aim241').setAttribute('x2',target+release)
  mark=64+random(24)
  meter.firstChild.style.cssText='left:'+mark+'%;width:'+[22,17,13,10][level]+'%'
  phase=0;meter.lastChild.style.left='0%'
  powerStart=performance.now()
- info.textContent=vt('Power · Roll on gold. Red can send the ball into the gutter.','Fuerza · Lanza en la zona dorada. El rojo puede mandar la bola a la canaleta.')
+ info.textContent=vt('Roll on gold for power.','Lanza en la zona dorada para dar fuerza.')
  roll.textContent=vt('Roll','Lanzar');return
  }
  force=Math.max(.12,1-Math.abs(phase-mark)/[47,41,36,31][level])
  rolling=roll.disabled=slider.disabled=true
- let begin=performance.now(),start=rack.length,curve=release+(phase-mark)*.56,previous=292,gutter=false;cancelAnimationFrame(frame)
+ let begin=performance.now(),start=rack.length,curve=0,previous=292,gutter=false;cancelAnimationFrame(frame)
  function fly(t){
  if(!live)return
  let u=Math.min(1,(t-begin)/(1100-410*force)),x=anchor+(target-anchor)*u+curve*u*u,y=292-241*u
@@ -4801,7 +4827,7 @@ show();host.scrollIntoView({block:'start'})
  let powerStart=0
  let meter=document.createElement('div'),phase=0,mark=50
  meter.className='swing242';meter.innerHTML='<span></span><b></b>';roll.before(meter)
- function deviation(){return (phase-mark)*[2,2.45,2.9,3.25][level]}
+
  function swing(){
  mark=30+random(41);let origin=performance.now(),seed=Math.random()*6
  meter.firstChild.style.cssText='left:'+mark+'%;width:'+[15,11,8,6][level]+'%'
@@ -5660,7 +5686,7 @@ async function commit251(next,purchase=false){
  if(user19)verified22()
  refresh196()
  document.querySelectorAll('.wallet242,.balance24').forEach(b=>b.innerHTML=coin24(next.coins)+' '+vt('Cloud Coins','Monedas de Nubes')+' ›')
- const points=document.querySelector('.dailybar30 button');if(points)points.textContent=vt('✦ Daily challenge','✦ Reto diario')+' · '+next.extra30.points+' pts'
+ const points=document.querySelector('.challenge37');if(points)points.textContent=vt('✦ Daily challenge','✦ Reto diario')+' · '+next.extra30.points+' pts'
 }
 let opening251=false
 async function challenge251(){
@@ -6045,13 +6071,14 @@ function friendPlay34(){
 function browse30(host,k){
  const v=k.extra30,n=v.day===eastern250()?v.today.length:0
  let bar=node30('div',host,'chips30 dailybar30')
- button194(bar,vt('✦ Daily challenge','✦ Reto diario')+' · '+v.points+' pts',challenge251)
+ let challenge37=button194(bar,vt('✦ Daily challenge','✦ Reto diario')+' · '+v.points+' pts',challenge251)
  button194(bar,vt('▤ Collection','▤ Colección'),book30)
  let daily=button194(host,'',wordMenu26);daily.className='daily30';daily.innerHTML=tile24(10)+'<div><strong>'+gameTitle24(10)+'</strong><br>'+wordLabel249()+'<br><small>✦ '+vt('Mystery reward','Premio sorpresa')+'</small></div>'
  let prog=node30('div',host,'track30');prog.innerHTML='<b>'+vt('Different games','Juegos distintos')+' · '+n+'</b>'+[3,5,10].map((m,i)=>'<span>'+(n>=m?'✓ ':'')+m+' → '+[50,100,200][i]+'</span>').join('')+'<progress max="10" value="'+Math.min(10,n)+'"></progress>'
  if(section24===0)button194(host,vt('Play with a friend ›','Jugar con un amigo ›'),friendPlay34).className='pair34'
  let fold=node30('details',host,'moreGames31'),sum=node30('summary',fold,'',vt('Daily milestones','Metas diarias')+' · '+Math.min(n,10)+'/10')
  fold.append(prog)
+bar.prepend(fold);challenge37.className='challenge37';host.append(challenge37)
  node30('h3',host,'',section24===3?vt('Personal bests','Marcas personales'):vt('All games','Todos los juegos'))
  let grid=node30('div',host,'cards30')
  for(let j of lineup30){
@@ -6371,7 +6398,7 @@ function tour30(){
  ['planner','.dates30','Open Availability. Drag across half hours. Copy includes only free times.','Abre Disponibilidad y arrastra por bloques de media hora. Solo se copian las horas libres.'],
  ['visits','#extra .recordForm18','Add a return visit or switch to Bible studies. Find ministry material in Resources.','Añade una revisita o cambia a cursos bíblicos. Busca material en Recursos.'],
  ['resources','#extra section','Open the weekly material or choose a ministry resource.','Abre el material semanal o elige un recurso para la predicación.'],
- ['arcade','.dailybar30','Answer daily questions and save a spiritual gem for points.','Responde a las preguntas y guarda una perla espiritual para ganar puntos.'],
+ ['arcade','.challenge37','Answer daily questions and save a spiritual gem for points.','Responde a las preguntas y guarda una perla espiritual para ganar puntos.'],
  ['arcade','.card30','Tap a game to see its goal. Reach it for the full reward or earn partial coins.','Toca un juego para ver la meta. Puedes ganar la recompensa completa o una parte.'],
  ['arcade','.store30 article','Preview before buying. Tap the heart to save an item for later.','Mira el artículo antes de comprar. Toca el corazón para guardarlo.'],
  ['home','.journey23','Tap your avatar to change your look. Choices save automatically and you can undo them.','Toca tu avatar para cambiar tu estilo. Los cambios se guardan solos y puedes deshacerlos.'],
@@ -6418,7 +6445,7 @@ async function buy30(kit,btn){
  }
 }
 
-</script><script src="planner32.js?v=304"></script><script src="qr32.js"></script><script src="circle32.js?v=304"></script><script src="friends32.js?v=304"></script><script src="arcade36.js"></script><script>
+</script><script src="planner32.js?v=305"></script><script src="qr32.js"></script><script src="circle32.js?v=305"></script><script src="friends32.js?v=305"></script><script src="arcade36.js?v=305"></script><script>
 initCloud19();
 
 

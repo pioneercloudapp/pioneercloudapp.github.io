@@ -7,6 +7,7 @@ function mini30(game,l,board,left,api){
  stage.onpointerup=e=>{if(!down)return;let a=e.clientX-down[0],b=e.clientY-down[1];down=null;if(Math.hypot(a,b)>10)move(Math.abs(a)>Math.abs(b)?a>0?1:3:b>0?2:0)}
  api.keys=k=>{let i=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'].indexOf(k);if(i<0)i='wdsa'.indexOf(k.toLowerCase());if(i<0)return false;move(i);return true}
  ;[3,0,2,1].forEach(i=>button194(controls,'↑→↓←'[i],()=>move(i)))
+if(game===18)controls.classList.add('pad37')
  }
  if(game===18)return snake31(stage,hint,l,api,directions)
  if(game===19){
@@ -81,8 +82,8 @@ function snake31(stage,hint,l,api,directions){
  if(now-last>=period()){
  const next=queue.shift()??dir,q=body[0]+[-n,1,n,-1][next]
  if(q<0||q>=n*n||Math.abs(q%n-body[0]%n)>1){
- waiting=true;paint(1);hint.textContent=vt('Edge · turn to continue','Borde · gira para continuar')
- return
+paint(1);return api.end(api.score)
+
  }
  api.effort();dir=next;if(api.session)api.session.moves+=dir;old=body.slice();last=now
  if(body.slice(0,-1).includes(q))return api.end(api.score)
@@ -150,7 +151,7 @@ function sort31(stage,hint,l,api,controls){
  let original,data,undo,picked,busy=false,symbols=local30('symbols',false)
  const ink=['#ec7791','#6bb9f4','#eab647','#61cda6','#ac84eb','#ef9353','#68d9dd','#da75cd']
  function next(){
- let n=Math.min(8,3+l+Math.floor(api.score/2)),mix=mix31(n,3+l*3+api.score)
+ let n=Math.min(8,[3,4,5,7][l]+Math.floor(api.score/2)),mix=mix31(n,Math.min(48,[3,7,13,21][l]+api.score))
  if(!mix.a.some(b=>!b.length))mix.a.push([]);original=mix.a;reset()
  }
  function reset(){undo=[];picked=-1;busy=false;data=copy194(original);draw()}
@@ -159,7 +160,7 @@ function sort31(stage,hint,l,api,controls){
  stage.replaceChildren()
  data.forEach((cup,i)=>{
  let b=chip30(stage,'',()=>pour(i),picked===i);b.setAttribute('aria-label',vt('Bottle ','Botella ')+(i+1)+' · '+cup.map(c=>c+1).join(' '))
- if(picked>=0&&picked!==i&&cup.length<4&&(!cup.length||cup.at(-1)===data[picked].at(-1)))b.classList.add('valid36')
+ if(l<2&&picked>=0&&picked!==i&&cup.length<4&&(!cup.length||cup.at(-1)===data[picked].at(-1)))b.classList.add('valid36')
  for(let c of cup){let layer=node30('span',b,'',symbols?'●◆▲★✿■♥☀'[c]:'');layer.style.backgroundColor=ink[c]}
  })
  }
@@ -167,9 +168,9 @@ function sort31(stage,hint,l,api,controls){
  if(busy||!api.live)return
  let into=data[i],from=data[picked],c=from?.at(-1)
  if(picked===i){picked=-1;draw();return}
- if(!from){if(!into.length){hint.textContent=vt('Pick a color first','Elige primero un color');return}picked=i;draw();hint.textContent=vt('Tap a glowing bottle','Toca una botella iluminada');return}
+ if(!from){if(!into.length){hint.textContent=vt('Pick a color first','Elige primero un color');return}picked=i;draw();hint.textContent=l<2?vt('Tap a glowing bottle','Toca una botella iluminada'):vt('Choose a destination','Elige el destino');return}
  if(into.length===4||into.length&&into.at(-1)!==c){
- hint.textContent=into.length===4?vt('Full · choose a glowing bottle','Llena · elige una botella iluminada'):vt('Match the top color or use an empty bottle','Busca el mismo color arriba o una botella vacía')
+ hint.textContent=l>1?vt('That pour doesn’t fit','No cabe esa mezcla'):into.length===4?vt('Full · choose a glowing bottle','Llena · elige una botella iluminada'):vt('Match the top color or use an empty bottle','Busca el mismo color arriba o una botella vacía')
  stage.children[i].animate([{opacity:.4},{opacity:1}],{duration:240});return}
  let a=stage.children[picked],b=stage.children[i],dx=b.offsetLeft-a.offsetLeft,dy=b.offsetTop-a.offsetTop
  busy=true;a.style.zIndex=3;api.effort()
@@ -197,8 +198,8 @@ function regalia36(id){
  })[id]
  return '<g class="crown36" stroke-linejoin="round"><path d="'+d+'" fill="'+metal+'" stroke="#733846" stroke-width="1.3"/><path fill="'+gem+'" stroke="white" d="M70 10L76 18L70 25L64 18Z"/><path d="M51 20L60 21M80 21L89 20" stroke="#fff8df" stroke-width="2"/></g>'
 }
-function silk36(){
- return '<g stroke="#ffbf93" stroke-width="1.5" stroke-linejoin="round"><path fill="#193141" d="M10 140Q15 107 52 101L70 114L88 101Q125 107 130 140Z"/><path fill="#118687" d="M14 121L38 99L70 114L102 99L126 121L98 111L70 138L42 111Z"/><path fill="#182837" fill-rule="evenodd" d="M34 46Q53 56 70 51Q87 56 106 46L101 67Q96 82 70 68Q44 82 39 67ZM42 56Q56 51 65 61Q51 76 42 56ZM98 56Q84 51 75 61Q89 76 98 56Z"/>'+[1,-1].map(f=>'<g transform="translate(70 0) scale('+f+' 1)"><path stroke="#12404a" stroke-width="2.6" fill="none" d="M1 55L10 48L17 39M2 57L19 51L29 39M2 65L14 73L25 80M2 67L9 78L18 83"/><path fill="none" d="M0 121L10 116L16 107M1 123L16 119L24 112M1 124L14 124L23 132M0 126L9 130L14 138"/></g>').join('')+'<ellipse cx="70" cy="62" rx="5" ry="8" fill="#087773"/><circle cx="70" cy="53" r="3.7" fill="#13333c"/><path d="M70 113L76 123L70 133L64 123Z" fill="#6ff4cc"/></g>'
+function silk36(body){
+ return '<g stroke="#ffbf93" stroke-width="1.5" stroke-linejoin="round">'+(body?'<path fill="#193141" d="M10 140Q15 107 52 101L70 114L88 101Q125 107 130 140Z"/><path fill="#118687" d="M14 121L38 99L70 114L102 99L126 121L98 111L70 138L42 111Z"/>':'<path fill="#182837" fill-rule="evenodd" d="M34 46Q53 56 70 51Q87 56 106 46L101 67Q96 82 70 68Q44 82 39 67ZM42 56Q56 51 65 61Q51 76 42 56ZM98 56Q84 51 75 61Q89 76 98 56Z"/>')+[1,-1].map(f=>'<g transform="translate(70 0) scale('+f+' 1)">'+(body?'<path fill="none" d="M0 121L10 116L16 107M1 123L16 119L24 112M1 124L14 124L23 132M0 126L9 130L14 138"/>':'<path stroke="#12404a" stroke-width="2.6" fill="none" d="M1 55L10 48L17 39M2 57L19 51L29 39M2 65L14 73L25 80M2 67L9 78L18 83"/>')+'</g>').join('')+''+(body?'<path d="M70 113L76 123L70 133L64 123Z" fill="#6ff4cc"/>':'<ellipse cx="70" cy="62" rx="5" ry="8" fill="#087773"/><circle cx="70" cy="53" r="3.7" fill="#13333c"/>')+'</g>'
 }
 function polo36(a){
  a.shirt='#782737';a.clothing='Shirt'
@@ -248,3 +249,11 @@ function bundle36(host,kit,drop,sale){
  button194(box,missing.length?vt('Preview last item','Ver último artículo'):vt('✓ Owned · Open Purchased','✓ En tu armario · Ver compras'),()=>missing.length?host.querySelector('[data-fit34="'+missing[0]+'"]')?.click():studio30(true))
  }
 }
+style36.textContent+=`
+body .center30.pad37{display:grid!important;grid-template-columns:repeat(3,54px);justify-content:center;gap:4px}
+body .pad37 button{height:45px;width:54px;padding:0;margin:0;font-size:21px;touch-action:manipulation}
+.pad37 button:nth-child(1){grid-area:2/1}.pad37 button:nth-child(2){grid-area:1/2}.pad37 button:nth-child(3){grid-area:3/2}.pad37 button:nth-child(4){grid-area:2/3}.pad37 button:nth-child(5){grid-area:2/2}
+.count37{font-size:66px;text-align:center;color:var(--primary);padding:18vh 0;font-weight:900}
+body #arc24 .cup37{display:block;width:90%;margin:0 auto;accent-color:var(--primary);height:36px;touch-action:pan-y}
+#arc24 .challenge37{width:100%;background:var(--primary);color:#1b1321;font-weight:bold;margin:8px 0;padding:14px}
+`
