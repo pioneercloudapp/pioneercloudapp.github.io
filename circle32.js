@@ -19,11 +19,12 @@ async function circle32(){
  }
  function draw(){
  p.replaceChildren()
+ privacy37(p);if(me.enabled)links37(me)
  if(!me.enabled){
  node30('p',p,'',vt('Optional. Friends you approve see your chosen name, Cloud ID, look and selected decorations. People you invite see your name and ID. Your planner stays private.','Es opcional. Los amigos que aceptes verán tu nombre, Cloud ID, avatar y adornos elegidos. Los invitados verán tu nombre e ID. Tu agenda es privada.'))
  let name=field32(p,vt('Display name','Nombre visible'),'text',s.prefs.avatar?.nickname248||'');name.maxLength=30
  action32(p,vt('Join Cloud Circle','Activar Cloud Circle'),()=>name.value.trim()&&run('join',{name:name.value.trim()}));return}
- profile32(p,{...me,look:{avatar:{...s.prefs.avatar,reward244:null,snow30:false},wear:kit24().wear}},true)
+ profile32(p,{...me,look:{avatar:{...s.prefs.avatar,reward244:null,snow30:false},wear:kit24().wear.filter(i=>!isBanner37(i)||s.prefs.socialBanner37===true)}},true)
  let row=node30('div',p,'row32')
  button194(row,vt('+ Add friend','+ Añadir amigo'),add)
  let pending=me.links.filter(x=>x.status!=='friends')
@@ -60,7 +61,9 @@ async function circle32(){
  name.maxLength=30;const flags=['','sun','moon','strawberry','cherry','heart'],ids=[null,...kit24().extra30.wins.filter(x=>[13,18,19,21,22].includes(x))]
  let flag=select32(c,vt('Decoration','Adorno'),[vt('None','Ninguno'),'☀','☾','🍓','🍒','♥'],()=>{});flag.selectedIndex=Math.max(0,flags.indexOf(me.flag==='rainbow'?'strawberry':me.flag))
  let badge=select32(c,vt('Show badge','Mostrar insignia'),ids.map(j=>j?({13:'🎹',18:'🍒',19:'🗝️',21:'🏙️',22:'🎨'})[j]+' '+gameTitle24(j):vt('No badge','Sin insignia')),()=>{});badge.selectedIndex=Math.max(0,ids.indexOf(me.badge))
- action32(c,vt('Save','Guardar'),()=>{if(!name.value.trim())return;t.close();run('update',{name:name.value.trim(),requests:requests.checked,flag:flags[flag.selectedIndex],badge:ids[badge.selectedIndex]})})
+ let share
+ if(kit24().owned.some(isBanner37)){share=field32(c,vt('Show my equipped Home banner to friends','Mostrar mi portada a amigos'),'checkbox');share.checked=s.prefs.socialBanner37===true}
+ action32(c,vt('Save','Guardar'),()=>{if(!name.value.trim())return;if(share){s.prefs.socialBanner37=share.checked;save()}t.close();run('update',{name:name.value.trim(),requests:requests.checked,flag:flags[flag.selectedIndex],badge:ids[badge.selectedIndex]})})
  for(let code of me.blocked)action32(c,vt('Unblock ','Desbloquear ')+code,()=>{t.close();run('unblock',{code})})
  action32(c,vt('Leave Circle','Salir de Circle'),()=>{if(confirm(vt('Remove friendships and hide your profile?','¿Eliminar amistades y ocultar tu perfil?'))){t.close();run('leave')}})
  }
@@ -68,6 +71,7 @@ async function circle32(){
 }
 function profile32(p,data,self=false){
  let art=node30('div',p,'look32');art.innerHTML=dress24(data.look?.avatar||{},(data.look?.wear||[]).filter(i=>Number.isInteger(i)&&catalogue24[i]))
+friendLook37(p,data,art)
  node30('h2',p,'',data.name)
  let row=node30('div',p,'id32');node30('small',row,'','Cloud ID · '+data.code)
  let copy=select32(row,vt('Copy','Copiar'),vt(['⧉ Copy','Copy name','Copy ID','Copy both'],['⧉ Copiar','Copiar nombre','Copiar ID','Copiar ambos']),async i=>{

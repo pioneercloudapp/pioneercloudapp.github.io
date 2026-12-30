@@ -1,7 +1,7 @@
 
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="theme-color" content="#151218"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pioneer Cloud"><meta name="mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" sizes="180x180" href="./pioneer-icon-180.png"><link rel="icon" href="./pioneer-icon-192.png"><link rel="manifest" href="./pioneer.webmanifest"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>
 .hair194{display:flex;flex-wrap:wrap;gap:9px;padding:9px 3px}.hair194 input[type=radio]{appearance:none;width:30px!important;min-width:30px;height:30px;padding:0;border-radius:100%;border:1px solid #aaa;cursor:pointer}.hair194 input:checked{outline:3px solid var(--primary);outline-offset:2px}
-</style><meta name="pc-version" content="30.4"><style>#avBody18 .tools244 select{min-width:0;max-width:100%}
+</style><meta name="pc-version" content="30.5"><style>#avBody18 .tools244 select{min-width:0;max-width:100%}
 #verseRef{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px}
 .source27{display:inline-block;color:inherit!important;text-decoration:underline;font:600 12px system-ui;margin:4px}
 #verseRef button{margin:0;padding:6px 9px;font-size:12px;border:1px solid currentColor;background:#8881;color:inherit;border-radius:22px}
@@ -118,7 +118,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 </script><script>
 const months=['September','October','November','December','January','February','March','April','May','June','July','August'];const ym=i=>String(year222()+(i>=4?1:0))+'-'+String((i+8)%12+1).padStart(2,'0');const date=(i,d)=>ym(i)+'-'+String(d).padStart(2,'0');const types=['Regular ministry','Letter writing','Cart witnessing','SMPW','SMPW — Airport','Bible study','Return visits','Letter writing + regular ministry','Cart witnessing + regular ministry','Other'];function infer(d,h){return 'Other'};let id=0;function ev(i,d,h,status='planned',type){let dt=date(i,d);return {id:++id,date:dt,h,status,type:type||infer(dt,h)}}
 let initial={goal:600,targets:Array(12).fill(50),base:Array(12).fill(0),credit:Array(12).fill(0),events:[]};let s,loadError=false;let storageKey='pc194-guest';s=structuredClone(initial);function migrate(v){v.events.forEach(e=>{if(e.type==='SPW')e.type='SMPW';if(e.type==='Carts + regular ministry')e.type='Cart witnessing + regular ministry'});v.visits=Array.isArray(v.visits)?v.visits:[];v.studies=Array.isArray(v.studies)?v.studies:[];return v} s=migrate(s);let m=(new Date().getMonth()+4)%12,selected='',editId=null;const $=x=>document.getElementById(x);const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const sum=a=>a.reduce((x,y)=>x+y,0);const fmt=n=>Number(n.toFixed(2));const events=i=>s.events.filter(e=>e.date.startsWith(ym(i)));const completed=i=>events(i).filter(e=>e.status==='completed');const actual=i=>Math.max(s.base[i],sum(completed(i).map(e=>e.h)))+Math.max(s.credit[i],sum(completed(i).map(e=>e.credit||0)));const scope=()=>s.pioneer==='auxiliary'?[m]:all();const goalNow=()=>s.pioneer==='auxiliary'?auxTarget212(m):s.goal;const targetAt=i=>s.pioneer==='auxiliary'?auxTarget212(i):s.targets[i];const future=(i,t=true)=>sum(events(i).filter(e=>e.status==='planned'||t&&e.status==='tentative').map(e=>e.h+(e.credit||0)));const projected=(i,t=true)=>actual(i)+future(i,t);const all=()=>months.map((_,i)=>i);function savedStatus(){ $('saved').textContent=loadError?'⚠ Storage could not be read — restore a backup before saving':s.lastSaved?'✓ Saved on this device · '+new Date(s.lastSaved).toLocaleString():'Automatic saving enabled'; }function save(){let y=window.scrollY,opened=[...document.querySelectorAll('#app details,#extra details')].map(d=>d.open);if(loadError){alert('Storage could not be read. Export or restore a backup before saving.');return}let previous=s.lastSaved;s.lastSaved=new Date().toISOString();try{localStorage.setItem(storageKey,JSON.stringify(s));if(localStorage.getItem(storageKey)!==JSON.stringify(s))throw Error('Verification failed')}catch(e){s.lastSaved=previous;$('saved').textContent=bilingual('⚠ Saving failed — download a backup now','⚠ Error al guardar — descarga una copia');alert(bilingual('Saving failed. Export a backup now.','Error al guardar. Exporta una copia ahora.'));return}render();[...document.querySelectorAll('#app details,#extra details')].forEach((d,i)=>{if(opened[i])d.open=true});window.scrollTo(0,y);savedStatus();translateUI()};function metric(a,b){return `<div class="metric"><small>${a}</small><b>${b}</b></div>`}const activityPalette={'SMPW':'#A78BFA','SMPW — Airport':'#60A5FA','Letter writing':'#FF83C4','Regular ministry':'#63D69A','Cart witnessing':'#FFAA55','Bible study':'#40C9C6','Return visits':'#E66B6B','Other':'#A0A0AA'};const defaultActivityPalette={...activityPalette};function setActivityColor(k,v){s.prefs.activityColors={...s.prefs.activityColors,[k]:v};save()}function setActivityName(k,v){s.prefs.activityNames={...s.prefs.activityNames,[k]:v.trim()};save()}
-function plannerColors(){return `<section><h2>${bilingual('Planner customization','Personalización de la agenda')}</h2><div class="fields">${Object.entries(defaultActivityPalette).map(([k,v])=>`<div class="activity-custom"><label>${esc(names[k]?.[s.prefs.lang==='es'?1:0]||k)}<input type="text" maxlength="60" value="${esc(activityName(k))}" onchange="setActivityName('${k}',this.value)"></label><div class="swatches">${[...new Set([...Object.values(defaultActivityPalette),'#ff9bd0','#ffe36c','#93bfff','#a8d5ba','#c4a1ed','#f4b183','#f4f4f4','#e88383','#65cfc3','#b5e5e0'])].map(c=>`<button type="button" aria-pressed="${activityPalette[k].toLowerCase()===c.toLowerCase()}" ${taken222(k,c)?'disabled':''} title="${esc(taken222(k,c)?activityName(taken222(k,c)):c)}" aria-label="${esc(taken222(k,c)?activityName(taken222(k,c)):c)}" style="background:${c};width:34px;height:34px;border:2px solid ${activityPalette[k].toLowerCase()===c.toLowerCase()?'var(--primary)':'transparent'}" onclick="setActivityColor('${k}','${c}')">${activityPalette[k].toLowerCase()===c.toLowerCase()?'✓':''}</button>`).join('')}</div><details><summary>${bilingual('Custom color','Color personalizado')}</summary><input type="color" value="${activityPalette[k]}" onchange="setActivityColor('${k}',this.value)"></details><button type="button" onclick="swap222('${k}')">${vt('Swap colors','Intercambiar colores')}</button></div>`).join('')}</div><p class="muted">${bilingual('Combined activities use both individual colors.','Las actividades combinadas usan ambos colores.')}</p><button onclick="s.prefs.activityColors={};save()">${vt('Reset colors only','Restablecer solo colores')}</button> <button onclick="s.prefs.activityColors={};s.prefs.activityNames={};save()">${bilingual('Restore default activities','Restaurar actividades originales')}</button></section>`}function activityColors(type){return type==='Letter writing + regular ministry'?[activityPalette['Letter writing'],activityPalette['Regular ministry']]:type==='Cart witnessing + regular ministry'?[activityPalette['Cart witnessing'],activityPalette['Regular ministry']]:[activityPalette[type]||activityPalette.Other]}function activityDots(es){return [...new Set(es.flatMap(e=>activityColors(e.type)))].map(c=>`<i class="activity-dot" style="background:${c}"></i>`).join('')}function activityLegend(){return `<div class="activity-legend">${Object.entries(activityPalette).map(([n,c])=>`<span><i class="activity-dot" style="background:${c}"></i>${esc(activityName(n))}</span>`).join('')}</div>`}function activityStripe(type){let cs=activityColors(type);return cs.length===1?cs[0]:`linear-gradient(to bottom,${cs[0]} 0%,${cs[0]} 50%,${cs[1]} 50%,${cs[1]} 100%)`}function priority(e){if(['completed','skipped'].includes(e.status))return ['#aaa','',e.status];let i=all().find(i=>e.date.startsWith(ym(i)));let end=i;let start=0;let target=sum(s.targets.slice(start,end+1));let firm=sum(all().slice(start,end+1).map(j=>projected(j,false)));let possible=sum(all().slice(start,end+1).map(j=>projected(j)));let f=firm-(e.status==='planned'?e.h:0),p=possible-e.h;if(f>=target)return ['#65ad86','green','Flexible — firm plan covers goal'];if(p>=target)return ['#d5b64d','yellow','Flexible if unconfirmed plans happen'];if(possible>=target)return ['#e5a34d','orange',`Replace ${fmt(target-p)} hrs if skipped`];return ['#d65c5c','red',`Needed — ${fmt(target-p)} hrs short without it`]};function render(){let a=sum(scope().map(actual)),p=sum(scope().map(i=>projected(i))),t=targetAt(m),pr=projected(m),list=events(m).sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);let first=new Date(ym(m)+'-01T12:00:00').getDay(),days=new Date(Number(ym(m).slice(0,4)),Number(ym(m).slice(5)),0).getDate();$('app').innerHTML=`<section class="overview"><label>${bilingual("Pioneer type","Tipo de precursor")} <select onchange="s.pioneer=this.value;save()"><option value="regular" ${s.pioneer!=="auxiliary"?"selected":""}>${bilingual("Regular Pioneer","Precursor Regular")}</option><option value="auxiliary" ${s.pioneer==="auxiliary"?"selected":""}>${bilingual("Auxiliary Pioneer","Precursor Auxiliar")}</option></select></label>${s.pioneer==="auxiliary"?`<label> ${bilingual("Monthly goal","Meta mensual")} <select onchange="setAux212(this.value)">${[30,15].map(n=>`<option ${n===auxTarget212(m)?"selected":""}>${n}</option>`).join("")}</select></label>`:""}<div class="row spread"><div><small>${s.pioneer==='auxiliary'?bilingual('MONTHLY OVERVIEW','RESUMEN MENSUAL'):'SERVICE YEAR OVERVIEW'}</small><h2>Actual progress</h2></div><span class="tag">${goalNow()}-hour goal</span></div><div class="grid">${metric('Hours completed (including credit)',fmt(a)+' / '+goalNow())}${metric('Hours remaining',fmt(Math.max(0,goalNow()-a))+' hrs')}</div><div class="bar"><div style="width:${Math.min(100,a/goalNow()*100)}%"></div></div><small>Monthly logged totals are inclusive of calendar sessions; the larger total is used for each category.</small>${outlook28()}<div class="grid">${metric(s.pioneer==='auxiliary'?'Monthly target':'Annual target',goalNow()+' hrs')}${s.pioneer==='auxiliary'?metric(bilingual('Remaining to schedule this month','Horas por programar este mes'),fmt(Math.max(0,goalNow()-p))+' hrs'):metric(bilingual('Personal monthly goal','Meta personal mensual')+' · '+months[m],fmt(t)+' hrs')+metric('Still to schedule this year',fmt(Math.max(0,goalNow()-p))+' hrs')}</div><div class="row" style="margin-top:16px"><button onclick="exportData()">Export backup</button><button onclick="document.getElementById('import').click()">Import backup</button><input id="import" type="file" accept=".json" hidden onchange="importData(this)"></div><div class="manage-plan"><h2>${bilingual('Manage your monthly plan ♡','Organiza tu plan mensual ♡')}</h2><p>${bilingual('Personalize goals and record ministry and credit hours.','Personaliza tus metas y registra horas de predicación y crédito.')}</p><details><summary>${bilingual('Edit monthly goals, logged hours & credit','Editar metas mensuales, horas y crédito')}<small>${bilingual('Click to view and edit','Pulsa para ver y editar')}</small></summary><div class="scroll"><table><tr><th>Month</th>${s.pioneer==='auxiliary'?'':'<th>Target</th>'}<th>Logged ministry (total)</th><th>Credit</th><th>Projected total</th></tr>${scope().map(i=>`<tr><td>${months[i]}</td>${(s.pioneer==='auxiliary'?['base','credit']:['targets','base','credit']).map(k=>`<td><input type="number" min="0" step="0.5" value="${s[k][i]}" onchange="change('${k}',${i},this.value)"></td>`).join('')}<td>${fmt(projected(i))}</td></tr>`).join('')}</table></div></details></div></section><section><div class="row spread"><button onclick="move(-1)">‹</button><h2>${months[m]} ${ym(m).slice(0,4)}</h2><button onclick="move(1)">›</button><select onchange="m=+this.value;selected='';render()">${months.map((n,i)=>`<option value="${i}" ${i===m?'selected':''}>${n}</option>`).join('')}</select></div><div class="grid">${metric('Actually logged (incl. credit)',fmt(actual(m)))}${metric('Planned',fmt(future(m,false)))}${metric('Not confirmed',fmt(future(m)-future(m,false)))}${metric('Projected / monthly goal',fmt(pr)+' / '+t)}</div><p class="${pr>=t?'green':'orange'}">${pr>=t?fmt(pr-t)+' hours above target':fmt(t-pr)+' hours below target'}</p>${active==='planner'&&selected!==today22()&&season222()===year222()?'<button type="button" class="today248" onclick="m=(new Date().getMonth()+4)%12;selected=today22();editId=null;render()">'+bilingual('Go to today','Ir a hoy')+'</button>':''}${activityLegend()}<div class="legend29">${categories29().map(([name,c])=>'<span><i style="background:'+c+'"></i>'+name+'</span>').join('')}</div>${calendarTools30()}<div class="calendar ${local30("dots",false)?"dots30":""}">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<small>${d}</small>`).join('')}${'<div></div>'.repeat(first)}${Array.from({length:days},(_,j)=>{let d=date(m,j+1),h=sum(list.filter(e=>e.date===d&&e.status!=='skipped').map(e=>e.h+(e.credit||0)));return `<button class="day ${d===today22()?"now27":""} ${s.events.some(e=>e.date===d&&e.status==="completed")?"logged27":""} ${selected===d?'active':''}" onclick="selected=selected==='${d}'?'':'${d}';render()"><b>${j+1}</b><span>${h?fmt(h)+'h':''}</span><div class="activity-dots">${activityDots(list.filter(e=>e.date===d&&e.status!=='skipped'))}</div>${summary29(d,list)}</button>`}).join('')}</div></section><section><details id="sessions18" ${selected?'open':''}><summary>${selected||bilingual('Monthly activities','Actividades del mes')} (${list.filter(e=>!selected||e.date===selected).length+plans29().filter(x=>selected?x.date===selected:x.date.slice(0,7)===ym(m)).length})</summary>${personal29()}<small>Priority is based on your scheduled hours and goals.</small><p><span class="green">● Flexible</span> · <span class="yellow">● Conditional</span> · <span class="orange">● Replace</span> · <span class="red">● Needed</span></p>${list.filter(e=>!selected||e.date===selected).map(e=>{let [c,cl,txt]=priority(e);return `<div class="event ${e.status==='skipped'?'skipped':''}" style="border-left:0;background-color:#19191c;background-image:${activityColors(e.type).length===1?`linear-gradient(${activityColors(e.type)[0]},${activityColors(e.type)[0]})`:activityStripe(e.type)};background-position:left;background-size:5px 100%;background-repeat:no-repeat;padding-left:17px"><div class="desc"><small>${e.date} ${esc(span35(e))} · ${e.status==='tentative'?'Not confirmed':esc(e.status)}</small><br><b>${esc(activityName(e.type))} · ${e.h}h${e.credit?` + ${e.credit}h credit`:""}${e.partner?`<br><span class="partner34">${esc(e.partner)}</span>`:''}</b>${notes30(e.notes28)}<br><small class="priority-label ${cl}">${txt}</small></div><button onclick="edit(${e.id})">Edit</button><button onclick="window.setSessionStatus(${e.id},'${e.status==='completed'?'planned':'completed'}')">${e.status==='completed'?'Undo':'Complete'}</button><button onclick="window.setSessionStatus(${e.id},'${e.status==='skipped'?'planned':'skipped'}')">${e.status==='skipped'?'Restore':'Skip'}</button></div>`}).join('')||'<p class="muted">'+bilingual('No ministry sessions.','No hay sesiones de predicación.')+'</p>'}</details><h2 id="formTitle">${bilingual("Add to calendar","Añadir a la agenda")}</h2>${choose29()}<form hidden onsubmit="saveSession(event)"><div class="row"><div><label>Date</label><input id="dt" type="date" onchange="cycle30(this)" required value="${selected||(new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0')===ym(m)?date(m,new Date().getDate()):date(m,1))}"></div><div><label>Hours</label><div class="dur27"><input hidden id="hrs" type="number" min="0" step="any" required value="3" style="width:80px">${hours27('hrs')}</div></div><div><label>${bilingual("Credit hours","Horas de crédito")}</label><div class="dur27"><input hidden id="sessionCredit" type="number" min="0" step="any" required value="0" style="width:80px">${hours27('sessionCredit')}</div></div><div><label>Activity</label><select id="type" required><option value="" disabled selected>Choose activity</option>${types.map(x=>`<option value="${x}">${esc(activityName(x))}</option>`).join('')}</select></div><div><label>Status</label><select id="st">${['completed','planned','tentative','skipped'].map(x=>`<option value="${x}">${x==='tentative'?'Not confirmed':x[0].toUpperCase()+x.slice(1)}</option>`).join('')}</select></div><div><label>Ministry partner(s) (optional)</label><input id="partner" placeholder="Name(s)"></div></div><label>${bilingual('Notes · on this device','Notas · en este dispositivo')}<textarea id="sessionNotes28" maxlength="2400" rows="3" style="width:100%"></textarea></label>${repeat30()}<p class="row"><button class="primary" type="submit">Save session</button><button type="button" onclick="editId=null;render()">Clear</button><button id="del" type="button" hidden onclick="removeEvent()">Delete session</button></p></form><small>Changes save in this browser. Export backups before moving devices. </small></section>`}function move(n){m=Math.max(0,Math.min(11,m+n));selected='';editId=null;render()}function change(k,i,v){edit251(k,i,v)}function setSessionStatus(id,st){s.events.find(e=>e.id===id).status=st;saveItem251("events",id)}function edit(id){openMin31();enhance32($('dt').form,s.events.find(x=>x.id===id));let e=s.events.find(e=>e.id===id);editId=id;$('dt').value=e.date;duration28('hrs',e.h);duration28('sessionCredit',e.credit||0);$('type').value=e.type;$('st').value=e.status;$('partner').value=e.partner||'';$('sessionNotes28').value=e.notes28||'';$('formTitle').textContent='Edit session';$('del').hidden=false;fillRepeat30($('dt').form,e);$('formTitle').scrollIntoView({behavior:'smooth'})}function saveSession(event){event.preventDefault();let d=$('dt').value,h=+$('hrs').value,credit=+$('sessionCredit').value,i=all().find(i=>d.startsWith(ym(i)));if(i===undefined)return alert('Choose a date in this service year.');if(!Number.isFinite(h)||h<0||!Number.isFinite(credit)||credit<0||h+credit<=0||!types.includes($('type').value))return;let e={id:editId??Math.max(0,...s.events.map(e=>e.id))+1,date:d,h,credit,type:$('type').value==='auto'?infer(d,h):$('type').value,status:$('st').value,partner:$('partner').value.trim(),notes28:$('sessionNotes28').value};if(!series30('events',editId,e,event.target))return;editId=null;m=i;selected=e.date;save();receipt251(vt('Session','Sesión'))}function removeEvent(){if(editId!==null&&confirm('Delete this session?')){if(series30('events',editId,null,$('dt').form)){editId=null;save()}}}function setGoal(v){if(Number(v)>0&&Number.isFinite(Number(v))){s.goal=Number(v);save()}}function exportData(){s.lastBackup=new Date().toISOString();save();let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));a.download='pioneer-backup.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}async function importData(el){try{let v=migrate(JSON.parse(await el.files[0].text()));if(!['targets','base','credit'].every(k=>Array.isArray(v[k])&&v[k].length===12&&v[k].every(n=>Number.isFinite(n)&&n>=0))||!Array.isArray(v.events)||(!Number.isFinite(v.goal)||v.goal<=0)||!v.events.every(e=>typeof e.date==='string'&&Number.isFinite(e.h)&&e.h>=0&&Number.isFinite(e.credit||0)&&(e.credit||0)>=0&&e.h+(e.credit||0)>0&&types.includes(e.type)&&['planned','tentative','completed','skipped'].includes(e.status)))throw Error();if(confirm('Replace current planner with this backup?')){s=v;loadError=false;save()}}catch{alert('Invalid backup file.')}}
+function plannerColors(){return `<section><h2>${bilingual('Planner customization','Personalización de la agenda')}</h2><select class="plannerGroup37" aria-label="${vt('Activity colors','Colores de actividad')}" onchange="personalColors37(this)"><option>${vt('Ministry','Ministerio')}</option><option ${other37?'selected':''}>${vt('Other','Otro')}</option></select><div class="fields" ${other37?'style="display:none"':''}>${Object.entries(defaultActivityPalette).map(([k,v])=>`<div class="activity-custom"><label>${esc(names[k]?.[s.prefs.lang==='es'?1:0]||k)}<input type="text" maxlength="60" value="${esc(activityName(k))}" onchange="setActivityName('${k}',this.value)"></label><div class="swatches">${[...new Set([...Object.values(defaultActivityPalette),'#ff9bd0','#ffe36c','#93bfff','#a8d5ba','#c4a1ed','#f4b183','#f4f4f4','#e88383','#65cfc3','#b5e5e0'])].map(c=>`<button type="button" aria-pressed="${activityPalette[k].toLowerCase()===c.toLowerCase()}" ${taken222(k,c)?'disabled':''} title="${esc(taken222(k,c)?activityName(taken222(k,c)):c)}" aria-label="${esc(taken222(k,c)?activityName(taken222(k,c)):c)}" style="background:${c};width:34px;height:34px;border:2px solid ${activityPalette[k].toLowerCase()===c.toLowerCase()?'var(--primary)':'transparent'}" onclick="setActivityColor('${k}','${c}')">${activityPalette[k].toLowerCase()===c.toLowerCase()?'✓':''}</button>`).join('')}</div><details><summary>${bilingual('Custom color','Color personalizado')}</summary><input type="color" value="${activityPalette[k]}" onchange="setActivityColor('${k}',this.value)"></details><button type="button" onclick="swap222('${k}')">${vt('Swap colors','Intercambiar colores')}</button></div>`).join('')}</div><p class="muted">${bilingual('Combined activities use both individual colors.','Las actividades combinadas usan ambos colores.')}</p><button onclick="s.prefs.activityColors={};save()">${vt('Reset colors only','Restablecer solo colores')}</button> <button onclick="s.prefs.activityColors={};s.prefs.activityNames={};save()">${bilingual('Restore default activities','Restaurar actividades originales')}</button>${personalColorsHTML37()}</section>`}function activityColors(type){return type==='Letter writing + regular ministry'?[activityPalette['Letter writing'],activityPalette['Regular ministry']]:type==='Cart witnessing + regular ministry'?[activityPalette['Cart witnessing'],activityPalette['Regular ministry']]:[activityPalette[type]||activityPalette.Other]}function activityDots(es){return [...new Set(es.flatMap(e=>activityColors(e.type)))].map(c=>`<i class="activity-dot" style="background:${c}"></i>`).join('')}function activityLegend(){return `<div class="activity-legend">${Object.entries(activityPalette).map(([n,c])=>`<span><i class="activity-dot" style="background:${c}"></i>${esc(activityName(n))}</span>`).join('')}</div>`}function activityStripe(type){let cs=activityColors(type);return cs.length===1?cs[0]:`linear-gradient(to bottom,${cs[0]} 0%,${cs[0]} 50%,${cs[1]} 50%,${cs[1]} 100%)`}function priority(e){if(['completed','skipped'].includes(e.status))return ['#aaa','',e.status];let i=all().find(i=>e.date.startsWith(ym(i)));let end=i;let start=0;let target=sum(s.targets.slice(start,end+1));let firm=sum(all().slice(start,end+1).map(j=>projected(j,false)));let possible=sum(all().slice(start,end+1).map(j=>projected(j)));let f=firm-(e.status==='planned'?e.h:0),p=possible-e.h;if(f>=target)return ['#65ad86','green','Flexible — firm plan covers goal'];if(p>=target)return ['#d5b64d','yellow','Flexible if unconfirmed plans happen'];if(possible>=target)return ['#e5a34d','orange',`Replace ${fmt(target-p)} hrs if skipped`];return ['#d65c5c','red',`Needed — ${fmt(target-p)} hrs short without it`]};function render(){let a=sum(scope().map(actual)),p=sum(scope().map(i=>projected(i))),t=targetAt(m),pr=projected(m),list=events(m).sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);let first=new Date(ym(m)+'-01T12:00:00').getDay(),days=new Date(Number(ym(m).slice(0,4)),Number(ym(m).slice(5)),0).getDate();$('app').innerHTML=`<section class="overview"><label>${bilingual("Pioneer type","Tipo de precursor")} <select onchange="s.pioneer=this.value;save()"><option value="regular" ${s.pioneer!=="auxiliary"?"selected":""}>${bilingual("Regular Pioneer","Precursor Regular")}</option><option value="auxiliary" ${s.pioneer==="auxiliary"?"selected":""}>${bilingual("Auxiliary Pioneer","Precursor Auxiliar")}</option></select></label>${s.pioneer==="auxiliary"?`<label> ${bilingual("Monthly goal","Meta mensual")} <select onchange="setAux212(this.value)">${[30,15].map(n=>`<option ${n===auxTarget212(m)?"selected":""}>${n}</option>`).join("")}</select></label>`:""}<div class="row spread"><div><small>${s.pioneer==='auxiliary'?bilingual('MONTHLY OVERVIEW','RESUMEN MENSUAL'):'SERVICE YEAR OVERVIEW'}</small><h2>Actual progress</h2></div><span class="tag">${goalNow()}-hour goal</span></div><div class="grid">${metric('Hours completed (including credit)',fmt(a)+' / '+goalNow())}${metric('Hours remaining',fmt(Math.max(0,goalNow()-a))+' hrs')}</div><div class="bar"><div style="width:${Math.min(100,a/goalNow()*100)}%"></div></div><small>Monthly logged totals are inclusive of calendar sessions; the larger total is used for each category.</small>${outlook28()}<div class="grid">${metric(s.pioneer==='auxiliary'?'Monthly target':'Annual target',goalNow()+' hrs')}${s.pioneer==='auxiliary'?metric(bilingual('Remaining to schedule this month','Horas por programar este mes'),fmt(Math.max(0,goalNow()-p))+' hrs'):metric(bilingual('Personal monthly goal','Meta personal mensual')+' · '+months[m],fmt(t)+' hrs')+metric('Still to schedule this year',fmt(Math.max(0,goalNow()-p))+' hrs')}</div><div class="row" style="margin-top:16px"><button onclick="exportData()">Export backup</button><button onclick="document.getElementById('import').click()">Import backup</button><input id="import" type="file" accept=".json" hidden onchange="importData(this)"></div><div class="manage-plan"><h2>${bilingual('Manage your monthly plan ♡','Organiza tu plan mensual ♡')}</h2><p>${bilingual('Personalize goals and record ministry and credit hours.','Personaliza tus metas y registra horas de predicación y crédito.')}</p><details><summary>${bilingual('Edit monthly goals, logged hours & credit','Editar metas mensuales, horas y crédito')}<small>${bilingual('Click to view and edit','Pulsa para ver y editar')}</small></summary><div class="scroll"><table><tr><th>Month</th>${s.pioneer==='auxiliary'?'':'<th>Target</th>'}<th>Logged ministry (total)</th><th>Credit</th><th>Projected total</th></tr>${scope().map(i=>`<tr><td>${months[i]}</td>${(s.pioneer==='auxiliary'?['base','credit']:['targets','base','credit']).map(k=>`<td><input type="number" min="0" step="0.5" value="${s[k][i]}" onchange="change('${k}',${i},this.value)"></td>`).join('')}<td>${fmt(projected(i))}</td></tr>`).join('')}</table></div></details></div></section><section><div class="row spread"><button onclick="move(-1)">‹</button><h2>${months[m]} ${ym(m).slice(0,4)}</h2><button onclick="move(1)">›</button><select onchange="m=+this.value;selected='';render()">${months.map((n,i)=>`<option value="${i}" ${i===m?'selected':''}>${n}</option>`).join('')}</select></div><div class="grid">${metric('Actually logged (incl. credit)',fmt(actual(m)))}${metric('Planned',fmt(future(m,false)))}${metric('Not confirmed',fmt(future(m)-future(m,false)))}${metric('Projected / monthly goal',fmt(pr)+' / '+t)}</div><p class="${pr>=t?'green':'orange'}">${pr>=t?fmt(pr-t)+' hours above target':fmt(t-pr)+' hours below target'}</p>${active==='planner'&&selected!==today22()&&season222()===year222()?'<button type="button" class="today248" onclick="m=(new Date().getMonth()+4)%12;selected=today22();editId=null;render()">'+bilingual('Go to today','Ir a hoy')+'</button>':''}${activityLegend()}<div class="legend29">${categories29().map(([name,c])=>'<span><i style="background:'+c+'"></i>'+name+'</span>').join('')}</div>${calendarTools30()}<div class="calendar ${local30("dots",false)?"dots30":""}">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<small>${d}</small>`).join('')}${'<div></div>'.repeat(first)}${Array.from({length:days},(_,j)=>{let d=date(m,j+1),h=sum(list.filter(e=>e.date===d&&e.status!=='skipped').map(e=>e.h+(e.credit||0)));return `<button class="day ${d===today22()?"now27":""} ${s.events.some(e=>e.date===d&&e.status==="completed")?"logged27":""} ${selected===d?'active':''}" onclick="selected=selected==='${d}'?'':'${d}';render()"><b>${j+1}</b><span>${h?fmt(h)+'h':''}</span><div class="activity-dots">${activityDots(list.filter(e=>e.date===d&&e.status!=='skipped'))}</div>${summary29(d,list)}</button>`}).join('')}</div></section><section><details id="sessions18" ${selected?'open':''}><summary>${selected||bilingual('Monthly activities','Actividades del mes')} (${list.filter(e=>!selected||e.date===selected).length+plans29().filter(x=>selected?x.date===selected:x.date.slice(0,7)===ym(m)).length})</summary>${personal29()}<small>Priority is based on your scheduled hours and goals.</small><p><span class="green">● Flexible</span> · <span class="yellow">● Conditional</span> · <span class="orange">● Replace</span> · <span class="red">● Needed</span></p>${list.filter(e=>!selected||e.date===selected).map(e=>{let [c,cl,txt]=priority(e);return `<div class="event ${e.status==='skipped'?'skipped':''}" style="border-left:0;background-color:#19191c;background-image:${activityColors(e.type).length===1?`linear-gradient(${activityColors(e.type)[0]},${activityColors(e.type)[0]})`:activityStripe(e.type)};background-position:left;background-size:5px 100%;background-repeat:no-repeat;padding-left:17px"><div class="desc"><small>${e.date} ${esc(span35(e))} · ${e.status==='tentative'?'Not confirmed':esc(e.status)}</small><br><b>${esc(activityName(e.type))} · ${e.h}h${e.credit?` + ${e.credit}h credit`:""}${e.partner?`<br><span class="partner34">${esc(e.partner)}</span>`:''}</b>${notes30(e.notes28)}<br><small class="priority-label ${cl}">${txt}</small></div><button onclick="edit(${e.id})">Edit</button><button onclick="window.setSessionStatus(${e.id},'${e.status==='completed'?'planned':'completed'}')">${e.status==='completed'?'Undo':'Complete'}</button><button onclick="window.setSessionStatus(${e.id},'${e.status==='skipped'?'planned':'skipped'}')">${e.status==='skipped'?'Restore':'Skip'}</button></div>`}).join('')||'<p class="muted">'+bilingual('No ministry sessions.','No hay sesiones de predicación.')+'</p>'}</details><h2 id="formTitle">${bilingual("Add to calendar","Añadir a la agenda")}</h2>${choose29()}<form hidden onsubmit="saveSession(event)"><div class="row"><div><label>Date</label><input id="dt" type="date" onchange="cycle30(this)" required value="${selected||(new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0')===ym(m)?date(m,new Date().getDate()):date(m,1))}"></div><div><label>Hours</label><div class="dur27"><input hidden id="hrs" type="number" min="0" step="any" required value="3" style="width:80px">${hours27('hrs')}</div></div><div><label>${bilingual("Credit hours","Horas de crédito")}</label><div class="dur27"><input hidden id="sessionCredit" type="number" min="0" step="any" required value="0" style="width:80px">${hours27('sessionCredit')}</div></div><div><label>Activity</label><select id="type" required><option value="" disabled selected>Choose activity</option>${types.map(x=>`<option value="${x}">${esc(activityName(x))}</option>`).join('')}</select></div><div><label>Status</label><select id="st">${['completed','planned','tentative','skipped'].map(x=>`<option value="${x}">${x==='tentative'?'Not confirmed':x[0].toUpperCase()+x.slice(1)}</option>`).join('')}</select></div><div><label>Ministry partner(s) (optional)</label><input id="partner" placeholder="Name(s)"></div></div><label>${bilingual('Notes · on this device','Notas · en este dispositivo')}<textarea id="sessionNotes28" maxlength="2400" rows="3" style="width:100%"></textarea></label>${repeat30()}<p class="row"><button class="primary" type="submit">Save session</button><button type="button" onclick="editId=null;render()">Clear</button><button id="del" type="button" hidden onclick="removeEvent()">Delete session</button></p></form><small>Changes save in this browser. Export backups before moving devices. </small></section>`}function move(n){m=Math.max(0,Math.min(11,m+n));selected='';editId=null;render()}function change(k,i,v){edit251(k,i,v)}function setSessionStatus(id,st){s.events.find(e=>e.id===id).status=st;saveItem251("events",id)}function edit(id){openMin31();enhance32($('dt').form,s.events.find(x=>x.id===id));let e=s.events.find(e=>e.id===id);editId=id;$('dt').value=e.date;duration28('hrs',e.h);duration28('sessionCredit',e.credit||0);$('type').value=e.type;$('st').value=e.status;$('partner').value=e.partner||'';$('sessionNotes28').value=e.notes28||'';$('formTitle').textContent='Edit session';$('del').hidden=false;fillRepeat30($('dt').form,e);$('formTitle').scrollIntoView({behavior:'smooth'})}function saveSession(event){event.preventDefault();let d=$('dt').value,h=+$('hrs').value,credit=+$('sessionCredit').value,i=all().find(i=>d.startsWith(ym(i)));if(i===undefined)return alert('Choose a date in this service year.');if(!Number.isFinite(h)||h<0||!Number.isFinite(credit)||credit<0||h+credit<=0||!types.includes($('type').value))return;let e={id:editId??Math.max(0,...s.events.map(e=>e.id))+1,date:d,h,credit,type:$('type').value==='auto'?infer(d,h):$('type').value,status:$('st').value,partner:$('partner').value.trim(),notes28:$('sessionNotes28').value};if(!series30('events',editId,e,event.target))return;editId=null;m=i;selected=e.date;save();receipt251(vt('Session','Sesión'))}function removeEvent(){if(editId!==null&&confirm('Delete this session?')){if(series30('events',editId,null,$('dt').form)){editId=null;save()}}}function setGoal(v){if(Number(v)>0&&Number.isFinite(Number(v))){s.goal=Number(v);save()}}function exportData(){s.lastBackup=new Date().toISOString();save();let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));a.download='pioneer-backup.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}async function importData(el){try{let v=migrate(JSON.parse(await el.files[0].text()));if(!['targets','base','credit'].every(k=>Array.isArray(v[k])&&v[k].length===12&&v[k].every(n=>Number.isFinite(n)&&n>=0))||!Array.isArray(v.events)||(!Number.isFinite(v.goal)||v.goal<=0)||!v.events.every(e=>typeof e.date==='string'&&Number.isFinite(e.h)&&e.h>=0&&Number.isFinite(e.credit||0)&&(e.credit||0)>=0&&e.h+(e.credit||0)>0&&types.includes(e.type)&&['planned','tentative','completed','skipped'].includes(e.status)))throw Error();if(confirm('Replace current planner with this backup?')){s=v;loadError=false;save()}}catch{alert('Invalid backup file.')}}
 let active='home', recordId=null;
 const defaults={pinBadge:0,primary:'#ff9bd0',secondary:'#ffe36c',decor:'flower',ministry:'letter',lang:'en'};
 s.prefs={...defaults,...s.prefs};
@@ -129,8 +129,8 @@ function pref(k,v){s.prefs[k]=v;save()}
 const decorIcons={heart:'<path d="M150 60 C90 0 35 90 150 165 C265 90 210 0 150 60Z"/>',seal:'<ellipse cx="143" cy="123" rx="83" ry="44"/><path d="M73 120 Q30 90 39 139 Q50 160 88 145Z"/><ellipse cx="194" cy="81" rx="49" ry="48"/><ellipse cx="194" cy="98" rx="25" ry="17" fill="#fff" opacity=".55"/><circle cx="178" cy="77" r="5" fill="#222"/><circle cx="211" cy="77" r="5" fill="#222"/><path d="M188 90 Q194 86 200 90 L194 96Z" fill="#222"/><path d="M194 96 Q185 107 179 99 M194 96 Q203 107 209 99 M168 96 L151 91 M168 102 L151 106 M219 96 L236 91 M219 102 L236 106" stroke="#222" stroke-width="2" fill="none"/><path d="M125 139 Q150 180 174 145" stroke="#222" stroke-width="3" fill="none"/>',cherry:'<path d="M108 105 Q130 42 158 25 Q182 65 192 108 M158 25 Q205 4 223 34 Q185 48 158 25" stroke="currentColor" stroke-width="7" fill="none"/><circle cx="105" cy="132" r="40"/><circle cx="195" cy="132" r="40"/><path d="M83 118 Q88 105 101 105 M173 118 Q178 105 191 105" stroke="#fff" opacity=".65" stroke-width="5" fill="none"/>',bear:'<circle cx="105" cy="48" r="26"/><circle cx="195" cy="48" r="26"/><circle cx="150" cy="100" r="65"/><circle cx="130" cy="90" r="5" fill="#222"/><circle cx="170" cy="90" r="5" fill="#222"/><ellipse cx="150" cy="115" rx="12" ry="8" fill="#222"/>',tulip:'<path d="M150 170 V85 M150 140 Q85 90 100 150 Q130 170 150 150 M150 145 Q210 90 205 145 Q175 170 150 155" fill="none" stroke="currentColor" stroke-width="8"/><path d="M95 30 Q120 40 150 70 Q180 40 205 30 Q220 110 150 110 Q80 110 95 30Z"/>',cloud:'<path d="M80 140 C20 140 25 65 80 65 C80 0 170 0 185 65 C260 40 285 140 220 140Z"/>',stars:'<path d="M150 10 L165 70 225 85 165 100 150 160 135 100 75 85 135 70Z"/>'};
 const ministryIcons={cart:'<rect x="65" y="35" width="100" height="115" rx="8"/><path d="M75 60 H155 M75 90 H155 M75 120 H155" stroke="#222" stroke-width="5"/><circle cx="85" cy="165" r="12"/><circle cx="150" cy="165" r="12"/>',door:'<rect x="75" y="20" width="110" height="160" rx="5"/><rect x="88" y="35" width="84" height="130" fill="#222"/><circle cx="155" cy="100" r="6"/>',people:'<circle cx="90" cy="35" r="20"/><path d="M68 37 Q58 5 90 10 Q119 8 112 39 L105 24 Q85 38 68 37" fill="#222"/><path d="M137 35 Q130 7 160 7 Q190 7 185 65 L187 105 L171 95 L149 95 L132 105Z" fill="#85516b"/><circle cx="160" cy="35" r="20"/><path d="M140 30 Q150 5 180 24 L177 15 Q150 0 140 30" fill="#222"/><path d="M90 60 V115 L65 165 M90 115 L115 165 M60 95 L90 65 L120 95 M160 60 V115 L135 165 M160 115 L185 165 M130 95 L160 65 L190 95" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>',book:'<path d="M40 45 Q95 20 150 55 Q205 20 260 45 V150 Q205 125 150 160 Q95 125 40 150Z"/><path d="M150 55 V160" stroke="#222" stroke-width="4"/>'};
 const art=document.querySelector('.hero-art'), originalArt=art.innerHTML;
-function theme(){let p=s.prefs;document.documentElement.dataset.mode=p.mode||"dark";art.querySelector("a").setAttribute("href","https://www.jw.org/"+(p.lang=== "es"?"es":"en")+"/");document.documentElement.style.setProperty('--primary',p.primary);document.documentElement.style.setProperty('--secondary',p.secondary);art.innerHTML=originalArt;art.querySelector("a").href="https://www.jw.org/"+(p.lang==="es"?"es":"en")+"/";let gs=art.querySelectorAll(':scope > g');if(p.decor!=='flower'&&decorIcons[p.decor])gs[0].outerHTML=`<g transform="translate(${p.decor==='cloud'?65:p.decor==='cherry'?85:120} -12) scale(.72)" fill="var(--secondary)" color="var(--secondary)">${decorIcons[p.decor]}</g>`;if(p.ministry!=='letter'&&ministryIcons[p.ministry])gs[1].outerHTML=`<g transform="translate(-8 70) scale(.82)" fill="var(--primary)" color="var(--primary)">${ministryIcons[p.ministry]}</g>`;let es=p.lang==='es';$('verse').textContent=es?'Así que no dejemos de hacer lo que está bien, porque al debido tiempo cosecharemos si no nos cansamos.':'So let us not give up in doing what is fine, for in due time we will reap if we do not tire out.';$('verseRef').textContent=es?'Gálatas 6:9':'Galatians 6:9';header27();document.documentElement.lang=p.lang;document.querySelector('.hero h1').innerHTML=es?'Nube del<br><em>Precursor</em>':'Pioneer<br><em>Cloud</em>';document.querySelector('footer i').textContent=es?'hecho con amor y con la ayuda de Jah ♡':'made with love and Jah’s help ♡';}
-function legacyColors23(k,v){return `<div class="swatches">${["#f6b4bc","#e56c79","#a94455","#ffc49d","#ed9255","#b66a42","#ffe6a0","#efc84d","#b79b38","#c7e4a5","#81b96c","#527c56","#b4e3db","#50b9ae","#397d80","#b9d8fa","#639ce4","#3e629d","#c3c3f4","#7774cc","#4e4a92","#e2c6f4","#ac78d1","#79539c","#f8c5df","#e78bb7","#a95b85","#e4c5ab","#b48c72","#795b4d","#f7f2e9","#c9c3cb","#77747e","#333333"].map(c=>`<button type="button" aria-label="${c}" title="${c}" style="background:${c};width:34px;height:34px;border:2px solid ${v===c?'white':'transparent'}" onclick="pref('${k}','${c}')"></button>`).join('')}</div><details><summary>Custom color</summary><input type="color" value="${v}" onchange="pref('${k}',this.value)"></details>`}function settings(){let p=s.prefs;return `<section><h2>Personalization</h2><label>${bilingual("App background","Fondo de la aplicación")}<select onchange="pref('mode',this.value)"><option value="dark" ${p.mode!=='light'?'selected':''}>${bilingual("Black","Negro")}</option><option value="light" ${p.mode==='light'?'selected':''}>${bilingual("White","Blanco")}</option></select><small>${bilingual("Designed for dark mode ♡","Diseñado para el modo oscuro ♡")}</small></label><div class="fields personalization-fields"><label>Primary color${swatches('primary',p.primary)}</label><label>Secondary color${swatches('secondary',p.secondary)}</label></div>${picker198()}<div class="fields illustration-fields"><label>Decorative illustration<select onchange="pref('decor',this.value)">${['flower','tulip','heart','seal','bear','cloud','stars','cherry','berry26','sun','pine','mountains','bow','dove','shell','berries36'].map(x=>`<option value="${x}" ${x===p.decor?'selected':''}>${iconLabel(x)}</option>`).join('')}</select></label><label>Ministry illustration<select onchange="pref('ministry',this.value)">${['letter','cart','door','people','bag','coffee','notebook','plane','conversation','phone','study','walking','sharing','letters36',...Object.keys(extraArt18)].map(x=>`<option ${x===p.ministry?'selected':''} value="${x}">${iconLabel(x)}</option>`).join('')}</select></label></div>${mini198()}<button onclick="Object.assign(s.prefs,{primary:defaults.primary,secondary:defaults.secondary,decor:defaults.decor,ministry:defaults.ministry,mode:defaults.mode,pinBadge:0,bannerStyle:'glow'});save()">Restore default theme</button></section>`}
+function theme(){let p=s.prefs;if(p.decor==='berries36')p={...p,decor:'cherry'};document.documentElement.dataset.mode=p.mode||"dark";art.querySelector("a").setAttribute("href","https://www.jw.org/"+(p.lang=== "es"?"es":"en")+"/");document.documentElement.style.setProperty('--primary',p.primary);document.documentElement.style.setProperty('--secondary',p.secondary);art.innerHTML=originalArt;art.querySelector("a").href="https://www.jw.org/"+(p.lang==="es"?"es":"en")+"/";let gs=art.querySelectorAll(':scope > g');if(p.decor!=='flower'&&decorIcons[p.decor])gs[0].outerHTML=`<g transform="translate(${p.decor==='cloud'?65:p.decor==='cherry'?85:120} -12) scale(.72)" fill="var(--secondary)" color="var(--secondary)">${decorIcons[p.decor]}</g>`;if(p.ministry!=='letter'&&ministryIcons[p.ministry])gs[1].outerHTML=`<g transform="translate(-8 70) scale(.82)" fill="var(--primary)" color="var(--primary)">${ministryIcons[p.ministry]}</g>`;let es=p.lang==='es';$('verse').textContent=es?'Así que no dejemos de hacer lo que está bien, porque al debido tiempo cosecharemos si no nos cansamos.':'So let us not give up in doing what is fine, for in due time we will reap if we do not tire out.';$('verseRef').textContent=es?'Gálatas 6:9':'Galatians 6:9';header27();document.documentElement.lang=p.lang;document.querySelector('.hero h1').innerHTML=es?'Nube del<br><em>Precursor</em>':'Pioneer<br><em>Cloud</em>';document.querySelector('footer i').textContent=es?'hecho con amor y con la ayuda de Jah ♡':'made with love and Jah’s help ♡';}
+function legacyColors23(k,v){return `<div class="swatches">${["#f6b4bc","#e56c79","#a94455","#ffc49d","#ed9255","#b66a42","#ffe6a0","#efc84d","#b79b38","#c7e4a5","#81b96c","#527c56","#b4e3db","#50b9ae","#397d80","#b9d8fa","#639ce4","#3e629d","#c3c3f4","#7774cc","#4e4a92","#e2c6f4","#ac78d1","#79539c","#f8c5df","#e78bb7","#a95b85","#e4c5ab","#b48c72","#795b4d","#f7f2e9","#c9c3cb","#77747e","#333333"].map(c=>`<button type="button" aria-label="${c}" title="${c}" style="background:${c};width:34px;height:34px;border:2px solid ${v===c?'white':'transparent'}" onclick="pref('${k}','${c}')"></button>`).join('')}</div><details><summary>Custom color</summary><input type="color" value="${v}" onchange="pref('${k}',this.value)"></details>`}function settings(){let p=s.prefs;return `<section><h2>Personalization</h2><label>${bilingual("App background","Fondo de la aplicación")}<select onchange="pref('mode',this.value)"><option value="dark" ${p.mode!=='light'?'selected':''}>${bilingual("Black","Negro")}</option><option value="light" ${p.mode==='light'?'selected':''}>${bilingual("White","Blanco")}</option></select><small>${bilingual("Designed for dark mode ♡","Diseñado para el modo oscuro ♡")}</small></label><div class="fields personalization-fields"><label>Primary color${swatches('primary',p.primary)}</label><label>Secondary color${swatches('secondary',p.secondary)}</label></div>${picker198()}${premiumPicker37()}<div class="fields illustration-fields"><label>Decorative illustration<select onchange="pref('decor',this.value)">${['flower','tulip','heart','seal','bear','cloud','stars','cherry','berry26','sun','pine','mountains','bow','dove','shell','disco37','weights37','choc37','music37','scent37','mocha37'].map(x=>`<option value="${x}" ${x===p.decor?'selected':''}>${iconLabel(x)}</option>`).join('')}</select></label><label>Ministry illustration<select onchange="pref('ministry',this.value)">${['letter','cart','door','people','bag','coffee','notebook','plane','conversation','phone','study','walking','sharing','letters36',...Object.keys(treats37),...Object.keys(extraArt18)].map(x=>`<option ${x===p.ministry?'selected':''} value="${x}">${iconLabel(x)}</option>`).join('')}</select></label></div>${mini198()}<button onclick="Object.assign(s.prefs,{primary:defaults.primary,secondary:defaults.secondary,decor:defaults.decor,ministry:defaults.ministry,mode:defaults.mode,pinBadge:0,bannerStyle:'glow'});save()">Restore default theme</button></section>`}
 
 const originalRender=render;
 render=function(){s.prefs={...defaults,...s.prefs};Object.assign(activityPalette,defaultActivityPalette,Object.fromEntries(Object.entries(s.prefs.activityColors||{}).filter(([k,v])=>k in defaultActivityPalette&&/^#[0-9a-f]{6}$/i.test(v))));originalRender();applyTab();theme();translateUI()};
@@ -426,7 +426,7 @@ function collect18(){return `<h2>${bilingual('My collectibles ♡','Mis coleccio
 function milestone18(i){let [p,n,en,es]=milestones18[i];modal17(bilingual(n,esBadges197[i]),`<p>${p}% · ${bilingual('Personal progress','Progreso personal')}</p><a target="_blank" rel="noopener" href="https://www.jw.org/${s.prefs.lang==='es'?'es/b%C3%BAsquedas':'en/search'}/?q=${encodeURIComponent(bilingual(en,es))}">${bilingual(en,es)} ↗</a>`)}
 function fold18(title,desc,html){return `<details class="fold18"><summary>${title}<br><small>${desc}</small></summary>${html}</details>`}
 function profileCard18(){return `<div class="profile18">${avatar18(s.prefs.avatar||{})}<div style="flex:1"><b>${bilingual('My pioneer journey ♡','Mi camino de precursor ♡')}</b><br><small>${bilingual(s.pioneer==='auxiliary'?'Auxiliary Pioneer':'Regular Pioneer',s.pioneer==='auxiliary'?'Precursor Auxiliar':'Precursor Regular')}</small></div><button onclick="tab('profile')">${bilingual('My profile','Mi perfil')} ›</button></div>`}
-const apply18=applyTab;applyTab=function(){apply18();let x=$('extra');if(active==='home'){let g=$('app').querySelector('.overview');g.insertAdjacentHTML('afterbegin',profileCard18());let sel=g.querySelector('select[onchange="s.pioneer=this.value;save()"]');if(sel){let card=g.querySelector('.profile18 div');card.querySelector('small').replaceWith(sel);g.querySelector('.profile18').insertAdjacentHTML('beforeend',`<button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>`);g.querySelectorAll('label').forEach(l=>{if(l.textContent.trim()===bilingual('Pioneer type','Tipo de precursor'))l.remove()})}}if(active==='profile'){x.innerHTML=`<button onclick="tab('home')">‹ ${bilingual('Home','Inicio')}</button><section><div class="profilePortrait182" style="width:80px;margin:auto">${avatar18(s.prefs.avatar||{})}</div><h2>${bilingual('My profile ♡','Mi perfil ♡')}</h2><button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>${fold18(bilingual('Personalization','Personalización'),bilingual('Colors, illustrations, background and activities','Colores, ilustraciones, fondo y actividades'),settings()+plannerColors())}${collect18()}</section>`}if(active==='settings'){let sections=[...x.querySelectorAll(':scope > section')],find=t=>sections.find(e=>t.test(e.querySelector('h2')?.textContent||''))?.outerHTML||'';let backup=find(/Your data|Tus datos/),privacy=privacy15(),help=feedback();x.innerHTML=profileCard18()+fold18(bilingual('Privacy & security','Privacidad y seguridad'),' ',privacy)+fold18(bilingual('Your data & backups','Tus datos y copias'),' ',backup)+fold18(bilingual('Help & discover','Ayuda y descubre'),' ',help+`<p>${bilingual('Pioneer Cloud · v30.4','Nube del Precursor · v30.4')}</p>`)} };
+const apply18=applyTab;applyTab=function(){apply18();let x=$('extra');if(active==='home'){let g=$('app').querySelector('.overview');g.insertAdjacentHTML('afterbegin',profileCard18());let sel=g.querySelector('select[onchange="s.pioneer=this.value;save()"]');if(sel){let card=g.querySelector('.profile18 div');card.querySelector('small').replaceWith(sel);g.querySelector('.profile18').insertAdjacentHTML('beforeend',`<button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>`);g.querySelectorAll('label').forEach(l=>{if(l.textContent.trim()===bilingual('Pioneer type','Tipo de precursor'))l.remove()})}}if(active==='profile'){x.innerHTML=`<button onclick="tab('home')">‹ ${bilingual('Home','Inicio')}</button><section><div class="profilePortrait182" style="width:80px;margin:auto">${avatar18(s.prefs.avatar||{})}</div><h2>${bilingual('My profile ♡','Mi perfil ♡')}</h2><button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>${fold18(bilingual('Personalization','Personalización'),bilingual('Colors, illustrations, background and activities','Colores, ilustraciones, fondo y actividades'),settings()+plannerColors())}${collect18()}</section>`}if(active==='settings'){let sections=[...x.querySelectorAll(':scope > section')],find=t=>sections.find(e=>t.test(e.querySelector('h2')?.textContent||''))?.outerHTML||'';let backup=find(/Your data|Tus datos/),privacy=privacy15(),help=feedback();x.innerHTML=profileCard18()+fold18(bilingual('Privacy & security','Privacidad y seguridad'),' ',privacy)+fold18(bilingual('Your data & backups','Tus datos y copias'),' ',backup)+fold18(bilingual('Help & discover','Ayuda y descubre'),' ',help+`<p>${bilingual('Pioneer Cloud · v30.5','Nube del Precursor · v30.5')}</p>`)} };
 // Recovery: never write during boot; check both stores and retain nonempty snapshots.
 const diagnostics18=[];let booting18=false;const log18=(msg)=>{diagnostics18.push(new Date().toISOString()+' '+msg);console.info('[Planner]',msg)};
 function meaningful18(v){return valid17(v)&&(v.events.length||v.base.some(Boolean)||v.credit.some(Boolean)||v.visits?.length||v.studies?.length||v.bin21?.length||v.targets.some(n=>n!==50)||v.prefs?.avatar||v.prefs?.scriptures?.length)}
@@ -446,8 +446,8 @@ shareBackup=async function(){if(!backupCheck182())return;let f=new File([JSON.st
 const oldApply182=applyTab;applyTab=function(){oldApply182();if(active==='settings'){let b=[...$('extra').querySelectorAll('button')].find(e=>e.getAttribute('onclick')==='shareBackup()');if(b){let d=document.createElement('details');d.className='fold18';d.innerHTML=`<summary>${bilingual('Transfer between devices','Transferir entre dispositivos')}</summary><button onclick="shareBackup()">${bilingual('Transfer to another device','Transferir a otro dispositivo')}</button> <button onclick="$('import').click()">${bilingual('Transfer from another device','Transferir desde otro dispositivo')}</button>`;b.replaceWith(d)}}};
 
 
-function contactIcon183(v){let c=/^#[0-9a-f]{6}$/i.test(v.iconColor||'')?v.iconColor:'#523529',h=v.iconHair||'Medium',p=v.iconPerson||'Woman',long=h==='Long'||h==='Medium',child=p==='Child',older=p.startsWith('Older');return `<svg class="contactIcon183" width="44" height="44" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="var(--primary)" opacity=".22"/>${long?`<rect x="25" y="15" width="50" height="${h==='Long'?72:53}" rx="23" fill="${c}"/>`:''}<path d="${/man$/i.test(p)&&!/woman$/i.test(p)?"M9 94V80L39 67H61L91 80V94Z":"M15 94Q15 70 39 67H61Q85 70 85 94Z"}" fill="var(--primary)"/><rect x="43" y="57" width="14" height="16" rx="5" fill="#d9ad90"/><ellipse cx="50" cy="43" rx="${child?18:21}" ry="${older?26:24}" fill="#e8bfa4"/>${h==='Extra short'?`<path d="M29 37Q26 13 50 15Q74 13 71 37Q50 23 29 37Z" fill="${c}"/>`:`<path d="M27 43Q19 11 50 11Q81 11 73 43Q58 37 44 25Q39 36 27 43Z" fill="${c}"/>`}</svg>`}
-function contactFields183(r){let opts=(k,values,def)=>values.map(([a,b])=>`<option value="${a}" ${(r[k]||def)===a?'selected':''}>${bilingual(a,b)}</option>`).join('');return `<details class="contactFields183" onchange="this.querySelector('output').innerHTML=contactIcon183(Object.fromEntries(new FormData(this.closest('form'))))"><summary>${bilingual('Customize contact icon (optional)','Personalizar icono (opcional)')}</summary><output>${contactIcon183(r)}</output><div class="fields"><label>${bilingual('Person','Persona')}<select name="iconPerson">${opts('iconPerson',[['Woman','Mujer'],['Man','Hombre'],['Older woman','Mujer mayor'],['Older man','Hombre mayor'],['Teenager','Adolescente'],['Child','Niño/a']],'Woman')}</select></label><label>${bilingual('Hair length','Largo del cabello')}<select name="iconHair">${opts('iconHair',[['Long','Largo'],['Medium','Mediano'],['Short','Corto'],['Extra short','Muy corto']],'Medium')}</select></label><label>${bilingual('Hair color','Color del cabello')}<span class="hair194">${[['#211e1c','Black','Negro'],['#523529','Dark brown','Castaño oscuro'],['#906344','Brown','Castaño'],['#b98c56','Light brown','Castaño claro'],['#e6c77e','Blonde','Rubio'],['#a34d32','Red','Pelirrojo'],['#a5a5a5','Gray','Gris'],['#eee8e0','White','Blanco']].map(([c,en,es])=>`<input type="radio" name="iconColor" value="${c}" aria-label="${bilingual(en,es)}" style="background:${c}" ${c===(r.iconColor||'#523529')?'checked':''}>`).join('')}</span></label></div></details>`}
+function contactIcon183(v){let c=/^#[0-9a-f]{6}$/i.test(v.iconColor||'')?v.iconColor:'#523529',h=v.iconHair||'Medium',p=v.iconPerson||'Woman',long=h==='Long'||h==='Medium',child=p==='Child',older=p.startsWith('Older');return `<svg class="contactIcon183" width="44" height="44" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="var(--primary)" opacity=".22"/>${long?`<rect x="25" y="15" width="50" height="${h==='Long'?83:63}" rx="23" fill="${c}"/>`:''}<path d="${/man$/i.test(p)&&!/woman$/i.test(p)?"M9 94V80L39 67H61L91 80V94Z":"M15 94Q15 70 39 67H61Q85 70 85 94Z"}" fill="var(--primary)"/><rect x="43" y="57" width="14" height="16" rx="5" fill="#d9ad90"/><ellipse cx="50" cy="43" rx="${child?18:21}" ry="${older?26:24}" fill="#e8bfa4"/>${h==='Extra short'?`<path d="M29 37Q26 13 50 15Q74 13 71 37Q50 23 29 37Z" fill="${c}"/>`:`<path d="M27 43Q19 11 50 11Q81 11 73 43Q58 37 44 25Q39 36 27 43Z" fill="${c}"/>`}${contactFin37(v,h,c)}</svg>`}
+function contactFields183(r){let opts=(k,values,def)=>values.map(([a,b])=>`<option value="${a}" ${(r[k]||def)===a?'selected':''}>${bilingual(a,b)}</option>`).join('');return `<details class="contactFields183" onchange="this.querySelector('output').innerHTML=contactIcon183(Object.fromEntries(new FormData(this.closest('form'))))"><summary>${bilingual('Customize contact icon (optional)','Personalizar icono (opcional)')}</summary><output>${contactIcon183(r)}</output><div class="fields"><label>${bilingual('Person','Persona')}<select name="iconPerson">${opts('iconPerson',[['Woman','Mujer'],['Man','Hombre'],['Older woman','Mujer mayor'],['Older man','Hombre mayor'],['Teenager','Adolescente'],['Child','Niño/a']],'Woman')}</select></label><label>${bilingual('Hair length','Largo del cabello')}<select name="iconHair">${opts('iconHair',[['Long','Largo'],['Medium','Mediano'],['Short','Corto'],['Extra short','Muy corto']],'Medium')}</select></label><label>${bilingual('Accessory','Accesorio')}<select name="iconExtra">${opts('iconExtra',[['None','Ninguno'],['Hat','Sombrero'],['Glasses','Gafas'],['Bow','Lazo'],['Headband','Diadema'],['Clip','Pinza']],'None')}</select></label><label>${bilingual('Hair color','Color del cabello')}<span class="hair194">${[['#211e1c','Black','Negro'],['#523529','Dark brown','Castaño oscuro'],['#906344','Brown','Castaño'],['#b98c56','Light brown','Castaño claro'],['#e6c77e','Blonde','Rubio'],['#a34d32','Red','Pelirrojo'],['#a5a5a5','Gray','Gris'],['#eee8e0','White','Blanco']].map(([c,en,es])=>`<input type="radio" name="iconColor" value="${c}" aria-label="${bilingual(en,es)}" style="background:${c}" ${c===(r.iconColor||'#523529')?'checked':''}>`).join('')}</span></label></div></details>`}
 // V18.3: a verified snapshot is the only source for a ready dashboard.
 function overlay183(message,actions=false){let o=$('boot18');if(!o){o=document.createElement('div');o.id='boot18';document.body.append(o)}o.hidden=false;o.innerHTML=`<h2>${message}</h2><p>${bilingual('Your saved records will not be overwritten while loading.','Tus registros no se sobrescribirán durante la carga.')}</p>${actions?`<button onclick="boot18()">${bilingual('Retry','Reintentar')}</button><button onclick="restorePicker.click()">${bilingual('Restore a backup','Restaurar una copia')}</button>`:''}`;document.querySelector('main').inert=true}
 function activate183(v){s=migrate(JSON.parse(JSON.stringify(v)));s.prefs={...defaults,...s.prefs};snapshot183=JSON.parse(JSON.stringify(s));trusted182=snapshot183;ready17=true;loadError=false;$('boot18').hidden=true;document.querySelector('main').inert=false;render();savedStatus();translateUI();if(active==='home'&&(!$('homeJump197')||!$('app').querySelector('.dash23'))){rebuild199();applyTab();translateUI()}}
@@ -719,7 +719,7 @@ function safe19(v=s){
  const o={};if(v.arcade24)o.arcade24=clean24(v.arcade24);if(history23(v).length)o.discovery23=history23(v);if(year222(v)>2026){o.year222=year222(v);o.archive222=archive222(v);o.earned22=earned22(v)}if(memories222(v).length)o.mem222=memories222(v);if(earned22(v).length)o.earned22=earned22(v);if(Array.isArray(v.fave22))o.fave22=v.fave22.filter(k=>typeof k==='string'&&/^(a|t)\d+(_\d+)?$/.test(k));if(Array.isArray(v.show22))o.show22=v.show22.filter(Number.isInteger).slice(0,3);if(Number.isFinite(v.week22))o.week22=v.week22;if(Array.isArray(v.auxMonths212))o.auxMonths212=Array.from({length:12},(_,i)=>auxTarget212(i,v));if(oldWon23(v).length)o.drops212=oldWon23(v);for(let k of ['goal','targets','base','credit','pioneer','auxGoal','confirmedEmpty183'])if(v[k]!=null)o[k]=v[k];
  o.events=v.events.map(({id,date,type,h,status,credit,time,end32,remind32,series30,repeat30})=>({series30,repeat30,remind32,time,end32:validClock35(end32)?end32:undefined,id,date,type,h,status,credit:credit||0}));
  if(plans29(v).length)o.plans29=plans29(v);
- o.prefs={};for(let k of ['primary','secondary','lang','decor','ministry','mode','avatar','activityColors','activityNames','bannerStyle','verse27','pinBadge'])if(v.prefs?.[k]!=null)o.prefs[k]=v.prefs[k];if(o.prefs.pinBadge==null)o.prefs.pinBadge=v.prefs?.pinBadge===null?-1:0;
+ o.prefs={};for(let k of ['primary','secondary','lang','decor','ministry','mode','avatar','activityColors','activityNames','bannerStyle','verse27','pinBadge','gaming37','socialBanner37'])if(v.prefs?.[k]!=null)o.prefs[k]=v.prefs[k];if(o.prefs.pinBadge==null)o.prefs.pinBadge=v.prefs?.pinBadge===null?-1:0;
  return copy194(o)
 }
 function signature19(v){return JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x)}
@@ -823,7 +823,7 @@ function merge250(base,l,r,choice){
     final.updated253=Math.max(Number(x.updated253)||0,Number(y.updated253)||0)
     return final
   }
-  if(base&&['primary','secondary','mode','lang','pinBadge','verse27','bannerStyle','decor','ministry','show22'].includes(key))return y
+  if(base&&['primary','secondary','mode','lang','gaming37','socialBanner37','pinBadge','verse27','bannerStyle','decor','ministry','show22'].includes(key))return y
   if(['base','targets','credit','auxMonths212'].includes(key)&&Array.isArray(x)&&Array.isArray(y)&&x.length===y.length)return x.map((v,i)=>combine(b?.[i],v,y[i],key+i))
   if(['root','prefs','avatar','activityNames','activityColors'].includes(key)&&x&&y&&typeof x==='object'&&typeof y==='object'&&!Array.isArray(x)&&!Array.isArray(y)){
    return Object.fromEntries([...new Set([...Object.keys(x),...Object.keys(y)])].filter(k=>!['__proto__','constructor','prototype'].includes(k)).map(k=>[k,combine(b?.[k],x[k],y[k],k)]).filter(p=>p[1]!==undefined))
@@ -929,7 +929,7 @@ async function sync19(){
  if(gen!==generation)return;if(r.error)throw r.error;
  if(!r.data){enabled19=false;deferred23=true;setTimeout(()=>{if(gen===generation)recheck194()},320);return status194(t194('Checking changes…','Comprobando cambios…'))}
  rev19=r.data.revision;base19=sig;dirty194=signature19(safe19())!==sig;persist194();
- verified22();status194(t194('Cloud saved · ','Guardado en la nube · ')+new Date().toLocaleTimeString());
+ verified22();status194(t194('Cloud saved · ','Guardado en la nube · ')+new Date().toLocaleTimeString(vt('en-US','es-US'),{hour12:true}));
  if(dirty194)setTimeout(sync19,0)
  }catch(e){if(gen===generation)cloudFailure194(e)}finally{if(gen===generation){busy19=false;refresh196();if(enabled19&&dirty194&&!conflict194){clearTimeout(timer19);timer19=setTimeout(sync19,480)}}}
 }
@@ -1100,7 +1100,7 @@ async function guestDialog196(){
  if(clashes)para(t('Existing monthly amounts kept','Cantidades mensuales conservadas')+' · '+clashes);
  let useAvatar;
  if(v.prefs?.avatar){
- let avatar={};for(let k of Object.keys({...avatarDefaults18,shape30:0,mark30:0,blush30:0,lights30:0,mood30:0,snow30:0,chain30:0,dotTint31:0,scarfTint:0})){let x=v.prefs.avatar[k];if(typeof x==='boolean'||typeof x==='string'&&/^[#a-zA-Z0-9 -]{1,40}$/.test(x))avatar[k]=x}
+ let avatar={};for(let k of Object.keys({...avatarDefaults18,shape30:0,mark30:0,blush30:0,lights30:0,mood30:0,snow30:0,chain30:0,dotTint31:0,scarfTint:0,crown37:0,mask37:0,cape37:0,shade37:0})){let x=v.prefs.avatar[k];if(typeof x==='boolean'||typeof x==='string'&&/^[#a-zA-Z0-9 -]{1,40}$/.test(x))avatar[k]=x}
  if(typeof v.prefs.avatar.nickname248==='string')avatar.nickname248=v.prefs.avatar.nickname248.slice(0,24)
  if(typeof v.prefs.avatar.symbol252==='string')avatar.symbol252=v.prefs.avatar.symbol252.slice(0,3)
  if(/^#[0-9a-f]{6}$/i.test(v.prefs.avatar.nickColor26))avatar.nickColor26=v.prefs.avatar.nickColor26
@@ -1270,9 +1270,9 @@ function paint198(id){
  const a=x=>shade('primary',x),b=x=>shade('secondary',x);
  return ({
  glow:`radial-gradient(ellipse 84% 150% at 94% 0%,${a(51)},${a(22)} 49%,${a(4)} 100%)`,
- dusk:`linear-gradient(125deg,${base},${a(14)} 44%,${a(43)} 75%,${b(54)})`,
- blend:`radial-gradient(ellipse at 90% 5%,${b(52)},transparent 61%),linear-gradient(115deg,${a(5)},${a(45)})`,
- soft:`linear-gradient(115deg,${a(4)},${a(23)})`,
+ dusk:sky37+', '+`linear-gradient(125deg,${base},${a(14)} 44%,${a(43)} 75%,${b(54)})`,
+ blend:`repeating-linear-gradient(55deg,#FFFFFF1A 0 10px,transparent 10px 34px),radial-gradient(ellipse at 90% 5%,${b(52)},transparent 61%),linear-gradient(115deg,${a(5)},${a(45)})`,
+ soft:blooms37+', '+`linear-gradient(115deg,${a(4)},${a(23)})`,
  bloom:`radial-gradient(circle at 89% 23%,${b(50)} 0 4%,transparent 4.5%),radial-gradient(circle at 81% 15%,${a(42)} 0 11%,transparent 11.5%),linear-gradient(110deg,${a(5)},${b(26)})`,
  wave:`repeating-radial-gradient(ellipse at 103% 160%,${a(24)} 0 12%,${b(15)} 13% 23%,${a(11)} 24% 35%)`,
  orbit:`repeating-radial-gradient(circle at 90% 20%,transparent 0 35px,${b(32)} 36px 37px),linear-gradient(110deg,${a(6)},${a(30)})`,
@@ -1705,8 +1705,8 @@ const labels211={Appearance:'Apariencia',Hair:'Cabello',Skin:'Piel',Eyes:'Ojos',
 function label211(k){return vt(k,labels211[k]||k)}
 gradients198.push(['bloom','Bloom','Floración',10],['wave','Tide','Marea',25],['orbit','Orbit','Órbita',50],['aurora','Aurora','Aurora',75],['gold','Jubilee','Júbilo',100]);
 function news211(){
- const d=modal17(vt('What’s new','Novedades')+' · 30.4',`
-<p>${vt('Tap a game to choose a level. Try on boutique items without leaving the grid. Open Cloud Circle on Home to add friends and see requests.','Toca un juego para elegir el nivel. Prueba artículos sin salir de la tienda. Abre Cloud Circle en Inicio para añadir amigos y ver solicitudes.')}</p>
+ const d=modal17(vt('What’s new','Novedades')+' · 30.5',`
+<p>${vt('Try new Home banners and two-tone hairstyles, mix your hero accessories and set colors for personal plans. Open Cloud Circle to see friends and requests.','Prueba portadas y peinados de dos tonos, combina accesorios de héroes y elige colores para tus planes personales. Abre Cloud Circle para ver amigos y solicitudes.')}</p>
 
 
 
@@ -2551,7 +2551,7 @@ function home23(){
  if(show){let wrap=document.createElement('div');wrap.className='case23';wrap.append(show);button194(wrap,vt('View collection ›','Ver colección ›'),()=>go197('badges197'));dash.append(wrap)}
  if(insight)dash.append(insight);if(weekly)more.append(weekly);dash.append(more)
  dash.insertAdjacentHTML('beforeend',years222());root.replaceChildren(dash);
- const nav=$('homeJump197');if(nav){let bell=$('bell211');if(bell){bell.removeAttribute('id');bell.className='bell23';bell.setAttribute('aria-label',vt('News','Novedades'));bell.textContent='🔔';bell.onclick=notices32;row.append(bell)}nav.hidden=true}
+ const nav=$('homeJump197');if(nav){let bell=$('bell211');if(bell){bell.removeAttribute('id');bell.className='bell23';bell.setAttribute('aria-label',vt('News','Novedades'));bell.textContent='🔔';bell.onclick=notices32;row.append(bell);dot37()}nav.hidden=true}
 }
 let achievement28=''
 function announce28(message){if(typeof alert32==='function')alert32('collect',message,message);achievement28=message;notice251(message);queueMicrotask(()=>{achievement28=''})}
@@ -2781,6 +2781,8 @@ catalogue24.push(['Nightweaver','Tejedora nocturna',1750,'top'])
 const category246=['earrings','glasses','hair','clothing','headphones','clothing','hat','hair','pin','clothing','earrings','bg','bg','pin','clothing','clothing','clothing','clothing','clothing','clothing','hat','pet','bg','clothing','pet','hair','hair','pin','earrings','glasses','chain30','clothing','clothing','bg','bg']
 category246.push('clothing')
 const hero35=i=>i===35||i>=16&&i<=19
+catalogue24.push(['Ribbon Dreams','Sueño de lazos',550,'banner'],['Midnight Moon','Luna de medianoche',650,'banner'],['Cherry Picnic','Pícnic de cerezas',500,'banner'],['Afterglow','Última luz',600,'banner'],['Rose Ballet','Ballet rosa',875,'top'],['Opal Locket','Medallón de ópalo',450,'chain'])
+category246.push('banner','banner','banner','banner','clothing','chain30')
 function without246(worn,key){
  return worn.filter(i=>category246[i]!==key&&!(key==='hairColor'&&category246[i]==='hair'))
 }
@@ -2826,13 +2828,14 @@ function winter31(i,a){
 
 function dress24(v,wear,backgroundOnly=false){
  let a={...v},layer='',back='',scenery='',newArt='',acc36='',hero=wear.find(hero35)
- for(let i of wear.filter(x=>x>=25&&x!==35).sort((x,y)=>y-x)){if(i>=33)scenery=winter31(i,a);else if(i<=26)newArt=winter31(i,a)+newArt;else if(i<31)acc36+=winter31(i,a);else newArt+=winter31(i,a)}
+ const pieces37=parts37(a,wear)
+ for(let i of wear.filter(x=>x>=25&&x<35).sort((x,y)=>y-x)){if(i>=33)scenery=winter31(i,a);else if(i<=26)newArt=winter31(i,a)+newArt;else if(i<31)acc36+=winter31(i,a);else newArt+=winter31(i,a)}
  let path=(d,c,line='none',w=1)=>'<path d="'+d+'" fill="'+c+'" stroke="'+line+'" stroke-width="'+w+'"/>'
  let dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
  let star=(x,y,r,c)=>'<g transform="translate('+x+' '+y+') scale('+r/10+')">'+path('M0-10Q1-1 9 0Q1 1 0 10Q-1 1-9 0Q-1-1 0-10',c)+'</g>'
  for(let i of wear){
  if(i===2||i===7){
- Object.assign(a,{hair:i===2?'Braids':'Wavy',hairColor:i===2?'#a33c66':'#a5aece'})
+ Object.assign(a,{hair:i===2?'Braids':'Wavy',hairColor:v.tone37?v.hairColor:(i===2?'#a33c66':'#a5aece')})
  for(let f of [1,-1])layer+='<g transform="translate('+(f===1?0:140)+' 0) scale('+f+' 1)">'+(i===2?path('M25 83q-10 13 4 25t-3 21','none','#e4709d',5)+star(23,95,6,'#ffe385'):path('M39 23Q7 37 27 70T23 115','none','#d9e4ff',5)+star(31,31,7,'#fff'))+'</g>'
  }
  if(i===1){a.glasses='None';for(let x of [56,84])layer+='<g transform="translate('+x+' 60)">'+path('M0 11C-25-4-7-15 0-7C7-15 25-4 0 11','#793251','#ff91bb',3)+path('M-8-3L-5-6','none','#fff',2)+'</g>';layer+=path('M67 59H73','none','#ff91bb',3)}
@@ -2849,16 +2852,16 @@ function dress24(v,wear,backgroundOnly=false){
  if(i>=14)layer+=path('M18 129Q48 113 69 132Q101 111 123 130L126 137H14Z',i===14?'#6bdad8':'#fdf0ff')+star(70,120,10,'#fff098')+star(40,121,6,'white')+star(100,121,6,'white')
 
  }
- if(i===20&&hero==null){a.hat='None';layer+=path('M46 23L40 5L57 14L70 2L83 14L100 5L94 23Z','#ffde74','#fff',2)+dot(70,15,4,'#f770a6')}
- if(i===35)Object.assign(a,{clothing:'Shirt',shirt:'#193141',glasses:'None'})
+ if(i===20&&!pieces37.crown37){a.hat='None';layer+=path('M46 23L40 5L57 14L70 2L83 14L100 5L94 23Z','#ffde74','#fff',2)+dot(70,15,4,'#f770a6')}
+ if(i===35)Object.assign(a,{clothing:'Shirt',shirt:'#193141'})
  if(i>=16&&i<20){
   let [cape,fold,body,trim]=[['#dc3265','#911946','#3648a5','#ffe392'],['#6841b9','#412275','#212042','#8ffaff'],['#087f80','#164261','#244453','#bcffce'],['#fa6b42','#993035','#652753','#fff0a1']][i-16]
   Object.assign(a,{clothing:'Shirt',shirt:body})
-  for(let sign of [1,-1]){
-   layer+='<g transform="translate('+(sign===1?0:140)+' 0) scale('+sign+' 1)">'
-   layer+=path('M59 103 Q38 89 23 102 Q13 109 2 103 Q10 115 2 134 Q14 128 32 138 L59 117Z',cape,trim,1.5)
-   layer+=path('M8 129 Q22 122 24 110 L46 101 L31 137Z',fold)+star(16,114,5,trim)+'</g>'
-  }
+
+
+
+
+
   layer+=path('M23 137 Q26 107 52 101 L70 114 L88 101 Q114 107 117 137Z',body)
   layer+=path('M24 115 Q34 96 52 101 L70 114 L88 101 Q106 96 116 115 Q93 108 70 127 Q47 108 24 115Z',cape,trim,2)
   layer+=path('M61 126 C53 126 54 116 61 116 C62 106 76 106 78 115 C88 114 88 126 80 126Z',trim,'#fff',1.2)
@@ -2870,12 +2873,23 @@ function dress24(v,wear,backgroundOnly=false){
  }
  if(backgroundOnly&&scenery)return '<svg viewBox="0 0 140 140">'+scenery+'</svg>'
  if(backgroundOnly)return '<svg viewBox="0 0 140 140" aria-hidden="true" style="border-radius:20%;overflow:hidden"><rect width="140" height="140" fill="'+a.bg+'"/>'+back+'</svg>'
- if(hero!=null)a.hat='None';let base=styled30(a);layer+=acc36+(hero===35?silk36():'')+regalia36(hero)
+ if(pieces37.crown37)a.hat='None'
+ if(pieces37.mask37)a.glasses='None'
+ if(wear.includes(40))Object.assign(a,{clothing:'Shirt',shirt:'#bd506d'})
+ if(wear.includes(41))a.chain30='None'
+ let base=styled30(a)
+ layer=cape37(pieces37.cape37)+layer+acc36+(hero===35?silk36(true):'')+fashion37(wear)+(pieces37.mask37?silk36(false):'')+(pieces37.crown37?regalia36(pieces37.crown37):'')
+ function cape37(i){if(!i)return '';let layer='';  let [cape,fold,body,trim]=[['#dc3265','#911946','#3648a5','#ffe392'],['#6841b9','#412275','#212042','#8ffaff'],['#087f80','#164261','#244453','#bcffce'],['#fa6b42','#993035','#652753','#fff0a1']][i-16]
+  for(let sign of [1,-1]){
+   layer+='<g transform="translate('+(sign===1?0:140)+' 0) scale('+sign+' 1)">'
+   layer+=path('M59 103 Q38 89 23 102 Q13 109 2 103 Q10 115 2 134 Q14 128 32 138 L59 117Z',cape,trim,1.5)
+   layer+=path('M8 129 Q22 122 24 110 L46 101 L31 137Z',fold)+star(16,114,5,trim)+'</g>'
+  };return layer}
  if(scenery)base=base.replace(/<circle cx="70" cy="70" r="68"[^>]*>/,scenery)
  if(wear.includes(24))layer+=sunny31()
  if(a.scarf&&a.scarf!=='None'&&wear.some(i=>category246[i]==='clothing')){let scarf=base.match(/<path fill="[^"]+" d="M45 100Q[^>]+>/)?.[0];if(scarf)newArt+=scarf+(base.match(/<path d="M(?:49 102L48|46 105l5)[^>]+>/)?.[0]||'')}
 if(wear.includes(21))layer+='<g transform="translate(109 94)">'+path('M6 13Q20 17 17 4','none','#9292a5',4)+dot(0,8,10,'#8e90a0')+path('M-11 1L-11 -14L-4 -9Q0 -10 4 -9L11 -14L11 1Q9 10 0 9Q-10 9 -11 1Z','#bcbcca','#48475e',1.2)+path('M-9 -10L-6 -7L-9 -5ZM9 -10L6 -7L9 -5Z','#f399b5')+dot(-5,0,1.6,'#292339')+dot(5,0,1.6,'#292339')+dot(0,3,1.4,'#ee7d97')+dot(-5,14,3.4,'#e8e6ec')+dot(5,14,3.4,'#e8e6ec')+path('M-3 -8v3M0 -9v5M3 -8v3','none','#707387',1.4)+'</g>'
- return jewel244(base.replace(/<\/svg>$/,back+newArt+layer+'</svg>'),a.reward244)
+ return ombre37(wear.some(i=>i===2||i===7)?{...v,hairColor:a.hairColor}:v,wear,jewel244(base.replace(/<\/svg>$/,back+newArt+layer+'</svg>'),a.reward244))
 }
 avatar18=function(v={},generic=false){return generic?basic24(v,true):dress24(v,kit24().wear)}
 const games24=[
@@ -3024,9 +3038,17 @@ const lex26=["ABACK ABAFT ABASE ABASH ABATE ABBES ABBEY ABBOT ABEAM ABETS ABHOR 
 const pools26=['BEACH BRUSH BERRY SHINE SKATE CRANE NORTH CLEAR DRIVE FLUTE SWEET HONEY BROWN DANCE ROUND SPACE WATER WHITE HOUSE SWING PAINT GRAPE PLANT GREEN NIGHT SUNNY LEMON CHEST MANGO TOWER OCEAN TRAIN TRAIL BLACK FAITH HEART LIGHT CLOUD PEACH DREAM QUEEN SMILE MAGIC PIANO NOTES SOUND BRAVE APPLE RIVER STORM SUGAR TIGER BREAD SHELL TABLE PEACE GRASS PEARL BRAIN CLOCK ANGEL FRUIT CHAIR SLEEP SHEEP GUIDE MOUSE SHEET SKIRT SHARE LAUGH SMALL GLOVE ALIVE MUSIC QUIET CANDY CARRY SHIRT WRITE VOICE HAPPY SHOES HORSE EARTH SOUTH CROWN TEACH STORE WATER STORY FLAME FIELD LEARN TREES STARS GRAIN FROST CLEAN SMELL','FRESA NUBES PERRO CIELO SOLAR RELOJ CAMPO VERDE NOCHE FELIZ AMIGO FRUTA TORRE VERBO VIAJE TIGRE NUEVO MUNDO PLAYA LUCES LECHE RATON CANTO ARENA NEGRO CASAS ARBOL PERLA REINA AGUAS LINDO PAPEL LIBRO VIVIR MENTE SUEÑO TAREA BARCO PIANO NIÑOS GRUPO CAMAS CLASE PLATA GATOS CABRA ABEJA DULCE TIENE MONTE ESTAR VUELO COLOR OVEJA PANES HOJAS BRAZO MOVIL CLAVE DANZA FAROS GENTE BOLSA TAZAS LLAVE LLENO LARGO PECHO DEDOS BUENO LEYES NARIZ JOVEN SALTO SABER AYUDA PASOS REINO MIRAR AVION CALOR SIGLO ROCAS PUROS CINCO MUJER VELAS SUAVE FLOTA'].map((s,l)=>[...new Set(s.split(' ').filter(x=>lex26[l].has(x)))])
 let last26=''
 function randomWord26(l){
- const bank=bank26(l),today=bank[Math.floor(Date.parse(eastern250())/86400000)%bank.length]
- const p=pools26[l].filter(w=>w!==last26&&w!==today)
- return last26=p[Math.floor(Math.random()*p.length)]
+ const seen=local30('recentWord37'+l,[]),p=pools26[l].filter(w=>!bank26(l).includes(w)&&!seen.includes(w)&&w!==last26)
+ if(!p.length){put30('recentWord37'+l,[]);return last26=pools26[l].find(w=>!bank26(l).includes(w)&&w!==last26)}
+ last26=p[Math.floor(Math.random()*p.length)];put30('recentWord37'+l,[...seen,last26].slice(-40));return last26
+
+
+}
+function guestAnswer37(date,l,resume){
+ let key='guest37'+date+l,prior=local30(key,null),seen=local30('dailySeen37'+l,[]),pool=bank26(l).filter(w=>!seen.includes(w))
+ if(prior)return prior
+ let word=resume?.rows?.length?bank26(l)[Math.floor(Date.parse(date)/86400000)%bank26(l).length]:pool[Math.floor(Math.random()*pool.length)]
+ put30(key,word);put30('dailySeen37'+l,[...seen,word].slice(-24));return word
 }
 function wordMenu26(){
  stop24()
@@ -3035,7 +3057,7 @@ function wordMenu26(){
  const box=host.firstElementChild;box.classList.add("menu26")
  if(w?.done){
   if(w.rows?.length){
-   const b=bank26(w.lang),answer=w.answer||b[Math.floor(Date.parse(w.date)/86400000)%b.length],won=w.rows.at(-1)===answer
+   const b=bank26(w.lang),answer=w.answer||local30("guest37"+w.date+w.lang,null)||b[Math.floor(Date.parse(w.date)/86400000)%b.length],won=w.rows.at(-1)===answer
    let grid=document.createElement('div');grid.className='letters248'
    for(let row of w.rows){
     const a=[...answer],marks=[1,1,1,1,1]
@@ -3637,11 +3659,13 @@ function tile24(i){
  return '<svg viewBox="0 0 225 104" style="background:linear-gradient(135deg,'+a+','+b+')" aria-hidden="true"><circle cx="182" cy="25" r="18" fill="#fff7cf"/><path d="M0 78Q60 35 129 85T240 57V110H0Z" fill="#ffffff54"/>'+art+star(25,20)+star(200,78)+'</svg>'
 }
 function type253(i){
+ if(isBanner37(i))return vt('Home banner','Portada de inicio');if(i===41)return vt('Necklace','Collar')
  if(hero35(i))return vt('Weekly hero','Héroe semanal')
  return ({pet:vt('Shoulder pet','Mascota de hombro'),bg:vt('Background','Fondo'),hair:vt('Hair','Pelo'),clothing:vt('Outfit','Ropa'),hat:vt('Hat','Sombrero')})[category246[i]]||vt('Accessory','Accesorio')
 }
 function piece253(i){
- const v={...s.prefs.avatar,bg:'none',reward244:null,hat:'None',earrings:'None',pin:'None',glasses:'None',headphones:false,scarf:'None',bow:false}
+ if(isBanner37(i))return bannerTile37(i)
+ const v={...fullLook37(s.prefs.avatar,i),bg:'none',reward244:null,hat:'None',earrings:'None',pin:'None',glasses:'None',headphones:false,scarf:'None',bow:false}
  if(i===21)return kitten30()
  if(i===24)return '<svg viewBox="86 70 50 48"><circle cx="111" cy="94" r="23" fill="#ffebce"/>'+sunny31()+'</svg>'
  if(category246[i]==='bg')return dress24({},[i],true)
@@ -3704,20 +3728,21 @@ function itemPane34(host,kit,wardrobe,drop,sale,available,chosen34){
  let price=cost247(id,sale),ticket=kit.extra30.passes.find(x=>!kit.extra30.spent.includes(x)),redeem=false
  let preview=on?kit.wear:fit24(kit,id)
  if(id===15&&!mine)preview=fit24({wear:preview},20)
- const artwork281=['pet','bg'].includes(category246[id])?piece253(id):dress24({...s.prefs.avatar,bg:'none'},preview.filter(i=>category246[i]!=='bg'))
- host.innerHTML='<div class="fit24">'+artwork281+'<div><small>'+type253(id)+' · '+(id>=24?vt('Café at dusk','Café al atardecer'):['Sweetheart','Streetwear','Garden','Dream Cloud',vt('Cloud Heroes','Héroes de nube'),vt('Moon Café','Café lunar')][Math.floor(id/4)])+'</small><h3>'+vt(item[0],item[1])+'</h3><span class="status246">'+status246(mine,on)+'</span></div></div><div class="items24"></div>'
+ const artwork281=isBanner37(id)?piece253(id):['pet','bg'].includes(category246[id])?piece253(id):dress24({...fullLook37(s.prefs.avatar,id),bg:'none'},preview.filter(i=>category246[i]!=='bg'))
+ host.innerHTML='<div class="fit24">'+artwork281+'<div><small>'+type253(id)+' · '+(isBanner37(id)?vt('Personalization','Personalización'):id>=24?vt('Café at dusk','Café al atardecer'):['Sweetheart','Streetwear','Garden','Dream Cloud',vt('Cloud Heroes','Héroes de nube'),vt('Moon Café','Café lunar')][Math.floor(id/4)])+'</small><h3>'+vt(item[0],item[1])+'</h3><span class="status246">'+status246(mine,on)+'</span></div></div><div class="items24"></div>'
  if(wardrobe){ let back=button194(host,'‹ '+vt('All items','Artículos'),()=>{pick24=null;arcade24()});host.prepend(back)}
  if(return30(id,drop)&&!wardrobe)node30('p',host.querySelector('.fit24 div'),'return30',vt('Returning item · Twice its original price of ','Artículo de regreso · El doble de su precio original de ')+catalogue24[id][2])
  if(id===21||id===24)button194(host.querySelector('.fit24 div'),vt('Try on','Probar'),()=>{let p=modal17(item[0],dress24(s.prefs.avatar||{},preview));p.classList.add('zoom30');p.querySelector('.cancel17').textContent=vt('‹ Back','‹ Atrás')})
  if(id===15)host.querySelector('.fit24 div').insertAdjacentHTML('beforeend','<p>'+vt('Includes a separate crown in Hats.','Incluye una corona separada en Sombreros.')+'</p>')
  const zoom=button194(host.querySelector('.fit24 div'),vt('Closer look','Ver de cerca'),()=>{
+ if(isBanner37(id))return homePreview37(id)
   let art=artwork281
 
 
   let dialog=modal17(vt(item[0],item[1]),'<div class="pan247" tabindex="0">'+art+'</div><div class="zoom247"><button data-delta="-25" aria-label="'+vt('Zoom out','Alejar')+'">−</button><input type="range" aria-label="Zoom" min="100" max="300" step="25" value="100"><button data-delta="25" aria-label="'+vt('Zoom in','Acercar')+'">+</button><output></output></div>')
   zoom247(dialog)
   dialog.querySelector('.cancel17').textContent=vt('Close','Cerrar')
- });zoom.className='zoomBtn246'
+ });if(isBanner37(id))zoom.textContent=vt('Preview Home','Vista de inicio');zoom.className='zoomBtn246'
  const artButton=host.querySelector('.fit24>svg');if(artButton)artButton.onclick=()=>zoom.click()
  if(!wardrobe){
  host.insertAdjacentHTML('afterbegin','<div class="sale247">'+(sale?vt('25% off until midnight ET · Prices include your discount','25% de descuento hasta la medianoche del Este · Precios ya rebajados'):vt('Complete at least 5 ministry hours today for 25% off until midnight.','Completa al menos 5 horas de predicación hoy para obtener un 25% de descuento hasta la medianoche.'))+'</div>') 
@@ -3735,7 +3760,8 @@ function itemPane34(host,kit,wardrobe,drop,sale,available,chosen34){
  let action=button194(host.querySelector('.fit24 div'),mine?(on?vt('Take off','Quitar'):vt('Wear','Usar')):vt('Unlock · ','Desbloquear · ')+price,async()=>{
  if(action.disabled)return
  if(discount247()!==sale||(!wardrobe&&drop.w!==monday241().w)||JSON.stringify(kit24())!==JSON.stringify(kit))return arcade24();if(!mine){if(kit.coins<price)return;if(!confirm(vt('Buy ','Comprar ')+vt(item[0],item[1])+' · '+price+'?'))return;if(redeem)kit.extra30.spent.push(ticket);tx253(kit,-price,id===15?[15,20]:[id]);kit.coins-=price;kit.owned.push(id);if(id===15)kit.owned.push(20)}
- action.disabled=true;kit.styleTime253=Date.now();kit.wear=on?kit.wear.filter(i=>i!==id):preview;if(user19&&!mine){if(!await buy30(kit,action))return}else{s.arcade24=kit;save()}
+ action.disabled=true;if(!on&&['hat','glasses'].includes(category246[id]))s.prefs.avatar={...s.prefs.avatar,[category246[id]==='hat'?'crown37':'mask37']:0};if(mine&&category246[id]==='clothing')s.prefs.avatar={...s.prefs.avatar,...parts37(s.prefs.avatar||{},kit.wear)};kit.styleTime253=Date.now();kit.wear=on?kit.wear.filter(i=>i!==id):preview;if(user19&&!mine){if(!await buy30(kit,action))return}else{s.arcade24=kit;save()}
+ if(!mine)shine37()
  if(action.isConnected&&active==='arcade')arcade24()
  })
  if(!mine)action.innerHTML=vt('Unlock · ','Desbloquear · ')+coin24(price);action.disabled=!mine&&kit.coins<price;action.className='primary';if(!wardrobe){if(user19&&local30('participate',false))button194(discountHost,vt('Gift to a friend','Regalar a un amigo'),()=>pickFriend32(x=>gift32(x,id)));return}
@@ -3743,6 +3769,7 @@ function itemPane34(host,kit,wardrobe,drop,sale,available,chosen34){
  let b=button194(host.querySelector('.items24'),'',()=>{pick24=j;arcade24();$('body24').querySelector('.fit24')?.scrollIntoView({block:'center'})});b.className='item24';b.setAttribute('aria-pressed',id===j)
  b.innerHTML='<small class="type253">'+type253(j)+'</small>'+piece253(j)+'<strong>'+vt(...catalogue24[j].slice(0,2))+'</strong><small>'+(kit.owned.includes(j)?status246(true,kit.wear.includes(j)):(sale?'<s>'+catalogue24[j][2]+'</s> ':'')+coin24(cost247(j,sale)))+'</small>'
  }
+ if(wardrobe)wardrobe37(host,kit)
 }
 css194.textContent+=`
 #arc24{max-width:960px;margin:auto}#arc24 h2,#arc24 h3{margin:4px 0}
@@ -3774,17 +3801,17 @@ function monday241(date=new Date()){
  let wanted=monday+(w+1)*week,instant=wanted
  for(let j=0;j<2;j++)instant+=wanted-wall(instant)
  const hero=16+(w+1)%4,bg=w%2?11:12,hair=w%2?7:2,accessory=[0,1,4,10][w%4]
- if(w===2973)return {w,next:new Date(instant),items:[21,24,25,26,27,28,29,30,32,33,34,35],bundle:[35,33,25,28]}
+ if(w===2973)return {w,next:new Date(instant),items:[21,24,25,26,27,28,29,30,32,33,34,35,36,37,40,41],bundle:[35,33,25,28]}
  const bundle=[hero,bg,hair,accessory]
  const rotation=[...new Set([...bundle,...Array.from({length:8},(_,i)=>4*Math.floor(i/2)+(w*2+i%2)%4).filter(i=>category246[i]!=='bg')])]
  // Keep the original ten until Monday at 6 pm Eastern.
  const items=w===2972?[0,8,13,1,4,2,5,9,12,17,21,22]:[...new Set([...(returns30[w]||[]),...bundle,22,...(w>2972&&w%2?[23]:[]),...rotation,3,5,9,14,15,8,10,1,2,6,7,12,13,0,4])].slice(0,12)
- return {w,next:new Date(instant),items,bundle}
+ return {w,next:new Date(instant),items:w>2973?[...items,36+(w-2973)%4,36+(w-2972)%4,40,41]:items,bundle}
 }
 let dropTimer241
 function drops241(host,drop){
  let d=document.createElement('div');d.className='drops241'
- d.innerHTML='<strong>'+vt('Mondays · 6 PM ET','Lunes · 6 p. m. hora del Este')+'</strong><small>'+vt('Next refresh · ','Próxima selección · ')+drop.next.toLocaleString(vt('en-US','es-US'),{timeZone:'America/New_York',weekday:'long',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})+'</small>'
+ d.innerHTML='<strong>'+vt('Mondays · 6 PM ET','Lunes · 6 p. m. hora del Este')+'</strong><small>'+vt('Next refresh · ','Próxima selección · ')+drop.next.toLocaleString(vt('en-US','es-US'),{hour12:true,timeZone:'America/New_York',weekday:'long',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})+'</small>'
  const sale=discount247()
  const offer=node30('small',d,'offer36',sale?vt('✓ 25% off until midnight ET · Prices updated','✓ 25% de descuento hasta la medianoche del Este · Precios actualizados'):vt('Complete 5 ministry hours today for 25% off until midnight ET.','Completa 5 horas de predicación hoy para obtener un 25% de descuento hasta la medianoche del Este.'))
  offer.style.flexBasis='100%'
@@ -4019,7 +4046,8 @@ function play24(game,replay=false,practice=false,session=null){
  button194(result,vt('Challenge a friend','Retar a un amigo'),()=>pickFriend32(x=>challenge32(x,match)))}
  if(game!==10&&score>previous27){
  let el=document.createElement('p');el.textContent='✦ '+vt('Personal best','Récord personal')+(previous27?' · +'+(score-previous27):'');el.style.color='var(--primary)';result.querySelector('h2').after(el)
- }if(recap){let p=document.createElement('p');p.textContent=recap;result.querySelector('h2').after(p)}if(game!==10)button194(result,vt('Play again','Otra vez'),()=>play24(game,true)).className='primary'
+ }if(recap){let p=document.createElement('p');p.textContent=recap;result.querySelector('h2').after(p)}if(game!==10)button194(result,vt('Play again','Otra vez'),()=>{choice31=level;play24(game,true)}).className='primary'
+ if(game!==10)button194(result,vt('Change level','Cambiar nivel'),()=>play24(game))
  if(game===10){
   if(!practice)button194(result,vt('View results','Ver resultados'),wordMenu26)
   button194(result,vt('Random word · 100 coins','Palabra al azar · 100 monedas'),()=>play24(10,true,true)).className='primary'
@@ -4033,7 +4061,14 @@ function play24(game,replay=false,practice=false,session=null){
  
 show();host.scrollIntoView({block:'start'})
  const random=n=>Math.floor(Math.random()*n),symbols=['✿','★','☁','♥','◆','☀','☂','☘','☕','♪','❀','☾'],colors=['#ffacc3','#ffe18a','#99dbff','#c7b0ff','#91debf','#ffb986']
- if(replay){start();return}
+ if(replay){
+ if([0,3,11,13,16].includes(game)){
+ let count=node30('div',board,'count37');count.role='status'
+ let list=['3','2','1',vt('Go!','¡Ya!')]
+ let tick=()=>{if(!list.length){started36=performance.now();start();return}count.textContent=list.shift();later(tick,list.length?720:370)}
+ tick()
+ }else start()
+ return}
  function cells(n,list,fn){
  board.className='board24';board.style.gridTemplateColumns='repeat('+n+',1fr)';board.replaceChildren()
  return list.map((v,i)=>{let b=button194(board,'',()=>fn(i));b.setAttribute('aria-label',String(i+1));return b})
@@ -4042,7 +4077,7 @@ show();host.scrollIntoView({block:'start'})
  const resume=practice?null:currentWord249(),lang=resume?.lang??vt(0,1),date=eastern250(),day=Math.floor(Date.parse(date)/86400000)
  daily={lang,date,rows:resume?.rows.slice()||[],done:false}
  const bank=bank26(lang)
- const answer=practice?randomWord26(lang):user19?null:bank[day%bank.length],max=6,rows=[],seen={},buttons={}
+ const answer=practice?randomWord26(lang):user19?null:guestAnswer37(date,lang,resume),max=6,rows=[],seen={},buttons={}
  let word='',done=false
  board.innerHTML='<div class="letters248"></div><div class="keys248"></div>'
  let grid=board.firstElementChild,keys=board.lastElementChild
@@ -4506,7 +4541,7 @@ show();host.scrollIntoView({block:'start'})
  duel.draw(0,0)
  function nextCup(){
   if(cups.length===0||rack.length===0||!attempts)return duel.end(6-cups.length,6-rack.length)
-  novaTurn=false;locked=false;breeze()
+  novaTurn=false;locked=false;breeze();send37.disabled=rail37.disabled=false
  }
  function cupNova(){
   if(!cups.length)return nextCup()
@@ -4516,9 +4551,15 @@ show();host.scrollIntoView({block:'start'})
   novaFlight={k:0,x:a+(Math.random()*2-1)*error,y:b+(Math.random()*2-1)*error}
  }
  function breeze(){wind=(random(13)-6)*(level+1)*2.25;left.textContent=attempts+vt(' throws',' tiros')}
- function aimAt(){let [a,b]=aim;return [clamp(a*1.35,-155,155),clamp(-b*(touch?2.25:1.75),5,290)]}
+ function aimAt(){let [a,b]=aim;return [fixed37?+rail37.value:clamp(a*1.35,-155,155),clamp(-b*(touch?2.25:1.75),5,290)]}
+ const rail37=node30('input',board,'cup37');rail37.type='range';rail37.min=-130;rail37.max=130;rail37.value=0;rail37.setAttribute('aria-label',vt('Aim left or right','Apunta a izquierda o derecha'))
+ let fixed37=false,depth37=189
+ const send37=button194(board,vt('Throw','Lanzar'),()=>{if(!locked&&!press)fire37(+rail37.value,depth37)})
+ function fire37(x,y){dx=x;dy=y;flight=0;locked=true;attempts--;send37.disabled=rail37.disabled=true}
+ rail37.oninput=()=>fixed37=true
+ note.textContent=vt('Slide to aim. Drag up on the court for distance.','Desliza para apuntar. Arrastra hacia arriba para ajustar la distancia.')
  breeze()
- shoot=()=>{if(aim[1]>-15)return;[dx,dy]=aimAt();flight=0;locked=true;attempts--}
+ shoot=()=>{if(aim[1]>-15)return;let [x,y]=aimAt();depth37=y;fire37(x,y)}
  draw=dt=>{
  sky('#493870','#957bc9')
  rect(21,13,278,324,28,'#fff0cc');rect(25,17,270,316,24,'#377e99')
@@ -4542,11 +4583,15 @@ show();host.scrollIntoView({block:'start'})
  }
  label(wind===0?vt('No wind','Sin viento'):wind<0?vt('Wind pushes left · Aim right','Viento a la izquierda · Apunta a la derecha'):vt('Wind pushes right · Aim left','Viento a la derecha · Apunta a la izquierda'),160,226,'#ffefae',12)
  if(wind){let end=160+wind;line(160,242,end,242,'#fff',3);for(let j of [-1,1])line(end,242,end-Math.sign(wind)*6,242+j*5,'#fff',2)}
- if(!locked&&aim){
- let [a,b]=aimAt()
- for(let k=1;k<=[12,10,7,6][level];k++)disk(160+a*k/12+wind*(k/12)**2,307-b*k/12,2.6,'#fff')
- if(level<2){ctx.beginPath();ctx.arc(160+a+wind,307-b,11,0,tau);ctx.lineWidth=3;ctx.strokeStyle=level?'#ffffff85':'#fff';ctx.stroke()}
- note.textContent=vt('Power ','Fuerza ')+Math.round(b/2.9)+'%'
+ if(!locked){
+ let [a,b]=aim?aimAt():[+rail37.value,depth37]
+ for(let j=1;j<=14;j++){let u=j/14;disk(160+a*u+wind*u*u,307-b*u-256*u*(1-u),2.3,'#ffffffca')}
+ ctx.beginPath();ctx.arc(160+a+wind,307-b,10,0,tau);ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.stroke()
+ if(aim)note.textContent=vt('Distance ','Distancia ')+Math.round(b/2.9)+'%'
+
+
+
+
  }
  if(bounce){
  let b=bounce,k=Math.min(1,(t-b.t)/.57),x=b.x+b.u*k,y=b.y+b.v*k+35*k*k
@@ -4734,7 +4779,7 @@ show();host.scrollIntoView({block:'start'})
  function bowling(){
  let rack=[],ball=0,round=1,rolling=false,lanes=[22,19,17],target=160
  board.className=''
- board.innerHTML='<svg class="bowl241" viewBox="0 0 320 338"><defs><linearGradient id="wood241" x2="0" y2="1"><stop stop-color="#fbe9c1"/><stop offset="1" stop-color="#edb785"/></linearGradient><radialGradient id="ball241" cx=".3" cy=".25" r=".8"><stop stop-color="#dba2ff"/><stop offset="1" stop-color="#5746a3"/></radialGradient></defs><rect width="320" height="338" rx="18" fill="#493561"/><path d="M12 338L68 12H252L308 338" fill="url(#wood241)" stroke="#b48679" stroke-width="8"/>'+Array.from({length:7},(_,i)=>'<path d="M'+(52+36*i)+' 338L'+(91+23*i)+' 12" stroke="#965f4130"/>').join('')+'<g id="rack241"></g><line id="aim241" x1="160" y1="292" x2="160" y2="55" stroke="#724683" stroke-dasharray="6 5" stroke-width="3"/><g id="ballGroup241" transform="translate(160 292)"><circle r="24" fill="url(#ball241)"/><g fill="#45346c"><circle cx="-7" cy="-9" r="3"/><circle cx="3" cy="-12" r="3"/><circle cy="0" r="3"/></g></g></svg><input aria-label="'+vt('Aim','Apuntar')+'" type="range" value="160" min="76" max="244">'
+ board.innerHTML='<svg class="bowl241" viewBox="0 0 320 338"><defs><linearGradient id="wood241" x2="0" y2="1"><stop stop-color="#fbe9c1"/><stop offset="1" stop-color="#edb785"/></linearGradient><radialGradient id="ball241" cx=".3" cy=".25" r=".8"><stop stop-color="#dba2ff"/><stop offset="1" stop-color="#5746a3"/></radialGradient></defs><rect width="320" height="338" rx="18" fill="#493561"/><path d="M12 338L68 12H252L308 338" fill="url(#wood241)" stroke="#b48679" stroke-width="8"/>'+Array.from({length:7},(_,i)=>'<path d="M'+(52+36*i)+' 338L'+(91+23*i)+' 12" stroke="#965f4130"/>').join('')+'<g id="rack241"></g><line id="aim241" x1="160" y1="292" x2="160" y2="51" stroke="#724683" stroke-dasharray="6 5" stroke-width="3"/><g id="ballGroup241" transform="translate(160 292)"><circle r="24" fill="url(#ball241)"/><g fill="#45346c"><circle cx="-7" cy="-9" r="3"/><circle cx="3" cy="-12" r="3"/><circle cy="0" r="3"/></g></g></svg><input aria-label="'+vt('Aim','Apuntar')+'" type="range" value="160" min="76" max="244">'
  let slider=board.querySelector('input'),roll=button194(board,vt('Roll','Lanzar'),launch)
  roll.className='primary'
  function reset(){slider.value=160+(random(2)?1:-1)*(35+random(44));slider.oninput();rack=[];for(let r=0;r<4;r++)for(let i=0;i<4-r;i++)rack.push({x:160+(i-(3-r)/2)*35,y:54+r*23});ball=0}
@@ -4751,24 +4796,24 @@ show();host.scrollIntoView({block:'start'})
  $('ballGroup241').setAttribute('transform','translate('+anchor+' 292)')
  $('aim241').setAttribute('x1',anchor)
  $('aim241').setAttribute('x2',target)
- info.textContent=vt('Aim for the front pin. Lock the white bar on gold.','Apunta al primer bolo. Fija la barra blanca en la zona dorada.')
+ info.textContent=vt('Lock the dotted line, then roll on gold for power.','Fija la línea y lanza en la zona dorada para dar fuerza.');meter.hidden=true
  roll.textContent=vt('Lock aim','Fijar dirección')
  }
  function launch(){
  if(rolling||!live)return
  if(!armed){
- armed=true;release=deviation();slider.disabled=true
+ armed=true;release=0;meter.hidden=false;slider.disabled=true
  $('aim241').setAttribute('x2',target+release)
  mark=64+random(24)
  meter.firstChild.style.cssText='left:'+mark+'%;width:'+[22,17,13,10][level]+'%'
  phase=0;meter.lastChild.style.left='0%'
  powerStart=performance.now()
- info.textContent=vt('Power · Roll on gold. Red can send the ball into the gutter.','Fuerza · Lanza en la zona dorada. El rojo puede mandar la bola a la canaleta.')
+ info.textContent=vt('Roll on gold for power.','Lanza en la zona dorada para dar fuerza.')
  roll.textContent=vt('Roll','Lanzar');return
  }
  force=Math.max(.12,1-Math.abs(phase-mark)/[47,41,36,31][level])
  rolling=roll.disabled=slider.disabled=true
- let begin=performance.now(),start=rack.length,curve=release+(phase-mark)*.56,previous=292,gutter=false;cancelAnimationFrame(frame)
+ let begin=performance.now(),start=rack.length,curve=0,previous=292,gutter=false;cancelAnimationFrame(frame)
  function fly(t){
  if(!live)return
  let u=Math.min(1,(t-begin)/(1100-410*force)),x=anchor+(target-anchor)*u+curve*u*u,y=292-241*u
@@ -4801,7 +4846,7 @@ show();host.scrollIntoView({block:'start'})
  let powerStart=0
  let meter=document.createElement('div'),phase=0,mark=50
  meter.className='swing242';meter.innerHTML='<span></span><b></b>';roll.before(meter)
- function deviation(){return (phase-mark)*[2,2.45,2.9,3.25][level]}
+
  function swing(){
  mark=30+random(41);let origin=performance.now(),seed=Math.random()*6
  meter.firstChild.style.cssText='left:'+mark+'%;width:'+[15,11,8,6][level]+'%'
@@ -5660,7 +5705,7 @@ async function commit251(next,purchase=false){
  if(user19)verified22()
  refresh196()
  document.querySelectorAll('.wallet242,.balance24').forEach(b=>b.innerHTML=coin24(next.coins)+' '+vt('Cloud Coins','Monedas de Nubes')+' ›')
- const points=document.querySelector('.dailybar30 button');if(points)points.textContent=vt('✦ Daily challenge','✦ Reto diario')+' · '+next.extra30.points+' pts'
+ const points=document.querySelector('.challenge37');if(points)points.textContent=vt('✦ Daily challenge','✦ Reto diario')+' · '+next.extra30.points+' pts'
 }
 let opening251=false
 async function challenge251(){
@@ -5830,7 +5875,7 @@ async function google29(d,mode){
 }
 function categories29(){return [
  [vt('Chores','Tareas de casa'),'#ff927a'],[vt('Homework','Estudios'),'#a599ff'],[vt('Work','Trabajo'),'#56cedc'],[vt('Activities','Actividades'),'#e6bb48'],[vt('Workout','Ejercicio'),'#49b9a5'],[vt('Other','Otro'),'#ad93d9']
-]}
+].map(([label,c],i)=>{let val=s.prefs.activityColors?.['other'+i];return [label,/^#[a-f0-9]{6}$/i.test(val)?val:c]})}
 function plans29(v=s){
  return (Array.isArray(v?.plans29)?v.plans29:[]).filter(x=>x&&Number.isSafeInteger(x.id)&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&[0,1,2,3,4,5].includes(x.kind)&&typeof x.title==='string').map(({id,date,kind,title,done,time,end32,notes,remind32,series30,repeat30})=>({series30,repeat30,remind32,id,date,end32:validClock35(end32)?end32:"",kind,notes:String(notes||"").slice(0,2400),title:title.slice(0,90),done:!!done,time:/^\d\d:\d\d$/.test(time)?time:''}))
 }
@@ -5949,7 +5994,7 @@ function series30(key,id,x,f){
  const rows=key==='events'?s.events:plans29(),old=rows.find(i=>i.id===id),e=f.elements,only=old?.series30&&e.scope30.value==='one'
  const cfg={freq:only?0:+e.freq30.value,days:Array.from(f.querySelectorAll('.weekdays30 button')).flatMap((b,i)=>b.getAttribute('aria-pressed')==='true'?[i]:[]),end:e.until30.value}
  if(x&&cfg.freq&&!cfg.end){cfg.end=ym(11)+'-31';cfg.open32=true;cfg.anchor=x.date.slice(-2)}
- if(x){x.time=f.elements.time32?.value||x.time||'';x.end32=f.elements.end32?.value||'';if(x.end32&&(!x.time||x.end32===x.time)){alert(vt('Choose different start and end times.','Elige horas de inicio y fin distintas.'));return false}x.remind32=x.time?f._remind:null;if(f._clone){if(x.type)x.status='planned';else x.done=false}}
+ if(x){x.time=f.elements.time32?.value??x.time??'';x.end32=f.elements.end32?.value||'';if(x.end32&&(!x.time||x.end32===x.time)){alert(vt('Choose different start and end times.','Elige horas de inicio y fin distintas.'));return false}x.remind32=x.time?f._remind:null;if(f._clone){if(x.type)x.status='planned';else x.done=false}}
  if(x&&cfg.freq&&(!cfg.end||cfg.end<x.date||cfg.end>ym(11)+'-31')){alert(vt('Choose an end date in this service year.','Elige una fecha final en este año de servicio.'));return false}
  const dates=x?f._multi?.length&&!id&&!cfg.freq?[...new Set(f._multi)]:dates30(x.date,cfg):[]
  if(x&&!dates.length){alert(vt('Choose at least one day in range.','Elige al menos un día en el período.'));return false}
@@ -5971,7 +6016,7 @@ function series30(key,id,x,f){
  s[key]=keep.concat(changes);return true
 }
 function times30(slots,mode){
- const time=i=>new Date(2026,0,1,0,i*30).toLocaleTimeString(vt('en-US','es-US'),{hour:'numeric',minute:'2-digit',hour12:true})
+ const time=i=>clock37(i*30)
  let ranges=[]
  for(let i=0;i<48;i++)if(slots[i]===mode){let start=i;while(slots[i+1]===mode&&i<47)i++;ranges.push(time(start)+' – '+time(i+1))}
  return ranges
@@ -5981,18 +6026,24 @@ function availability30(){
  const d=modal17('◷ '+vt('Availability','Disponibilidad'),'<div class="avail30"></div>'),root=d.querySelector('.avail30')
  node30('b',root,'',label);let toolbar=node30('div',root,'chips30'),mode=1,drag=null,paint35=1
  const names=[vt('Clear','Borrar'),vt('Available','Disponible'),vt('Busy','Ocupado')]
- for(let j of [1,2,0])chip30(toolbar,names[j],e=>{mode=j;for(let b of toolbar.children)b.setAttribute('aria-pressed',b===e.currentTarget)},j===1)
- node30('small',root,'',vt('Drag over slots to mark them. Swipe the hours above to scroll.','Arrastra sobre los bloques para marcar. Desliza las horas para desplazarte.'))
+ for(let j of [1,2,0])chip30(toolbar,names[j],e=>{if(ranging37)range37.click();mode=j;first37=null;for(let b of toolbar.children)b.setAttribute('aria-pressed',b===e.currentTarget)},j===1)
+ const range37=chip30(toolbar,vt('Range','Rango'),()=>{first37=null;ranging37=!ranging37;range37.setAttribute('aria-pressed',ranging37);help37.textContent=ranging37?vt('Tap the first and last slots.','Toca el primer y último bloque.'):normal37},false)
+ let first37=null,ranging37=false,normal37=vt('Swipe to scroll. Tap a slot or choose Range.','Desliza para ver más. Toca un bloque o elige Rango.'),help37=node30('small',root,'',normal37)
  const rail=node30('div',root,'rail30'),hours=node30('div',rail),strip=node30('div',rail),summary=node30('div',root,'ranges30')
  function mark(i){let b=strip.children[i];b.dataset.mark=slots[i];b.textContent=['·','✓','×'][slots[i]];b.setAttribute('aria-label',hours.children[i].textContent+' '+(slots[i]?names[slots[i]]:vt('Unmarked','Sin marcar')))}
  for(let i=0;i<48;i++){
- node30('span',hours,'',Math.floor(i/2)+':'+(i%2?'30':'00'))
- let b=button194(strip,'',e=>{if(!e.detail){slots[i]=slots[i]===mode?0:mode;mark(i);sync()}});b.dataset.i=i;mark(i)}
- strip.onpointerdown=e=>{if(e.target.dataset.i==null)return;e.preventDefault();strip.setPointerCapture(e.pointerId);drag=+e.target.dataset.i;paint35=slots[drag]===mode?0:mode;slots[drag]=paint35;mark(drag);sync()}
- strip.onpointermove=e=>{if(drag===null)return;let r=rail.getBoundingClientRect();if(e.clientX>r.right-15)rail.scrollLeft+=12;if(e.clientX<r.left+15)rail.scrollLeft-=12
- let i=Math.max(0,Math.min(47,Math.floor((e.clientX-strip.getBoundingClientRect().left)/60)))
- for(let j=Math.min(i,drag);j<=Math.max(i,drag);j++){slots[j]=paint35;mark(j)}drag=i;sync()}
- strip.onlostpointercapture=strip.onpointerup=strip.onpointercancel=()=>drag=null
+ node30('span',hours,'',clock37(i*30))
+ let b=button194(strip,'',e=>{
+ if(ranging37&&first37===null){first37=i;help37.textContent=clock37(i*30)+' → …';return}
+ if(ranging37){for(let j=Math.min(first37,i);j<=Math.max(first37,i);j++){slots[j]=mode;mark(j)}range37.click()}
+ else{slots[i]=slots[i]===mode?0:mode;mark(i)}
+ sync()});b.dataset.i=i;mark(i)}
+ strip.style.setProperty('touch-action','auto','important')
+
+
+
+
+
  let copy=button194(root,vt('Copy availability','Copiar disponibilidad'),async()=>{
  let message='☁️ '+vt('My availability','Mi disponibilidad')+' — '+label+'\n\n'+times30(slots,1).map(v=>'• '+v).join('\n')
  try{await navigator.clipboard.writeText(message);copy.textContent=vt('✓ Copied','✓ Copiado')}catch{let field=node30('textarea',root);field.value=message;field.select()}})
@@ -6045,13 +6096,14 @@ function friendPlay34(){
 function browse30(host,k){
  const v=k.extra30,n=v.day===eastern250()?v.today.length:0
  let bar=node30('div',host,'chips30 dailybar30')
- button194(bar,vt('✦ Daily challenge','✦ Reto diario')+' · '+v.points+' pts',challenge251)
+ let challenge37=button194(bar,vt('✦ Daily challenge','✦ Reto diario')+' · '+v.points+' pts',challenge251)
  button194(bar,vt('▤ Collection','▤ Colección'),book30)
  let daily=button194(host,'',wordMenu26);daily.className='daily30';daily.innerHTML=tile24(10)+'<div><strong>'+gameTitle24(10)+'</strong><br>'+wordLabel249()+'<br><small>✦ '+vt('Mystery reward','Premio sorpresa')+'</small></div>'
  let prog=node30('div',host,'track30');prog.innerHTML='<b>'+vt('Different games','Juegos distintos')+' · '+n+'</b>'+[3,5,10].map((m,i)=>'<span>'+(n>=m?'✓ ':'')+m+' → '+[50,100,200][i]+'</span>').join('')+'<progress max="10" value="'+Math.min(10,n)+'"></progress>'
  if(section24===0)button194(host,vt('Play with a friend ›','Jugar con un amigo ›'),friendPlay34).className='pair34'
  let fold=node30('details',host,'moreGames31'),sum=node30('summary',fold,'',vt('Daily milestones','Metas diarias')+' · '+Math.min(n,10)+'/10')
  fold.append(prog)
+bar.prepend(fold);challenge37.className='challenge37';host.append(challenge37)
  node30('h3',host,'',section24===3?vt('Personal bests','Marcas personales'):vt('All games','Todos los juegos'))
  let grid=node30('div',host,'cards30')
  for(let j of lineup30){
@@ -6120,7 +6172,7 @@ function shop30(host,k,drop){
  let look=id==null?k.wear:fit24(k,id)
  if(id===15&&!k.owned.includes(id))look=fit24({wear:look},20)
  let title=id==null?vt('My look','Mi estilo'):vt(...catalogue24[id].slice(0,2))
- mirror.innerHTML=dress24(s.prefs.avatar||{},look)+'<span><strong>'+esc(title)+'</strong><small>'+(id==null?vt('Tap an item to try it on','Toca un artículo para probarlo'):vt('View item ›','Ver artículo ›'))+'</small></span>'
+ mirror.innerHTML=(isBanner37(id)?piece253(id):dress24(fullLook37(s.prefs.avatar,id),look))+'<span><strong>'+esc(title)+'</strong><small>'+(id==null?vt('Tap an item to try it on','Toca un artículo para probarlo'):vt('View item ›','Ver artículo ›'))+'</small></span>'
  for(let el of host.querySelectorAll('[data-fit34]'))el.setAttribute('aria-pressed',id!==null&&+el.dataset.fit34===id)
  }
  preview(null)
@@ -6132,9 +6184,9 @@ function shop30(host,k,drop){
  let wish=local30('wish',[]);cats.replaceChildren();grid.replaceChildren()
  labels.forEach((label,i)=>cats.add(new Option(label,i,false,i===shopFilter30)));cats.onchange=()=>{shopFilter30=+cats.value;paint()}
  let ids=shopFilter30===1?wish:shopFilter30===7?k.owned:drop.items
- for(let id of ids.slice().filter(i=>catalogue24[i]).sort((a,b)=>Number(hero35(a))-Number(hero35(b))||listPrice30(a)-listPrice30(b))){
+ for(let id of ids.slice().filter(i=>catalogue24[i]).sort((a,b)=>listPrice30(a)-listPrice30(b))){
  let type=({hair:4,clothing:2,bg:5,pet:6})[category246[id]]||3
- if(shopFilter30>1&&shopFilter30<7&&type!==shopFilter30)continue
+ if(isBanner37(id)&&shopFilter30>1&&shopFilter30<7)continue;if(shopFilter30>1&&shopFilter30<7&&type!==shopFilter30)continue
  let card=node30('article',grid,'card30'),mine=k.owned.includes(id),inShop=drop.items.includes(id),sale=discount247(),name=vt(...catalogue24[id].slice(0,2))
  let b=button194(card,'',()=>preview(id));b.dataset.fit34=id;b.setAttribute('aria-pressed',id===selectedItem)
  b.innerHTML=piece253(id)+'<strong>'+esc(name)+'</strong><span>'+(mine?(k.wear.includes(id)?vt('Equipped','En uso'):vt('Owned','En tu armario')):!inShop?vt('Locked · Off rotation','Bloqueado · Fuera de rotación'):(sale?'<s>'+listPrice30(id)+'</s> ':'')+coin24(cost247(id,sale)))+'</span>'
@@ -6200,7 +6252,7 @@ function styled30(a){
  if(style==='Claw clip')art+=path('M44 24L59 10M50 27L66 12M56 29L72 14','none','#ffb39d',5)
  if(['Twists','Box braids'].includes(style))for(let side of [22,118])for(let j=0;j<12;j++)art+=dot(side+j%2*3,40+7*j,5,h)
  }
- if(a.hair!=='Bald'&&['Honey','Lilac','Silver'].includes(a.lights30))art+=path('M70 23Q53 22 42 41M77 24Q89 29 94 38','none',({Honey:'#eeb575',Lilac:'#d5aeff',Silver:'#e5e7fc'})[a.lights30],3)
+
  if(a.mark30)art+=dot(88,71,1.6,'#563124')
  if(a.eyes==='Bright')art+=dot(57,62,1.4,'white')+dot(81,62,1.4,'white')
  if(a.clothing==='Cardigan')art+=path('M49 105L63 135H78L91 105L70 117Z','#fff6e4','none')+dot(84,126,2,'#ffd797')
@@ -6232,7 +6284,7 @@ function studio30(ownedStart=false){
  Object.assign(fields,{hair:[...Object.keys(cuts30),...new Set([...fields.hair,'Fade','Buzz cut','Side part','Textured crop'])],eyes:[...fields.eyes,'Bright','Relaxed'],clothing:[...fields.clothing,'Cardigan','Sailor','Stripes'],chain30:['None','Pearl','Moon'],shape30:['Oval','Heart','Soft round'],mark30:[false,true],blush30:['Natural','None','Rosy'],lights30:['None','Honey','Lilac','Silver'],mood30:['Smile','Calm','Grin'],snow30:kit24().extra30.season?[false,true]:[]})
  for(let x of ['hairColor','shirt','tieTint','bowTint','framesTint','hatTint','pinTint','phonesTint','bg'])fields[x]=palette
  fields.clothing.push('Dots')
- const design=[groups[0],['hair','lights30','facial'],['clothing'],['hat','headphones','bow','pin','glasses','earrings','chain30','scarf'],['bg'],['pet']]
+ const design=[groups[0],['hair','facial'],['clothing'],['hat','headphones','bow','pin','glasses','earrings','chain30','scarf'],['bg'],['pet']]
  let types31
  function snapshot(){return {draft:{...draft},worn:worn.slice()}}
  function apply(x){draft={...x.draft,nickname248:draft.nickname248,symbol252:draft.symbol252,nickColor26:draft.nickColor26};worn=x.worn.filter(i=>kit24().owned.includes(i))}
@@ -6276,12 +6328,12 @@ function draw(reset=false){
  let colorKey=({hair:'hairColor',clothing:'shirt',bow:'bowTint',glasses:'framesTint',pin:'pinTint',headphones:'phonesTint',hat:'hatTint',scarf:'scarfTint'})[key]
  const wornHere=worn.find(i=>category246[i]===key)
  function swatches(k,label){
- node30('small',palette31,'',label);let line=node30('div',palette31)
+ node30('small',palette31,'',label);if(k==='shade37')button194(palette31,vt('None','Ninguno'),()=>commit(()=>{draft.shade37='';draft.lights30='None'}));let line=node30('div',palette31)
  let colors=[...new Set([draft[k],...palette].filter(c=>/^#[a-f0-9]{6}$/i.test(c)))]
- colors.forEach((c,i)=>{let b=chip30(line,'',()=>commit(()=>draft[k]=c),draft[k]===c);b.style.background=c;b.setAttribute('aria-label',label+' '+c);if(i>=14)b.hidden=true})
+ colors.forEach((c,i)=>{let b=chip30(line,'',()=>commit(()=>{draft[k]=c;if(k==='hairColor'){draft.tone37=true}}),draft[k]===c);b.style.background=c;b.setAttribute('aria-label',label+' '+c);if(i>=10)b.hidden=true})
  if(colors.length>14)button194(line,'…',e=>{for(let x of line.children)x.hidden=false;e.currentTarget.remove()})}
- if(colorKey&&draft[key]&&draft[key]!=='None'&&draft[key]!=='Bald'&&(wornHere==null||[25,26].includes(wornHere))){
- swatches(colorKey,vt('Colors','Colores'));if(key==='clothing'&&draft.clothing==='Dots')swatches('dotTint31',vt('Dots','Lunares'));if(key==='clothing'&&['Suit','Bow tie'].includes(draft.clothing))swatches('tieTint',vt('Tie','Corbata'))
+ if(colorKey&&((wornHere==null&&draft[key]&&draft[key]!=='None'&&draft[key]!=='Bald')||[2,7,25,26].includes(wornHere))){
+ swatches(colorKey,key==='hair'?vt('Hair color','Color de cabello'):vt('Colors','Colores'));if(key==='hair'&&dual37(draft,worn))swatches('shade37',vt('Highlight color','Color de reflejos'));if(key==='clothing'&&draft.clothing==='Dots')swatches('dotTint31',vt('Dots','Lunares'));if(key==='clothing'&&['Suit','Bow tie'].includes(draft.clothing))swatches('tieTint',vt('Tie','Corbata'))
  }
  
 function option(art,label,on,fn,locked=false,collect=false){
@@ -6289,11 +6341,17 @@ function option(art,label,on,fn,locked=false,collect=false){
  let b=chip30(grid,'',()=>commit(fn),on);b.disabled=locked;b.innerHTML=art+'<span>'+esc(label)+'</span><small>'+(locked?(collect?vt('Earn in Collection','Ver colección'):vt('In boutique','En tienda')):on?vt('✓ Equipped','✓ En uso'):vt('Owned','En propiedad'))+'</small>'
  }
  ownBtn.setAttribute('aria-pressed',group===8)
+ const parts=parts37(draft,worn)
+ const list37=piecesList37(kit24().owned).filter(item=>group===8||item.cat===key)
+ if(group!==8&&(list37.length||kit24().owned.some(i=>category246[i]===key)))node30('strong',grid,'wide30',vt('Purchased','Compras'))
+ for(let item of list37){
+ let on=parts[item.slot]===item.id
+ option(item.art,item.title,on,()=>{draft[item.slot]=on?0:item.id;if(!on&&['hat','glasses'].includes(item.cat))worn=without246(worn,item.cat)})}
  if(group===8){
  const owned=kit24().owned,b=monday241().bundle
- outfits36(subs,owned,ids=>commit(()=>{for(let id of ids)worn=fit24({wear:worn},id)}))
+ outfits36(subs,owned,ids=>commit(()=>{draft=fullLook37(draft,ids.find(hero35));worn=worn.filter(j=>j!==20);for(let id of ids)worn=fit24({wear:worn},id)}))
  for(let id of [...new Set([...b.filter(i=>owned.includes(i)),...owned])])if(catalogue24[id]){
- let on=worn.includes(id);option(piece253(id),vt(...catalogue24[id].slice(0,2)),on,()=>{worn=on?worn.filter(i=>i!==id):fit24({wear:worn},id)})}
+ let on=worn.includes(id);option(piece253(id),vt(...catalogue24[id].slice(0,2)),on,()=>{if(category246[id]==='hat')draft.crown37=0;if(category246[id]==='glasses')draft.mask37=0;if(category246[id]==='clothing')Object.assign(draft,parts);worn=on?worn.filter(i=>i!==id):fit24({wear:worn},id)})}
  }else if(group===7){looks.forEach((x,i)=>{option(dress24(x.draft,x.worn),vt('Outfit ','Conjunto ')+(i+1),false,()=>apply(x));let b=grid.lastChild;let wrap=node30('div',grid);wrap.append(b);button194(wrap,vt('Delete','Eliminar'),()=>{looks.splice(i,1);put30('outfits',looks);draw()})})}
  else if(key==='reward244'||filter===2){
  let ids=unlocked244()
@@ -6301,12 +6359,14 @@ function option(art,label,on,fn,locked=false,collect=false){
  for(let id of [...order212,...all().map(j=>200+j),...specials212.map((_,j)=>100+j)]){let ok=ids.has(id);option(ok?icon22(id):'✧',!ok&&id>=100&&id<200?'???':name22(id),draft.reward244===id,()=>draft.reward244=id,!ok,true)}
  }else{
  for(let id of [...new Set([...kit24().owned,...monday241().items])])if(key==='shop'||category246[id]===key){
- let on=worn.includes(id);option(piece253(id),vt(...catalogue24[id].slice(0,2)),on,()=>{worn=on?worn.filter(i=>i!==id):fit24({wear:worn},id)},!kit24().owned.includes(id))}
+ if(!kit24().owned.includes(id)&&!grid.querySelector('.locked37'))node30('strong',grid,'wide30 locked37',vt('Boutique','Tienda'))
+ let on=worn.includes(id);option(piece253(id),vt(...catalogue24[id].slice(0,2)),on,()=>{if(category246[id]==='hat')draft.crown37=0;if(category246[id]==='glasses')draft.mask37=0;if(category246[id]==='clothing')Object.assign(draft,parts);worn=on?worn.filter(i=>i!==id):fit24({wear:worn},id)},!kit24().owned.includes(id))}
+ if(grid.children.length&&(fields[key]||[]).length)node30('strong',grid,'wide30',vt('Standard','Básicos'))
  const base=without246(worn,key)
  for(let value of fields[key]||[]){
- let on=base.length===worn.length&&String(draft[key]??fields[key][0]).toLowerCase()===String(value).toLowerCase(),col=String(value).startsWith('#')
+ let on=!(key==="hat"&&parts.crown37||key==="glasses"&&parts.mask37)&&base.length===worn.length&&String(draft[key]??fields[key][0]).toLowerCase()===String(value).toLowerCase(),col=String(value).startsWith('#')
  let label=key==='scarf'?vt({Rose:'Classic',Sage:'Striped',Sky:'Knit',None:'None'}[value],{Rose:'Clásico',Sage:'Rayas',Sky:'Tejido',None:'Ninguno'}[value]):value==='Dots'?vt('Polka dots','Lunares'):typeof value==='boolean'?value?vt('On','Sí'):vt('Off','No'):vt(value,names30[value]||label211(value))
- option(col?'<i style="background:'+value+'"></i>':thumb({...draft,[key]:value},base,key),label,on,()=>{worn=base;draft[key]=value})
+ option(col?'<i style="background:'+value+'"></i>':thumb({...draft,[key]:value},base,key),label,on,()=>{if(key==='hat')draft.crown37=0;if(key==='glasses')draft.mask37=0;if(key==='clothing')Object.assign(draft,parts);worn=base;draft[key]=value})
  }}
  if(key==='pet')option('◇',vt('None','Ninguna'),!worn.some(i=>category246[i]==='pet'),()=>worn=without246(worn,'pet'))
  if(!grid.children.length)node30('p',grid,'wide30',group===7?vt('Use ••• to save a look.','Usa ••• para guardar un conjunto.'):key==='snow30'?vt('Unlock in the winter collection.','Desbloquea en la colección de invierno.'):vt('No items here yet.','Aún no hay artículos.'))
@@ -6318,7 +6378,7 @@ function option(art,label,on,fn,locked=false,collect=false){
 function dashboard30(){
  let root=document.querySelector('.dash23')
  if(!root||root.querySelector('.hub30'))return
- if(!$('circleLink'))button194(document.querySelector('.hero-copy'),'Cloud Circle',()=>circle32()).id='circleLink'
+ if(!$('circleLink')){let friends=button194(document.querySelector('.hero-copy'),'Cloud Circle',()=>circle32());friends.id='circleLink';friends.insertAdjacentHTML('afterbegin','<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="vertical-align:middle;margin-right:6px;color:var(--accent)"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-2c0-6 14-6 14 0v2M16 5a3 3 0 0 1 0 6m2 3q4 1 4 6"/></svg>')}
  let today=today22(),tasks=[...s.events.filter(x=>x.date===today&&x.status!=='skipped').map(x=>[(x.time?span35(x)+' · ':'')+activityName(x.type)+(x.partner?' · '+x.partner.slice(0,1)+'.':''),x.status==='completed']),...plans29().filter(x=>x.date===today).map(x=>[(x.time?span35(x)+' · ':'')+x.title,x.done])]
  function planner(){let i=all().find(i=>ym(i)===today.slice(0,7));if(i!=null)m=i;tab('planner');document.querySelector('.dates30')?.scrollIntoView({block:'center'})}
  const names=vt(['▦ Planner','☑ Daily challenge','✧ Resources','▤ Records','☺ Avatar','♢ Boutique','✦ Collection','◷ Availability','♜ Arcade','◐ Appearance'],['▦ Agenda','☑ Reto diario','✧ Recursos','▤ Registros','☺ Avatar','♢ Boutique','✦ Colección','◷ Disponibilidad','♜ Juegos','◐ Apariencia'])
@@ -6359,28 +6419,32 @@ applyTab=function(){
  if(jumps){jumps.classList.add('quick30');if(!simple251())button194(jumps,vt('✦ Collection','✦ Colección'),book30)}
  }
 }
-function tour30(){
+function tour30(onlyCircle=false){
  const start=active
- localStorage.setItem(storageKey+'-tour251','1')
+ if(onlyCircle!==true)localStorage.setItem(storageKey+'-tour251','1')
  const steps=[
+ ['home','#circleLink','Cloud Circle is optional. Friends see your chosen look, never your hours, records or spiritual badges.','Cloud Circle es opcional. Los amigos ven tu estilo, nunca tus horas, registros ni insignias espirituales.'],
+ ['home','#circleLink','Open Circle to copy your Cloud ID. Use Add friend to enter an ID. Both people must agree.','Abre Circle para copiar tu ID. En Añadir amigo escribe el ID. Ambos deben aceptar.'],
+ ['home','#circleLink','Tap a friend for their profile, gifts and challenges. Only share the free times you choose.','Toca un amigo para ver su perfil, regalos y retos. Comparte solo los horarios libres que elijas.'],
+ ['home','.bell23','The bell keeps requests, gifts, challenges and reminders private. A dot means something is new.','La campana guarda solicitudes, regalos, retos y recordatorios privados. Un punto indica novedades.'],
  ['home','.score23','See completed hours and your goal here. Use Log hours below.','Aquí verás tus horas y tu meta. Pulsa Registrar horas abajo.'],
  ['planner','.calendar','Choose a day to see its plans. Use Color only for a simpler view.','Elige un día para ver sus planes. Usa Solo colores para simplificar la vista.'],
  ['planner','.plans30','Choose a personal activity or log ministry hours. Use Edit to mark an entry completed.','Elige una actividad o registra horas. Usa Editar para marcarla como completada.'],
  ['planner','#sessions18','Read notes under each activity. Tap Notes to read longer entries.','Lee las notas debajo de cada actividad. Toca Notas para ver las más largas.'],
  ['planner','.repeat30','Choose Repeat, mark your weekdays and set an end date. Later you can change just one day.','Elige Repetir, marca los días y fija la fecha final. Luego puedes cambiar solo un día.'],
- ['planner','.dates30','Open Availability. Drag across half hours. Copy includes only free times.','Abre Disponibilidad y arrastra por bloques de media hora. Solo se copian las horas libres.'],
+ ['planner','.dates30','Tap half hours or choose Range. Copy includes only available hours.','Toca bloques o elige Rango. Solo se copian horas disponibles.'],
  ['visits','#extra .recordForm18','Add a return visit or switch to Bible studies. Find ministry material in Resources.','Añade una revisita o cambia a cursos bíblicos. Busca material en Recursos.'],
  ['resources','#extra section','Open the weekly material or choose a ministry resource.','Abre el material semanal o elige un recurso para la predicación.'],
- ['arcade','.dailybar30','Answer daily questions and save a spiritual gem for points.','Responde a las preguntas y guarda una perla espiritual para ganar puntos.'],
+ ['arcade','.challenge37','Answer daily questions and save a spiritual gem for points.','Responde a las preguntas y guarda una perla espiritual para ganar puntos.'],
  ['arcade','.card30','Tap a game to see its goal. Reach it for the full reward or earn partial coins.','Toca un juego para ver la meta. Puedes ganar la recompensa completa o una parte.'],
  ['arcade','.store30 article','Preview before buying. Tap the heart to save an item for later.','Mira el artículo antes de comprar. Toca el corazón para guardarlo.'],
  ['home','.journey23','Tap your avatar to change your look. Choices save automatically and you can undo them.','Toca tu avatar para cambiar tu estilo. Los cambios se guardan solos y puedes deshacerlos.'],
  ['arcade','.dailybar30','Open the collection to see your badges and progress. Only you can see them.','Abre la colección para ver tus insignias y progreso. Solo tú puedes verlos.'],
  ['settings','#extra .jump197','Use Settings to change colors and language, or replay this tour.','Usa Ajustes para cambiar colores e idioma o repetir esta guía.']
- ].filter(x=>x[0]!=='arcade'||!simple251())
+ ].filter((x,j)=>onlyCircle===true?j<4:x[0]!=='arcade'||!simple251())
  let i=0,mask=node30('div',document.body,'shade30'),tip=node30('div',document.body,'tip30'),target
  tip.role='dialog';tip.setAttribute('aria-modal','true')
- function finish(){window.removeEventListener('resize',position);window.removeEventListener('scroll',position,true);document.removeEventListener('keydown',keys,true);mask.remove();tip.remove();section24=0;tab(start);window.scrollTo(0,0)}
+ function finish(){$('circleDemo37')?.remove();window.removeEventListener('resize',position);window.removeEventListener('scroll',position,true);document.removeEventListener('keydown',keys,true);mask.remove();tip.remove();section24=0;tab(start);window.scrollTo(0,0)}
  function keys(e){if(e.key==='Escape')finish();if(e.key==='Tab'){e.preventDefault();let a=[...tip.querySelectorAll('button')];a[(a.indexOf(document.activeElement)+(e.shiftKey?-1:1)+a.length)%a.length].focus()}}
  function position(){
  let r=target.getBoundingClientRect(),h=Math.max(40,innerHeight-tip.offsetHeight-68),top=Math.max(4,Math.min(r.top-3,innerHeight-50))
@@ -6388,7 +6452,15 @@ function tour30(){
  tip.style.top=top>tip.offsetHeight+24?'12px':'auto';tip.style.bottom=tip.style.top==='auto'?'12px':'auto'
  }
  function draw(){
- let [page,q,en,es]=steps[i];section24=q.includes('store')?1:0;pick24=null;tab(page)
+ let [page,q,en,es]=steps[i];section24=q.includes('store')?1:0;pick24=null;$('circleDemo37')?.remove();tab(page)
+ if(i===1||i===2){
+ let demo=node30('section',document.body,'circle32');demo.id='circleDemo37';demo.inert=true;$('circleLink').after(demo)
+ demo.style.cssText='padding:10px;border-radius:16px;background:var(--paper30);color:var(--ink30);width:fit-content;max-width:100%'
+ node30('small',demo,'',vt('Cloud Circle · Example','Cloud Circle · Ejemplo'))
+ if(i===1){let row=node30('div',demo,'id32');node30('small',row,'','Cloud ID · CLD-•••••');button194(row,vt('Copy','Copiar'),()=>{});button194(demo,vt('+ Add friend','+ Añadir amigo'),()=>{})}
+ else{node30('h3',demo,'',vt('Friends','Amigos'));action32(demo,'Nova   ›',()=>{});node30('small',demo,'',vt('Gift · Challenge · Share free time','Regalo · Reto · Compartir horario libre'))}
+ q='#circleDemo37'
+ }
  if(q==='.repeat30')openMin31();target=document.querySelector(q);if(!target?.getBoundingClientRect().height)target=document.querySelector(page==='planner'?'.dates30':'#tabs')
  target.scrollIntoView({block:'center',behavior:'instant'})
  tip.replaceChildren();let p=node30('progress',tip);p.max=steps.length;p.value=i+1
@@ -6418,7 +6490,7 @@ async function buy30(kit,btn){
  }
 }
 
-</script><script src="planner32.js?v=304"></script><script src="qr32.js"></script><script src="circle32.js?v=304"></script><script src="friends32.js?v=304"></script><script src="arcade36.js"></script><script>
+</script><script src="planner32.js?v=305"></script><script src="qr32.js"></script><script src="circle32.js?v=305"></script><script src="friends32.js?v=305"></script><script src="arcade36.js?v=305"></script><script>
 initCloud19();
 
 
