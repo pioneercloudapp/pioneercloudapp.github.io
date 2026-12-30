@@ -117,7 +117,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  for(let attempt=0;attempt<18;attempt++){
  try{
   for (let file of ["arcade36.js","qr32.js","planner32.js","circle32.js","friends32.js","index.html"]) {
- let res=await fetch('https://pioneercloudapp.github.io/'+file+'?verify=859747578e',{cache:'no-store'})
+ let res=await fetch('https://pioneercloudapp.github.io/'+file+'?verify=ec6cee7b4d',{cache:'no-store'})
  assert.equal(res.status,200,file)
  assert.ok(Buffer.from(await res.arrayBuffer()).equals(fs.readFileSync(file)),file+' content mismatch')
  console.log(file,'live bytes passed')
