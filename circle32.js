@@ -8,7 +8,7 @@ async function call32(op,args={},rpc='pc_circle32'){
 }
 function problem32(){alert(vt('Unavailable. Check your connection, Cloud ID or permissions.','No disponible. Revisa tu conexión, Cloud ID o permisos.'))}
 let sending32=false
-async function circle32(){
+async function circle32(view=''){
  let [d,p]=sheet32('Cloud Circle');d.classList.add('circle32')
  if(!user19){node30('p',p,'',vt('Cloud Circle is optional. Sign in to connect with friends. Your planner works without it.','Cloud Circle es opcional. Inicia sesión para conectar con amigos. Tu agenda funciona sin activarlo.'));return}
  let gen=generation,me
@@ -36,7 +36,7 @@ async function circle32(){
  node30('b',c,'',x.name+' · '+x.code);let line=node30('div',c,'row32')
  for(let [op,n] of x.status==='sent'?[['cancel',vt('Cancel','Cancelar')]]:[['accept',vt('Accept','Aceptar')],['decline',vt('Decline','Rechazar')],['block',vt('Block','Bloquear')]])button194(line,n,()=>{t.close();run(op,{code:x.code})})}})
  button194(row,'•••',settings).setAttribute('aria-label',vt('Preferences','Preferencias'))
- if(typeof inbox32==='function')inbox32(p,me,d)
+ if(typeof inbox32==='function')inbox32(p,me,d,view==='shares')
  let friends=me.links.filter(x=>x.status==='friends')
  node30('h3',p,'',vt('Friends','Amigos'))
  if(!friends.length)node30('p',p,'',vt('Add a friend with their Cloud ID.','Añade a un amigo con su Cloud ID.'))
@@ -44,7 +44,7 @@ async function circle32(){
  let data;try{data=await call32('profile',{code:x.code})}catch{return problem32()}
  if(!d.open)return
  let [t,c]=sheet32('Cloud Circle');t.classList.add('circle32')
- profile32(c,data)
+ profile32(c,data);shelf38(c,data)
  if(typeof actions32==='function')actions32(c,x,me,t,d)
  let details=node30('details',c);node30('summary',details,'',vt('Manage friendship','Gestionar amistad'))
  for(let [op,name] of [['remove',vt('Remove friend','Eliminar amigo')],['block',vt('Block','Bloquear')]])action32(details,name,()=>{if(confirm(name+' · '+data.name+'?')){t.close();run(op,{code:x.code})}})
@@ -68,6 +68,8 @@ async function circle32(){
  action32(c,vt('Leave Circle','Salir de Circle'),()=>{if(confirm(vt('Remove friendships and hide your profile?','¿Eliminar amistades y ocultar tu perfil?'))){t.close();run('leave')}})
  }
  await run()
+ if(view==='settings'&&me?.enabled&&d.open)settings()
+ view=''
 }
 function profile32(p,data,self=false){
  let art=node30('div',p,'look32');art.innerHTML=dress24(data.look?.avatar||{},(data.look?.wear||[]).filter(i=>Number.isInteger(i)&&catalogue24[i]))

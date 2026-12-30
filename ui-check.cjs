@@ -9,6 +9,14 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  await exec("create role anon;create role authenticated;create schema auth;create table auth.users(id uuid primary key);create function auth.uid() returns uuid language sql as $$ select current_setting('app.uid')::uuid $$;create table public.pioneer_data(user_id uuid primary key,data jsonb,revision bigint,updated_at timestamptz);")
  for(let i of [1,2,3])await exec("insert into auth.users values('"+auth(i)+"');insert into public.pioneer_data values('"+auth(i)+"','"+JSON.stringify({events:[{secret:'private'}],prefs:{avatar:{skin:'#eec099',nickname248:'private',reward244:4,hair:'Long'}},arcade24:{coins:9000,owned:[21],wear:[21],extra30:{wins:[13]}}})+"',1,now());")
  await exec(fs.readFileSync('circle32.sql','utf8'))
+ await exec("CREATE OR REPLACE FUNCTION pc_circle.discoveries38(v uuid)\nreturns jsonb language sql stable security invoker set search_path='' as $$\nselect jsonb_build_object(\n 'mysteries',array(select i from generate_series(0,11) as n(i)\n where (data->'drops212') @> jsonb_build_array(i) or\n (data->'discovery23') @> jsonb_build_array(jsonb_build_object('id',i)) order by i),\n 'games',array(select i from unnest(array[13,18,19,20,21,22,23,24,25]) as n(i)\n where case i when 20 then (e->'parkLegacy'='true'::jsonb or e->'wins' @> '[20]'::jsonb)\n when 23 then e->'gold'='true'::jsonb when 24 then e->'wins' @> '[18,15,12,5,2,7,8,11,17,22,1,6,19,16,0,3,21,13]'::jsonb\n when 25 then e->'season'='true'::jsonb else e->'wins' @> jsonb_build_array(i) end order by i))\nfrom (select data,data#>'{arcade24,extra30}' e from public.pioneer_data where user_id=v and pc_circle.friends(auth.uid(),v)) t\n$$;\nrevoke all on function pc_circle.discoveries38(uuid) from public,anon,authenticated;\nCREATE OR REPLACE FUNCTION public.pc_circle32(op text, args jsonb DEFAULT '{}'::jsonb)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare u uuid:=auth.uid();v uuid;me pc_circle.members;other pc_circle.members;link pc_circle.links;nm text:=trim(args->>'name');a1 uuid;b1 uuid;lim int;reply jsonb;day1 date:=(now() at time zone 'America/New_York')::date;\nbegin\n if u is null then raise exception 'sign in';end if;\n if op='join' then\n if nm is null or char_length(nm) not between 1 and 30 or nm ~ '[[:cntrl:]]' then raise exception 'name required';end if;\n insert into pc_circle.members(id,label) values(u,nm) on conflict(id) do update set enabled=true,label=excluded.label;\n end if;\n select * into me from pc_circle.members where id=u;\n if not found or not me.enabled then return jsonb_build_object('enabled',false);end if;\n if op='leave' then\n update pc_circle.members set enabled=false,requests=false,profile='{}',badge=null,flag=null where id=u;\n delete from pc_circle.links where u in(a,b);\n return jsonb_build_object('enabled',false);\n elsif op='update' then\n if nm is null or char_length(nm) not between 1 and 30 or nm ~ '[[:cntrl:]]' then raise exception 'name required';end if;\n update pc_circle.members set label=nm,requests=coalesce((args->>'requests')::boolean,false),flag=case when args->>'flag' in ('sun','moon','strawberry','cherry','heart') then args->>'flag' end,\n badge=case when (args->>'badge')::int in (13,18,19,21,22) and exists(select 1 from public.pioneer_data where user_id=u and (data#>'{arcade24,extra30,wins}') @> jsonb_build_array((args->>'badge')::int)) then (args->>'badge')::int end where id=u returning * into me;\n elsif op not in ('join','list') then\n if op='request' then\n insert into pc_circle.throttle values(u,day1,1) on conflict(uid,day) do update set cnt=pc_circle.throttle.cnt+1 returning cnt into lim;\n if lim>30 then return '{\"limited\":true}';end if;end if;\n select * into other from pc_circle.members where code=upper(trim(args->>'code'));\n v:=other.id;\n if v is null or u=v then return '{\"unavailable\":true}';end if;\n a1:=least(u,v);b1:=greatest(u,v);\n perform 1 from pc_circle.members where id in(a1,b1) order by id for update;\n if op='block' then\n insert into pc_circle.blocks values(u,v) on conflict do nothing;delete from pc_circle.links where a=a1 and b=b1;\n elsif op='unblock' then delete from pc_circle.blocks where owner_id=u and peer=v;\n else\n if not other.enabled or exists(select 1 from pc_circle.blocks where (owner_id,peer) in ((u,v),(v,u))) then return '{\"unavailable\":true}';end if;\n select * into link from pc_circle.links where a=a1 and b=b1;\n case op\n when 'request' then\n if not other.requests or link.a is not null then return '{\"unavailable\":true}';end if;\n insert into pc_circle.links(a,b,sender,status) values(a1,b1,u,'pending');\n when 'accept' then update pc_circle.links set status='friends' where a=a1 and b=b1 and sender=v and status='pending';\n when 'cancel' then delete from pc_circle.links where a=a1 and b=b1 and sender=u and status='pending';\n when 'decline' then delete from pc_circle.links where a=a1 and b=b1 and sender=v and status='pending';\n when 'remove' then delete from pc_circle.links where a=a1 and b=b1 and status='friends';\n when 'profile' then\n if not pc_circle.friends(u,v) then return '{\"unavailable\":true}';end if;\n return jsonb_build_object('code',other.code,'name',other.label,'badge',other.badge,'flag',other.flag,'look',pc_circle.look32(v),'collection',pc_circle.discoveries38(v));\n else raise exception 'unknown';end case;\n end if;end if;\n return jsonb_build_object('enabled',true,'code',me.code,'name',me.label,'flag',me.flag,'badge',me.badge,'requests',me.requests,\n 'links',coalesce((select jsonb_agg(jsonb_build_object('name',m.label,'code',m.code,'status',case when l.status='friends' then 'friends' when l.sender=u then 'sent' else 'received' end,'at',l.created) order by l.created desc) from pc_circle.links l join pc_circle.members m on m.id=case when l.a=u then l.b else l.a end where u in(l.a,l.b) and m.enabled),'[]'),\n 'blocked',coalesce((select jsonb_agg(m.code) from pc_circle.blocks b join pc_circle.members m on m.id=b.peer where b.owner_id=u),'[]'));\nend;$function$\n;\nrevoke execute on function public.pc_circle32(text,jsonb) from public,anon;\ngrant execute on function public.pc_circle32(text,jsonb) to authenticated;\nCREATE OR REPLACE FUNCTION pc_circle.look32(u uuid)\n RETURNS jsonb\n LANGUAGE sql\n STABLE\n SET search_path TO ''\nAS $function$\n select jsonb_build_object('avatar',coalesce((select jsonb_object_agg(key,value) from jsonb_each(coalesce(data#>'{prefs,avatar}','{}')) where key=any(array['skin','hairColor','hair','look','eyes','brows','hat','glasses','bow','earrings','headphones','facial','clothing','shirt','bg','shape30','mark30','blush30','lights30','mood30','chain30','pin','freckles','scarf','dotTint31','hatTint','pinTint','bowTint','framesTint','tieTint','scarfTint','phonesTint','shade37','tone37','ears38']) and jsonb_typeof(value) in ('string','boolean') and (value#>>'{}') ~ '^[a-zA-Z#0-9 -]{1,40}$'),'{}')||coalesce((select jsonb_object_agg(key,value) from jsonb_each(coalesce(data#>'{prefs,avatar}','{}')) where key in ('mask37','crown37','cape37') and jsonb_typeof(value)='number' and (value='0'::jsonb or ((data#>'{arcade24,owned}') @> jsonb_build_array(value) and (value#>>'{}') in ('16','17','18','19','35')))),'{}'),\n 'wear',coalesce((select jsonb_agg(x) from jsonb_array_elements(coalesce(data#>'{arcade24,wear}','[]')) x where jsonb_typeof(x)='number' and ((x#>>'{}') not in ('36','37','38','39') or data#>>'{prefs,socialBanner37}'='true') and (data#>'{arcade24,owned}') @> jsonb_build_array(x)),'[]')) from public.pioneer_data where user_id=u\n$function$\n;\nrevoke execute on function pc_circle.look32(uuid) from public,anon,authenticated;")
+ await exec("alter table public.pioneer_data enable row level security;create policy own on public.pioneer_data for all to authenticated using (user_id=auth.uid()) with check(user_id=auth.uid());grant usage on schema public,auth to authenticated;grant select,update on public.pioneer_data to authenticated;update public.pioneer_data set data=data||'{\"discovery23\":[{\"id\":2,\"act\":4,\"date\":\"2026-12-29\",\"story\":\"private\"}],\"drops212\":[7],\"city\":\"private\",\"calendar\":\"private\"}';set role authenticated")
+ await as(1)
+ assert.equal((await db.query("select count(*)::int n from public.pioneer_data")).rows[0].n,1)
+ assert.equal((await db.query("update public.pioneer_data set revision=77 where user_id='"+auth(2)+"' returning user_id")).rows.length,0)
+ await assert.rejects(db.query("select pc_circle.discoveries38('"+auth(2)+"')"))
+ await exec("reset role;set role anon");await assert.rejects(db.query('select * from public.pioneer_data'));await assert.rejects(db.query("select public.pc_circle32('list','{}')"));await exec('reset role')
+ 
  const rpc=async(i,op,args={},name='pc_circle32')=>{await as(i);try{return (await db.query('select public.'+name+'($1,$2::jsonb) as answer',[op,args])).rows[0].answer}catch(e){throw Error(op+': '+e.message+' '+e.where)}}
  await exec('set role authenticated')
  let a=await rpc(1,'join',{name:'A'}),z=await rpc(2,'join',{name:'A'}),third=await rpc(3,'join',{name:'C'})
@@ -18,6 +26,11 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  assert.ok((await rpc(1,'profile',to)).unavailable)
  await rpc(2,'accept',from)
  assert.ok((await rpc(1,'profile',to)).look.wear.includes(21))
+ for(let [u,who] of [[1,to],[2,from]]){
+ let view=await rpc(u,'profile',who)
+ assert.deepEqual(view.collection,{mysteries:[2,7],games:[13]})
+ assert.ok(!/private|calendar|events|location|story|discovery23|date|city|coins|points/.test(JSON.stringify(view)))}
+ console.log('Owner-only reads, bilateral catalog IDs and pending/anonymous restrictions passed')
  assert.ok(!/private|reward244|coins|events/.test(JSON.stringify(await rpc(1,'profile',to))))
  assert.ok((await rpc(3,'profile',to)).unavailable)
  await rpc(2,'block',from);assert.ok((await rpc(1,'profile',to)).unavailable)
@@ -158,6 +171,9 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  tab('home');editAvatar18()
  let root=document.querySelector('.studio30'),cat=i=>root.querySelectorAll('.categories30 button')[i].click()
  ok(root.querySelectorAll('.categories30 button').length===6,'categories')
+ let ears=root.querySelector('select');ears.value='ears38';ears.onchange()
+ ok(root.querySelectorAll('.options30 button').length===4,'ear sizes');root.querySelectorAll('.options30 button')[3].click()
+ ok(s.prefs.avatar.ears38==='Large'&&root.querySelectorAll('.portrait30 .ear38').length===2&&root.querySelector('.portrait30 .neck38'),'ears and neck')
  cat(3);let sub=root.querySelector('select')
  ok(!/snow|tint|color/i.test(sub.textContent),'compact menu')
  for(let k of ['bow','glasses','pin','hat','headphones','scarf']){
@@ -178,6 +194,31 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  assert.equal(await page.locator('.hero .offer30').count(),0)
  assert.ok((await page.locator('.hero').boundingBox()).height<515)
  await shot('hero'+lang+width,page.locator('.hero'))
+ await page.evaluate(()=>{
+ let old=structuredClone(s),h=document.querySelector('header.hero');s.drops212=[2,7];s.prefs.pinBadge=102
+ for(let mode of ['light','dark']){
+ s.prefs.mode=mode;theme()
+ for(let id of [...gradients198.map(x=>x[0]),36,37,38,39]){
+ let paint=typeof id==='number'?paper37(id):paint198(id)
+ if(!CSS.supports('background',paint))throw Error('background '+id)
+ h.style.setProperty('background',paint,'important')
+ let a=$('badge198').getBoundingClientRect(),b=$('gamePin37').getBoundingClientRect()
+ if(a.left!==b.left||a.bottom>b.top||h.getBoundingClientRect().right-a.right>18||$('badge198').closest('h1'))throw Error('placement '+id)
+ if(h.scrollWidth>h.clientWidth+2)throw Error('overflow '+id)
+ }}
+ s=old;theme()
+ })
+ await page.evaluate(lang=>{window.back38=structuredClone(s);s.prefs.pinBadge=102;s.drops212=[2];theme();document.querySelector('.hero').style.setProperty('background',paper37(lang==='es'?37:36),'important')},lang)
+ await shot('soft'+lang+width,page.locator('.hero'))
+ await page.evaluate(()=>{s=back38;theme();tab('settings');document.querySelector('.privacyBtn38').click()
+ let panel=document.querySelector('dialog[open] .privacy38')
+ let t=panel.querySelectorAll('input');t[2].value='Somewhere';panel.querySelector('button').click()
+ localMemory38(2,'2026-12-29')
+ if(!JSON.stringify(local30('memories38',{})).includes('Somewhere')||JSON.stringify(s).includes('Somewhere'))throw Error('local only')
+ panel.querySelectorAll('button')[1].click();if(local30('memories38',{}).place)throw Error('clear place')
+ let cf=window.confirm;window.confirm=()=>true;panel.querySelectorAll('button')[2].click();window.confirm=cf
+ if(local30('memories38',{}).days)throw Error('clear memories')
+ panel.closest('dialog').close();tab('home')})
  assert.ok(await page.locator('#face22').isVisible())
  assert.ok(await page.locator('#verse').isVisible())
  assert.ok(await page.evaluate(()=>!categories29()[4][0].includes('🏋')))
@@ -231,7 +272,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  if(width===390)await shot('lobby')
  await page.locator('.pair34').click()
  await page.evaluate(()=>{document.querySelector('dialog[open]').close();news211();if(document.querySelector('.news211').innerText.includes('December 9'))throw Error('news');document.querySelector('.news211').close()})
- await page.evaluate(()=>{tab('home');let bell=document.querySelector('.bell23');if(!bell.classList.contains('unread37'))throw Error('dot absent');bell.click();document.querySelector('.news37 button').click();if(!local30('today37',false))throw Error('announcement');document.querySelector('dialog[open]').close();tab('home');if(!local30('alerts',[]).some(i=>!i.read)&&document.querySelector('.bell23.unread37'))throw Error('stale notification dot');tab('arcade')})
+ await page.evaluate(()=>{tab('home');let bell=document.querySelector('.bell23');if(!bell.classList.contains('unread37'))throw Error('dot absent');bell.click();document.querySelector('.news37 button').click();document.querySelector('.privacy38 button').click();if(!local30('today37',false))throw Error('announcement');document.querySelector('dialog[open]').close();tab('home');if(!local30('alerts',[]).some(i=>!i.read)&&document.querySelector('.bell23.unread37'))throw Error('stale notification dot');tab('arcade')})
  await page.locator('#menu24 button').nth(1).click()
  assert.ok(await page.locator('.mirror34 svg').isVisible())
  await page.evaluate(()=>document.querySelector('.store30 article:nth-child(5)').scrollIntoView({block:'center'}))
@@ -265,7 +306,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  if(a.some(x=>x.length&&new Set(x).size!==1))throw Error('unsolvable')}
  for(let n of [9,13,17,21])for(let j=0;j<30;j++){let a=maze30(n),q=new Set([n+1]);for(let p of q)for(let d of [-n,1,n,-1])if(a[p+d]===0)q.add(p+d);if(!q.has(n*n-n-2))throw Error('maze')}
  tab('home');tour30();let count=0;while(document.querySelector('.tip30')&&count++<24)document.querySelector('.tip30 button:last-child').click()
- if(count!==18)throw Error('tour '+count)
+ if(count!==19)throw Error('tour '+count)
  tab('arcade')
  })
  if(width===390){
@@ -424,6 +465,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  await page.locator('.circle32 .item32').filter({hasText:'Alicia'}).click()
  await page.waitForSelector('dialog[open] .util32 h2:text("Alicia")')
  assert.equal(await page.locator('.circle32 .id32').count(),2)
+ await page.locator('.shelf38 summary').click();assert.match(await page.locator('.shelf38').innerText(),/Sunbeam/);await page.locator('.shelf38 summary').click()
  await page.locator('.circle32 .look32').last().click()
  await page.waitForSelector('.zoomFriend37 .look32 svg')
  await page.locator('.zoomFriend37 .exit35 span').click()
@@ -438,6 +480,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  assert.equal(await peer.evaluate(()=>window.copied37),z.code)
  await peer.locator('.circle32 .item32').filter({hasText:'A'}).first().click()
  await peer.waitForSelector(':nth-match(.circle32 .id32,2)')
+ await peer.locator('.shelf38 summary').click();assert.match(await peer.locator('.shelf38').innerText(),/Pearl moon/)
  await peer.close();console.log('Separate second account and browser profile passed')
  }
  

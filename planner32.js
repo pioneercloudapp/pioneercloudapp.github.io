@@ -1,6 +1,6 @@
 // Planner utilities. Personal-only state stays inside this account's local storage partition.
 function sheet32(title){
- let d=modal17(title,'<div class="util32"></div>');d.querySelector('.cancel17').textContent=vt('‹ Back','‹ Atrás')
+ let d=modal17(esc(title),'<div class="util32"></div>');d.querySelector('.cancel17').textContent=vt('‹ Back','‹ Atrás')
  return [d,d.querySelector('.util32')]
 }
 function field32(p,label,type,value=''){
@@ -166,7 +166,7 @@ function notices32(){
  function update(){put30('alerts',items);draw()}
  function draw(){
  p.replaceChildren()
- announce37(p);dot37()
+ announce37(p);privacyNews38(p);dot37()
  if(!items.length)node30('p',p,'',vt('All caught up.','Todo al día.'))
  for(let x of items){
  let row=node30('div',p,'row32')
@@ -288,6 +288,7 @@ function utilities32(){
  let p=node30('section',$('extra'),'util32')
  node30('h3',p,'',vt('Planner tools','Herramientas'))
 
+ action32(p,vt('Privacy','Privacidad'),privacySettings38).classList.add('privacyBtn38')
  action32(p,vt('Notifications','Avisos'),prefs32)
  action32(p,vt('Update history','Historial de cambios'),news211)
  }
