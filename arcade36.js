@@ -252,7 +252,7 @@ function bundle36(host,kit,drop,sale){
 style36.textContent+=`
 body .center30.pad37{display:grid!important;grid-template-columns:repeat(3,54px);justify-content:center;gap:4px}
 body .pad37 button{height:45px;width:54px;padding:0;margin:0;font-size:21px;touch-action:manipulation}
-.pad37 button:nth-child(1){grid-area:2/1}.pad37 button:nth-child(2){grid-area:1/2}.pad37 button:nth-child(3){grid-area:3/2}.pad37 button:nth-child(4){grid-area:2/3}.pad37 button:nth-child(5){grid-area:2/2}
+.pad37 button:nth-child(1){grid-area:2/2}.pad37 button:nth-child(2){grid-area:2/1}.pad37 button:nth-child(3){grid-area:1/2}.pad37 button:nth-child(4){grid-area:3/2}.pad37 button:nth-child(5){grid-area:2/3}
 .count37{font-size:66px;text-align:center;color:var(--primary);padding:18vh 0;font-weight:900}
 body #arc24 .cup37{display:block;width:90%;margin:0 auto;accent-color:var(--primary);height:36px;touch-action:pan-y}
 #arc24 .challenge37{width:100%;background:var(--primary);color:#1b1321;font-weight:bold;margin:8px 0;padding:14px}
@@ -281,7 +281,35 @@ function piecesList37(owned){
 function wardrobe37(host,k){
  const grid=host.querySelector('.items24')
  if(!grid)return
- const open=new Set(),pieces=piecesList37(k.owned)
+ const open=new Set(),pieces=piecesList37(k.owned),sets=new Map()
+ function include(ids,title){if(ids.length>1&&ids.every(i=>k.owned.includes(i)&&catalogue24[i]))sets.set(ids.join(),{ids,title})}
+ if(k.owned.includes(15))include([15,20],vt(...catalogue24[15].slice(0,2)))
+ for(let t of (k.tx253||[]))if(t.amount<0&&t.ids.length>1){
+ let week=t.at&&monday241(new Date(t.at)).bundle
+ include(week&&t.ids.every(i=>week.includes(i))&&week.every(i=>k.owned.includes(i))?week:t.ids,vt('Bundle','Paquete'))}
+ include(monday241().bundle,vt('Weekly bundle','Paquete semanal'))
+ for(let {ids,title} of sets.values()){
+ let set=node30('details',host,'ownedSet37');grid.before(set);set.dataset.hero='set'+ids.join('-')
+ node30('summary',set,'',title+' · '+ids.length)
+ const v=parts37(s.prefs.avatar||{},k.wear)
+ for(let id of [null,...ids]){
+ let label=node30('label',set),box=node30('input',label);box.type='checkbox'
+ box.checked=id===null?ids.every(i=>k.wear.includes(i)&&pieces.filter(j=>j.id===i).every(j=>v[j.slot]===i)):k.wear.includes(id)
+ label.append(document.createTextNode(id===null?vt('Full bundle','Todo el paquete'):vt(...catalogue24[id].slice(0,2))))
+ box.onchange=()=>{
+ let kit=kit24(),a={...s.prefs.avatar,...v},chosen=id===null?ids:[id]
+ for(let i of chosen){
+ if(!kit.owned.includes(i))return
+ kit.wear=box.checked?fit24(kit,i):kit.wear.filter(j=>j!==i)
+ if(id===null)for(let p of pieces.filter(p=>p.id===i))if(box.checked||a[p.slot]===i)a[p.slot]=box.checked?i:0
+ if(box.checked&&category246[i]==='hat')a.crown37=0
+ if(box.checked&&category246[i]==='glasses')a.mask37=0
+ }
+ let y=scrollY;a.updated253=kit.styleTime253=Date.now();s.prefs.avatar=a;s.arcade24=kit;save();arcade24()
+ let next=document.querySelector('details[data-hero="'+set.dataset.hero+'"]');if(next)next.open=true;scrollTo(0,y)
+ }
+ }
+ }
  const items=Array.from(grid.children)
  for(let [i,b] of items.entries()){
  let id=k.owned.slice().sort((a,b)=>catalogue24[a][2]-catalogue24[b][2])[i]
@@ -362,7 +390,10 @@ function wearPaper37(id){let k=kit24();if(!k.owned.includes(id))return;k.wear=k.
 function homePreview37(id){
  let d=modal17(vt('Home preview','Vista de inicio'),''),copy=document.querySelector('header.hero').cloneNode(true)
  d.classList.add('paperView37');copy.inert=true;copy.style.setProperty('background',paper37(id),'important')
- copy.querySelectorAll('[id]').forEach(n=>{n.classList.add('clone'+n.id);n.removeAttribute('id')});d.querySelector('.cancel17').before(copy)
+ let frame=document.createElement('div'),root=frame.attachShadow({mode:'open'}),wrap=document.createElement('main')
+ for(let style of document.querySelectorAll('style'))root.append(style.cloneNode(true))
+ wrap.style.cssText='padding:0;margin:0;width:100%;min-height:0;display:block'
+ wrap.append(copy);root.append(wrap);d.querySelector('.cancel17').before(frame)
 }
 const pref37=pref
 pref=function(k,v){
@@ -452,7 +483,7 @@ function gamePin37(){
  for(let j of [null,...kit24().extra30.wins.filter(x=>icons[x])])chip30(box,j?icons[j]+' '+gameTitle24(j):vt('None','Ninguna'),()=>{d.close();pref('gaming37',j||-1)},j===s.prefs.gaming37)
  if(!kit24().extra30.wins.some(x=>icons[x]))button194(box,vt('See goals','Ver metas'),()=>{d.close();book30()})
  })
- b.id='gamePin37';b.hidden=simple251();b.textContent=ids.includes(s.prefs.gaming37)?icons[s.prefs.gaming37]:'♜'
+ b.id='gamePin37';b.hidden=simple251();b.textContent=ids.includes(s.prefs.gaming37)?icons[s.prefs.gaming37]:'🎮'
  b.setAttribute('aria-label',vt('Choose arcade badge','Elegir insignia de juegos'))
 }
 const theme37=theme

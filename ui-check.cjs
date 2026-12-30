@@ -298,6 +298,15 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  if(g===22){await page.locator('.valid36').first().tap();await page.waitForTimeout(490);assert.equal(await page.locator('.valid36').count(),0)}
  if(g===18)await page.keyboard.press('ArrowRight')
  if(g===19)await page.locator('.center30 button').last().tap()
+ for(let [g,l] of [[22,2],[22,3],[5,1],[7,2],[18,2],[0,0]]){
+ await page.evaluate(([g,l])=>{play24(g);document.querySelectorAll('.choices31 button')[l].click()},[g,l])
+ if(g===22){await page.locator('.glass31 button').first().tap();assert.equal(await page.locator('.valid36').count(),0)}
+ if(g===5){let slider=page.locator('.playing31 input[type=range]').first();await slider.tap();assert.equal(await slider.inputValue(),await page.locator('#aim241').getAttribute('x2'));await shot('bowling',page.locator('.playing31'))}
+ if(g===7){let rail=page.locator('.cup37');await rail.tap({position:{x:68,y:16}});assert.ok(+await rail.inputValue()<0);await shot('pong',page.locator('.playing31'));await page.locator('.cup37 + button').tap();assert.ok(await rail.isDisabled())}
+ if(g===18){let pad=await page.locator('.pad37 button').evaluateAll(els=>Object.fromEntries(els.map(e=>[e.innerText,[e.offsetTop,e.offsetLeft]])));assert.ok(pad['↑'][0]<pad['←'][0]&&pad['↓'][0]>pad['→'][0]&&pad['←'][1]<pad['→'][1]);await page.getByText('→',{exact:true}).last().tap();await page.getByText('Play again',{exact:true}).click();await page.waitForSelector('.snake31');assert.equal(await page.evaluate(()=>choice31),2)}
+ if(g===0){await page.waitForSelector('.count37');await page.waitForSelector('.count37',{state:'detached'})}
+ }
+ console.log('Mobile aims, hard sorting, D-pad, wall collision, same-level replay and countdown passed')
  }
  }
  await page.reload();await page.waitForSelector('.dash23');assert.equal(await page.evaluate(()=>s.prefs.avatar.clothing),'Dots')
@@ -417,6 +426,18 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  await page.waitForSelector('.zoomFriend37 .look32 svg')
  await page.locator('.zoomFriend37 .exit35 span').click()
  await page.evaluate(()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());user19=null})
+ if(width===390){
+ const peer=await b.newPage({viewport:{width:360,height:780},hasTouch:true});peer.setDefaultTimeout(5000)
+  await peer.route('**/*',r=>/^http:\/\/localhost\/(planner32|circle32|friends32|qr32|arcade36)\.js/.test(r.request().url())?r.fulfill({contentType:'text/javascript',body:fs.readFileSync(new URL(r.request().url()).pathname.slice(1),'utf8')}):r.request().url()==='http://localhost/'?r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('\ninitCloud19();','\noverlay183("Test");guestMode191();')}):r.abort())
+ await peer.goto('http://localhost/');await peer.locator('#boot18 button').filter({hasText:'Start a new planner'}).click();await peer.waitForSelector('.dash23')
+ await peer.exposeFunction('peerTest',async(name,{op,args})=>({data:await rpc(2,op,args,name)}))
+ await peer.evaluate(async()=>{user19={id:'second'};client19={rpc:window.peerTest};Object.defineProperty(navigator,'clipboard',{value:{writeText:async v=>window.copied37=v}});await circle32()})
+ await peer.waitForSelector('.circle32 .id32');await peer.locator('.circle32 .id32 select').first().selectOption({index:2})
+ assert.equal(await peer.evaluate(()=>window.copied37),z.code)
+ await peer.locator('.circle32 .item32').filter({hasText:'A'}).first().click()
+ await peer.waitForSelector(':nth-match(.circle32 .id32,2)')
+ await peer.close();console.log('Separate second account and browser profile passed')
+ }
  
  await page.exposeFunction('myAccount',async()=>{await as(1);return (await db.query("select data,revision from public.pioneer_data where user_id='"+auth(1)+"'")).rows[0]})
  page.on('dialog',async d=>{console.log('Warning',d.message());await d.accept()})
