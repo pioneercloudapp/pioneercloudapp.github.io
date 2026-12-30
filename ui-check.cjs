@@ -127,11 +127,11 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  await assert.rejects(game(1,'buy',{item:offer.i,price:offer.price,rev:await rev(1)}))
  await exec('rollback')
  console.log('Server banner purchase and duplicate rejection passed')
-  if(process.env.GITHUB_SHA && process.env.GITHUB_REF_NAME==='pioneer-v29-review' && require('node:child_process').execFileSync('git',['log','-1','--pretty=%s'],{encoding:'utf8'}).trim()==='Compare published v30.5 with the tested files and repeat regression checks'){
+  if(process.env.GITHUB_SHA && process.env.GITHUB_REF_NAME==='pioneer-v29-review' && require('node:child_process').execFileSync('git',['log','-1','--pretty=%s'],{encoding:'utf8'}).trim()==='Compare published v30.6 with the tested files and repeat regression checks'){
  for(let attempt=0;attempt<18;attempt++){
  try{
   for (let file of ["arcade36.js","qr32.js","planner32.js","circle32.js","friends32.js","index.html"]) {
- let res=await fetch('https://pioneercloudapp.github.io/'+file+'?verify=ec6cee7b4d',{cache:'no-store'})
+ let res=await fetch('https://pioneercloudapp.github.io/'+file+'?verify=7a4fd29e36',{cache:'no-store'})
  assert.equal(res.status,200,file)
  assert.ok(Buffer.from(await res.arrayBuffer()).equals(fs.readFileSync(file)),file+' content mismatch')
  console.log(file,'live bytes passed')
