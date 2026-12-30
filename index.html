@@ -1,7 +1,7 @@
 
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="theme-color" content="#151218"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pioneer Cloud"><meta name="mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" sizes="180x180" href="./pioneer-icon-180.png"><link rel="icon" href="./pioneer-icon-192.png"><link rel="manifest" href="./pioneer.webmanifest"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>
 .hair194{display:flex;flex-wrap:wrap;gap:9px;padding:9px 3px}.hair194 input[type=radio]{appearance:none;width:30px!important;min-width:30px;height:30px;padding:0;border-radius:100%;border:1px solid #aaa;cursor:pointer}.hair194 input:checked{outline:3px solid var(--primary);outline-offset:2px}
-</style><meta name="pc-version" content="30.4"><style>#avBody18 .tools244 select{min-width:0;max-width:100%}
+</style><meta name="pc-version" content="30.5"><style>#avBody18 .tools244 select{min-width:0;max-width:100%}
 #verseRef{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px}
 .source27{display:inline-block;color:inherit!important;text-decoration:underline;font:600 12px system-ui;margin:4px}
 #verseRef button{margin:0;padding:6px 9px;font-size:12px;border:1px solid currentColor;background:#8881;color:inherit;border-radius:22px}
@@ -1705,8 +1705,8 @@ const labels211={Appearance:'Apariencia',Hair:'Cabello',Skin:'Piel',Eyes:'Ojos',
 function label211(k){return vt(k,labels211[k]||k)}
 gradients198.push(['bloom','Bloom','Floración',10],['wave','Tide','Marea',25],['orbit','Orbit','Órbita',50],['aurora','Aurora','Aurora',75],['gold','Jubilee','Júbilo',100]);
 function news211(){
- const d=modal17(vt('What’s new','Novedades')+' · 30.4',`
-<p>${vt('Tap a game to choose a level. Try on boutique items without leaving the grid. Open Cloud Circle on Home to add friends and see requests.','Toca un juego para elegir el nivel. Prueba artículos sin salir de la tienda. Abre Cloud Circle en Inicio para añadir amigos y ver solicitudes.')}</p>
+ const d=modal17(vt('What’s new','Novedades')+' · 30.5',`
+<p>${vt('Try new Home banners and two-tone hairstyles, mix your hero accessories and set colors for personal plans. Open Cloud Circle to see friends and requests.','Prueba portadas y peinados de dos tonos, combina accesorios de héroes y elige colores para tus planes personales. Abre Cloud Circle para ver amigos y solicitudes.')}</p>
 
 
 
@@ -2835,7 +2835,7 @@ function dress24(v,wear,backgroundOnly=false){
  let star=(x,y,r,c)=>'<g transform="translate('+x+' '+y+') scale('+r/10+')">'+path('M0-10Q1-1 9 0Q1 1 0 10Q-1 1-9 0Q-1-1 0-10',c)+'</g>'
  for(let i of wear){
  if(i===2||i===7){
- Object.assign(a,{hair:i===2?'Braids':'Wavy',hairColor:i===2?'#a33c66':'#a5aece'})
+ Object.assign(a,{hair:i===2?'Braids':'Wavy',hairColor:v.tone37?v.hairColor:(i===2?'#a33c66':'#a5aece')})
  for(let f of [1,-1])layer+='<g transform="translate('+(f===1?0:140)+' 0) scale('+f+' 1)">'+(i===2?path('M25 83q-10 13 4 25t-3 21','none','#e4709d',5)+star(23,95,6,'#ffe385'):path('M39 23Q7 37 27 70T23 115','none','#d9e4ff',5)+star(31,31,7,'#fff'))+'</g>'
  }
  if(i===1){a.glasses='None';for(let x of [56,84])layer+='<g transform="translate('+x+' 60)">'+path('M0 11C-25-4-7-15 0-7C7-15 25-4 0 11','#793251','#ff91bb',3)+path('M-8-3L-5-6','none','#fff',2)+'</g>';layer+=path('M67 59H73','none','#ff91bb',3)}
@@ -2889,7 +2889,7 @@ function dress24(v,wear,backgroundOnly=false){
  if(wear.includes(24))layer+=sunny31()
  if(a.scarf&&a.scarf!=='None'&&wear.some(i=>category246[i]==='clothing')){let scarf=base.match(/<path fill="[^"]+" d="M45 100Q[^>]+>/)?.[0];if(scarf)newArt+=scarf+(base.match(/<path d="M(?:49 102L48|46 105l5)[^>]+>/)?.[0]||'')}
 if(wear.includes(21))layer+='<g transform="translate(109 94)">'+path('M6 13Q20 17 17 4','none','#9292a5',4)+dot(0,8,10,'#8e90a0')+path('M-11 1L-11 -14L-4 -9Q0 -10 4 -9L11 -14L11 1Q9 10 0 9Q-10 9 -11 1Z','#bcbcca','#48475e',1.2)+path('M-9 -10L-6 -7L-9 -5ZM9 -10L6 -7L9 -5Z','#f399b5')+dot(-5,0,1.6,'#292339')+dot(5,0,1.6,'#292339')+dot(0,3,1.4,'#ee7d97')+dot(-5,14,3.4,'#e8e6ec')+dot(5,14,3.4,'#e8e6ec')+path('M-3 -8v3M0 -9v5M3 -8v3','none','#707387',1.4)+'</g>'
- return ombre37(v,wear,jewel244(base.replace(/<\/svg>$/,back+newArt+layer+'</svg>'),a.reward244))
+ return ombre37(wear.some(i=>i===2||i===7)?{...v,hairColor:a.hairColor}:v,wear,jewel244(base.replace(/<\/svg>$/,back+newArt+layer+'</svg>'),a.reward244))
 }
 avatar18=function(v={},generic=false){return generic?basic24(v,true):dress24(v,kit24().wear)}
 const games24=[
@@ -6330,9 +6330,9 @@ function draw(reset=false){
  function swatches(k,label){
  node30('small',palette31,'',label);if(k==='shade37')button194(palette31,vt('None','Ninguno'),()=>commit(()=>{draft.shade37='';draft.lights30='None'}));let line=node30('div',palette31)
  let colors=[...new Set([draft[k],...palette].filter(c=>/^#[a-f0-9]{6}$/i.test(c)))]
- colors.forEach((c,i)=>{let b=chip30(line,'',()=>commit(()=>draft[k]=c),draft[k]===c);b.style.background=c;b.setAttribute('aria-label',label+' '+c);if(i>=10)b.hidden=true})
+ colors.forEach((c,i)=>{let b=chip30(line,'',()=>commit(()=>{draft[k]=c;if(k==='hairColor'){draft.tone37=true}}),draft[k]===c);b.style.background=c;b.setAttribute('aria-label',label+' '+c);if(i>=10)b.hidden=true})
  if(colors.length>14)button194(line,'…',e=>{for(let x of line.children)x.hidden=false;e.currentTarget.remove()})}
- if(colorKey&&draft[key]&&draft[key]!=='None'&&draft[key]!=='Bald'&&(wornHere==null||[25,26].includes(wornHere))){
+ if(colorKey&&((wornHere==null&&draft[key]&&draft[key]!=='None'&&draft[key]!=='Bald')||[2,7,25,26].includes(wornHere))){
  swatches(colorKey,key==='hair'?vt('Hair color','Color de cabello'):vt('Colors','Colores'));if(key==='hair'&&dual37(draft,worn))swatches('shade37',vt('Highlight color','Color de reflejos'));if(key==='clothing'&&draft.clothing==='Dots')swatches('dotTint31',vt('Dots','Lunares'));if(key==='clothing'&&['Suit','Bow tie'].includes(draft.clothing))swatches('tieTint',vt('Tie','Corbata'))
  }
  
