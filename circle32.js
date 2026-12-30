@@ -21,7 +21,7 @@ async function circle32(view=''){
  p.replaceChildren()
  privacy37(p);if(me.enabled)links37(me)
  if(!me.enabled){
- node30('p',p,'',vt('Optional. Friends you approve see your chosen name, Cloud ID, look and selected decorations. People you invite see your name and ID. Your planner stays private.','Es opcional. Los amigos que aceptes verán tu nombre, Cloud ID, avatar y adornos elegidos. Los invitados verán tu nombre e ID. Tu agenda es privada.'))
+ node30('p',p,'',vt('Optional. Friends you approve see your chosen name, Cloud ID, look, decorations, and discovered game and mystery collectibles. People you invite see your name and ID. Your planner stays private.','Es opcional. Los amigos que aceptes verán tu nombre, Cloud ID, avatar, adornos y coleccionables de juegos y misterio descubiertos. Los invitados verán tu nombre e ID. Tu agenda es privada.'))
  let name=field32(p,vt('Display name','Nombre visible'),'text',s.prefs.avatar?.nickname248||'');name.maxLength=30
  action32(p,vt('Join Cloud Circle','Activar Cloud Circle'),()=>name.value.trim()&&run('join',{name:name.value.trim()}));return}
  profile32(p,{...me,look:{avatar:{...s.prefs.avatar,reward244:null,snow30:false},wear:kit24().wear.filter(i=>!isBanner37(i)||s.prefs.socialBanner37===true)}},true)
