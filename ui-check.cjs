@@ -75,7 +75,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  await game(1,'revoke',{event:e.id})
  await exec('reset role')
  const item=(await db.query("with a as (select floor(extract(epoch from ((now() at time zone 'America/New_York')-timestamp '1970-01-05 18:00'))/604800)::int w) select i,pc_circle.price32(i,w) price from a cross join lateral unnest(pc_circle.stock32(w,false)) i where i<>21 limit 1")).rows[0]
- const rev=async i=>(await db.query("select revision from public.pioneer_data where user_id='"+auth(i)+"'")).rows[0].revision
+ const rev=async i=>{await as(i);return (await db.query("select revision from public.pioneer_data where user_id='"+auth(i)+"'")).rows[0].revision}
  await exec('set role authenticated')
  await exec('reset role')
  await exec("update public.pioneer_data set data=jsonb_set(data,'{events}',jsonb_build_array(jsonb_build_object('date',(now() at time zone 'America/New_York')::date,'h',5,'status','completed'))) where user_id='"+auth(3)+"'")
