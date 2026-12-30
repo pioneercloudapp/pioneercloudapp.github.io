@@ -198,7 +198,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  if(lang==='en'){
  await page.evaluate(width=>{
  let start=structuredClone(s),h=document.querySelector('header.hero'),w=h.offsetWidth
- let all=[...gradients198.map(x=>x[0]),36,37,38,39],root=document.createElement('div');root.id='contact38'
+ let all=[...gradients198.map(x=>x[0]),36,37,38,39],root=document.createElement('div');root.id='contact38';let freeze=document.createElement('style');freeze.textContent='#contact38 *{animation:none!important;transition:none!important}';root.append(freeze)
  let scale=(width<600?182:310)/w
  root.style.cssText='display:grid;grid-template-columns:repeat(4,'+w*scale+'px);width:max-content;position:absolute;top:0;left:0;background:var(--paper30);gap:5px;z-index:999999'
  let j=0
@@ -292,7 +292,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  if(width===390)await shot('lobby')
  await page.locator('.pair34').click()
  await page.evaluate(()=>{document.querySelector('dialog[open]').close();news211();if(document.querySelector('.news211').innerText.includes('December 9'))throw Error('news');document.querySelector('.news211').close()})
- await page.evaluate(()=>{tab('home');let bell=document.querySelector('.bell23');if(!bell.classList.contains('unread37'))throw Error('dot absent');bell.click();document.querySelector('.news37 button').click();document.querySelector('.privacy38 button').click();if(!local30('today37',false))throw Error('announcement');document.querySelector('dialog[open]').close();tab('home');if(!local30('alerts',[]).some(i=>!i.read)&&document.querySelector('.bell23.unread37'))throw Error('stale notification dot');tab('arcade')})
+ await page.evaluate(()=>{tab('home');let bell=document.querySelector('.bell23');if(!bell.classList.contains('unread37'))throw Error('dot absent');bell.click();document.querySelector('.news37 button').click();document.querySelector('.privacy38 button').click();let start=local30('weekStart38',0);if(!local30('weekRead38',false)||!document.querySelector('.news37')||!week38(start+604799999)||week38(start+604800000))throw Error('announcement');document.querySelector('dialog[open]').close();tab('home');if(!local30('alerts',[]).some(i=>!i.read)&&document.querySelector('.bell23.unread37'))throw Error('stale notification dot');tab('arcade')})
  await page.locator('#menu24 button').nth(1).click()
  assert.ok(await page.locator('.mirror34 svg').isVisible())
  await page.evaluate(()=>document.querySelector('.store30 article:nth-child(5)').scrollIntoView({block:'center'}))
@@ -405,6 +405,13 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  await page.reload();await page.waitForSelector('.dash23');assert.equal(await page.evaluate(()=>s.events.length),5)
  await page.evaluate(()=>{tab('planner');m=4;selected=ym(4)+'-15';render();let b=$('sessions18');console.log('partner test',s.events.every(e=>e.partner==='Sample Partner'),b.innerText.includes('Sample Partner'),b.innerText.includes('private note'));b.scrollIntoView()})
  if(width===390)await shot('event',page.locator('#sessions18'))
+ const training=page.locator('.plan29').filter({hasText:'training'}).first()
+ await training.locator('.skip38').click()
+ assert.match(await training.innerText(),/Skipped/)
+ await page.reload();await page.waitForSelector('.dash23')
+ await page.evaluate(()=>{tab('planner');m=4;selected=ym(4)+'-15';render();let one=plans29().find(x=>x.date===selected&&x.notes==='training');if(one.status!=='skipped'||one.done||plans29().filter(x=>x.status==='skipped').length!==1||safe19().plans29.find(i=>i.id===one.id).status!=='skipped')throw Error('skip did not persist')})
+ await training.locator('.skip38').click();assert.match(await training.innerText(),/Skip/);assert.doesNotMatch(await training.innerText(),/Skipped/)
+ console.log('Weekly notice, skip, reload and restore passed')
  await page.evaluate(async()=>{
  if(!document.querySelector('.partner34')||!$('sessions18').innerText.includes('private note'))throw Error('missing partner')
  const snap=JSON.stringify(s.events)

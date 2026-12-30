@@ -5880,10 +5880,10 @@ function categories29(){return [
  [vt('Chores','Tareas de casa'),'#ff927a'],[vt('Homework','Estudios'),'#a599ff'],[vt('Work','Trabajo'),'#56cedc'],[vt('Activities','Actividades'),'#e6bb48'],[vt('Workout','Ejercicio'),'#49b9a5'],[vt('Other','Otro'),'#ad93d9']
 ].map(([label,c],i)=>{let val=s.prefs.activityColors?.['other'+i];return [label,/^#[a-f0-9]{6}$/i.test(val)?val:c]})}
 function plans29(v=s){
- return (Array.isArray(v?.plans29)?v.plans29:[]).filter(x=>x&&Number.isSafeInteger(x.id)&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&[0,1,2,3,4,5].includes(x.kind)&&typeof x.title==='string').map(({id,date,kind,title,done,time,end32,notes,remind32,series30,repeat30})=>({series30,repeat30,remind32,id,date,end32:validClock35(end32)?end32:"",kind,notes:String(notes||"").slice(0,2400),title:title.slice(0,90),done:!!done,time:/^\d\d:\d\d$/.test(time)?time:''}))
+ return (Array.isArray(v?.plans29)?v.plans29:[]).filter(x=>x&&Number.isSafeInteger(x.id)&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&[0,1,2,3,4,5].includes(x.kind)&&typeof x.title==='string').map(({id,date,kind,title,done,status,time,end32,notes,remind32,series30,repeat30})=>({series30,repeat30,remind32,id,date,end32:validClock35(end32)?end32:"",kind,notes:String(notes||"").slice(0,2400),title:title.slice(0,90),status:status==='skipped'?'skipped':'planned',done:status!=='skipped'&&!!done,time:/^\d\d:\d\d$/.test(time)?time:''}))
 }
 function summary29(date,list){
- let tasks=plans29().filter(x=>x.date===date),ministry=list.filter(e=>e.date===date&&e.status!=='skipped')
+ let tasks=plans29().filter(x=>x.date===date&&x.status!=='skipped'),ministry=list.filter(e=>e.date===date&&e.status!=='skipped')
  const names=[...ministry.map(e=>((e.partner||'').trim().slice(0,1).toUpperCase()?e.partner.trim()[0].toUpperCase()+'. ':'')+activityName(e.type)),...tasks.map(x=>x.title)]
  if(!names.length)return ''
  let dots=[...new Set(tasks.map(x=>x.kind))].map(k=>'<i style="background:'+categories29()[k][1]+'"></i>').join('')
@@ -5892,9 +5892,10 @@ function summary29(date,list){
 }
 function personal29(){
  const list=plans29().filter(x=>selected?x.date===selected:x.date.slice(0,7)===ym(m)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))
- return list.map(x=>{let [name,color]=categories29()[x.kind];return '<div class="plan29" style="border-color:'+color+'"><div><small>'+esc(x.date+' '+span35(x)+' · '+name)+'</small><br><b style="text-decoration:'+(x.done?'line-through':'none')+'">'+esc(x.title)+'</b>'+notes30(x.notes)+'</div><button type="button" onclick="planDialog29('+x.kind+','+x.id+')">'+vt('Edit','Editar')+'</button><button type="button" onclick="togglePlan29('+x.id+')">'+(x.done?vt('Undo','Deshacer'):vt('Done','Listo'))+'</button></div>'}).join('')
+ return list.map(x=>{let [name,color]=categories29()[x.kind];return '<div class="plan29" style="border-color:'+color+'"><div><small>'+esc(x.date+' '+span35(x)+' · '+name+(x.status==='skipped'?vt(' · Skipped',' · Omitida'):''))+'</small><br><b style="text-decoration:'+(x.done?'line-through':'none')+'">'+esc(x.title)+'</b>'+notes30(x.notes)+'</div><button type="button" onclick="planDialog29('+x.kind+','+x.id+')">'+vt('Edit','Editar')+'</button><button type="button" onclick="togglePlan29('+x.id+')">'+(x.done?vt('Undo','Deshacer'):vt('Done','Listo'))+'</button>'+(!x.done?'<button class="skip38" type="button" onclick="skip38('+x.id+')">'+(x.status==='skipped'?vt('Restore','Restaurar'):vt('Skip','Omitir'))+'</button>':'')+'</div>'}).join('')
 }
-function togglePlan29(id){s.plans29=plans29().map(x=>x.id===id?{...x,done:!x.done}:x);save()}
+function togglePlan29(id){s.plans29=plans29().map(x=>x.id===id?{...x,status:'planned',done:!x.done}:x);save()}
+function skip38(id){s.plans29=plans29().map(x=>x.id===id?{...x,done:false,status:x.status==='skipped'?'planned':'skipped'}:x);save()}
 function openMin31(){
  let f=$('dt').form;f.hidden=false;f.classList.add('min31')
  document.querySelector('.plans30 select').hidden=true
@@ -5923,7 +5924,7 @@ function planDialog29(kind,id){
   e.preventDefault();if(gen!==generation)return
   let date=el.date.value,title=el.label29.value.trim(),index=all().find(i=>ym(i)===date.slice(0,7))
   if(!title||index===undefined){d.querySelector('.error17').textContent=vt('Enter a title and a date in this service year.','Escribe un título y una fecha de este año de servicio.');return}
-  if(!series30('plans29',id,{kind:+el.kind.value,date,time:el.time.value,title,notes:el.notes.value,done:current?.done||false},f))return
+  if(!series30('plans29',id,{kind:+el.kind.value,date,time:el.time.value,title,notes:el.notes.value,status:id&&current?.status==='skipped'?'skipped':'planned',done:!!id&&!!current?.done},f))return
   m=index;selected=date;editId=null;d.close();save()
  }
 }
@@ -6014,7 +6015,7 @@ function series30(key,id,x,f){
  const entry={...x,id:!i&&id?id:counter++,date}
  if(group){entry.series30=group;entry.repeat30=cfg}
  if(i&&key==='events'&&entry.status==='completed')entry.status='planned'
- if(i&&key==='plans29')entry.done=false
+ if(i&&key==='plans29'){entry.done=false;entry.status='planned'}
  return entry})
  s[key]=keep.concat(changes);return true
 }
@@ -6384,7 +6385,7 @@ function dashboard30(){
  let root=document.querySelector('.dash23')
  if(!root||root.querySelector('.hub30'))return
  if(!$('circleLink')){let friends=button194(document.querySelector('.hero-copy'),'Cloud Circle',()=>circle32());friends.id='circleLink';friends.insertAdjacentHTML('afterbegin','<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="vertical-align:middle;margin-right:6px;color:var(--accent)"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-2c0-6 14-6 14 0v2M16 5a3 3 0 0 1 0 6m2 3q4 1 4 6"/></svg>')}
- let today=today22(),tasks=[...s.events.filter(x=>x.date===today&&x.status!=='skipped').map(x=>[(x.time?span35(x)+' · ':'')+activityName(x.type)+(x.partner?' · '+x.partner.slice(0,1)+'.':''),x.status==='completed']),...plans29().filter(x=>x.date===today).map(x=>[(x.time?span35(x)+' · ':'')+x.title,x.done])]
+ let today=today22(),tasks=[...s.events.filter(x=>x.date===today&&x.status!=='skipped').map(x=>[(x.time?span35(x)+' · ':'')+activityName(x.type)+(x.partner?' · '+x.partner.slice(0,1)+'.':''),x.status==='completed']),...plans29().filter(x=>x.date===today&&x.status!=='skipped').map(x=>[(x.time?span35(x)+' · ':'')+x.title,x.done])]
  function planner(){let i=all().find(i=>ym(i)===today.slice(0,7));if(i!=null)m=i;tab('planner');document.querySelector('.dates30')?.scrollIntoView({block:'center'})}
  const names=vt(['▦ Planner','☑ Daily challenge','✧ Resources','▤ Records','☺ Avatar','♢ Boutique','✦ Collection','◷ Availability','♜ Arcade','◐ Appearance'],['▦ Agenda','☑ Reto diario','✧ Recursos','▤ Registros','☺ Avatar','♢ Boutique','✦ Colección','◷ Disponibilidad','♜ Juegos','◐ Apariencia'])
  const actions=[planner,challenge251,()=>tab('resources'),()=>tab('visits'),editAvatar18,()=>{section24=1;pick24=null;tab('arcade')},book30,()=>{planner();availability30()},()=>{section24=0;tab('arcade')},()=>go197('style197')]

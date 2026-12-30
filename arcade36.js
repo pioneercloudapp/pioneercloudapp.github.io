@@ -378,7 +378,7 @@ function edge38(which){
  bow:st37(104,48,.41,bow37,-13)+st37(34,65,.22,bow37,20)+glint(71,57,.23)+glint(149,45,.31),
  moon:'<path d="M113 18a24 24 0 1 0 22 37 25 25 0 0 1-22-37" fill="#ffedb6"/>'+glint(50,36,.37)+glint(155,23,.29)+glint(74,60,.24),
  bloom:st37(106,54,.82,Array.from({length:6},(_,j)=>st37(0,0,1,'<ellipse cy="-12" rx="7" ry="11" fill="#ff98bd88"/>',60*j)).join('')+'<circle r="6" fill="#ffe49b"/>')+glint(60,68,.3),
- cherry:st37(73,15,.45,decorIcons.cherry)+glint(136,54,.36),
+ cherry:st37(54,19,.34,'<g color="#826442" fill="#ba365d">'+decorIcons.cherry+'</g>')+glint(136,54,.36),
  cloud:wisps,star:glint(50,65,.35)+glint(107,46,.57)+glint(140,64,.23),
  wave:'<path d="M5 57Q52 87 95 62T198 40M2 69Q50 94 105 70T195 55" fill="none" stroke="#fff6" stroke-width="2"/>',
  crown:'<path d="M78 32l16 13 9-23 12 23 17-16-8 32H86Z" fill="#ffdf93" />'+glint(63,43,.33)
@@ -452,16 +452,22 @@ function pickerTime37(input){
  input.addEventListener('input',read);input.form?.addEventListener('reset',()=>queueMicrotask(read));read()
 }
 function dot37(){
- const unread=!local30('privacy38',false)||!local30('today37',false)||local30('alerts',[]).some(x=>!x.read)
+ const unread=!local30('privacy38',false)||(week38()&&!local30('weekRead38',false))||local30('alerts',[]).some(x=>!x.read)
  for(let b of document.querySelectorAll('.bell23,#bell211')){b.classList.toggle('unread37',unread);b.setAttribute('aria-label',vt('Notifications','Avisos')+(unread?vt(' · New',' · Nuevas'):''))}
 }
-function announce37(p){
- if(local30('today37',false))return
- let box=node30('article',p,'card30 news37')
- node30('strong',box,'',vt('What’s new today?','¿Qué hay de nuevo hoy?'))
- node30('p',box,'',vt('Meet friends in Cloud Circle, send gifts and challenge each other. Mix hero accessories, try Home banners and choose colors for personal plans. Bowling and Cup Pong now show your aim.','Conecta con amigos en Cloud Circle, envía regalos y acepta retos. Combina accesorios, prueba portadas y elige colores para tus planes. Ahora puedes apuntar mejor en Bolos y Vasos.'))
- button194(box,vt('Got it','Entendido'),()=>{put30('today37',true);box.remove();dot37()})
+function week38(now=Date.now()){
+ let start=local30('weekStart38',0)
+ if(!start){start=now;put30('weekStart38',start)}
+ return now-start<7*86400000
 }
+function announce37(p){
+ if(!week38())return
+ let box=node30('article',p,'card30 news37')
+ node30('strong',box,'',vt('What’s new this week','Novedades de la semana'))
+ node30('p',box,'',vt('Explore a friend’s collectibles in Cloud Circle. Your discovery stories stay private. Try softer banners, new ear sizes and mix-and-match hero pieces. You can now skip a personal activity and restore it later.','Explora los coleccionables de tus amigos en Cloud Circle. Tus historias son privadas. Prueba portadas suaves, tamaños de orejas y piezas de héroes combinables. Ahora puedes omitir una actividad personal y restaurarla después.'))
+ if(!local30('weekRead38',false))button194(box,vt('Mark as read','Marcar como leído'),e=>{put30('weekRead38',true);e.currentTarget.remove();dot37()})
+}
+style36.textContent+='body .plan29{flex-wrap:wrap}body .plan29>div{flex:1 1 136px;overflow-wrap:anywhere}body .plan29 button{padding:7px 9px;margin:0;min-height:39px}'
 style36.textContent+=`
 .colors37:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:10px}.colors37 input{padding:2px;min-height:38px}
 body .clock37{display:grid;grid-template-columns:1fr 1fr 1.45fr;gap:4px}body .clock37 select{appearance:none;min-width:0;width:100%;padding:10px 3px;text-align:center;font-size:16px}

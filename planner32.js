@@ -123,7 +123,7 @@ function carry32(){
  for(let x of list)if(x.series30&&x.repeat30?.open32&&x.repeat30.end<end&&(!active.has(x.series30)||active.get(x.series30).date<x.date))active.set(x.series30,x)
  for(let x of active.values()){
  const cfg={...x.repeat30,end},first=ym(0)+'-01',anchor=cfg.freq===3?ym(0)+'-'+String(Math.min(30,+(cfg.anchor||x.date.slice(-2)))).padStart(2,'0'):first
- for(let date of dates30(anchor,cfg))if(!list.some(v=>v.series30===x.series30&&v.date===date))list.push({...x,date,repeat30:cfg,id:Math.floor(Date.now()*1024)+list.length,...(x.type?{status:'planned'}:{done:false})})
+ for(let date of dates30(anchor,cfg))if(!list.some(v=>v.series30===x.series30&&v.date===date))list.push({...x,date,repeat30:cfg,id:Math.floor(Date.now()*1024)+list.length,...(x.type?{status:'planned'}:{done:false,status:'planned'})})
  }
  }
 }
