@@ -129,8 +129,8 @@ function pref(k,v){s.prefs[k]=v;save()}
 const decorIcons={heart:'<path d="M150 60 C90 0 35 90 150 165 C265 90 210 0 150 60Z"/>',seal:'<ellipse cx="143" cy="123" rx="83" ry="44"/><path d="M73 120 Q30 90 39 139 Q50 160 88 145Z"/><ellipse cx="194" cy="81" rx="49" ry="48"/><ellipse cx="194" cy="98" rx="25" ry="17" fill="#fff" opacity=".55"/><circle cx="178" cy="77" r="5" fill="#222"/><circle cx="211" cy="77" r="5" fill="#222"/><path d="M188 90 Q194 86 200 90 L194 96Z" fill="#222"/><path d="M194 96 Q185 107 179 99 M194 96 Q203 107 209 99 M168 96 L151 91 M168 102 L151 106 M219 96 L236 91 M219 102 L236 106" stroke="#222" stroke-width="2" fill="none"/><path d="M125 139 Q150 180 174 145" stroke="#222" stroke-width="3" fill="none"/>',cherry:'<path d="M108 105 Q130 42 158 25 Q182 65 192 108 M158 25 Q205 4 223 34 Q185 48 158 25" stroke="currentColor" stroke-width="7" fill="none"/><circle cx="105" cy="132" r="40"/><circle cx="195" cy="132" r="40"/><path d="M83 118 Q88 105 101 105 M173 118 Q178 105 191 105" stroke="#fff" opacity=".65" stroke-width="5" fill="none"/>',bear:'<circle cx="105" cy="48" r="26"/><circle cx="195" cy="48" r="26"/><circle cx="150" cy="100" r="65"/><circle cx="130" cy="90" r="5" fill="#222"/><circle cx="170" cy="90" r="5" fill="#222"/><ellipse cx="150" cy="115" rx="12" ry="8" fill="#222"/>',tulip:'<path d="M150 170 V85 M150 140 Q85 90 100 150 Q130 170 150 150 M150 145 Q210 90 205 145 Q175 170 150 155" fill="none" stroke="currentColor" stroke-width="8"/><path d="M95 30 Q120 40 150 70 Q180 40 205 30 Q220 110 150 110 Q80 110 95 30Z"/>',cloud:'<path d="M80 140 C20 140 25 65 80 65 C80 0 170 0 185 65 C260 40 285 140 220 140Z"/>',stars:'<path d="M150 10 L165 70 225 85 165 100 150 160 135 100 75 85 135 70Z"/>'};
 const ministryIcons={cart:'<rect x="65" y="35" width="100" height="115" rx="8"/><path d="M75 60 H155 M75 90 H155 M75 120 H155" stroke="#222" stroke-width="5"/><circle cx="85" cy="165" r="12"/><circle cx="150" cy="165" r="12"/>',door:'<rect x="75" y="20" width="110" height="160" rx="5"/><rect x="88" y="35" width="84" height="130" fill="#222"/><circle cx="155" cy="100" r="6"/>',people:'<circle cx="90" cy="35" r="20"/><path d="M68 37 Q58 5 90 10 Q119 8 112 39 L105 24 Q85 38 68 37" fill="#222"/><path d="M137 35 Q130 7 160 7 Q190 7 185 65 L187 105 L171 95 L149 95 L132 105Z" fill="#85516b"/><circle cx="160" cy="35" r="20"/><path d="M140 30 Q150 5 180 24 L177 15 Q150 0 140 30" fill="#222"/><path d="M90 60 V115 L65 165 M90 115 L115 165 M60 95 L90 65 L120 95 M160 60 V115 L135 165 M160 115 L185 165 M130 95 L160 65 L190 95" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>',book:'<path d="M40 45 Q95 20 150 55 Q205 20 260 45 V150 Q205 125 150 160 Q95 125 40 150Z"/><path d="M150 55 V160" stroke="#222" stroke-width="4"/>'};
 const art=document.querySelector('.hero-art'), originalArt=art.innerHTML;
-function theme(){let p=s.prefs;document.documentElement.dataset.mode=p.mode||"dark";art.querySelector("a").setAttribute("href","https://www.jw.org/"+(p.lang=== "es"?"es":"en")+"/");document.documentElement.style.setProperty('--primary',p.primary);document.documentElement.style.setProperty('--secondary',p.secondary);art.innerHTML=originalArt;art.querySelector("a").href="https://www.jw.org/"+(p.lang==="es"?"es":"en")+"/";let gs=art.querySelectorAll(':scope > g');if(p.decor!=='flower'&&decorIcons[p.decor])gs[0].outerHTML=`<g transform="translate(${p.decor==='cloud'?65:p.decor==='cherry'?85:120} -12) scale(.72)" fill="var(--secondary)" color="var(--secondary)">${decorIcons[p.decor]}</g>`;if(p.ministry!=='letter'&&ministryIcons[p.ministry])gs[1].outerHTML=`<g transform="translate(-8 70) scale(.82)" fill="var(--primary)" color="var(--primary)">${ministryIcons[p.ministry]}</g>`;let es=p.lang==='es';$('verse').textContent=es?'Así que no dejemos de hacer lo que está bien, porque al debido tiempo cosecharemos si no nos cansamos.':'So let us not give up in doing what is fine, for in due time we will reap if we do not tire out.';$('verseRef').textContent=es?'Gálatas 6:9':'Galatians 6:9';header27();document.documentElement.lang=p.lang;document.querySelector('.hero h1').innerHTML=es?'Nube del<br><em>Precursor</em>':'Pioneer<br><em>Cloud</em>';document.querySelector('footer i').textContent=es?'hecho con amor y con la ayuda de Jah ♡':'made with love and Jah’s help ♡';}
-function legacyColors23(k,v){return `<div class="swatches">${["#f6b4bc","#e56c79","#a94455","#ffc49d","#ed9255","#b66a42","#ffe6a0","#efc84d","#b79b38","#c7e4a5","#81b96c","#527c56","#b4e3db","#50b9ae","#397d80","#b9d8fa","#639ce4","#3e629d","#c3c3f4","#7774cc","#4e4a92","#e2c6f4","#ac78d1","#79539c","#f8c5df","#e78bb7","#a95b85","#e4c5ab","#b48c72","#795b4d","#f7f2e9","#c9c3cb","#77747e","#333333"].map(c=>`<button type="button" aria-label="${c}" title="${c}" style="background:${c};width:34px;height:34px;border:2px solid ${v===c?'white':'transparent'}" onclick="pref('${k}','${c}')"></button>`).join('')}</div><details><summary>Custom color</summary><input type="color" value="${v}" onchange="pref('${k}',this.value)"></details>`}function settings(){let p=s.prefs;return `<section><h2>Personalization</h2><label>${bilingual("App background","Fondo de la aplicación")}<select onchange="pref('mode',this.value)"><option value="dark" ${p.mode!=='light'?'selected':''}>${bilingual("Black","Negro")}</option><option value="light" ${p.mode==='light'?'selected':''}>${bilingual("White","Blanco")}</option></select><small>${bilingual("Designed for dark mode ♡","Diseñado para el modo oscuro ♡")}</small></label><div class="fields personalization-fields"><label>Primary color${swatches('primary',p.primary)}</label><label>Secondary color${swatches('secondary',p.secondary)}</label></div>${picker198()}<div class="fields illustration-fields"><label>Decorative illustration<select onchange="pref('decor',this.value)">${['flower','tulip','heart','seal','bear','cloud','stars','cherry','berry26','sun','pine','mountains','bow','dove','shell','berries36'].map(x=>`<option value="${x}" ${x===p.decor?'selected':''}>${iconLabel(x)}</option>`).join('')}</select></label><label>Ministry illustration<select onchange="pref('ministry',this.value)">${['letter','cart','door','people','bag','coffee','notebook','plane','conversation','phone','study','walking','sharing','letters36',...Object.keys(extraArt18)].map(x=>`<option ${x===p.ministry?'selected':''} value="${x}">${iconLabel(x)}</option>`).join('')}</select></label></div>${mini198()}<button onclick="Object.assign(s.prefs,{primary:defaults.primary,secondary:defaults.secondary,decor:defaults.decor,ministry:defaults.ministry,mode:defaults.mode,pinBadge:0,bannerStyle:'glow'});save()">Restore default theme</button></section>`}
+function theme(){let p=s.prefs;if(p.decor==='berries36')p={...p,decor:'cherry'};document.documentElement.dataset.mode=p.mode||"dark";art.querySelector("a").setAttribute("href","https://www.jw.org/"+(p.lang=== "es"?"es":"en")+"/");document.documentElement.style.setProperty('--primary',p.primary);document.documentElement.style.setProperty('--secondary',p.secondary);art.innerHTML=originalArt;art.querySelector("a").href="https://www.jw.org/"+(p.lang==="es"?"es":"en")+"/";let gs=art.querySelectorAll(':scope > g');if(p.decor!=='flower'&&decorIcons[p.decor])gs[0].outerHTML=`<g transform="translate(${p.decor==='cloud'?65:p.decor==='cherry'?85:120} -12) scale(.72)" fill="var(--secondary)" color="var(--secondary)">${decorIcons[p.decor]}</g>`;if(p.ministry!=='letter'&&ministryIcons[p.ministry])gs[1].outerHTML=`<g transform="translate(-8 70) scale(.82)" fill="var(--primary)" color="var(--primary)">${ministryIcons[p.ministry]}</g>`;let es=p.lang==='es';$('verse').textContent=es?'Así que no dejemos de hacer lo que está bien, porque al debido tiempo cosecharemos si no nos cansamos.':'So let us not give up in doing what is fine, for in due time we will reap if we do not tire out.';$('verseRef').textContent=es?'Gálatas 6:9':'Galatians 6:9';header27();document.documentElement.lang=p.lang;document.querySelector('.hero h1').innerHTML=es?'Nube del<br><em>Precursor</em>':'Pioneer<br><em>Cloud</em>';document.querySelector('footer i').textContent=es?'hecho con amor y con la ayuda de Jah ♡':'made with love and Jah’s help ♡';}
+function legacyColors23(k,v){return `<div class="swatches">${["#f6b4bc","#e56c79","#a94455","#ffc49d","#ed9255","#b66a42","#ffe6a0","#efc84d","#b79b38","#c7e4a5","#81b96c","#527c56","#b4e3db","#50b9ae","#397d80","#b9d8fa","#639ce4","#3e629d","#c3c3f4","#7774cc","#4e4a92","#e2c6f4","#ac78d1","#79539c","#f8c5df","#e78bb7","#a95b85","#e4c5ab","#b48c72","#795b4d","#f7f2e9","#c9c3cb","#77747e","#333333"].map(c=>`<button type="button" aria-label="${c}" title="${c}" style="background:${c};width:34px;height:34px;border:2px solid ${v===c?'white':'transparent'}" onclick="pref('${k}','${c}')"></button>`).join('')}</div><details><summary>Custom color</summary><input type="color" value="${v}" onchange="pref('${k}',this.value)"></details>`}function settings(){let p=s.prefs;return `<section><h2>Personalization</h2><label>${bilingual("App background","Fondo de la aplicación")}<select onchange="pref('mode',this.value)"><option value="dark" ${p.mode!=='light'?'selected':''}>${bilingual("Black","Negro")}</option><option value="light" ${p.mode==='light'?'selected':''}>${bilingual("White","Blanco")}</option></select><small>${bilingual("Designed for dark mode ♡","Diseñado para el modo oscuro ♡")}</small></label><div class="fields personalization-fields"><label>Primary color${swatches('primary',p.primary)}</label><label>Secondary color${swatches('secondary',p.secondary)}</label></div>${picker198()}${premiumPicker37()}<div class="fields illustration-fields"><label>Decorative illustration<select onchange="pref('decor',this.value)">${['flower','tulip','heart','seal','bear','cloud','stars','cherry','berry26','sun','pine','mountains','bow','dove','shell','disco37','weights37','choc37','music37','scent37','mocha37'].map(x=>`<option value="${x}" ${x===p.decor?'selected':''}>${iconLabel(x)}</option>`).join('')}</select></label><label>Ministry illustration<select onchange="pref('ministry',this.value)">${['letter','cart','door','people','bag','coffee','notebook','plane','conversation','phone','study','walking','sharing','letters36',...Object.keys(treats37),...Object.keys(extraArt18)].map(x=>`<option ${x===p.ministry?'selected':''} value="${x}">${iconLabel(x)}</option>`).join('')}</select></label></div>${mini198()}<button onclick="Object.assign(s.prefs,{primary:defaults.primary,secondary:defaults.secondary,decor:defaults.decor,ministry:defaults.ministry,mode:defaults.mode,pinBadge:0,bannerStyle:'glow'});save()">Restore default theme</button></section>`}
 
 const originalRender=render;
 render=function(){s.prefs={...defaults,...s.prefs};Object.assign(activityPalette,defaultActivityPalette,Object.fromEntries(Object.entries(s.prefs.activityColors||{}).filter(([k,v])=>k in defaultActivityPalette&&/^#[0-9a-f]{6}$/i.test(v))));originalRender();applyTab();theme();translateUI()};
@@ -719,7 +719,7 @@ function safe19(v=s){
  const o={};if(v.arcade24)o.arcade24=clean24(v.arcade24);if(history23(v).length)o.discovery23=history23(v);if(year222(v)>2026){o.year222=year222(v);o.archive222=archive222(v);o.earned22=earned22(v)}if(memories222(v).length)o.mem222=memories222(v);if(earned22(v).length)o.earned22=earned22(v);if(Array.isArray(v.fave22))o.fave22=v.fave22.filter(k=>typeof k==='string'&&/^(a|t)\d+(_\d+)?$/.test(k));if(Array.isArray(v.show22))o.show22=v.show22.filter(Number.isInteger).slice(0,3);if(Number.isFinite(v.week22))o.week22=v.week22;if(Array.isArray(v.auxMonths212))o.auxMonths212=Array.from({length:12},(_,i)=>auxTarget212(i,v));if(oldWon23(v).length)o.drops212=oldWon23(v);for(let k of ['goal','targets','base','credit','pioneer','auxGoal','confirmedEmpty183'])if(v[k]!=null)o[k]=v[k];
  o.events=v.events.map(({id,date,type,h,status,credit,time,end32,remind32,series30,repeat30})=>({series30,repeat30,remind32,time,end32:validClock35(end32)?end32:undefined,id,date,type,h,status,credit:credit||0}));
  if(plans29(v).length)o.plans29=plans29(v);
- o.prefs={};for(let k of ['primary','secondary','lang','decor','ministry','mode','avatar','activityColors','activityNames','bannerStyle','verse27','pinBadge'])if(v.prefs?.[k]!=null)o.prefs[k]=v.prefs[k];if(o.prefs.pinBadge==null)o.prefs.pinBadge=v.prefs?.pinBadge===null?-1:0;
+ o.prefs={};for(let k of ['primary','secondary','lang','decor','ministry','mode','avatar','activityColors','activityNames','bannerStyle','verse27','pinBadge','gaming37','socialBanner37'])if(v.prefs?.[k]!=null)o.prefs[k]=v.prefs[k];if(o.prefs.pinBadge==null)o.prefs.pinBadge=v.prefs?.pinBadge===null?-1:0;
  return copy194(o)
 }
 function signature19(v){return JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x)}
@@ -823,7 +823,7 @@ function merge250(base,l,r,choice){
     final.updated253=Math.max(Number(x.updated253)||0,Number(y.updated253)||0)
     return final
   }
-  if(base&&['primary','secondary','mode','lang','pinBadge','verse27','bannerStyle','decor','ministry','show22'].includes(key))return y
+  if(base&&['primary','secondary','mode','lang','gaming37','socialBanner37','pinBadge','verse27','bannerStyle','decor','ministry','show22'].includes(key))return y
   if(['base','targets','credit','auxMonths212'].includes(key)&&Array.isArray(x)&&Array.isArray(y)&&x.length===y.length)return x.map((v,i)=>combine(b?.[i],v,y[i],key+i))
   if(['root','prefs','avatar','activityNames','activityColors'].includes(key)&&x&&y&&typeof x==='object'&&typeof y==='object'&&!Array.isArray(x)&&!Array.isArray(y)){
    return Object.fromEntries([...new Set([...Object.keys(x),...Object.keys(y)])].filter(k=>!['__proto__','constructor','prototype'].includes(k)).map(k=>[k,combine(b?.[k],x[k],y[k],k)]).filter(p=>p[1]!==undefined))
@@ -1100,7 +1100,7 @@ async function guestDialog196(){
  if(clashes)para(t('Existing monthly amounts kept','Cantidades mensuales conservadas')+' · '+clashes);
  let useAvatar;
  if(v.prefs?.avatar){
- let avatar={};for(let k of Object.keys({...avatarDefaults18,shape30:0,mark30:0,blush30:0,lights30:0,mood30:0,snow30:0,chain30:0,dotTint31:0,scarfTint:0})){let x=v.prefs.avatar[k];if(typeof x==='boolean'||typeof x==='string'&&/^[#a-zA-Z0-9 -]{1,40}$/.test(x))avatar[k]=x}
+ let avatar={};for(let k of Object.keys({...avatarDefaults18,shape30:0,mark30:0,blush30:0,lights30:0,mood30:0,snow30:0,chain30:0,dotTint31:0,scarfTint:0,crown37:0,mask37:0,cape37:0,shade37:0})){let x=v.prefs.avatar[k];if(typeof x==='boolean'||typeof x==='string'&&/^[#a-zA-Z0-9 -]{1,40}$/.test(x))avatar[k]=x}
  if(typeof v.prefs.avatar.nickname248==='string')avatar.nickname248=v.prefs.avatar.nickname248.slice(0,24)
  if(typeof v.prefs.avatar.symbol252==='string')avatar.symbol252=v.prefs.avatar.symbol252.slice(0,3)
  if(/^#[0-9a-f]{6}$/i.test(v.prefs.avatar.nickColor26))avatar.nickColor26=v.prefs.avatar.nickColor26
@@ -1270,9 +1270,9 @@ function paint198(id){
  const a=x=>shade('primary',x),b=x=>shade('secondary',x);
  return ({
  glow:`radial-gradient(ellipse 84% 150% at 94% 0%,${a(51)},${a(22)} 49%,${a(4)} 100%)`,
- dusk:`linear-gradient(125deg,${base},${a(14)} 44%,${a(43)} 75%,${b(54)})`,
- blend:`radial-gradient(ellipse at 90% 5%,${b(52)},transparent 61%),linear-gradient(115deg,${a(5)},${a(45)})`,
- soft:`linear-gradient(115deg,${a(4)},${a(23)})`,
+ dusk:sky37+', '+`linear-gradient(125deg,${base},${a(14)} 44%,${a(43)} 75%,${b(54)})`,
+ blend:`repeating-linear-gradient(55deg,#FFFFFF1A 0 10px,transparent 10px 34px),radial-gradient(ellipse at 90% 5%,${b(52)},transparent 61%),linear-gradient(115deg,${a(5)},${a(45)})`,
+ soft:blooms37+', '+`linear-gradient(115deg,${a(4)},${a(23)})`,
  bloom:`radial-gradient(circle at 89% 23%,${b(50)} 0 4%,transparent 4.5%),radial-gradient(circle at 81% 15%,${a(42)} 0 11%,transparent 11.5%),linear-gradient(110deg,${a(5)},${b(26)})`,
  wave:`repeating-radial-gradient(ellipse at 103% 160%,${a(24)} 0 12%,${b(15)} 13% 23%,${a(11)} 24% 35%)`,
  orbit:`repeating-radial-gradient(circle at 90% 20%,transparent 0 35px,${b(32)} 36px 37px),linear-gradient(110deg,${a(6)},${a(30)})`,
@@ -2781,6 +2781,8 @@ catalogue24.push(['Nightweaver','Tejedora nocturna',1750,'top'])
 const category246=['earrings','glasses','hair','clothing','headphones','clothing','hat','hair','pin','clothing','earrings','bg','bg','pin','clothing','clothing','clothing','clothing','clothing','clothing','hat','pet','bg','clothing','pet','hair','hair','pin','earrings','glasses','chain30','clothing','clothing','bg','bg']
 category246.push('clothing')
 const hero35=i=>i===35||i>=16&&i<=19
+catalogue24.push(['Ribbon Dreams','Sueño de lazos',550,'banner'],['Midnight Moon','Luna de medianoche',650,'banner'],['Cherry Picnic','Pícnic de cerezas',500,'banner'],['Afterglow','Última luz',600,'banner'],['Rose Ballet','Ballet rosa',875,'top'],['Opal Locket','Medallón de ópalo',450,'chain'])
+category246.push('banner','banner','banner','banner','clothing','chain30')
 function without246(worn,key){
  return worn.filter(i=>category246[i]!==key&&!(key==='hairColor'&&category246[i]==='hair'))
 }
@@ -2826,7 +2828,8 @@ function winter31(i,a){
 
 function dress24(v,wear,backgroundOnly=false){
  let a={...v},layer='',back='',scenery='',newArt='',acc36='',hero=wear.find(hero35)
- for(let i of wear.filter(x=>x>=25&&x!==35).sort((x,y)=>y-x)){if(i>=33)scenery=winter31(i,a);else if(i<=26)newArt=winter31(i,a)+newArt;else if(i<31)acc36+=winter31(i,a);else newArt+=winter31(i,a)}
+ const pieces37=parts37(a,wear)
+ for(let i of wear.filter(x=>x>=25&&x<35).sort((x,y)=>y-x)){if(i>=33)scenery=winter31(i,a);else if(i<=26)newArt=winter31(i,a)+newArt;else if(i<31)acc36+=winter31(i,a);else newArt+=winter31(i,a)}
  let path=(d,c,line='none',w=1)=>'<path d="'+d+'" fill="'+c+'" stroke="'+line+'" stroke-width="'+w+'"/>'
  let dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
  let star=(x,y,r,c)=>'<g transform="translate('+x+' '+y+') scale('+r/10+')">'+path('M0-10Q1-1 9 0Q1 1 0 10Q-1 1-9 0Q-1-1 0-10',c)+'</g>'
@@ -2849,16 +2852,16 @@ function dress24(v,wear,backgroundOnly=false){
  if(i>=14)layer+=path('M18 129Q48 113 69 132Q101 111 123 130L126 137H14Z',i===14?'#6bdad8':'#fdf0ff')+star(70,120,10,'#fff098')+star(40,121,6,'white')+star(100,121,6,'white')
 
  }
- if(i===20&&hero==null){a.hat='None';layer+=path('M46 23L40 5L57 14L70 2L83 14L100 5L94 23Z','#ffde74','#fff',2)+dot(70,15,4,'#f770a6')}
- if(i===35)Object.assign(a,{clothing:'Shirt',shirt:'#193141',glasses:'None'})
+ if(i===20&&!pieces37.crown37){a.hat='None';layer+=path('M46 23L40 5L57 14L70 2L83 14L100 5L94 23Z','#ffde74','#fff',2)+dot(70,15,4,'#f770a6')}
+ if(i===35)Object.assign(a,{clothing:'Shirt',shirt:'#193141'})
  if(i>=16&&i<20){
   let [cape,fold,body,trim]=[['#dc3265','#911946','#3648a5','#ffe392'],['#6841b9','#412275','#212042','#8ffaff'],['#087f80','#164261','#244453','#bcffce'],['#fa6b42','#993035','#652753','#fff0a1']][i-16]
   Object.assign(a,{clothing:'Shirt',shirt:body})
-  for(let sign of [1,-1]){
-   layer+='<g transform="translate('+(sign===1?0:140)+' 0) scale('+sign+' 1)">'
-   layer+=path('M59 103 Q38 89 23 102 Q13 109 2 103 Q10 115 2 134 Q14 128 32 138 L59 117Z',cape,trim,1.5)
-   layer+=path('M8 129 Q22 122 24 110 L46 101 L31 137Z',fold)+star(16,114,5,trim)+'</g>'
-  }
+
+
+
+
+
   layer+=path('M23 137 Q26 107 52 101 L70 114 L88 101 Q114 107 117 137Z',body)
   layer+=path('M24 115 Q34 96 52 101 L70 114 L88 101 Q106 96 116 115 Q93 108 70 127 Q47 108 24 115Z',cape,trim,2)
   layer+=path('M61 126 C53 126 54 116 61 116 C62 106 76 106 78 115 C88 114 88 126 80 126Z',trim,'#fff',1.2)
@@ -2870,12 +2873,23 @@ function dress24(v,wear,backgroundOnly=false){
  }
  if(backgroundOnly&&scenery)return '<svg viewBox="0 0 140 140">'+scenery+'</svg>'
  if(backgroundOnly)return '<svg viewBox="0 0 140 140" aria-hidden="true" style="border-radius:20%;overflow:hidden"><rect width="140" height="140" fill="'+a.bg+'"/>'+back+'</svg>'
- if(hero!=null)a.hat='None';let base=styled30(a);layer+=acc36+(hero===35?silk36():'')+regalia36(hero)
+ if(pieces37.crown37)a.hat='None'
+ if(pieces37.mask37)a.glasses='None'
+ if(wear.includes(40))Object.assign(a,{clothing:'Shirt',shirt:'#bd506d'})
+ if(wear.includes(41))a.chain30='None'
+ let base=styled30(a)
+ layer=cape37(pieces37.cape37)+layer+acc36+(hero===35?silk36(true):'')+fashion37(wear)+(pieces37.mask37?silk36(false):'')+(pieces37.crown37?regalia36(pieces37.crown37):'')
+ function cape37(i){if(!i)return '';let layer='';  let [cape,fold,body,trim]=[['#dc3265','#911946','#3648a5','#ffe392'],['#6841b9','#412275','#212042','#8ffaff'],['#087f80','#164261','#244453','#bcffce'],['#fa6b42','#993035','#652753','#fff0a1']][i-16]
+  for(let sign of [1,-1]){
+   layer+='<g transform="translate('+(sign===1?0:140)+' 0) scale('+sign+' 1)">'
+   layer+=path('M59 103 Q38 89 23 102 Q13 109 2 103 Q10 115 2 134 Q14 128 32 138 L59 117Z',cape,trim,1.5)
+   layer+=path('M8 129 Q22 122 24 110 L46 101 L31 137Z',fold)+star(16,114,5,trim)+'</g>'
+  };return layer}
  if(scenery)base=base.replace(/<circle cx="70" cy="70" r="68"[^>]*>/,scenery)
  if(wear.includes(24))layer+=sunny31()
  if(a.scarf&&a.scarf!=='None'&&wear.some(i=>category246[i]==='clothing')){let scarf=base.match(/<path fill="[^"]+" d="M45 100Q[^>]+>/)?.[0];if(scarf)newArt+=scarf+(base.match(/<path d="M(?:49 102L48|46 105l5)[^>]+>/)?.[0]||'')}
 if(wear.includes(21))layer+='<g transform="translate(109 94)">'+path('M6 13Q20 17 17 4','none','#9292a5',4)+dot(0,8,10,'#8e90a0')+path('M-11 1L-11 -14L-4 -9Q0 -10 4 -9L11 -14L11 1Q9 10 0 9Q-10 9 -11 1Z','#bcbcca','#48475e',1.2)+path('M-9 -10L-6 -7L-9 -5ZM9 -10L6 -7L9 -5Z','#f399b5')+dot(-5,0,1.6,'#292339')+dot(5,0,1.6,'#292339')+dot(0,3,1.4,'#ee7d97')+dot(-5,14,3.4,'#e8e6ec')+dot(5,14,3.4,'#e8e6ec')+path('M-3 -8v3M0 -9v5M3 -8v3','none','#707387',1.4)+'</g>'
- return jewel244(base.replace(/<\/svg>$/,back+newArt+layer+'</svg>'),a.reward244)
+ return ombre37(v,wear,jewel244(base.replace(/<\/svg>$/,back+newArt+layer+'</svg>'),a.reward244))
 }
 avatar18=function(v={},generic=false){return generic?basic24(v,true):dress24(v,kit24().wear)}
 const games24=[
@@ -3645,11 +3659,13 @@ function tile24(i){
  return '<svg viewBox="0 0 225 104" style="background:linear-gradient(135deg,'+a+','+b+')" aria-hidden="true"><circle cx="182" cy="25" r="18" fill="#fff7cf"/><path d="M0 78Q60 35 129 85T240 57V110H0Z" fill="#ffffff54"/>'+art+star(25,20)+star(200,78)+'</svg>'
 }
 function type253(i){
+ if(isBanner37(i))return vt('Home banner','Portada de inicio');if(i===41)return vt('Necklace','Collar')
  if(hero35(i))return vt('Weekly hero','Héroe semanal')
  return ({pet:vt('Shoulder pet','Mascota de hombro'),bg:vt('Background','Fondo'),hair:vt('Hair','Pelo'),clothing:vt('Outfit','Ropa'),hat:vt('Hat','Sombrero')})[category246[i]]||vt('Accessory','Accesorio')
 }
 function piece253(i){
- const v={...s.prefs.avatar,bg:'none',reward244:null,hat:'None',earrings:'None',pin:'None',glasses:'None',headphones:false,scarf:'None',bow:false}
+ if(isBanner37(i))return bannerTile37(i)
+ const v={...fullLook37(s.prefs.avatar,i),bg:'none',reward244:null,hat:'None',earrings:'None',pin:'None',glasses:'None',headphones:false,scarf:'None',bow:false}
  if(i===21)return kitten30()
  if(i===24)return '<svg viewBox="86 70 50 48"><circle cx="111" cy="94" r="23" fill="#ffebce"/>'+sunny31()+'</svg>'
  if(category246[i]==='bg')return dress24({},[i],true)
@@ -3712,20 +3728,21 @@ function itemPane34(host,kit,wardrobe,drop,sale,available,chosen34){
  let price=cost247(id,sale),ticket=kit.extra30.passes.find(x=>!kit.extra30.spent.includes(x)),redeem=false
  let preview=on?kit.wear:fit24(kit,id)
  if(id===15&&!mine)preview=fit24({wear:preview},20)
- const artwork281=['pet','bg'].includes(category246[id])?piece253(id):dress24({...s.prefs.avatar,bg:'none'},preview.filter(i=>category246[i]!=='bg'))
- host.innerHTML='<div class="fit24">'+artwork281+'<div><small>'+type253(id)+' · '+(id>=24?vt('Café at dusk','Café al atardecer'):['Sweetheart','Streetwear','Garden','Dream Cloud',vt('Cloud Heroes','Héroes de nube'),vt('Moon Café','Café lunar')][Math.floor(id/4)])+'</small><h3>'+vt(item[0],item[1])+'</h3><span class="status246">'+status246(mine,on)+'</span></div></div><div class="items24"></div>'
+ const artwork281=isBanner37(id)?piece253(id):['pet','bg'].includes(category246[id])?piece253(id):dress24({...fullLook37(s.prefs.avatar,id),bg:'none'},preview.filter(i=>category246[i]!=='bg'))
+ host.innerHTML='<div class="fit24">'+artwork281+'<div><small>'+type253(id)+' · '+(isBanner37(id)?vt('Personalization','Personalización'):id>=24?vt('Café at dusk','Café al atardecer'):['Sweetheart','Streetwear','Garden','Dream Cloud',vt('Cloud Heroes','Héroes de nube'),vt('Moon Café','Café lunar')][Math.floor(id/4)])+'</small><h3>'+vt(item[0],item[1])+'</h3><span class="status246">'+status246(mine,on)+'</span></div></div><div class="items24"></div>'
  if(wardrobe){ let back=button194(host,'‹ '+vt('All items','Artículos'),()=>{pick24=null;arcade24()});host.prepend(back)}
  if(return30(id,drop)&&!wardrobe)node30('p',host.querySelector('.fit24 div'),'return30',vt('Returning item · Twice its original price of ','Artículo de regreso · El doble de su precio original de ')+catalogue24[id][2])
  if(id===21||id===24)button194(host.querySelector('.fit24 div'),vt('Try on','Probar'),()=>{let p=modal17(item[0],dress24(s.prefs.avatar||{},preview));p.classList.add('zoom30');p.querySelector('.cancel17').textContent=vt('‹ Back','‹ Atrás')})
  if(id===15)host.querySelector('.fit24 div').insertAdjacentHTML('beforeend','<p>'+vt('Includes a separate crown in Hats.','Incluye una corona separada en Sombreros.')+'</p>')
  const zoom=button194(host.querySelector('.fit24 div'),vt('Closer look','Ver de cerca'),()=>{
+ if(isBanner37(id))return homePreview37(id)
   let art=artwork281
 
 
   let dialog=modal17(vt(item[0],item[1]),'<div class="pan247" tabindex="0">'+art+'</div><div class="zoom247"><button data-delta="-25" aria-label="'+vt('Zoom out','Alejar')+'">−</button><input type="range" aria-label="Zoom" min="100" max="300" step="25" value="100"><button data-delta="25" aria-label="'+vt('Zoom in','Acercar')+'">+</button><output></output></div>')
   zoom247(dialog)
   dialog.querySelector('.cancel17').textContent=vt('Close','Cerrar')
- });zoom.className='zoomBtn246'
+ });if(isBanner37(id))zoom.textContent=vt('Preview Home','Vista de inicio');zoom.className='zoomBtn246'
  const artButton=host.querySelector('.fit24>svg');if(artButton)artButton.onclick=()=>zoom.click()
  if(!wardrobe){
  host.insertAdjacentHTML('afterbegin','<div class="sale247">'+(sale?vt('25% off until midnight ET · Prices include your discount','25% de descuento hasta la medianoche del Este · Precios ya rebajados'):vt('Complete at least 5 ministry hours today for 25% off until midnight.','Completa al menos 5 horas de predicación hoy para obtener un 25% de descuento hasta la medianoche.'))+'</div>') 
@@ -3743,7 +3760,8 @@ function itemPane34(host,kit,wardrobe,drop,sale,available,chosen34){
  let action=button194(host.querySelector('.fit24 div'),mine?(on?vt('Take off','Quitar'):vt('Wear','Usar')):vt('Unlock · ','Desbloquear · ')+price,async()=>{
  if(action.disabled)return
  if(discount247()!==sale||(!wardrobe&&drop.w!==monday241().w)||JSON.stringify(kit24())!==JSON.stringify(kit))return arcade24();if(!mine){if(kit.coins<price)return;if(!confirm(vt('Buy ','Comprar ')+vt(item[0],item[1])+' · '+price+'?'))return;if(redeem)kit.extra30.spent.push(ticket);tx253(kit,-price,id===15?[15,20]:[id]);kit.coins-=price;kit.owned.push(id);if(id===15)kit.owned.push(20)}
- action.disabled=true;kit.styleTime253=Date.now();kit.wear=on?kit.wear.filter(i=>i!==id):preview;if(user19&&!mine){if(!await buy30(kit,action))return}else{s.arcade24=kit;save()}
+ action.disabled=true;if(mine&&category246[id]==='clothing')s.prefs.avatar={...s.prefs.avatar,...parts37(s.prefs.avatar||{},kit.wear)};kit.styleTime253=Date.now();kit.wear=on?kit.wear.filter(i=>i!==id):preview;if(user19&&!mine){if(!await buy30(kit,action))return}else{s.arcade24=kit;save()}
+ if(!mine)shine37()
  if(action.isConnected&&active==='arcade')arcade24()
  })
  if(!mine)action.innerHTML=vt('Unlock · ','Desbloquear · ')+coin24(price);action.disabled=!mine&&kit.coins<price;action.className='primary';if(!wardrobe){if(user19&&local30('participate',false))button194(discountHost,vt('Gift to a friend','Regalar a un amigo'),()=>pickFriend32(x=>gift32(x,id)));return}
@@ -3751,6 +3769,7 @@ function itemPane34(host,kit,wardrobe,drop,sale,available,chosen34){
  let b=button194(host.querySelector('.items24'),'',()=>{pick24=j;arcade24();$('body24').querySelector('.fit24')?.scrollIntoView({block:'center'})});b.className='item24';b.setAttribute('aria-pressed',id===j)
  b.innerHTML='<small class="type253">'+type253(j)+'</small>'+piece253(j)+'<strong>'+vt(...catalogue24[j].slice(0,2))+'</strong><small>'+(kit.owned.includes(j)?status246(true,kit.wear.includes(j)):(sale?'<s>'+catalogue24[j][2]+'</s> ':'')+coin24(cost247(j,sale)))+'</small>'
  }
+ if(wardrobe)wardrobe37(host,kit)
 }
 css194.textContent+=`
 #arc24{max-width:960px;margin:auto}#arc24 h2,#arc24 h3{margin:4px 0}
@@ -3782,12 +3801,12 @@ function monday241(date=new Date()){
  let wanted=monday+(w+1)*week,instant=wanted
  for(let j=0;j<2;j++)instant+=wanted-wall(instant)
  const hero=16+(w+1)%4,bg=w%2?11:12,hair=w%2?7:2,accessory=[0,1,4,10][w%4]
- if(w===2973)return {w,next:new Date(instant),items:[21,24,25,26,27,28,29,30,32,33,34,35],bundle:[35,33,25,28]}
+ if(w===2973)return {w,next:new Date(instant),items:[21,24,25,26,27,28,29,30,32,33,34,35,36,37,40,41],bundle:[35,33,25,28]}
  const bundle=[hero,bg,hair,accessory]
  const rotation=[...new Set([...bundle,...Array.from({length:8},(_,i)=>4*Math.floor(i/2)+(w*2+i%2)%4).filter(i=>category246[i]!=='bg')])]
  // Keep the original ten until Monday at 6 pm Eastern.
  const items=w===2972?[0,8,13,1,4,2,5,9,12,17,21,22]:[...new Set([...(returns30[w]||[]),...bundle,22,...(w>2972&&w%2?[23]:[]),...rotation,3,5,9,14,15,8,10,1,2,6,7,12,13,0,4])].slice(0,12)
- return {w,next:new Date(instant),items,bundle}
+ return {w,next:new Date(instant),items:w>2973?[...items,36+(w-2973)%4,36+(w-2972)%4,40,41]:items,bundle}
 }
 let dropTimer241
 function drops241(host,drop){
@@ -6147,7 +6166,7 @@ function shop30(host,k,drop){
  let look=id==null?k.wear:fit24(k,id)
  if(id===15&&!k.owned.includes(id))look=fit24({wear:look},20)
  let title=id==null?vt('My look','Mi estilo'):vt(...catalogue24[id].slice(0,2))
- mirror.innerHTML=dress24(s.prefs.avatar||{},look)+'<span><strong>'+esc(title)+'</strong><small>'+(id==null?vt('Tap an item to try it on','Toca un artículo para probarlo'):vt('View item ›','Ver artículo ›'))+'</small></span>'
+ mirror.innerHTML=(isBanner37(id)?piece253(id):dress24(fullLook37(s.prefs.avatar,id),look))+'<span><strong>'+esc(title)+'</strong><small>'+(id==null?vt('Tap an item to try it on','Toca un artículo para probarlo'):vt('View item ›','Ver artículo ›'))+'</small></span>'
  for(let el of host.querySelectorAll('[data-fit34]'))el.setAttribute('aria-pressed',id!==null&&+el.dataset.fit34===id)
  }
  preview(null)
@@ -6159,9 +6178,9 @@ function shop30(host,k,drop){
  let wish=local30('wish',[]);cats.replaceChildren();grid.replaceChildren()
  labels.forEach((label,i)=>cats.add(new Option(label,i,false,i===shopFilter30)));cats.onchange=()=>{shopFilter30=+cats.value;paint()}
  let ids=shopFilter30===1?wish:shopFilter30===7?k.owned:drop.items
- for(let id of ids.slice().filter(i=>catalogue24[i]).sort((a,b)=>Number(hero35(a))-Number(hero35(b))||listPrice30(a)-listPrice30(b))){
+ for(let id of ids.slice().filter(i=>catalogue24[i]).sort((a,b)=>listPrice30(a)-listPrice30(b))){
  let type=({hair:4,clothing:2,bg:5,pet:6})[category246[id]]||3
- if(shopFilter30>1&&shopFilter30<7&&type!==shopFilter30)continue
+ if(isBanner37(id)&&shopFilter30>1&&shopFilter30<7)continue;if(shopFilter30>1&&shopFilter30<7&&type!==shopFilter30)continue
  let card=node30('article',grid,'card30'),mine=k.owned.includes(id),inShop=drop.items.includes(id),sale=discount247(),name=vt(...catalogue24[id].slice(0,2))
  let b=button194(card,'',()=>preview(id));b.dataset.fit34=id;b.setAttribute('aria-pressed',id===selectedItem)
  b.innerHTML=piece253(id)+'<strong>'+esc(name)+'</strong><span>'+(mine?(k.wear.includes(id)?vt('Equipped','En uso'):vt('Owned','En tu armario')):!inShop?vt('Locked · Off rotation','Bloqueado · Fuera de rotación'):(sale?'<s>'+listPrice30(id)+'</s> ':'')+coin24(cost247(id,sale)))+'</span>'
@@ -6227,7 +6246,7 @@ function styled30(a){
  if(style==='Claw clip')art+=path('M44 24L59 10M50 27L66 12M56 29L72 14','none','#ffb39d',5)
  if(['Twists','Box braids'].includes(style))for(let side of [22,118])for(let j=0;j<12;j++)art+=dot(side+j%2*3,40+7*j,5,h)
  }
- if(a.hair!=='Bald'&&['Honey','Lilac','Silver'].includes(a.lights30))art+=path('M70 23Q53 22 42 41M77 24Q89 29 94 38','none',({Honey:'#eeb575',Lilac:'#d5aeff',Silver:'#e5e7fc'})[a.lights30],3)
+
  if(a.mark30)art+=dot(88,71,1.6,'#563124')
  if(a.eyes==='Bright')art+=dot(57,62,1.4,'white')+dot(81,62,1.4,'white')
  if(a.clothing==='Cardigan')art+=path('M49 105L63 135H78L91 105L70 117Z','#fff6e4','none')+dot(84,126,2,'#ffd797')
@@ -6259,7 +6278,7 @@ function studio30(ownedStart=false){
  Object.assign(fields,{hair:[...Object.keys(cuts30),...new Set([...fields.hair,'Fade','Buzz cut','Side part','Textured crop'])],eyes:[...fields.eyes,'Bright','Relaxed'],clothing:[...fields.clothing,'Cardigan','Sailor','Stripes'],chain30:['None','Pearl','Moon'],shape30:['Oval','Heart','Soft round'],mark30:[false,true],blush30:['Natural','None','Rosy'],lights30:['None','Honey','Lilac','Silver'],mood30:['Smile','Calm','Grin'],snow30:kit24().extra30.season?[false,true]:[]})
  for(let x of ['hairColor','shirt','tieTint','bowTint','framesTint','hatTint','pinTint','phonesTint','bg'])fields[x]=palette
  fields.clothing.push('Dots')
- const design=[groups[0],['hair','lights30','facial'],['clothing'],['hat','headphones','bow','pin','glasses','earrings','chain30','scarf'],['bg'],['pet']]
+ const design=[groups[0],['hair','facial'],['clothing'],['hat','headphones','bow','pin','glasses','earrings','chain30','scarf'],['bg'],['pet']]
  let types31
  function snapshot(){return {draft:{...draft},worn:worn.slice()}}
  function apply(x){draft={...x.draft,nickname248:draft.nickname248,symbol252:draft.symbol252,nickColor26:draft.nickColor26};worn=x.worn.filter(i=>kit24().owned.includes(i))}
@@ -6303,12 +6322,12 @@ function draw(reset=false){
  let colorKey=({hair:'hairColor',clothing:'shirt',bow:'bowTint',glasses:'framesTint',pin:'pinTint',headphones:'phonesTint',hat:'hatTint',scarf:'scarfTint'})[key]
  const wornHere=worn.find(i=>category246[i]===key)
  function swatches(k,label){
- node30('small',palette31,'',label);let line=node30('div',palette31)
+ node30('small',palette31,'',label);if(k==='shade37')button194(palette31,vt('None','Ninguno'),()=>commit(()=>{draft.shade37='';draft.lights30='None'}));let line=node30('div',palette31)
  let colors=[...new Set([draft[k],...palette].filter(c=>/^#[a-f0-9]{6}$/i.test(c)))]
- colors.forEach((c,i)=>{let b=chip30(line,'',()=>commit(()=>draft[k]=c),draft[k]===c);b.style.background=c;b.setAttribute('aria-label',label+' '+c);if(i>=14)b.hidden=true})
+ colors.forEach((c,i)=>{let b=chip30(line,'',()=>commit(()=>draft[k]=c),draft[k]===c);b.style.background=c;b.setAttribute('aria-label',label+' '+c);if(i>=10)b.hidden=true})
  if(colors.length>14)button194(line,'…',e=>{for(let x of line.children)x.hidden=false;e.currentTarget.remove()})}
  if(colorKey&&draft[key]&&draft[key]!=='None'&&draft[key]!=='Bald'&&(wornHere==null||[25,26].includes(wornHere))){
- swatches(colorKey,vt('Colors','Colores'));if(key==='clothing'&&draft.clothing==='Dots')swatches('dotTint31',vt('Dots','Lunares'));if(key==='clothing'&&['Suit','Bow tie'].includes(draft.clothing))swatches('tieTint',vt('Tie','Corbata'))
+ swatches(colorKey,key==='hair'?vt('Hair color','Color de cabello'):vt('Colors','Colores'));if(key==='hair'&&dual37(draft,worn))swatches('shade37',vt('Highlight color','Color de reflejos'));if(key==='clothing'&&draft.clothing==='Dots')swatches('dotTint31',vt('Dots','Lunares'));if(key==='clothing'&&['Suit','Bow tie'].includes(draft.clothing))swatches('tieTint',vt('Tie','Corbata'))
  }
  
 function option(art,label,on,fn,locked=false,collect=false){
@@ -6316,11 +6335,17 @@ function option(art,label,on,fn,locked=false,collect=false){
  let b=chip30(grid,'',()=>commit(fn),on);b.disabled=locked;b.innerHTML=art+'<span>'+esc(label)+'</span><small>'+(locked?(collect?vt('Earn in Collection','Ver colección'):vt('In boutique','En tienda')):on?vt('✓ Equipped','✓ En uso'):vt('Owned','En propiedad'))+'</small>'
  }
  ownBtn.setAttribute('aria-pressed',group===8)
+ const parts=parts37(draft,worn)
+ const list37=piecesList37(kit24().owned).filter(item=>group===8||item.cat===key)
+ if(group!==8&&(list37.length||kit24().owned.some(i=>category246[i]===key)))node30('strong',grid,'wide30',vt('Purchased','Compras'))
+ for(let item of list37){
+ let on=parts[item.slot]===item.id
+ option(item.art,item.title,on,()=>{draft[item.slot]=on?0:item.id;if(!on&&['hat','glasses'].includes(item.cat))worn=without246(worn,item.cat)})}
  if(group===8){
  const owned=kit24().owned,b=monday241().bundle
- outfits36(subs,owned,ids=>commit(()=>{for(let id of ids)worn=fit24({wear:worn},id)}))
+ outfits36(subs,owned,ids=>commit(()=>{draft=fullLook37(draft,ids.find(hero35));worn=worn.filter(j=>j!==20);for(let id of ids)worn=fit24({wear:worn},id)}))
  for(let id of [...new Set([...b.filter(i=>owned.includes(i)),...owned])])if(catalogue24[id]){
- let on=worn.includes(id);option(piece253(id),vt(...catalogue24[id].slice(0,2)),on,()=>{worn=on?worn.filter(i=>i!==id):fit24({wear:worn},id)})}
+ let on=worn.includes(id);option(piece253(id),vt(...catalogue24[id].slice(0,2)),on,()=>{if(category246[id]==='hat')draft.crown37=0;if(category246[id]==='glasses')draft.mask37=0;if(category246[id]==='clothing')Object.assign(draft,parts);worn=on?worn.filter(i=>i!==id):fit24({wear:worn},id)})}
  }else if(group===7){looks.forEach((x,i)=>{option(dress24(x.draft,x.worn),vt('Outfit ','Conjunto ')+(i+1),false,()=>apply(x));let b=grid.lastChild;let wrap=node30('div',grid);wrap.append(b);button194(wrap,vt('Delete','Eliminar'),()=>{looks.splice(i,1);put30('outfits',looks);draw()})})}
  else if(key==='reward244'||filter===2){
  let ids=unlocked244()
@@ -6328,12 +6353,13 @@ function option(art,label,on,fn,locked=false,collect=false){
  for(let id of [...order212,...all().map(j=>200+j),...specials212.map((_,j)=>100+j)]){let ok=ids.has(id);option(ok?icon22(id):'✧',!ok&&id>=100&&id<200?'???':name22(id),draft.reward244===id,()=>draft.reward244=id,!ok,true)}
  }else{
  for(let id of [...new Set([...kit24().owned,...monday241().items])])if(key==='shop'||category246[id]===key){
- let on=worn.includes(id);option(piece253(id),vt(...catalogue24[id].slice(0,2)),on,()=>{worn=on?worn.filter(i=>i!==id):fit24({wear:worn},id)},!kit24().owned.includes(id))}
+ let on=worn.includes(id);option(piece253(id),vt(...catalogue24[id].slice(0,2)),on,()=>{if(category246[id]==='hat')draft.crown37=0;if(category246[id]==='glasses')draft.mask37=0;if(category246[id]==='clothing')Object.assign(draft,parts);worn=on?worn.filter(i=>i!==id):fit24({wear:worn},id)},!kit24().owned.includes(id))}
+ if(grid.children.length&&(fields[key]||[]).length)node30('strong',grid,'wide30',vt('Standard','Básicos'))
  const base=without246(worn,key)
  for(let value of fields[key]||[]){
- let on=base.length===worn.length&&String(draft[key]??fields[key][0]).toLowerCase()===String(value).toLowerCase(),col=String(value).startsWith('#')
+ let on=!(key==="hat"&&parts.crown37||key==="glasses"&&parts.mask37)&&base.length===worn.length&&String(draft[key]??fields[key][0]).toLowerCase()===String(value).toLowerCase(),col=String(value).startsWith('#')
  let label=key==='scarf'?vt({Rose:'Classic',Sage:'Striped',Sky:'Knit',None:'None'}[value],{Rose:'Clásico',Sage:'Rayas',Sky:'Tejido',None:'Ninguno'}[value]):value==='Dots'?vt('Polka dots','Lunares'):typeof value==='boolean'?value?vt('On','Sí'):vt('Off','No'):vt(value,names30[value]||label211(value))
- option(col?'<i style="background:'+value+'"></i>':thumb({...draft,[key]:value},base,key),label,on,()=>{worn=base;draft[key]=value})
+ option(col?'<i style="background:'+value+'"></i>':thumb({...draft,[key]:value},base,key),label,on,()=>{if(key==='hat')draft.crown37=0;if(key==='glasses')draft.mask37=0;if(key==='clothing')Object.assign(draft,parts);worn=base;draft[key]=value})
  }}
  if(key==='pet')option('◇',vt('None','Ninguna'),!worn.some(i=>category246[i]==='pet'),()=>worn=without246(worn,'pet'))
  if(!grid.children.length)node30('p',grid,'wide30',group===7?vt('Use ••• to save a look.','Usa ••• para guardar un conjunto.'):key==='snow30'?vt('Unlock in the winter collection.','Desbloquea en la colección de invierno.'):vt('No items here yet.','Aún no hay artículos.'))

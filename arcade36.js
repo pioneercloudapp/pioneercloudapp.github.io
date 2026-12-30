@@ -257,3 +257,121 @@ body .pad37 button{height:45px;width:54px;padding:0;margin:0;font-size:21px;touc
 body #arc24 .cup37{display:block;width:90%;margin:0 auto;accent-color:var(--primary);height:36px;touch-action:pan-y}
 #arc24 .challenge37{width:100%;background:var(--primary);color:#1b1321;font-weight:bold;margin:8px 0;padding:14px}
 `
+const isBanner37=i=>category246[i]==='banner'
+function parts37(a,wear){
+ const h=wear.find(hero35)
+ let crown=a.crown37??h,mask=a.mask37??h,cape=a.cape37??h
+ return {crown37:hero35(crown)?crown:0,mask37:mask===35?35:0,cape37:cape>=16&&cape<=19?cape:0}
+}
+function fullLook37(v,id){return hero35(id)?{...v,crown37:null,mask37:null,cape37:null}:{...v}}
+function piecesList37(owned){
+ let out=[]
+ for(let id of owned.filter(hero35)){
+ function add(slot,cat,en,es,crop){
+ const title=vt(...catalogue24[id].slice(0,2))+' · '+vt(en,es)
+ let art=dress24({...avatarDefaults18,[slot]:id},[]).replace('0 0 140 140',crop)
+ out.push({id,slot,cat,title,art})
+ }
+ add('crown37','hat','Crown','Corona','33 -16 74 74')
+ if(id===35)add('mask37','glasses','Mask','Antifaz','25 15 90 90')
+ else add('cape37','scarf','Cape','Capa','0 43 140 140')
+ }
+ return out
+}
+function wardrobe37(host,k){
+ const grid=host.querySelector('.items24')
+ if(!grid)return
+ const open=new Set(),pieces=piecesList37(k.owned)
+ const items=Array.from(grid.children)
+ for(let [i,b] of items.entries()){
+ let id=k.owned.slice().sort((a,b)=>catalogue24[a][2]-catalogue24[b][2])[i]
+ if(!hero35(id))continue
+ let box=node30('div',grid,'ownedSet37');b.before(box);box.append(b)
+ const details=node30('details',box);details.dataset.hero=id
+ node30('summary',details,'',vt('Pieces','Piezas'))
+ const row=(title,active,change)=>{
+ let label=node30('label',details),input=node30('input',label);input.type='checkbox';input.checked=active
+ label.append(document.createTextNode(title))
+ input.onchange=()=>{
+ const kit=kit24();if(!kit.owned.includes(id))return
+ let v={...s.prefs.avatar,...parts37(s.prefs.avatar||{},kit.wear),updated253:Date.now()}
+ change(kit,v,input.checked)
+ kit.styleTime253=v.updated253;s.prefs.avatar=v;s.arcade24=kit;pick24=id
+ let y=scrollY;for(let el of grid.querySelectorAll('details[open]'))open.add(el.dataset.hero)
+ save();arcade24()
+ for(let el of document.querySelectorAll('.ownedSet37 details'))el.open=open.has(el.dataset.hero)
+ scrollTo(0,y)
+ }}
+ const parts=parts37(s.prefs.avatar||{},k.wear),mine=pieces.filter(i=>i.id===id)
+ row(vt('Full outfit','Conjunto completo'),k.wear.includes(id)&&mine.every(x=>parts[x.slot]===id),(kit,v,on)=>{
+ if(on){kit.wear=fit24({wear:kit.wear.filter(x=>![20,6,1,29].includes(x))},id);for(let item of mine)v[item.slot]=id}
+ else{kit.wear=kit.wear.filter(x=>x!==id);for(let item of mine)if(v[item.slot]===id)v[item.slot]=0}})
+ row(vt('Clothing','Ropa'),k.wear.includes(id),(kit,v,on)=>kit.wear=on?fit24(kit,id):kit.wear.filter(j=>j!==id))
+ for(let part of mine)row(part.title.split(' · ').pop(),parts[part.slot]===id,(kit,v,on)=>{v[part.slot]=on?id:0;if(on&&part.slot!=='cape37')kit.wear=without246(kit.wear,part.cat)})
+ }
+}
+function fashion37(w){
+ let top=w.includes(40)?'<g stroke="#873c59" stroke-linejoin="round"><path d="M10 140Q12 108 39 104L54 101Q70 120 86 101L101 104Q128 108 130 140Z" fill="#f5dfcb"/><path d="M9 140Q6 100 43 101L50 97Q56 113 93 140H30L31 126L28 140Z" fill="#d86181"/><path d="M131 140Q132 102 99 101L90 97Q83 115 40 140H108L109 126L113 140Z" fill="#ed8197"/><path d="M45 100Q49 110 71 123M94 100Q87 115 48 139" stroke="#ffd5de" stroke-width="4" fill="none"/><path d="M54 132Q37 116 36 129Q36 138 54 132Q75 138 68 125Q65 120 54 132L42 141M54 132L65 141" fill="#fff0db"/><path d="M17 125L23 111M122 124L118 112" stroke="#ffbbc8" stroke-width="3"/></g>':''
+ return top+(w.includes(41)?'<path d="M48 103Q69 144 92 103" fill="none" stroke="#885535" stroke-width="3"/><path d="M48 102Q69 143 92 102" fill="none" stroke="#ffe798" stroke-width="2"/><ellipse cx="70" cy="128" rx="6" ry="8" fill="#92d9d3" stroke="#ffdf80" stroke-width="2.5"/><circle cx="68" cy="125" r="2" fill="white"/>':'')
+}
+function dual37(a,w){return w.some(i=>[2,7,25,26].includes(i))||/wave|wavy|layer|long|bun|curl|braid|pony|wolf|half|claw/i.test(a.hair||'')}
+let shadeId37=0
+function ombre37(a,w,svg){
+ const tint=a.shade37||({Honey:'#f4c477',Lilac:'#c096ec',Silver:'#deddee'})[a.lights30],base=a.hairColor||'#663e38'
+ if(!dual37(a,w)||!/^#[a-f0-9]{6}$/i.test(tint)||!/^#[a-f0-9]{6}$/i.test(base))return svg
+ const id='ombre37'+(++shadeId37),bun=w.includes(26)||/bun/i.test(a.hair)
+ return svg.replaceAll('fill="'+base+'"','fill="url(#'+id+')"').replaceAll('stroke="'+base+'"','stroke="url(#'+id+')"').replace(/<svg[^>]*>/,m=>m+'<defs><linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="50" y1="'+(bun?43:19)+'" x2="65" y2="'+(bun?1:99)+'"><stop offset="12%" stop-color="'+base+'"/><stop offset="100%" stop-color="'+tint+'"/></linearGradient></defs>')
+}
+function shine37(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ let d=Array.from(document.querySelectorAll('dialog[open]')).at(-1)||document.body
+ for(let i=0;i<10;i++){const x=node30('span',d,'shine37','✦');x.style.cssText='position:fixed;top:48%;left:50%;pointer-events:none;color:var(--secondary);z-index:9999999';let a=2*Math.PI*i/10
+ x.animate([{opacity:0},{opacity:1,offset:.24},{transform:'translate('+Math.sin(a)*112+'px,'+Math.cos(a)*100+'px) rotate(80deg)',opacity:0}],{duration:780+i*20}).onfinish=()=>x.remove()}
+}
+const spark37='<path d="M0-12Q2-2 12 0Q2 2 0 12Q-2 2-12 0Q-2-2 0-12" fill="#fff4bd"/>'
+const bow37='<g stroke="#ab406d" stroke-width="2"><path d="M0 0Q-19 31-42 36L-23 40L-20 53Q-4 38 0 6Q12 37 36 44L31 30L47 24Q25 24 0 0" fill="#ec79a2"/><path d="M0 0Q-49-48-48-5Q-46 23 0 4Q44 23 46-8Q43-43 0 0Z" fill="#ffa8be"/><path d="M-36-8L-2 2L30-8" stroke="#fff1dc" fill="none"/><rect x="-7" y="-8" width="14" height="18" rx="6" fill="#fa7b9a"/></g>'
+const st37=(x,y,k,v,r=0)=>'<g transform="translate('+x+' '+y+') rotate('+r+') scale('+k+')">'+v+'</g>'
+const treats37={
+disco37:['Mirror ball','Bola de espejos','<path stroke="currentColor" stroke-width="5" d="M150 0V30"/><circle fill="#947ab7" cx="150" cy="94" r="68"/>'+Array.from({length:9},(_,j)=>{let y=(j-4)*14,w=Math.sqrt(65**2-y*y);return Array.from({length:9},(_,i)=>'<rect x="'+(150+(i-4.5)*w/5)+'" y="'+(88+y)+'" width="'+(w/5-1)+'" height="12" rx="2" fill="'+['#ffd6e6','#eee4ff','#ffc0db','#fffcef','#a4dafa','#cbaffc'][(i*7+j*j+Math.floor(i*j/3))%6]+'"/>').join('')}).join('')+st37(99,57,2,spark37)+st37(229,103,1.6,spark37)+st37(186,129,1,spark37)],
+weights37:['Dumbbells','Mancuernas',[-25,25].map((r,j)=>st37(142,j?114:69,.78,'<g stroke="#9d4573" stroke-width="4"><rect x="-110" y="-10" width="220" height="20" rx="10" fill="#ffe4e9"/>'+[-95,-70,70,95].map(x=>'<rect x="'+(x-13)+'" y="-37" width="26" height="74" rx="12" fill="'+(j?'#fb87b9':'#e1beff')+'"/><path stroke="white" d="M'+(x-6)+' -25v22"/>').join('')+'</g>',r)).join('')+st37(240,48,1.4,spark37)],
+choc37:['Chocolate','Chocolate',st37(144,85,1,'<rect x="-48" y="-74" width="96" height="148" rx="7" fill="#592e35"/>'+[-39,4].flatMap(x=>[-68,-29].map(y=>'<rect x="'+x+'" y="'+y+'" width="35" height="33" fill="#a35d45" rx="6" stroke="#d79261" stroke-width="4"/>')).join('')+'<path fill="#fff6dd" d="M-53-4L-29 7L-9-11L18 4L53-18V72H-53Z"/><path fill="#ed7a9b" d="M-53 2L0 23L53-8V82H-53Z"/><path fill="#fff3ca" d="M0 38C-21 14-36 44 0 61C36 14 21 14 0 38"/>',22)],
+music37:['Headphones','Audífonos','<path d="M76 106C63-12 236-12 224 106" fill="none" stroke="#9675ac" stroke-width="24"/><path d="M76 94C77-4 219-4 224 94" fill="none" stroke="#f8cef5" stroke-width="12"/>'+[1,-1].map(i=>'<g transform="translate(150 0) scale('+i+' 1)"><rect x="49" y="84" width="49" height="69" rx="22" fill="#f090ac" stroke="#934760" stroke-width="5"/><rect x="40" y="80" width="19" height="78" rx="9" fill="#ffe4f1"/>'+st37(77,118,1.3,spark37)+'</g>').join('')],
+scent37:['Perfume','Perfume','<g stroke="#a75f83" stroke-width="5"><rect x="91" y="60" width="118" height="102" rx="26" fill="#ffd8eb"/><path d="M102 100H198V135Q198 151 179 151H120Q102 151 102 133Z" fill="#f590b0" stroke="none"/><rect x="131" y="34" width="38" height="24" fill="#ffda7a"/><path d="M121 10H179L164 35H136Z" fill="#fff6de"/></g>'+st37(185,63,.65,bow37,18)+st37(150,115,2,spark37)],
+mocha37:['Latte','Café con leche','<g stroke="#ac624d" stroke-width="6"><ellipse cx="150" cy="143" rx="102" ry="21" fill="#ffb499"/><circle cx="222" cy="87" r="27" fill="none"/><path d="M77 57Q80 150 149 146Q217 150 221 57" fill="#fff1da"/><ellipse cx="149" cy="56" rx="72" ry="27" fill="#ce8964"/></g><path d="M149 71C71 45 129 30 149 51C167 31 222 45 149 71" fill="#fff5da"/>']}
+for(const [id,[en,es,svg]] of Object.entries(treats37)){labels14[id]=[en,es];decorIcons[id]='<g fill="none">'+svg+'</g>';ministryIcons[id]=decorIcons[id]}
+function tile37(art,w=180,h=140){return 'url(data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'">'+art+'</svg>').replace(/[()']/g,x=>'%'+x.charCodeAt().toString(16))+')'}
+const stars37=tile37(st37(20,30,.7,spark37)+st37(92,74,.38,spark37)+st37(140,22,.45,spark37)+'<circle cx="55" cy="105" r="2" fill="#fff5e6"/>')
+const sky37=tile37('<path fill="#ffffff44" d="M8 70Q8 47 29 52C30 19 74 21 76 53Q105 46 104 70Z"/>',165,108)
+const blooms37=tile37(st37(40,40,1,Array.from({length:6},(_,i)=>st37(0,0,1,'<ellipse cy="-14" rx="8" ry="13" fill="#ff98bd77"/>',60*i)).join('')+'<circle r="7" fill="#ffe49b"/>'),95,95)
+function paper37(i){
+ const shade=s.prefs.mode==='light'?'#fffaf2ee':'#130f21e6'
+ let layers=[
+ [tile37(st37(54,56,.83,bow37,-14)+st37(126,96,.9,spark37),165,135),'linear-gradient(135deg,#ffc7df,#fb91b4)'],
+ [tile37('<path d="M120 14A52 52 0 1 0 173 86A55 55 0 0 1 120 14" fill="#ffe6ab"/>',230,160)+' right top no-repeat',stars37,'linear-gradient(145deg,#191934,#51488d)'],
+ [tile37(st37(0,0,.4,decorIcons.cherry),125,94),'repeating-linear-gradient(90deg,#ff858566 0 16px,transparent 16px 32px)','repeating-linear-gradient(#ffc5b5 0 16px,#fff4e0 16px 32px)'],
+ [sky37,'radial-gradient(circle at 80% 54%,#fff7c5 0 8%,transparent 8.4%)','linear-gradient(#9482ce,#ffaba4 53%,#ffdc9b 54%,#7bbdcf 64%,#524e99)']
+ ][i-36]
+ return ['linear-gradient(100deg,'+shade+' 0%, '+shade+' 28%,transparent 98%)',...layers].join(',')
+}
+function bannerTile37(id){return '<svg viewBox="0 0 150 106" style="border-radius:12px;background:'+paper37(id)+'"></svg>'}
+function premiumPicker37(){
+ let ids=kit24().owned.filter(isBanner37)
+ return ids.length?'<b>'+vt('Purchased','Compras')+'</b><div class="tones198 premium37">'+ids.map(i=>'<button type="button" aria-pressed="'+kit24().wear.includes(i)+'" onclick="wearPaper37('+i+')"><span style="background:'+paper37(i)+'"></span>'+vt(...catalogue24[i].slice(0,2))+'</button>').join('')+'</div>':''
+}
+function wearPaper37(id){let k=kit24();if(!k.owned.includes(id))return;k.wear=k.wear.includes(id)?without246(k.wear,'banner'):fit24(k,id);k.styleTime253=Date.now();s.arcade24=k;save()}
+function homePreview37(id){
+ let d=modal17(vt('Home preview','Vista de inicio'),''),copy=document.querySelector('header.hero').cloneNode(true)
+ d.classList.add('paperView37');copy.inert=true;copy.style.setProperty('background',paper37(id),'important')
+ copy.querySelectorAll('[id]').forEach(n=>{n.classList.add('clone'+n.id);n.removeAttribute('id')});d.querySelector('.cancel17').before(copy)
+}
+const pref37=pref
+pref=function(k,v){
+ if(k==='bannerStyle'){let kit=kit24();kit.wear=without246(kit.wear,'banner');kit.styleTime253=Date.now();s.arcade24=kit}
+ pref37(k,v)
+}
+const skinOld37=skin212
+skin212=function(i){
+ let n=order212.indexOf(i),art=[sky37,blooms37,stars37,'repeating-linear-gradient(45deg,#ffffff1c 0 9px,transparent 9px 28px)',tile37(st37(60,40,.5,bow37),115,90),sky37+' 0 0 / 260px 160px','repeating-radial-gradient(ellipse at 100% 80%,transparent 0 24px,#ffe59844 25px 27px)',stars37+' 0 0 / 95px 85px',blooms37+' 0 0 / 162px 162px',tile37(st37(30,40,1.3,spark37),72,92),'repeating-linear-gradient(90deg,#ff97bc22 0 24px,transparent 24px 48px)',stars37][n]
+ return (art?art+',':'')+skinOld37(i)
+}
+style36.textContent+=`.ownedSet37{min-width:0}.ownedSet37>button{width:100%}.ownedSet37 label{display:flex;align-items:center;gap:4px;font-size:13px}.ownedSet37 input{width:19px;height:19px}.ownedSet37 summary{padding:8px;font-size:14px;cursor:pointer}.premium37:empty{display:none}.paperView37 .cloneface22{width:70px;padding:0}.paperView37 .cloneface22 svg{width:100%}.paperView37 .clonelang{position:absolute;right:12px;bottom:14px;width:auto}`
