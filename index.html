@@ -2551,7 +2551,7 @@ function home23(){
  if(show){let wrap=document.createElement('div');wrap.className='case23';wrap.append(show);button194(wrap,vt('View collection ›','Ver colección ›'),()=>go197('badges197'));dash.append(wrap)}
  if(insight)dash.append(insight);if(weekly)more.append(weekly);dash.append(more)
  dash.insertAdjacentHTML('beforeend',years222());root.replaceChildren(dash);
- const nav=$('homeJump197');if(nav){let bell=$('bell211');if(bell){bell.removeAttribute('id');bell.className='bell23';bell.setAttribute('aria-label',vt('News','Novedades'));bell.textContent='🔔';bell.onclick=notices32;row.append(bell)}nav.hidden=true}
+ const nav=$('homeJump197');if(nav){let bell=$('bell211');if(bell){bell.removeAttribute('id');bell.className='bell23';bell.setAttribute('aria-label',vt('News','Novedades'));bell.textContent='🔔';bell.onclick=notices32;row.append(bell);dot37()}nav.hidden=true}
 }
 let achievement28=''
 function announce28(message){if(typeof alert32==='function')alert32('collect',message,message);achievement28=message;notice251(message);queueMicrotask(()=>{achievement28=''})}
@@ -6444,7 +6444,7 @@ function tour30(onlyCircle=false){
  ].filter((x,j)=>onlyCircle===true?j<4:x[0]!=='arcade'||!simple251())
  let i=0,mask=node30('div',document.body,'shade30'),tip=node30('div',document.body,'tip30'),target
  tip.role='dialog';tip.setAttribute('aria-modal','true')
- function finish(){window.removeEventListener('resize',position);window.removeEventListener('scroll',position,true);document.removeEventListener('keydown',keys,true);mask.remove();tip.remove();section24=0;tab(start);window.scrollTo(0,0)}
+ function finish(){$('circleDemo37')?.remove();window.removeEventListener('resize',position);window.removeEventListener('scroll',position,true);document.removeEventListener('keydown',keys,true);mask.remove();tip.remove();section24=0;tab(start);window.scrollTo(0,0)}
  function keys(e){if(e.key==='Escape')finish();if(e.key==='Tab'){e.preventDefault();let a=[...tip.querySelectorAll('button')];a[(a.indexOf(document.activeElement)+(e.shiftKey?-1:1)+a.length)%a.length].focus()}}
  function position(){
  let r=target.getBoundingClientRect(),h=Math.max(40,innerHeight-tip.offsetHeight-68),top=Math.max(4,Math.min(r.top-3,innerHeight-50))
@@ -6452,7 +6452,15 @@ function tour30(onlyCircle=false){
  tip.style.top=top>tip.offsetHeight+24?'12px':'auto';tip.style.bottom=tip.style.top==='auto'?'12px':'auto'
  }
  function draw(){
- let [page,q,en,es]=steps[i];section24=q.includes('store')?1:0;pick24=null;tab(page)
+ let [page,q,en,es]=steps[i];section24=q.includes('store')?1:0;pick24=null;$('circleDemo37')?.remove();tab(page)
+ if(i===1||i===2){
+ let demo=node30('section',document.body,'circle32');demo.id='circleDemo37';demo.inert=true;$('circleLink').after(demo)
+ demo.style.cssText='padding:10px;border-radius:16px;background:var(--paper30);color:var(--ink30);width:fit-content;max-width:100%'
+ node30('small',demo,'',vt('Cloud Circle · Example','Cloud Circle · Ejemplo'))
+ if(i===1){let row=node30('div',demo,'id32');node30('small',row,'','Cloud ID · CLD-•••••');button194(row,vt('Copy','Copiar'),()=>{});button194(demo,vt('+ Add friend','+ Añadir amigo'),()=>{})}
+ else{node30('h3',demo,'',vt('Friends','Amigos'));action32(demo,'Nova   ›',()=>{});node30('small',demo,'',vt('Gift · Challenge · Share free time','Regalo · Reto · Compartir horario libre'))}
+ q='#circleDemo37'
+ }
  if(q==='.repeat30')openMin31();target=document.querySelector(q);if(!target?.getBoundingClientRect().height)target=document.querySelector(page==='planner'?'.dates30':'#tabs')
  target.scrollIntoView({block:'center',behavior:'instant'})
  tip.replaceChildren();let p=node30('progress',tip);p.max=steps.length;p.value=i+1

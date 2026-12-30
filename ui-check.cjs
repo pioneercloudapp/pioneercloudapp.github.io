@@ -230,6 +230,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  if(width===390)await shot('lobby')
  await page.locator('.pair34').click()
  await page.evaluate(()=>{document.querySelector('dialog[open]').close();news211();if(document.querySelector('.news211').innerText.includes('December 9'))throw Error('news');document.querySelector('.news211').close()})
+ await page.evaluate(()=>{tab('home');let bell=document.querySelector('.bell23');if(!bell.classList.contains('unread37'))throw Error('dot absent');bell.click();document.querySelector('.news37 button').click();if(!local30('today37',false))throw Error('announcement');document.querySelector('dialog[open]').close();tab('home');if(!local30('alerts',[]).some(i=>!i.read)&&document.querySelector('.bell23.unread37'))throw Error('stale notification dot');tab('arcade')})
  await page.locator('#menu24 button').nth(1).click()
  assert.ok(await page.locator('.mirror34 svg').isVisible())
  await page.evaluate(()=>document.querySelector('.store30 article:nth-child(5)').scrollIntoView({block:'center'}))
@@ -298,6 +299,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  if(g===22){await page.locator('.valid36').first().tap();await page.waitForTimeout(490);assert.equal(await page.locator('.valid36').count(),0)}
  if(g===18)await page.keyboard.press('ArrowRight')
  if(g===19)await page.locator('.center30 button').last().tap()
+ }
  for(let [g,l] of [[22,2],[22,3],[5,1],[7,2],[18,2],[0,0]]){
  await page.evaluate(([g,l])=>{play24(g);document.querySelectorAll('.choices31 button')[l].click()},[g,l])
  if(g===22){await page.locator('.glass31 button').first().tap();assert.equal(await page.locator('.valid36').count(),0)}
@@ -307,7 +309,6 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  if(g===0){await page.waitForSelector('.count37');await page.waitForSelector('.count37',{state:'detached'})}
  }
  console.log('Mobile aims, hard sorting, D-pad, wall collision, same-level replay and countdown passed')
- }
  }
  await page.reload();await page.waitForSelector('.dash23');assert.equal(await page.evaluate(()=>s.prefs.avatar.clothing),'Dots')
  
