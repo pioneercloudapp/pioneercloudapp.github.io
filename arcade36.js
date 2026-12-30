@@ -371,15 +371,29 @@ function tile37(art,w=180,h=140){return 'url(data:image/svg+xml,'+encodeURICompo
 const stars37=tile37(st37(20,30,.7,spark37)+st37(92,74,.38,spark37)+st37(140,22,.45,spark37)+'<circle cx="55" cy="105" r="2" fill="#fff5e6"/>')
 const sky37=tile37('<path fill="#ffffff44" d="M8 70Q8 47 29 52C30 19 74 21 76 53Q105 46 104 70Z"/>',165,108)
 const blooms37=tile37(st37(40,40,1,Array.from({length:6},(_,i)=>st37(0,0,1,'<ellipse cy="-14" rx="8" ry="13" fill="#ff98bd77"/>',60*i)).join('')+'<circle r="7" fill="#ffe49b"/>'),95,95)
+function edge38(which){
+ const glint=(x,y,r)=>st37(x,y,r,spark37)
+ const wisps='<path d="M6 69Q14 58 36 59C51 28 85 45 90 58Q115 55 130 69Z M144 46Q151 39 159 40Q170 23 191 44Z" fill="#fff" opacity=".32"/>'
+ let motifs={
+ bow:st37(104,48,.41,bow37,-13)+st37(34,65,.22,bow37,20)+glint(71,57,.23)+glint(149,45,.31),
+ moon:'<path d="M113 18a24 24 0 1 0 22 37 25 25 0 0 1-22-37" fill="#ffedb6"/>'+glint(50,36,.37)+glint(155,23,.29)+glint(74,60,.24),
+ bloom:st37(106,54,.82,Array.from({length:6},(_,j)=>st37(0,0,1,'<ellipse cy="-12" rx="7" ry="11" fill="#ff98bd88"/>',60*j)).join('')+'<circle r="6" fill="#ffe49b"/>')+glint(60,68,.3),
+ cherry:st37(54,19,.34,'<g color="#826442" fill="#ba365d">'+decorIcons.cherry+'</g>')+glint(136,54,.36),
+ cloud:wisps,star:glint(50,65,.35)+glint(107,46,.57)+glint(140,64,.23),
+ wave:'<path d="M5 57Q52 87 95 62T198 40M2 69Q50 94 105 70T195 55" fill="none" stroke="#fff6" stroke-width="2"/>',
+ crown:'<path d="M78 32l16 13 9-23 12 23 17-16-8 32H86Z" fill="#ffdf93" />'+glint(63,43,.33)
+ }
+ return tile37('<g opacity=".74">'+motifs[which]+'</g>',200,88)+' 62% 100% / min(36%, 190px) auto no-repeat'
+}
 function paper37(i){
- const shade=s.prefs.mode==='light'?'#fffaf2ee':'#130f21e6'
- let layers=[
- [tile37(st37(54,56,.83,bow37,-14)+st37(126,96,.9,spark37),165,135),'linear-gradient(135deg,#ffc7df,#fb91b4)'],
- [tile37('<path d="M120 14A52 52 0 1 0 173 86A55 55 0 0 1 120 14" fill="#ffe6ab"/>',230,160)+' right top no-repeat',stars37,'linear-gradient(145deg,#191934,#51488d)'],
- [tile37(st37(0,0,.4,decorIcons.cherry),125,94),'repeating-linear-gradient(90deg,#ff858566 0 16px,transparent 16px 32px)','repeating-linear-gradient(#ffc5b5 0 16px,#fff4e0 16px 32px)'],
- [sky37,'radial-gradient(circle at 80% 54%,#fff7c5 0 8%,transparent 8.4%)','linear-gradient(#9482ce,#ffaba4 53%,#ffdc9b 54%,#7bbdcf 64%,#524e99)']
- ][i-36]
- return ['linear-gradient(100deg,'+shade+' 0%, '+shade+' 28%,transparent 98%)',...layers].join(',')
+ let light=s.prefs.mode==='light',base=light?'#fffaf6':'#141221'
+ const pattern=['bow','moon','cherry','cloud'][i-36]
+ const colors=[
+ 'linear-gradient(137deg,#ffe4ed,#eeaac9 60%,#f68cae)',
+ 'radial-gradient(ellipse at 80% 102%,#8176ba,transparent 55%),linear-gradient(155deg,#13162e,#272459 72%,#464176)',
+ 'linear-gradient(155deg,#ffefe5,#ffbdaf 63%,#eb8092)',
+ 'linear-gradient(174deg,#9183c6,#ed9bc4 55%,#ffba91 82%,#ffdcaa)'][i-36]
+ return edge38(pattern)+',linear-gradient(102deg,'+base+'fa 0%,'+base+'dc 36%,'+base+'00 99%),'+colors
 }
 function bannerTile37(id){return '<svg viewBox="0 0 150 106" style="border-radius:12px;background:'+paper37(id)+'"></svg>'}
 function premiumPicker37(){
@@ -402,8 +416,9 @@ pref=function(k,v){
 }
 const skinOld37=skin212
 skin212=function(i){
- let n=order212.indexOf(i),art=[sky37,blooms37,stars37,'repeating-linear-gradient(45deg,#ffffff1c 0 9px,transparent 9px 28px)',tile37(st37(60,40,.5,bow37),115,90),sky37+' 0 0 / 260px 160px','repeating-radial-gradient(ellipse at 100% 80%,transparent 0 24px,#ffe59844 25px 27px)',stars37+' 0 0 / 95px 85px',blooms37+' 0 0 / 162px 162px',tile37(st37(30,40,1.3,spark37),72,92),'repeating-linear-gradient(90deg,#ff97bc22 0 24px,transparent 24px 48px)',stars37][n]
- return (art?art+',':'')+skinOld37(i)
+ let n=order212.indexOf(i),base=s.prefs.mode==='light'?'#fffaf9':'#15121b',color=backgrounds212[n]
+ let motif=['cloud','bloom','star','wave','moon','cloud','bloom','bow','wave','star','cloud','crown'][n]
+ return edge38(motif)+',radial-gradient(ellipse at 95% 80%,'+medals212[n]+'50,transparent 51%),linear-gradient(125deg,'+base+' 10%,color-mix(in srgb,'+color+' 18%,'+base+') 49%,'+color+'aa),linear-gradient('+base+','+base+')'
 }
 style36.textContent+=`.ownedSet37{min-width:0}.ownedSet37>button{width:100%}.ownedSet37 label{display:flex;align-items:center;gap:4px;font-size:13px}.ownedSet37 input{width:19px;height:19px}.ownedSet37 summary{padding:8px;font-size:14px;cursor:pointer}.premium37:empty{display:none}.paperView37 .cloneface22{width:70px;padding:0}.paperView37 .cloneface22 svg{width:100%}.paperView37 .clonelang{position:absolute;right:12px;bottom:14px;width:auto}`
 function contactFin37(v,h,c){
@@ -437,16 +452,22 @@ function pickerTime37(input){
  input.addEventListener('input',read);input.form?.addEventListener('reset',()=>queueMicrotask(read));read()
 }
 function dot37(){
- const unread=!local30('today37',false)||local30('alerts',[]).some(x=>!x.read)
+ const unread=!local30('privacy38',false)||(week38()&&!local30('weekRead38',false))||local30('alerts',[]).some(x=>!x.read)
  for(let b of document.querySelectorAll('.bell23,#bell211')){b.classList.toggle('unread37',unread);b.setAttribute('aria-label',vt('Notifications','Avisos')+(unread?vt(' · New',' · Nuevas'):''))}
 }
-function announce37(p){
- if(local30('today37',false))return
- let box=node30('article',p,'card30 news37')
- node30('strong',box,'',vt('What’s new today?','¿Qué hay de nuevo hoy?'))
- node30('p',box,'',vt('Meet friends in Cloud Circle, send gifts and challenge each other. Mix hero accessories, try Home banners and choose colors for personal plans. Bowling and Cup Pong now show your aim.','Conecta con amigos en Cloud Circle, envía regalos y acepta retos. Combina accesorios, prueba portadas y elige colores para tus planes. Ahora puedes apuntar mejor en Bolos y Vasos.'))
- button194(box,vt('Got it','Entendido'),()=>{put30('today37',true);box.remove();dot37()})
+function week38(now=Date.now()){
+ let start=local30('weekStart38',0)
+ if(!start){start=now;put30('weekStart38',start)}
+ return now-start<7*86400000
 }
+function announce37(p){
+ if(!week38())return
+ let box=node30('article',p,'card30 news37')
+ node30('strong',box,'',vt('What’s new this week','Novedades de la semana'))
+ node30('p',box,'',vt('Explore a friend’s collectibles in Cloud Circle. Your discovery stories stay private. Try softer banners, new ear sizes and mix-and-match hero pieces. You can now skip a personal activity and restore it later.','Explora los coleccionables de tus amigos en Cloud Circle. Tus historias son privadas. Prueba portadas suaves, tamaños de orejas y piezas de héroes combinables. Ahora puedes omitir una actividad personal y restaurarla después.'))
+ if(!local30('weekRead38',false))button194(box,vt('Mark as read','Marcar como leído'),e=>{put30('weekRead38',true);e.currentTarget.remove();dot37()})
+}
+style36.textContent+='body .plan29{flex-wrap:wrap}body .plan29>div{flex:1 1 136px;overflow-wrap:anywhere}body .plan29 button{padding:7px 9px;margin:0;min-height:39px}'
 style36.textContent+=`
 .colors37:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:10px}.colors37 input{padding:2px;min-height:38px}
 body .clock37{display:grid;grid-template-columns:1fr 1fr 1.45fr;gap:4px}body .clock37 select{appearance:none;min-width:0;width:100%;padding:10px 3px;text-align:center;font-size:16px}
@@ -458,8 +479,8 @@ dialog[open]:not(.full30){max-height:90dvh;overflow-y:auto;overscroll-behavior:c
 function privacy37(p){
  let box=node30('details',p,'privacy37')
  node30('summary',box,'',vt('How Cloud Circle works','Cómo funciona Cloud Circle'))
- node30('p',box,'',vt('Approved friends see your name, ID, look and chosen game badge. Send gifts or challenges. Only free times you choose and confirm can be shared.','Tus amigos aprobados ven tu nombre, ID, estilo e insignia de juego elegida. Envía regalos o retos. Solo se comparten horarios libres que elijas y confirmes.'))
- node30('p',box,'',vt('Hours, spiritual progress and badges, studies, visits, addresses, notes, calendar, busy times, balances and records stay private. Your bell shows personal alerts, gifts and requests.','Tus horas, progreso e insignias espirituales, estudios, visitas, direcciones, notas, agenda, horas ocupadas, saldos y registros son privados. Tu campana muestra avisos, regalos y solicitudes personales.'))
+ node30('p',box,'',vt('Approved friends see your name, ID, look, game and mystery collections, and selected game badge. Send gifts or challenges. Only free times you choose and confirm can be shared.','Tus amigos aprobados ven tu nombre, ID, estilo, colecciones de juegos y misterio e insignia elegida. Envía regalos o retos. Solo se comparten horarios libres que elijas y confirmes.'))
+ node30('p',box,'',vt('Locations, discovery stories, hours, spiritual progress and milestone badges, studies, visits, addresses, notes, calendar, busy times, balances and records stay private. Your bell shows personal alerts, gifts and requests.','Tu ubicación, historias de descubrimiento, horas, progreso e insignias de metas espirituales, estudios, visitas, direcciones, notas, agenda, horas ocupadas, saldos y registros son privados. Tu campana muestra avisos, regalos y solicitudes personales.'))
  button194(box,vt('Quick tour','Guía rápida'),()=>{box.closest('dialog').close();tour30(true)})
 }
 function friendLook37(p,data,art){
@@ -494,6 +515,7 @@ theme=function(){
  h.classList.toggle('premiumHome37',!!id)
  let lang=$('lang');lang.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12H22"/></svg> '+vt('EN','ES');lang.setAttribute('aria-label',vt('Switch to Spanish','Cambiar a inglés'));h.append(lang)
  gamePin37()
+ const badge=$('badge198');if(badge)h.append(badge)
 }
 style36.textContent+=`
 .hero :is(#lang,.clonelang){position:absolute!important;right:13px;bottom:15px;width:auto!important;display:flex;align-items:center;gap:5px;padding:8px;font-size:13px;z-index:3}
@@ -504,3 +526,126 @@ body main .hero #circleLink,.hero .clonecircleLink{display:block;width:max-conte
 .hero.premiumHome37 :is(p,h1,.eyebrow){text-shadow:0 1px 4px var(--paper30)}
 .circle32 .look32{cursor:zoom-in;border-radius:18px}.zoomFriend37 .look32{width:min(74vh,100%)!important;max-width:none!important}.privacy37{margin-bottom:12px}.paperView37 .hero{display:flex;position:relative;overflow:hidden;padding:16px}.paperView37 .hero h1{display:flex;align-items:center}.paperView37 .hero-art{width:28%}
 `
+
+// Only catalog IDs cross the friend boundary. Personal memories stay on this device.
+const stories38=[
+ ['A thoughtful word can travel farther than we do. Imagine a little rose tucked inside a letter.','Una palabra amable puede viajar más lejos que nosotros. Imagina una rosa guardada en una carta.'],
+ ['A fresh start. Brush a mint leaf between your fingers and its scent lingers long after you let go.','Un nuevo comienzo. Al rozar una hoja de menta, su aroma permanece en tus dedos.'],
+ ['A little warmth can change a whole morning. A single ray through the clouds turns tiny drops into points of light.','Un poquito de calidez cambia toda una mañana. Un rayo entre las nubes convierte las gotas en puntitos de luz.'],
+ ['Quiet growth. Some flowers wait for dusk to open, just when the garden seems to be falling asleep.','Crecimiento en silencio. Algunas flores esperan el anochecer para abrirse, justo cuando el jardín parece dormirse.'],
+ ['A new perspective. Above the clouds, a road that once seemed endless becomes a single fine line.','Otra perspectiva. Desde las nubes, un camino que parecía interminable se vuelve una línea finita.'],
+ ['Small acts count. One candle can light another without losing its own flame.','Los pequeños gestos cuentan. Una vela puede encender otra sin perder su propia llama.'],
+ ['The joy of coming back. Imagine a familiar path with a new flower beside it each time you pass.','La alegría de volver. Imagina una flor nueva junto al mismo camino cada vez que pasas.'],
+ ['A gentle reminder to reflect kindness. The Moon shines with light it receives from the Sun.','Un recordatorio de reflejar la bondad. La Luna brilla gracias a la luz que recibe del Sol.'],
+ ['A rare meeting of paths. Two travelers leave bright trails across the same velvet sky.','Un encuentro especial. Dos viajeros dejan huellas luminosas en el mismo cielo de terciopelo.'],
+ ['An unexpected gift. For a moment at sunset, the edge of a passing cloud looks like gold.','Un regalo inesperado. Por un instante al atardecer, el borde de una nube parece de oro.'],
+ ['Care in the little details. A small bow turns an ordinary package into a gift meant just for you.','Cariño en los detalles. Un pequeño lazo convierte un paquete sencillo en un regalo solo para ti.'],
+ ['A moment to breathe. As the sky darkens, the brightest stars appear one by one.','Una pausa para respirar. Al oscurecer, las estrellas más brillantes aparecen una por una.']
+]
+const games38=[
+[13,'🎹','Golden Keys','Teclas doradas',3,'A steady rhythm, one note at a time.','Un ritmo constante, nota a nota.'],
+[18,'🍒','Cherry Collector','Coleccionista de cerezas',0,'Quick turns and a sweet reward.','Giros rápidos y una dulce recompensa.'],
+[19,'🗝️','Maze Master','As de laberintos',2,'A patient explorer finds a way.','Quien explora con paciencia encuentra la salida.'],
+[20,'🅿️','Parking Pro','Estacionamiento experto',2,'A keepsake from the original garage.','Un recuerdo del garaje original.'],
+[21,'🏙️','Above the Clouds','Sobre las nubes',2,'Balance makes a city rise.','Con equilibrio se levanta una ciudad.'],
+[22,'🎨','Pastel Perfection','Perfección pastel',1,'A little order from a swirl of colors.','Un poco de orden entre tantos colores.'],
+[23,'🌟','Golden Word','Palabra dorada',4,'A moment of word magic.','Un instante de magia con palabras.'],
+[24,'🧭','Arcade Explorer','Exploración total',4,'Curiosity across the arcade.','Curiosidad por todos los juegos.'],
+[25,'❄️','Winter glow','Brillo de invierno',3,'A keepsake from the winter arcade.','Un recuerdo de los juegos de invierno.']]
+function shelf38(p,data){
+ if(!data.collection)return
+ const {games=[],mysteries=[]}=data.collection
+ const fold=node30('details',p,'shelf38')
+ node30('summary',fold,'',vt('Collectibles','Coleccionables'))
+ function card(art,name,tier,info){
+ const b=node30('article',fold,'row38')
+ let pic=node30('span',b);pic.innerHTML=art
+ let col=node30('div',b);node30('b',col,'',name)
+ node30('small',col,'',vt(['Common','Uncommon','Rare','Epic','Legendary','Mythical'],['Común','Poco común','Rara','Épica','Legendaria','Mítica'])[tier])
+ node30('p',col,'',info)
+ }
+ for(let [i,art,en,es,n,a,b] of games38)if(games.includes(i))card(art,vt(en,es),n,vt(a,b))
+ stories38.forEach((story,i)=>{if(mysteries.includes(i))card(gem212(i),name22(100+i),tiers222[i],vt(...story))})
+ if(!fold.querySelector('article'))node30('p',fold,'',vt('No discoveries yet.','Aún no hay descubrimientos.'))
+}
+function localMemory38(i,day){
+ const state=local30('memories38',{})
+ if(state.place&&!state.days?.[day])put30('memories38',{...state,days:{...state.days,[day]:{i,place:state.place}}})
+}
+function story38(d,i,demo=false){
+ let box=node30('section',d,'memory38')
+ d.querySelector('.cancel17').before(box)
+ node30('p',box,'',vt(...stories38[i]))
+ if(demo)return
+ const event=history23().filter(x=>x.id===i).sort((a,b)=>b.date.localeCompare(a.date))[0]
+ if(!event)return
+ const day=event.date,entry=local30('memories38',{}).days?.[day]
+ let stamp=new Date(day+'T12:00:00').toLocaleDateString(vt('en-US','es-US'),{dateStyle:'long'})
+ const place=entry?.i===i?entry.place?.filter(Boolean).reverse().join(', '):''
+ node30('small',box,'',vt('Only you · ','Solo tú · ')+stamp)
+ node30('p',box,'',vt('You found ','Encontraste ')+name22(100+i)+(place?vt(' in ',' en ')+place:'')+'. '+vt(['What made you smile that day?','What color was the sky?','What little detail do you want to remember?'],['¿Qué te hizo sonreír ese día?','¿De qué color estaba el cielo?','¿Qué detalle quieres recordar?'])[i%3])
+ let field=field32(box,vt('A memory of the day','Un recuerdo del día'),'text',entry?.note||'')
+ field.placeholder=vt('Weather, a local event or a small moment…','El clima, un evento local o un momento…');field.maxLength=180
+ field.onchange=()=>{if(!d.isConnected||!won212().includes(i))return;let s1=local30('memories38',{});put30('memories38',{...s1,days:{...s1.days,[day]:{...s1.days?.[day],i,note:field.value.trim()}}})}
+ node30('small',box,'',vt('Saved only in this browser.','Solo se guarda en este navegador.'))
+}
+style36.textContent+=`
+.shelf38 summary,.privacy38 summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--head30)}
+.row38{display:flex;align-items:center;gap:10px;text-align:left;padding:12px 0;border-bottom:1px solid var(--line30)}
+.row38 span{font-size:32px;min-width:54px;text-align:center}.row38 small,.memory38 small{display:block;color:var(--head30)}
+.row38 p,.memory38 p,.privacy38 p{font-size:.94rem;line-height:1.45;margin:6px 0}
+.memory38,.privacy38{text-align:left}.privacy38 input,.memory38 input{width:100%;min-width:0}.privacy38{overflow-wrap:anywhere}
+`
+
+style36.textContent+=`
+body main header.hero{position:relative}
+body main header.hero :is(#badge198,#gamePin37){position:absolute!important;right:10px!important;top:10px!important;box-sizing:border-box!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;padding:3px!important;margin:0!important;display:grid;place-items:center;z-index:3;line-height:1}
+body main header.hero #gamePin37{top:53px!important}
+body main header.hero #gamePin37[hidden]{display:none}
+body main header.hero #badge198 svg{width:25px!important;height:25px!important}
+body .tones198 button:disabled{opacity:1;color:var(--head30)}
+body .tones198 button span{height:auto;aspect-ratio:1.35}
+`
+const privacyTitle38=()=>vt('Your privacy matters','Tu privacidad importa')
+function privacyText38(p){
+ for(let pair of [
+ ['Pioneer Cloud is your personal space. Your ministry hours, Bible studies, return visits, notes, and personal calendar are not visible to your friends or other users.','Pioneer Cloud es tu espacio personal. Tus horas de predicación, cursos bíblicos, revisitas, notas y calendario personal no son visibles para tus amigos ni para otros usuarios.'],
+ ['Through Cloud Circle, your friends can admire your avatar and discovered game and mystery collectibles, exchange gifts, and enjoy friendly arcade challenges with you. Your personal ministry records and discovery stories remain private.','A través de Cloud Circle, tus amigos pueden ver tu avatar y tus coleccionables de juegos y misterio, intercambiar regalos y disfrutar de desafíos amistosos contigo. Tus registros de predicación e historias personales permanecen privados.'],
+ ['As the creator of Pioneer Cloud, I do not access or monitor your private ministry records. Administrative access is used to maintain the application and assist with account-related issues.','Como creadora de Pioneer Cloud, no consulto ni superviso tus registros privados de predicación. El acceso administrativo se utiliza para mantener la aplicación y ayudar con problemas relacionados con las cuentas.'],
+ ['Adding your country, state, and city for personalized mystery discoveries is completely optional. This information is not shared with your friends.','Añadir tu país, estado o provincia y ciudad para personalizar tus descubrimientos misteriosos es completamente opcional. Esta información no se comparte con tus amigos.']
+ ])node30('p',p,'',vt(...pair))
+ node30('b',p,'',vt('Your ministry. Your memories. Your private space.','Tu ministerio. Tus recuerdos. Tu espacio privado.'))
+}
+function privacyNews38(p){
+ if(local30('privacy38',false))return
+ let box=node30('article',p,'card30 privacy38'),body=node30('details',box)
+ node30('summary',body,'',privacyTitle38());privacyText38(body)
+ node30('small',box,'',vt('Friends see your finds. The stories behind them stay yours.','Tus amigos ven tus hallazgos. Las historias son solo tuyas.'))
+ button194(box,vt('Dismiss','Cerrar'),()=>{put30('privacy38',true);box.remove();dot37()})
+}
+function privacySettings38(){
+ let [d,p]=sheet32(vt('Privacy','Privacidad'));p.classList.add('privacy38')
+ let info=node30('details',p);node30('summary',info,'',privacyTitle38());privacyText38(info)
+ node30('p',info,'',vt('Your account controls access to synced records. Privileged database administrators may technically be able to access stored data. Keep downloaded backups private.','Tu cuenta controla el acceso a tus datos sincronizados. Los administradores de la base de datos pueden tener acceso técnico a los datos. Protege tus copias descargadas.'))
+ let loc=node30('details',p);node30('summary',loc,'',vt('Location & memories','Ubicación y recuerdos'))
+ node30('p',loc,'',vt('Optional. Saved only in this browser for new discoveries. No GPS or outside services. Anyone using this browser profile may be able to read local data.','Opcional. Se guarda solo en este navegador para nuevos hallazgos. Sin GPS ni servicios externos. Quien use este perfil del navegador podría leer datos locales.'))
+ let keys=vt(['Country','State, province or region','City'],['País','Estado, provincia o región','Ciudad'])
+ let fields=keys.map((name,i)=>{let input=field32(loc,name,'text',local30('memories38',{}).place?.[i]||'');input.maxLength=60;input.autocomplete='off';return input})
+ let msg=node30('small',loc);msg.role='status'
+ function write(state){let ok=put30('memories38',state);msg.textContent=ok?vt('Saved','Guardado'):vt('Could not save on this device.','No se pudo guardar en este dispositivo.');return ok}
+ button194(loc,vt('Save location','Guardar ubicación'),()=>{let place=fields.map(x=>x.value.trim());write({...local30('memories38',{}),place:place.some(Boolean)?place:null})})
+ action32(loc,vt('Remove saved location','Eliminar ubicación guardada'),()=>{let state=local30('memories38',{});delete state.place;if(write(state))fields.forEach(x=>x.value='')})
+ action32(loc,vt('Clear past locations & memory notes','Borrar ubicaciones y recuerdos anteriores'),()=>{if(!confirm(vt('Remove saved places and personal notes from past discoveries in this browser? You keep every collectible.','¿Borrar lugares y notas personales de hallazgos anteriores en este navegador? Conservarás todos los coleccionables.')))return;let state=local30('memories38',{});delete state.days;write(state)})
+ const group=node30('details',p);node30('summary',group,'',vt('What friends see','Lo que ven tus amigos'))
+ node30('p',group,'',vt('Accepted friends see your display name, Cloud ID, look, chosen banner and decorations, game and mystery discoveries. Only the free times you explicitly send go to the friends you choose. You can revoke access.','Tus amigos aceptados ven tu nombre, ID, estilo, portada y adornos elegidos y hallazgos de juegos y misterio. Solo compartes horarios libres si los envías a amigos que elijas. Puedes revocar el acceso.'))
+ if(user19){
+ action32(group,vt('Profile decorations','Adornos del perfil'),()=>{d.close();circle32('settings')})
+ action32(group,vt('Manage shared availability','Gestionar disponibilidad compartida'),()=>{d.close();circle32('shares')})
+ }
+}
+
+function ears38(a){
+ const r=({Tiny:3.2,Small:4.4,Normal:5.5,Large:6.5})[a.ears38]||5.5
+ const dx=a.look==='Male'?30:a.shape30==='Heart'?28:a.shape30==='Soft round'?32:30
+ return [-1,1].map(sign=>'<g class="ear38" transform="translate('+(70+sign*dx)+' 69) scale('+sign+' 1)"><ellipse rx="'+(r+1)+'" ry="'+(r+2.6)+'" fill="'+a.skin+'"/><path d="M1 -2 Q'+(r+1)+' -5 '+(r-1)+' 2L2 3" stroke="#9a4e46" opacity=".42" fill="none" stroke-linecap="round" stroke-width="1.3"/></g>').join('')
+}

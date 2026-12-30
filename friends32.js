@@ -105,7 +105,7 @@ function inboxItem32(x){
  const label=({meet:vt('Find a time','Buscar una hora'),share:vt('Availability','Disponibilidad'),gift:vt('Gift','Regalo'),challenge:vt('Challenge','Reto')})[x.kind]
  return (x.incoming?'↙ ':'↗ ')+x.name+' · '+label+(x.status==='done'?' ✓':'')
 }
-async function inbox32(p,me,d){
+async function inbox32(p,me,d,shares=false){
  let box=node30('div',p)
  try{
  let data=await social32('inbox')
@@ -113,8 +113,13 @@ async function inbox32(p,me,d){
  put30('kindness',data.kindness);put30('rival',data.rival)
  for(let x of me.links)if(x.status==='received')alert32('circle',x.at+x.code,vt('Friend request','Solicitud de amistad'))
  for(let x of data.items)if(x.incoming||['done','accepted'].includes(x.status))alert32('circle',x.id+x.status,inboxItem32(x))
+ if(shares){
+ data.items=data.items.filter(x=>!x.incoming&&['share','meet'].includes(x.kind))
+ if(!data.items.length)node30('small',box,'',vt('No active shares.','No hay horarios compartidos.'))
+ }
  if(!data.items.length)return
  let fold=node30('details',box);node30('summary',fold,'',vt('Inbox','Bandeja')+' · '+data.items.length)
+ if(shares){fold.open=true;fold.scrollIntoView({block:'center'})}
  for(let x of data.items){
  let part=node30('details',fold);node30('summary',part,'',inboxItem32(x))
  part.ontoggle=()=>{if(!part.open)return
@@ -135,6 +140,7 @@ async function inbox32(p,me,d){
  if(x.kind==='meet'&&x.incoming&&x.status==='pending')action32(part,vt('Accept and compare','Aceptar y comparar'),()=>share32(x,'accept',x.day))
  if(!x.incoming)action32(part,vt('Revoke','Revocar'),()=>change('revoke'))
  }
+ if(shares)part.open=true
  if(x.kind!=='share'&&x.incoming&&x.status==='pending')action32(part,vt('Decline','Rechazar'),()=>change('decline'))
  }
  }catch{box.textContent=vt('Inbox unavailable','Bandeja no disponible')}
