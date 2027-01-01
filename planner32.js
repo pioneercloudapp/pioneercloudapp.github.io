@@ -152,6 +152,8 @@ function alert32(kind,id,msg,ref){
 function due32(){
  if(!ready17||loadError)return
  bin32()
+ const plan=catchup39()
+ if(plan)alert32('plan',plan.id,vt('Missed your monthly goal? Review a suggested adjustment.','¿No llegaste a la meta del mes? Revisa una sugerencia.'))
  for(let x of entries32())if(x.remind32&&x.time&&!x.done&&!['skipped','completed'].includes(x.status)){
  let when=Date.parse(x.date+'T'+x.time)-x.remind32.min*60000
  if(when<=Date.now()&&Date.now()-when<3600000)alert32('reminder',x.id+'-'+when,x.remind32.show?title32(x):vt('Upcoming activity','Actividad próxima'),x.date)
@@ -171,7 +173,7 @@ function notices32(){
  for(let x of items){
  let row=node30('div',p,'row32')
  action32(row,(x.read?'':'● ')+x.msg+' · '+new Date(x.at).toLocaleString(vt('en-US','es-US'),{hour12:true}),()=>{
- x.read=true;update();d.close();if(x.ref)goDate32(x.ref);else if(x.kind==='shop'){section24=1;pick24=null;tab('arcade')}else if(x.kind==='circle'&&typeof circle32==='function')circle32();else book30()})
+ x.read=true;update();d.close();if(x.kind==='plan')review39(x.id);else if(x.ref)goDate32(x.ref);else if(x.kind==='shop'){section24=1;pick24=null;tab('arcade')}else if(x.kind==='circle'&&typeof circle32==='function')circle32();else book30()})
  button194(row,'✓',()=>{x.read=true;update()});button194(row,'×',()=>{items=items.filter(v=>v!==x);update()})}
  if(items.some(v=>v.read))action32(p,vt('Clear read','Borrar leídos'),()=>{items=items.filter(v=>!v.read);update()})
  }draw()
@@ -286,9 +288,10 @@ function utilities32(){
  const backups=[...$('extra').querySelectorAll('details')].find(b=>/Your data & backups|Tus datos y copias/i.test(b.querySelector('summary')?.textContent||''))
  if(backups&&!backups.querySelector('.recover36'))action32(backups,vt('Recover missing names or notes','Recuperar nombres o notas'),recoverText34).classList.add('recover36')
  let p=node30('section',$('extra'),'util32')
- node30('h3',p,'',vt('Planner tools','Herramientas'))
+ node30('h3',p,'',vt('Location & preferences','Ubicación y preferencias'))
 
- action32(p,vt('Privacy','Privacidad'),privacySettings38).classList.add('privacyBtn38')
+ action32(p,vt('Country & region · optional','País y región · opcional'),()=>privacySettings38(true)).classList.add('place39')
+ action32(p,vt('Privacy','Privacidad'),()=>privacySettings38()).classList.add('privacyBtn38')
  action32(p,vt('Notifications','Avisos'),prefs32)
  action32(p,vt('Update history','Historial de cambios'),news211)
  }
@@ -392,3 +395,19 @@ const exits35=new MutationObserver(changes=>{
  }
 })
 exits35.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open']})
+
+function catchup39(day=today22()){
+ let i=all().find(j=>ym(j)===day.slice(0,7))
+ if(!i||s.pioneer==='auxiliary'||actual(i-1)>=s.targets[i-1])return
+ let rest=all().slice(i),missing=Math.round(100*(s.goal-sum(all().slice(0,i).map(actual))-sum(s.targets.slice(i))))
+ if(missing<=0||!all().some(j=>actual(j)>0||events(j).length))return
+ return {id:'plan-'+ym(i-1),missing,rest,values:rest.map((j,n)=>fmt(s.targets[j]+(Math.floor(missing/rest.length)+(n<missing%rest.length?1:0))/100))}
+}
+function review39(id){
+ let plan=catchup39()
+ if(!plan||plan.id!==id)return alert(vt('Your plan is up to date.','Tu plan está al día.'))
+ let [d,p]=sheet32(vt('Suggested goals','Metas sugeridas')),owner=storageKey
+ node30('p',p,'',vt('Spread the remaining gap over the service year? ','¿Repartir la diferencia entre los meses restantes del año de servicio? ')+plan.missing/100+' h')
+ plan.rest.forEach((j,n)=>node30('div',p,'',new Date(ym(j)+'-01T12:00').toLocaleDateString(vt('en','es'),{month:'long'})+' · '+s.targets[j]+' → '+plan.values[n]+' h'))
+ button194(p,vt('Apply goals','Aplicar metas'),()=>{d.close();if(owner!==storageKey||JSON.stringify(catchup39())!==JSON.stringify(plan))return;plan.rest.forEach((j,n)=>s.targets[j]=plan.values[n]);save()})
+}

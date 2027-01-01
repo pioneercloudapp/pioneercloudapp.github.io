@@ -1,5 +1,5 @@
 const social32=(op,args={})=>call32(op,args,'pc_play32')
-let lastRound32,loadingRound32=false
+let intended39,lastRound32,loadingRound32=false
 function clearDialogs32(){for(let d of document.querySelectorAll('dialog[open].modal17'))d.close()}
 async function wallet32(op,args){
  let gen=generation
@@ -61,7 +61,7 @@ function challenge32(x,match){
  if(confirm(vt('Challenge ','Retar a ')+x.name+' · '+gameTitle24(match.game)+' · '+labels30()[match.level]+' · '+match.score+'?'))send32('challenge',{token:match.token,code:x.code},()=>{lastRound32=null;alert(vt('Challenge sent · 48 hours','Reto enviado · 48 horas'))})
  }else{
  let [t,p]=sheet32(vt('Challenge','Reto'));node30('p',p,'',vt('Play first. Send your score from the results screen. Both players get the same sequence and level.','Juega y envía la puntuación desde el resultado. Ambos reciben la misma secuencia y nivel.'))
- for(let j of [17,18])action32(p,gameTitle24(j),()=>{clearDialogs32();section24=0;tab('arcade');play24(j)})}
+ for(let j of [17,18])action32(p,gameTitle24(j),()=>{intended39={x,game:j,owner:user19.id};clearDialogs32();section24=0;tab('arcade');play24(j)})}
 }
 function ranges32(slots){
  let ranges=[];for(let i=0;i<48;i++)if(slots[i]===1){let a=i;while(slots[i+1]===1)i++;ranges.push(Array.from({length:i-a+1},(_,k)=>a+k))}return ranges
