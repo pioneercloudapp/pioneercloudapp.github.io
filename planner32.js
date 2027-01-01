@@ -288,9 +288,9 @@ function utilities32(){
  const backups=[...$('extra').querySelectorAll('details')].find(b=>/Your data & backups|Tus datos y copias/i.test(b.querySelector('summary')?.textContent||''))
  if(backups&&!backups.querySelector('.recover36'))action32(backups,vt('Recover missing names or notes','Recuperar nombres o notas'),recoverText34).classList.add('recover36')
  let p=node30('section',$('extra'),'util32')
- node30('h3',p,'',vt('Location & preferences','Ubicación y preferencias'))
+ node30('h3',p,'',vt('Preferences','Preferencias'))
 
- action32(p,vt('Country & region · optional','País y región · opcional'),()=>privacySettings38(true)).classList.add('place39')
+ action32($('extra').querySelector('.jump197')||p,vt('Country & region · optional','País y región · opcional'),()=>privacySettings38(true)).classList.add('place39')
  action32(p,vt('Privacy','Privacidad'),()=>privacySettings38()).classList.add('privacyBtn38')
  action32(p,vt('Notifications','Avisos'),prefs32)
  action32(p,vt('Update history','Historial de cambios'),news211)

@@ -1,7 +1,7 @@
 
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="theme-color" content="#151218"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pioneer Cloud"><meta name="mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" sizes="180x180" href="./pioneer-icon-180.png"><link rel="icon" href="./pioneer-icon-192.png"><link rel="manifest" href="./pioneer.webmanifest"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>
 .hair194{display:flex;flex-wrap:wrap;gap:9px;padding:9px 3px}.hair194 input[type=radio]{appearance:none;width:30px!important;min-width:30px;height:30px;padding:0;border-radius:100%;border:1px solid #aaa;cursor:pointer}.hair194 input:checked{outline:3px solid var(--primary);outline-offset:2px}
-</style><meta name="pc-version" content="30.6"><style>#avBody18 .tools244 select{min-width:0;max-width:100%}
+</style><meta name="pc-version" content="30.7"><style>#avBody18 .tools244 select{min-width:0;max-width:100%}
 #verseRef{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px}
 .source27{display:inline-block;color:inherit!important;text-decoration:underline;font:600 12px system-ui;margin:4px}
 #verseRef button{margin:0;padding:6px 9px;font-size:12px;border:1px solid currentColor;background:#8881;color:inherit;border-radius:22px}
@@ -1705,7 +1705,7 @@ const labels211={Appearance:'Apariencia',Hair:'Cabello',Skin:'Piel',Eyes:'Ojos',
 function label211(k){return vt(k,labels211[k]||k)}
 gradients198.push(['bloom','Bloom','Floración',10],['wave','Tide','Marea',25],['orbit','Orbit','Órbita',50],['aurora','Aurora','Aurora',75],['gold','Jubilee','Júbilo',100]);
 function news211(){
- const d=modal17(vt('What’s new','Novedades')+' · 30.6',`
+ const d=modal17(vt('What’s new','Novedades')+' · 30.7',`
 <p>${vt('Try new Home banners and two-tone hairstyles, mix your hero accessories and set colors for personal plans. Open Cloud Circle to see friends and requests.','Prueba portadas y peinados de dos tonos, combina accesorios de héroes y elige colores para tus planes personales. Abre Cloud Circle para ver amigos y solicitudes.')}</p>
 
 
@@ -3668,6 +3668,7 @@ function type253(i){
  if(i===27)return vt('Hair ribbon','Lazo')
  if(i===4)return vt('Headphones','Audífonos')
  if(isBanner37(i))return vt('Home banner','Portada de inicio');if(i===41)return vt('Necklace','Collar')
+ if(i===8||i===13)return vt('Hair clip','Pasador')
  if(hero35(i))return vt('Weekly hero','Héroe semanal')
  return ({pet:vt('Shoulder pet','Mascota de hombro'),bg:vt('Background','Fondo'),hair:vt('Hair','Pelo'),clothing:vt('Outfit','Ropa'),hat:vt('Hat','Sombrero')})[category246[i]]||vt('Accessory','Accesorio')
 }
@@ -5595,7 +5596,7 @@ show();host.scrollIntoView({block:'start'})
 
  function runner(hop){
  let x=52,y=290,vy=hop?-390:0,last=performance.now(),speed=1+level*.23,rocks=[],next=1,offset=0,platforms=Array.from({length:6},(_,i)=>({x:i?random(215):23,y:290-i*63})),dir=0
- board.className='';board.innerHTML='<svg class="sky24" viewBox="0 0 320 330"><circle cx="255" cy="53" r="31" fill="#fff8cb"/><path d="M0 300Q95 120 190 262Q287 155 320 210V340H0Z" fill="#fff" opacity=".4"/><g id="world24"></g><g id="player24">'+avatar18({...s.prefs.avatar,...(hop?{}:{bg:'none',reward244:null})}).replace('<svg ','<svg x="-19" y="-38" width="38" height="38" ')+'</g></svg>'
+ board.className='';board.innerHTML='<svg class="sky24" viewBox="0 0 320 330"><circle cx="255" cy="53" r="31" fill="#fff8cb"/><path d="M0 300Q95 120 190 262Q287 155 320 210V340H0Z" fill="#fff" opacity=".4"/><g id="world24"></g><g id="player24">'+(hop?avatar18(s.prefs.avatar||{}):journey39()).replace('<svg ','<svg x="-19" y="-38" width="38" height="38" ')+'</g></svg>'
  let svg=board.firstElementChild,world=$('world24'),player=$('player24')
  let held=false,until=0,meteor=1.3,falls=[],playTime=0
  function move(d,hold=false){if(hop){dir=d;held=hold;until=performance.now()+145}else if(y>=289)vy=-360}

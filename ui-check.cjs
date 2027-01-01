@@ -129,6 +129,14 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  await assert.rejects(game(1,'buy',{item:offer.i,price:offer.price,rev:await rev(1)}))
  await exec('rollback')
  console.log('Server banner purchase and duplicate rejection passed')
+ await exec('reset role; begin')
+ await exec("update public.pioneer_data set data=jsonb_set(data,'{arcade24,extra30,passes}', '[\"2026-08-01\"]') where user_id='"+auth(1)+"'")
+ let coupon='2026-08-01',ticket=await game(1,'buy',{item:offer.i,price:Math.round(offer.price*.5),coupon,rev:await rev(1)})
+ assert.ok(ticket.kit.extra30.spent.includes(coupon))
+ let alt=offer.i===36?37:36
+ await assert.rejects(game(1,'buy',{item:alt,price:alt===37?325:275,coupon,rev:await rev(1)}))
+ await exec('rollback')
+ console.log('Saved discount redemption and reuse rejection passed')
   if(process.env.GITHUB_SHA && process.env.GITHUB_REF_NAME==='pioneer-v29-review' && require('node:child_process').execFileSync('git',['log','-1','--pretty=%s'],{encoding:'utf8'}).trim()==='Compare published v30.6 with the tested files and repeat regression checks'){
  for(let attempt=0;attempt<18;attempt++){
  try{
@@ -303,7 +311,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  if(width===390)await shot('lobby')
  await page.locator('.pair34').click()
  await page.evaluate(()=>{document.querySelector('dialog[open]').close();news211();if(document.querySelector('.news211').innerText.includes('December 9'))throw Error('news');document.querySelector('.news211').close()})
- await page.evaluate(()=>{tab('home');let bell=document.querySelector('.bell23');if(!bell.classList.contains('unread37'))throw Error('dot absent');bell.click();document.querySelector('.news37 button').click();document.querySelector('.privacy38 button').click();let start=local30('weekStart38',0);if(!local30('weekRead38',false)||!document.querySelector('.news37')||!week38(start+604799999)||week38(start+604800000))throw Error('announcement');document.querySelector('dialog[open]').close();tab('home');if(!local30('alerts',[]).some(i=>!i.read)&&document.querySelector('.bell23.unread37'))throw Error('stale notification dot');tab('arcade')})
+ await page.evaluate(()=>{tab('home');let bell=document.querySelector('.bell23');if(!bell.classList.contains('unread37'))throw Error('dot absent');bell.click();document.querySelector('.news37 button').click();document.querySelector('.privacy38 button').click();let start=local30('weekStart39',0);if(!local30('weekRead39',false)||!document.querySelector('.news37')||!week38(start+604799999)||week38(start+604800000))throw Error('announcement');document.querySelector('dialog[open]').close();tab('home');if(!local30('alerts',[]).some(i=>!i.read)&&document.querySelector('.bell23.unread37'))throw Error('stale notification dot');tab('arcade')})
  await page.locator('#menu24 button').nth(1).click()
  assert.ok(await page.locator('.mirror34 svg').isVisible())
  await page.evaluate(()=>document.querySelector('.store30 article:nth-child(5)').scrollIntoView({block:'center'}))
@@ -332,6 +340,18 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  if(!$('play24')||choice31!==i)throw Error('start '+j)
  for(let [r,x] of [[.25,0],[.5,.25],[.75,.5],[1,1],[1.5,1.25],[2,1.5]])if(reward242(j,i,target242(j,i)*r)!==Math.max(20,Math.round(tiers30[i]*x)))throw Error('reward '+j)
  stop24()}}
+ {
+ const prev=s;s=structuredClone(s);s.pioneer='regular';s.goal=600;s.base=Array(12).fill(0);s.credit=Array(12).fill(0);s.targets=Array(12).fill(50);s.events=[];s.base[0]=35
+ let plan=catchup39(ym(1)+'-01')
+ if(!plan||Math.abs(sum(plan.values)-565)>.001||s.targets[1]!==50)throw Error('goal proposal')
+ s.arcade24={...kit24(),owned:[33,35,37,21],wear:[33,35,37,21]}
+ s.prefs.avatar={...avatarDefaults18,mask37:35,crown37:35}
+ if(journey39().includes(winter31(33,s.prefs.avatar))||piece253(29).includes(silk36(false))||s.prefs.avatar.mask37!==35)throw Error('preview conflict')
+ s=prev
+ play24(12);document.querySelectorAll('.choices31 button')[0].click();document.querySelector('.quiz26 button').click()
+ if(!document.querySelector('.quiz26 a.source27[href*="bible="]')||document.querySelector('.stage24 .verse247'))throw Error('trivia source')
+ stop24()
+ }
  for(let n=3;n<=10;n++)for(let j=0;j<80;j++){let {a,steps}=mix31(n,j+3)
  for(let [p,q] of steps){let c=a[p].at(-1);while(a[p].length&&a[p].at(-1)===c&&a[q].length<4)a[q].push(a[p].pop())}
  if(a.some(x=>x.length&&new Set(x).size!==1))throw Error('unsolvable')}
@@ -475,13 +495,13 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  await page.locator('.details34 .primary').first().click()
  await page.evaluate(()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());if(!kit24().owned.includes(37)||!kit24().wear.includes(37))throw Error('banner buy');tab('home');theme()})
  if(width===390)await shot('paper',page.locator('header.hero'))
- await page.evaluate(()=>tab('settings'))
+ await page.evaluate(()=>tab('style197'))
  await page.locator('.premium37 button').first().click()
  await page.locator('.premium37 button').last().click()
  await page.locator('.premium37 button').last().click()
  assert.equal(await page.locator('.premium37 [aria-pressed=true]').count(),1)
  assert.ok(await page.evaluate(()=>kit24().wear.includes(37)&&!document.querySelector('.mini198 .tones198 [aria-pressed=true]')))
- await page.locator('.place39').click()
+ await page.evaluate(()=>tab('settings'));await page.locator('.place39').click()
  await page.waitForSelector('.privacy38 select')
  await page.evaluate(()=>document.querySelector('dialog[open]').close())
  await page.evaluate(()=>{section24=2;tab('arcade')})

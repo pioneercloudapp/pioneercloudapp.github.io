@@ -471,20 +471,20 @@ function pickerTime37(input){
  input.addEventListener('input',read);input.form?.addEventListener('reset',()=>queueMicrotask(read));read()
 }
 function dot37(){
- const unread=!local30('privacy38',false)||(week38()&&!local30('weekRead38',false))||local30('alerts',[]).some(x=>!x.read)
+ const unread=!local30('privacy38',false)||(week38()&&!local30('weekRead39',false))||local30('alerts',[]).some(x=>!x.read)
  for(let b of document.querySelectorAll('.bell23,#bell211')){b.classList.toggle('unread37',unread);b.setAttribute('aria-label',vt('Notifications','Avisos')+(unread?vt(' · New',' · Nuevas'):''))}
 }
 function week38(now=Date.now()){
- let start=local30('weekStart38',0)
- if(!start){start=now;put30('weekStart38',start)}
+ let start=local30('weekStart39',0)
+ if(!start){start=now;put30('weekStart39',start)}
  return now-start<7*86400000
 }
 function announce37(p){
  if(!week38())return
  let box=node30('article',p,'card30 news37')
  node30('strong',box,'',vt('What’s new this week','Novedades de la semana'))
- node30('p',box,'',vt('Explore a friend’s collectibles in Cloud Circle. Your discovery stories stay private. Try softer banners, new ear sizes and mix-and-match hero pieces. You can now skip a personal activity and restore it later.','Explora los coleccionables de tus amigos en Cloud Circle. Tus historias son privadas. Prueba portadas suaves, tamaños de orejas y piezas de héroes combinables. Ahora puedes omitir una actividad personal y restaurarla después.'))
- if(!local30('weekRead38',false))button194(box,vt('Mark as read','Marcar como leído'),e=>{put30('weekRead38',true);e.currentTarget.remove();dot37()})
+ node30('p',box,'',vt('Try new expressions, clearer Boutique previews and timed puzzles. Find Friends and Requests in Cloud Circle. Add an optional country and region in Settings for private memories.','Prueba nuevas expresiones, vistas de la tienda y puzles con reloj. Busca Amigos y Solicitudes en Cloud Circle. En Ajustes puedes añadir tu país y región para tus recuerdos privados.'))
+ if(!local30('weekRead39',false))button194(box,vt('Mark as read','Marcar como leído'),e=>{put30('weekRead39',true);e.currentTarget.remove();dot37()})
 }
 style36.textContent+='body .plan29{flex-wrap:wrap}body .plan29>div{flex:1 1 136px;overflow-wrap:anywhere}body .plan29 button{padding:7px 9px;margin:0;min-height:39px}'
 style36.textContent+=`
@@ -596,6 +596,7 @@ function story38(d,i,demo=false){
  d.querySelector('.cancel17').before(box)
  node30('p',box,'',vt(...stories38[i]))
  if(demo)return
+ if(!local30('memories38',{}).place)action32(box,vt('Add a place for future discoveries · optional','Añadir un lugar para futuros hallazgos · opcional'),()=>privacySettings38(true))
  const event=history23().filter(x=>x.id===i).sort((a,b)=>b.date.localeCompare(a.date))[0]
  if(!event)return
  const day=event.date,entry=local30('memories38',{}).days?.[day]
@@ -780,3 +781,13 @@ function colorArt39(){
  bowBag:ministryIcons.bag+st37(146,91,.9,bow37)})
 }
 colorArt39()
+
+function journey39(){
+ const outfit=kit24().wear.filter(i=>!['bg','pet','banner'].includes(category246[i]))
+ return dress24({...s.prefs.avatar,bg:'none',reward244:null,snow30:false},outfit).replace(/<circle cx="70" cy="70" r="68"[^>]*>/,'')
+}
+for(const key of ['shell','dove']){
+ const isShell=key==='shell'
+ decorIcons[key]=decorIcons[key].replace('fill="none" stroke="currentColor"',isShell?'fill="#ffd3c5" stroke="#d58696"':'fill="#f7f6ff" stroke="#8499c1"')+(isShell?'<circle cx="159" cy="139" r="17" fill="#fff5ee" stroke="#efb9af" stroke-width="3"/>':'<circle cx="202" cy="69" r="5" fill="#343453"/><ellipse cx="258" cy="101" rx="17" ry="7" fill="#80c89b"/>')
+}
+decorIcons.cloud='<g fill="#ceeafa">'+decorIcons.cloud+'</g><path d="M108 96v5m70-5v5m-46 6q11 13 22 0" fill="none" stroke="#634c70" stroke-width="8" stroke-linecap="round"/><g fill="#ffa8be"><ellipse cx="95" cy="112" rx="12" ry="7"/><ellipse cx="191" cy="112" rx="12" ry="7"/></g>'
