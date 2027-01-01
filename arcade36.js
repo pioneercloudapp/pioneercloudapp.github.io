@@ -742,3 +742,41 @@ function context39(parent,ref){
 }
 
 style36.textContent+='.circle32 .tabs39{display:grid;grid-template-columns:1fr 1fr 1.2fr auto;gap:4px;margin:12px 0}.circle32 .tabs39 button{min-width:0;width:auto;padding:9px 4px;font-size:13px;overflow-wrap:anywhere}.tabs39 button[aria-pressed=true]{background:var(--primary);color:#201323}'
+
+function colorArt39(){
+ const group=(fill,v)=>'<g fill="'+fill+'" stroke-linecap="round" stroke-linejoin="round">'+v+'</g>'
+ const round=(cx,cy,r,fill)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+fill+'"/>'
+ const pat=(d,fill,stroke='none',w=4)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>'
+ const face=round(-14,0,4,'#502e3a')+round(14,0,4,'#502e3a')+round(-22,9,5,'#ffa1a2')+round(22,9,5,'#ffa1a2')+pat('M-5 7Q0 13 5 7','none','#582f3d',3)
+ const bloom=Array.from({length:6},(_,i)=>st37(0,0,1,round(0,-21,15,'#ffaac2'),60*i)).join('')+round(0,0,14,'#ffdb74')
+ const tree=pat('M-7 12V70H7V12','#a5645a')+pat('M0-76L-35-15H-22L-49 22H-29L-59 53Q0 69 59 53L29 22H49L22-15H35Z','#52b19b','#286964')+pat('M0-73L-30-19Q0-3 30-19Z','#c3f0cd')+pat('M-36 13Q0 28 36 13','none','#98dfb6',6)
+ const star=pat('M0-58L18-20L58-14L29 15L36 55L0 35L-36 55L-29 15L-58-14L-18-20Z','#ffdc6b','#db8352',6)+st37(0,1,.88,face)
+ const pink='#ff92b1',mint='#a5e3cd',cream='#fff0cf',lilac='#b5acf4'
+ const teddy=group('#c88259',decorIcons.bear.replace('<circle cx="130"',round(150,117,25,'#ffe1bc')+round(109,108,9,pink)+round(191,108,9,pink)+'<circle cx="130"'))+st37(190,39,.48,bow37,25)
+ const book=pat('M57 104Q105 91 150 116Q195 91 243 104V166Q195 154 150 177Q105 154 57 166Z',cream,'#9b647e',6)+pat('M150 116V174M77 122L126 130M77 140L126 148M173 130L223 121M173 148L223 139','none','#ca9b83',4)
+ for(let [i,[k,v]] of Object.entries(ministryIcons).entries()){
+ if(k in treats37||k==='letters36')continue
+ const colors=[mint,pink,cream,lilac,'#9dcff7','#ffbc88']
+ let n=i
+ ministryIcons[k]=group(colors[i%6],v.replaceAll('currentColor','#684760').replace('<g fill="none"','<g fill="'+colors[i%6]+'"').replace(/<(path|rect|ellipse|circle) (?![^>]*fill=)/g,(_,a)=>'<'+a+' fill="'+colors[n++%6]+'" '))+st37(232,32,.56,bloom)
+ }
+ const friend=(skin,hair,shirt)=>pat('M-47 60Q-43 16 0 18Q43 16 47 60V75H-47Z',shirt,'#714962')+round(0,-9,44,hair)+round(0,-2,36,skin)+pat('M-36-11Q-22-55 13-39Q36-29 36-10Q9-14 5-26Q-6-11-36-11',hair)+face+pat('M-19 31L0 46L19 31','none',cream)
+ Object.assign(decorIcons,{
+ flower:st37(145,88,2,bloom)+st37(146,90,1,face),
+ heart:group('#ff7ea0',decorIcons.heart)+st37(150,78,1.4,face),
+ bear:teddy,seal:group('#badedc',decorIcons.seal),
+ tulip:group(pink,decorIcons.tulip.replaceAll('currentColor','#71c69d'))+st37(151,80,.86,face),
+ cherry:group('#e94367',decorIcons.cherry.replace('currentColor','#45916b').replace('r="40"/>','r="40" fill="#ff637b"/>'))+st37(164,29,.4,bow37),
+ stars:st37(149,81,1.16,star,-9)+st37(229,121,.42,star,16)+st37(72,51,.34,star),
+ sun:group('#ffc658',decorIcons.sun.replace('fill="none" stroke="currentColor"','fill="#ffdf80" stroke="#ffac52"'))+st37(150,90,1,face),
+ pine:st37(103,110,.78,tree)+st37(180,84,1.15,tree)+st37(180,88,.95,face),
+ mountains:round(194,51,35,'#ffd076')+pat('M80 155L180 42L264 155Z','#a58bd2')+pat('M27 155L111 24L210 155Z','#83b9e0')+pat('M76 79L111 24L151 77L123 69L108 82L96 69Z','#fff7f3')+st37(222,126,.53,tree)+st37(65,136,.39,tree),
+ bow:st37(150,75,1.61,bow37,-9)})
+ Object.assign(ministryIcons,{
+ people:st37(95,88,1.08,friend('#f4bd94','#673a3c',pink),-6)+st37(201,88,1.08,friend('#bf7956','#382335',mint),6)+st37(224,49,.58,bloom),
+ coffee:decorIcons.mocha37+st37(142,112,.95,face),coffeeHeart:decorIcons.mocha37+st37(207,52,.6,bow37),
+ bearBible:st37(17,-8,.89,teddy)+book,openBible:book+st37(147,57,1.22,bloom),
+ letter:pat('M49 36H245V160H49Z',cream,'#cb7b88',6)+pat('M49 36L147 109L245 36Z',pink,'#cb7b88',5)+st37(148,111,.85,bloom),
+ bowBag:ministryIcons.bag+st37(146,91,.9,bow37)})
+}
+colorArt39()
