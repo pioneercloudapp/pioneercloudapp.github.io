@@ -129,8 +129,7 @@ async function inbox32(p,me,d,shares=false){
  put30('kindness',data.kindness);put30('rival',data.rival)
  for(let x of me.links)if(x.status==='received')alert32('circle',x.at+x.code,vt('Friend request','Solicitud de amistad'))
  for(let x of data.items)if(x.incoming||['done','accepted'].includes(x.status))alert32('circle',x.id+x.status,inboxItem32(x),x.kind==='gift'?'gift:'+x.id:null)
- let pending=data.items.find(x=>x.kind==='gift'&&x.incoming&&!x.claimed&&!local30('giftSeen40'+x.id,false))
- if(pending&&!document.querySelector('dialog[open],#play24,.tip30')&&!local30('mute',[]).includes('circle'))giftView40(pending)
+
  if(shares){
  data.items=data.items.filter(x=>!x.incoming&&['share','meet'].includes(x.kind))
  if(!data.items.length)node30('small',box,'',vt('No active shares.','No hay horarios compartidos.'))
@@ -147,7 +146,7 @@ async function inbox32(p,me,d,shares=false){
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)icon.animate([{transform:'scale(.1) rotate(-25deg)'},{transform:'scale(1.1)'},{transform:'none'}],{duration:500})}}
  node30('small',part,'',new Date(x.sent).toLocaleString(vt('en','es')))
  const change=op=>send32(op,{event:x.id},()=>{d.close();circle32()})
- if(x.kind==='gift'){if(x.incoming&&!x.claimed)action32(part,vt('Claim Gift','Recibir regalo'),()=>giftView40(x));node30('p',part,'',vt(...catalogue24[x.item].slice(0,2))+' · '+(x.note||''));continue}
+ if(x.kind==='gift'){if(x.incoming&&!x.claimed)part.open=true;if(x.incoming&&!x.claimed)action32(part,vt('Claim Gift','Recibir regalo'),()=>giftView40(x));node30('p',part,'',vt(...catalogue24[x.item].slice(0,2))+' · '+(x.note||''));continue}
  if(x.kind==='challenge'){
  node30('p',part,'',gameTitle24(x.game)+' · '+labels30()[x.level]+' · '+x.score+(x.result!=null?' / '+x.result:''))
  if(x.status==='done')node30('b',part,'',x.score===x.result?vt('Draw','Empate'):(x.score>x.result)!==x.incoming?vt('You won','Ganaste'):vt('Completed','Completado'))
@@ -171,6 +170,8 @@ async function refreshCircle32(){
  for(let x of me.links)if(x.status==='received')alert32('circle',x.at+x.code,vt('Friend request','Solicitud de amistad'))
  for(let x of data.items)if(x.incoming||['done','accepted'].includes(x.status))alert32('circle',x.id+x.status,inboxItem32(x),x.kind==='gift'?'gift:'+x.id:null)
  put30('rival',data.rival);put30('kindness',data.kindness)
+ let pending=data.items.find(x=>x.kind==='gift'&&x.incoming&&!x.claimed&&!local30('giftSeen40'+x.id,false))
+ if(pending&&!document.querySelector('dialog[open],#play24,.tip30')&&!local30('mute',[]).includes('circle'))giftView40(pending)
  }catch{}
 }
 
@@ -193,7 +194,7 @@ async function giftView40(x){
  btn.disabled=true
  try{await social32('claim',{event:x.id})
  if(gen!==generation)return
- x.claimed=true;btn.remove();ok()
+ x.claimed=true;btn.remove();ok();if(enabled19&&!kit24().owned.includes(x.item))recheck194()
  put30('alerts',local30('alerts',[]).map(v=>v.id===x.id+x.status?{...v,read:true}:v));dot37()
  d.addEventListener('close',()=>{if(gen===generation&&document.querySelector('.circle32')){clearDialogs32();circle32()}},{once:true})
  }catch{btn.disabled=false;problem32()}

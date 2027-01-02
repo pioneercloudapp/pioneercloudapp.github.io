@@ -265,10 +265,10 @@ function bundle36(host,kit,drop,sale){
  if(drop.w!==monday241().w||sale!==discount247()||JSON.stringify(kit24())!==JSON.stringify(kit))return arcade24()
  buy.disabled=true;tx253(kit,-price,missing.includes(15)?missing.concat(20):missing);kit.coins-=price;kit.owned.push(...missing);if(missing.includes(15))kit.owned.push(20)
  if(user19){if(!await buy30(kit,buy))return}else{s.arcade24=kit;save()};if(buy.isConnected)arcade24()})
- buy.className='primary';buy.disabled=kit.coins<price;host.append(pack);pack.open=true;pack.querySelector('summary').insertAdjacentHTML('afterend',dress24(s.prefs.avatar||{},drop.bundle))
+ buy.className='primary';buy.disabled=kit.coins<price;host.append(pack);pack.open=true;pack.querySelector('summary').insertAdjacentHTML('afterend',dress24(fullLook37({...s.prefs.avatar,headphones:false,bow:false,glasses:'None',hat:'None',pin:'None',scarf:'None'},drop.bundle.find(hero35)),drop.bundle))
  }else if(drop.bundle.length){
  let box=node30('section',host,'pack248')
- box.innerHTML='<strong>'+vt('Weekly bundle','Paquete semanal')+'</strong>'+dress24(s.prefs.avatar||{},drop.bundle)
+ box.innerHTML='<strong>'+vt('Weekly bundle','Paquete semanal')+'</strong>'+dress24(fullLook37({...s.prefs.avatar,headphones:false,bow:false,glasses:'None',hat:'None',pin:'None',scarf:'None'},drop.bundle.find(hero35)),drop.bundle)
  for(let i of drop.bundle)node30('p',box,'',(kit.owned.includes(i)?'✓ ':'')+vt(...catalogue24[i].slice(0,2)))
  button194(box,missing.length?vt('Preview last item','Ver último artículo'):vt('✓ Owned · Open Purchased','✓ En tu armario · Ver compras'),()=>missing.length?host.querySelector('[data-fit34="'+missing[0]+'"]')?.click():studio30(true))
  }
