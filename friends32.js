@@ -121,25 +121,29 @@ function inboxItem32(x){
  const label=({meet:vt('Find a time','Buscar una hora'),share:vt('Availability','Disponibilidad'),gift:vt('Gift','Regalo'),challenge:vt('Challenge','Reto')})[x.kind]
  return (x.incoming?'↙ ':'↗ ')+x.name+' · '+label+(x.status==='done'?' ✓':'')
 }
-async function inbox32(p,me,d,shares=false){
+async function inbox32(p,me,d,shares=false,panel='friends'){
  let box=node30('div',p)
  try{
  let data=await social32('inbox')
- if(!d.open)return
+ if(!d.open||!p.isConnected)return
  put30('kindness',data.kindness);put30('rival',data.rival)
  for(let x of me.links)if(x.status==='received')alert32('circle',x.at+x.code,vt('Friend request','Solicitud de amistad'))
  for(let x of data.items)if(x.incoming||['done','accepted'].includes(x.status))alert32('circle',x.id+x.status,inboxItem32(x),x.kind==='gift'?'gift:'+x.id:null)
 
- if(shares){
- data.items=data.items.filter(x=>!x.incoming&&['share','meet'].includes(x.kind))
- if(!data.items.length)node30('small',box,'',vt('No active shares.','No hay horarios compartidos.'))
- }
- if(!data.items.length)return
- let fold=node30('details',box);node30('summary',fold,'',vt('Inbox','Bandeja')+' · '+data.items.length)
- if(data.items.some(x=>x.incoming&&x.kind==='gift'&&!x.claimed))fold.open=true
- if(shares){fold.open=true;fold.scrollIntoView({block:'center'})}
- for(let x of data.items){
- let part=node30('details',fold);node30('summary',part,'',inboxItem32(x))
+ const kind=x=>x.kind==='gift'?'gifts':x.kind==='challenge'?'games':'slots'
+ for(let b of d.querySelectorAll('[data-panel]')){
+ let count=data.items.filter(x=>kind(x)===b.dataset.panel&&x.incoming&&(x.kind==='gift'?!x.claimed:x.status==='pending')).length
+ if(count)node30('span',b,'count41',' '+count)}
+ const selected=data.items.filter(x=>kind(x)===panel)
+ if(panel==='friends'||panel==='requests')return
+ if(!selected.length){node30('p',box,'',vt('Nothing here yet.','Todavía no hay nada aquí.'));return}
+ for(let k of [0,1,2]){
+ const group=selected.filter(x=>(!x.incoming?2:(x.kind==='gift'?!x.claimed:x.status==='pending')?0:1)===k)
+ if(!group.length)continue
+ node30('h3',box,'',k===0?(panel==='gifts'?vt('Ready to claim','Por recibir'):vt('Incoming','Pendientes')):k===1?vt('Received','Recibidos'):vt('Sent','Enviados'))
+ for(let x of group){
+ let part=node30('details',box,'event41');part.open=k===0
+ node30('summary',part,'',x.name+' · '+(x.kind==='gift'?vt(...catalogue24[x.item].slice(0,2)):x.kind==='challenge'?gameTitle24(x.game):x.day)+(x.claimed?' ✓':''))
  part.ontoggle=()=>{if(!part.open)return
  if(x.kind==='gift'&&!part.querySelector('.look32')){
  let icon=node30('div',part,'look32');icon.innerHTML=piece253(x.item)
@@ -161,7 +165,7 @@ async function inbox32(p,me,d,shares=false){
  if(shares)part.open=true
  if(x.kind!=='share'&&x.incoming&&x.status==='pending')action32(part,vt('Decline','Rechazar'),()=>change('decline'))
  }
- }catch{box.textContent=vt('Inbox unavailable','Bandeja no disponible')}
+ }}catch{box.textContent=vt('Inbox unavailable','Bandeja no disponible')}
 }
 async function refreshCircle32(){
  if(!user19||!ready17||document.hidden)return
@@ -184,7 +188,7 @@ async function giftView40(x){
  if(gen!==generation)return
  if(!x?.incoming||x.kind!=='gift')return circle32()
  let [d,p]=sheet32(vt('Gift from ','Regalo de ')+x.name)
- put30('giftSeen40'+x.id,true)
+ d.classList.add('gift41');put30('giftSeen40'+x.id,true)
  node30('div',p,'look32').innerHTML=piece253(x.item)
  node30('b',p,'',vt(...catalogue24[x.item].slice(0,2)))
  if(x.note)node30('p',p,'',x.note)
@@ -194,9 +198,9 @@ async function giftView40(x){
  btn.disabled=true
  try{await social32('claim',{event:x.id})
  if(gen!==generation)return
- x.claimed=true;btn.remove();ok();if(enabled19&&!kit24().owned.includes(x.item))recheck194()
+ x.claimed=true;btn.remove();animate41(p.querySelector('.look32'),[{scale:1},{scale:1.06,rotate:'-3deg',filter:'brightness(1.19)'},{scale:1}],360);ok();if(enabled19&&!kit24().owned.includes(x.item))recheck194()
  put30('alerts',local30('alerts',[]).map(v=>v.id===x.id+x.status?{...v,read:true}:v));dot37()
- d.addEventListener('close',()=>{if(gen===generation&&document.querySelector('.circle32')){clearDialogs32();circle32()}},{once:true})
+ d.addEventListener('close',()=>{if(gen===generation&&document.querySelector('.circle32')){clearDialogs32();circle32('gifts')}},{once:true})
  }catch{btn.disabled=false;problem32()}
  })
  }catch{problem32()}

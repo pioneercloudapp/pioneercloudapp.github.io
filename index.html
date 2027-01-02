@@ -1,7 +1,7 @@
 
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="theme-color" content="#151218"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pioneer Cloud"><meta name="mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" sizes="180x180" href="./pioneer-icon-180.png"><link rel="icon" href="./pioneer-icon-192.png"><link rel="manifest" href="./pioneer.webmanifest"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>
 .hair194{display:flex;flex-wrap:wrap;gap:9px;padding:9px 3px}.hair194 input[type=radio]{appearance:none;width:30px!important;min-width:30px;height:30px;padding:0;border-radius:100%;border:1px solid #aaa;cursor:pointer}.hair194 input:checked{outline:3px solid var(--primary);outline-offset:2px}
-</style><meta name="pc-version" content="30.8"><style>#avBody18 .tools244 select{min-width:0;max-width:100%}
+</style><meta name="pc-version" content="31.0"><style>#avBody18 .tools244 select{min-width:0;max-width:100%}
 #verseRef{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px}
 .source27{display:inline-block;color:inherit!important;text-decoration:underline;font:600 12px system-ui;margin:4px}
 #verseRef button{margin:0;padding:6px 9px;font-size:12px;border:1px solid currentColor;background:#8881;color:inherit;border-radius:22px}
@@ -426,7 +426,7 @@ function collect18(){return `<h2>${bilingual('My collectibles ♡','Mis coleccio
 function milestone18(i){let [p,n,en,es]=milestones18[i];modal17(bilingual(n,esBadges197[i]),`<p>${p}% · ${bilingual('Personal progress','Progreso personal')}</p><a target="_blank" rel="noopener" href="https://www.jw.org/${s.prefs.lang==='es'?'es/b%C3%BAsquedas':'en/search'}/?q=${encodeURIComponent(bilingual(en,es))}">${bilingual(en,es)} ↗</a>`)}
 function fold18(title,desc,html){return `<details class="fold18"><summary>${title}<br><small>${desc}</small></summary>${html}</details>`}
 function profileCard18(){return `<div class="profile18">${avatar18(s.prefs.avatar||{})}<div style="flex:1"><b>${bilingual('My pioneer journey ♡','Mi camino de precursor ♡')}</b><br><small>${bilingual(s.pioneer==='auxiliary'?'Auxiliary Pioneer':'Regular Pioneer',s.pioneer==='auxiliary'?'Precursor Auxiliar':'Precursor Regular')}</small></div><button onclick="tab('profile')">${bilingual('My profile','Mi perfil')} ›</button></div>`}
-const apply18=applyTab;applyTab=function(){apply18();let x=$('extra');if(active==='home'){let g=$('app').querySelector('.overview');g.insertAdjacentHTML('afterbegin',profileCard18());let sel=g.querySelector('select[onchange="s.pioneer=this.value;save()"]');if(sel){let card=g.querySelector('.profile18 div');card.querySelector('small').replaceWith(sel);g.querySelector('.profile18').insertAdjacentHTML('beforeend',`<button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>`);g.querySelectorAll('label').forEach(l=>{if(l.textContent.trim()===bilingual('Pioneer type','Tipo de precursor'))l.remove()})}}if(active==='profile'){x.innerHTML=`<button onclick="tab('home')">‹ ${bilingual('Home','Inicio')}</button><section><div class="profilePortrait182" style="width:80px;margin:auto">${avatar18(s.prefs.avatar||{})}</div><h2>${bilingual('My profile ♡','Mi perfil ♡')}</h2><button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>${fold18(bilingual('Personalization','Personalización'),bilingual('Colors, illustrations, background and activities','Colores, ilustraciones, fondo y actividades'),settings()+plannerColors())}${collect18()}</section>`}if(active==='settings'){let sections=[...x.querySelectorAll(':scope > section')],find=t=>sections.find(e=>t.test(e.querySelector('h2')?.textContent||''))?.outerHTML||'';let backup=find(/Your data|Tus datos/),privacy=privacy15(),help=feedback();x.innerHTML=profileCard18()+fold18(bilingual('Passcode & hidden records','Código y registros ocultos'),' ',privacy)+fold18(bilingual('Your data & backups','Tus datos y copias'),' ',backup)+fold18(bilingual('Help','Ayuda'),' ',help+`<p>${bilingual('Pioneer Cloud · v30.8','Nube del Precursor · v30.8')}</p>`)} };
+const apply18=applyTab;applyTab=function(){apply18();let x=$('extra');if(active==='home'){let g=$('app').querySelector('.overview');g.insertAdjacentHTML('afterbegin',profileCard18());let sel=g.querySelector('select[onchange="s.pioneer=this.value;save()"]');if(sel){let card=g.querySelector('.profile18 div');card.querySelector('small').replaceWith(sel);g.querySelector('.profile18').insertAdjacentHTML('beforeend',`<button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>`);g.querySelectorAll('label').forEach(l=>{if(l.textContent.trim()===bilingual('Pioneer type','Tipo de precursor'))l.remove()})}}if(active==='profile'){x.innerHTML=`<button onclick="tab('home')">‹ ${bilingual('Home','Inicio')}</button><section><div class="profilePortrait182" style="width:80px;margin:auto">${avatar18(s.prefs.avatar||{})}</div><h2>${bilingual('My profile ♡','Mi perfil ♡')}</h2><button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>${fold18(bilingual('Personalization','Personalización'),bilingual('Colors, illustrations, background and activities','Colores, ilustraciones, fondo y actividades'),settings()+plannerColors())}${collect18()}</section>`}if(active==='settings'){let sections=[...x.querySelectorAll(':scope > section')],find=t=>sections.find(e=>t.test(e.querySelector('h2')?.textContent||''))?.outerHTML||'';let backup=find(/Your data|Tus datos/),privacy=privacy15(),help=feedback();x.innerHTML=profileCard18()+fold18(bilingual('Passcode & hidden records','Código y registros ocultos'),' ',privacy)+fold18(bilingual('Your data & backups','Tus datos y copias'),' ',backup)+fold18(bilingual('Help','Ayuda'),' ',help+`<p>${bilingual('Pioneer Cloud · v31.0','Nube del Precursor · v31.0')}</p>`)} };
 // Recovery: never write during boot; check both stores and retain nonempty snapshots.
 const diagnostics18=[];let booting18=false;const log18=(msg)=>{diagnostics18.push(new Date().toISOString()+' '+msg);console.info('[Planner]',msg)};
 function meaningful18(v){return valid17(v)&&(v.events.length||v.base.some(Boolean)||v.credit.some(Boolean)||v.visits?.length||v.studies?.length||v.bin21?.length||v.targets.some(n=>n!==50)||v.prefs?.avatar||v.prefs?.scriptures?.length)}
@@ -1705,7 +1705,7 @@ const labels211={Appearance:'Apariencia',Hair:'Cabello',Skin:'Piel',Eyes:'Ojos',
 function label211(k){return vt(k,labels211[k]||k)}
 gradients198.push(['bloom','Bloom','Floración',10],['wave','Tide','Marea',25],['orbit','Orbit','Órbita',50],['aurora','Aurora','Aurora',75],['gold','Jubilee','Júbilo',100]);
 function news211(){
- const d=modal17(vt('What’s new','Novedades')+' · 30.8',`
+ const d=modal17(vt('What’s new','Novedades')+' · 31.0',`
 <p>${vt('Check the bell for gifts and discoveries. Try new looks, open a friend’s profile for five challenges, or play the shared Daily Word.','Revisa la campana para ver regalos y hallazgos. Prueba nuevos estilos, abre el perfil de un amigo para ver cinco retos o juega la palabra diaria compartida.')}</p>
 
 
@@ -3692,8 +3692,8 @@ function arcade24(){
  rollover249()
  document.querySelector('.details34[open]')?.close()
  let x=$('extra'),kit=kit24(),es=s.prefs.lang==='es'
- x.innerHTML='<section id="arc24"><div class="row spread"><h2>'+vt('Cloud Arcade','Sala de juegos')+'</h2><button class="social40" aria-label="Cloud Circle" onclick="circle32()">☁</button><button class="balance24" onclick="ledger30()">'+coin24(kit.coins)+' '+vt('History','Historial')+' ›</button></div><div class="segment24" id="menu24"></div><div id="body24"></div></section>'
- dot37();let host=$('body24');if(section24!==0&&section24!==3)button194(x.querySelector('#arc24>.row'),vt('✦ Challenge','✦ Reto'),challenge251)
+ x.innerHTML='<section id="arc24"><div class="row spread"><h2>'+vt('Cloud Arcade','Sala de juegos')+'</h2><button class="balance24" onclick="ledger30()">'+coin24(kit.coins)+' '+vt('History','Historial')+' ›</button></div><div class="segment24" id="menu24"></div><div id="body24"></div></section>'
+ circleDock41();dot37();let host=$('body24');if(section24!==0&&section24!==3)button194(x.querySelector('#arc24>.row'),vt('✦ Challenge','✦ Reto'),challenge251)
  ;(es?['Jugar','Tienda','Armario','Marcas']:['Play','Boutique','Wardrobe','My scores']).forEach((label,j)=>button194($('menu24'),label,()=>{section24=j;pick24=null;tab('arcade')}).setAttribute('aria-pressed',section24===j))
  if(section24===0||section24===3){browse30(host,kit);if(section24===3){host.querySelectorAll('.daily30,.track30').forEach(el=>el.remove());host.querySelector('.cards30').classList.add('bests30')}return}
 
@@ -6448,19 +6448,20 @@ function tour30(onlyCircle=false){
  const start=active
  if(onlyCircle!==true)localStorage.setItem(storageKey+'-tour251','1')
  const steps=[
+ ['planner','.calendar','Pick a day to plan or read notes.','Elige un día para planear o leer notas.'],
+ ['planner','.plans30','Add an activity. Mark it done or skipped.','Añade una actividad. Complétala u omítela.'],
+ ['home','.score23','Track your goal and log hours below.','Sigue tu meta y registra horas abajo.'],
+ ['visits','#extra .recordForm18','Keep visits and studies here.','Guarda revisitas y cursos aquí.'],
+
+ ['settings','#extra .jump197','Personalize Home or set an optional location.','Personaliza Inicio o elige tu ubicación opcional.'],
+ ['home','.journey23','Tap your avatar to customize it.','Toca tu avatar para personalizarlo.'],
+ ['home','#gamePin37','Open your Collection Book here. Rare finds are random.','Abre aquí tu libro de colección. Los hallazgos raros son al azar.'],
+ ['arcade','#menu24','Play, shop or open your wardrobe.','Juega, compra o abre tu armario.'],
  ['home','#circleLink','Friends see your look and finds. Ministry records stay private.','Tus amigos ven tu estilo y colección. Tus registros son privados.'],
  ['home','#circleLink','Share your ID to add friends. Both must accept.','Comparte tu ID. Ambos deben aceptar.'],
  ['home','#circleLink','Tap a friend for collectibles, gifts, challenges or sharing free hours.','Toca un amigo para ver su colección, enviar regalos, retarlo o compartir horas libres.'],
- ['home','.bell23','Check gifts, requests and discoveries here.','Aquí verás regalos, solicitudes y hallazgos.'],
- ['home','.score23','Track your goal and log hours below.','Sigue tu meta y registra horas abajo.'],
- ['planner','.calendar','Pick a day to plan or read notes.','Elige un día para planear o leer notas.'],
- ['planner','.plans30','Add an activity. Mark it done or skipped.','Añade una actividad. Complétala u omítela.'],
- ['visits','#extra .recordForm18','Keep visits and studies here.','Guarda revisitas y cursos aquí.'],
- ['resources','#extra section','Find this week’s reading here.','Busca aquí la lectura semanal.'],
- ['arcade','.dailybar30','Common finds are easier to collect. Rare drops are personal and random.','Los comunes son más fáciles. Los raros salen al azar para cada persona.'],
- ['home','.journey23','Tap your avatar to customize it.','Toca tu avatar para personalizarlo.'],
- ['settings','#extra .jump197','Add or remove a location for private stories. It never affects your odds.','Añade o quita tu ubicación para relatos privados. No cambia la probabilidad.']
- ].filter((x,j)=>onlyCircle===true?j<4:x[0]!=='arcade'||!simple251())
+ ['home','.bell23','Your private alerts for gifts, requests and discoveries.','Avisos privados de regalos, solicitudes y hallazgos.'],
+ ].filter((x,j)=>onlyCircle===true?j>=8:x[0]!=='arcade'||!simple251())
  let i=0,mask=node30('div',document.body,'shade30'),tip=node30('div',document.body,'tip30'),target
  tip.role='dialog';tip.setAttribute('aria-modal','true')
  function finish(){$('circleDemo37')?.remove();window.removeEventListener('resize',position);window.removeEventListener('scroll',position,true);document.removeEventListener('keydown',keys,true);mask.remove();tip.remove();section24=0;tab(start);window.scrollTo(0,0)}
@@ -6472,11 +6473,11 @@ function tour30(onlyCircle=false){
  }
  function draw(){
  let [page,q,en,es]=steps[i];section24=q.includes('store')?1:0;pick24=null;$('circleDemo37')?.remove();tab(page)
- if(i===1||i===2){
+ if(q==="#circleLink"&&i>=(onlyCircle===true?1:9)){
  let demo=node30('section',document.body,'circle32');demo.id='circleDemo37';demo.inert=true;$('circleLink').after(demo)
  demo.style.cssText='padding:10px;border-radius:16px;background:var(--paper30);color:var(--ink30);width:fit-content;max-width:100%'
  node30('small',demo,'',vt('Cloud Circle · Example','Cloud Circle · Ejemplo'))
- if(i===1){let row=node30('div',demo,'id32');node30('small',row,'','Cloud ID · CLD-•••••');button194(row,vt('Copy','Copiar'),()=>{});button194(demo,vt('+ Add friend','+ Añadir amigo'),()=>{})}
+ if(i===(onlyCircle===true?1:9)){let row=node30('div',demo,'id32');node30('small',row,'','Cloud ID · CLD-•••••');button194(row,vt('Copy','Copiar'),()=>{});button194(demo,vt('+ Add friend','+ Añadir amigo'),()=>{})}
  else{node30('h3',demo,'',vt('Friends','Amigos'));action32(demo,'Nova   ›',()=>{});node30('small',demo,'',vt('Collectibles · Share free time','Coleccionables · Compartir horario libre'))}
  q='#circleDemo37'
  }
@@ -6509,7 +6510,7 @@ async function buy30(kit,btn){
  }
 }
 
-</script><script src="planner32.js?v=308"></script><script src="qr32.js"></script><script src="circle32.js?v=308"></script><script src="friends32.js?v=308"></script><script src="arcade36.js?v=308"></script><script>
+</script><script src="planner32.js?v=310"></script><script src="qr32.js"></script><script src="circle32.js?v=310"></script><script src="friends32.js?v=310"></script><script src="arcade36.js?v=310"></script><script>
 initCloud19();
 
 

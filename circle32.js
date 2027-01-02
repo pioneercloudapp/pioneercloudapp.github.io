@@ -11,7 +11,7 @@ let sending32=false
 async function circle32(view=''){
  let [d,p]=sheet32('Cloud Circle');d.classList.add('circle32')
  if(!user19){node30('p',p,'',vt('Cloud Circle is optional. Sign in to connect with friends. Your planner works without it.','Cloud Circle es opcional. Inicia sesión para conectar con amigos. Tu agenda funciona sin activarlo.'));return}
- let gen=generation,me,panel39='friends'
+ let gen=generation,me,panel39=view==='shares'?'slots':view==='gifts'?'gifts':'friends'
  async function run(op='list',args={}){
  if(sending32)return
  try{sending32=true;const data=await call32(op,args);if(!d.open||gen!==generation)return;me=data;put30('participate',!!me.enabled);draw()}
@@ -19,20 +19,33 @@ async function circle32(view=''){
  }
  function draw(){
  p.replaceChildren()
- privacy37(p);if(me.enabled)links37(me)
+ if(me.enabled)links37(me);else privacy37(p)
  if(!me.enabled){
  node30('p',p,'',vt('Optional. Friends you approve see your chosen name, Cloud ID, look, decorations, and discovered game and mystery collectibles. People you invite see your name and ID. Your planner stays private.','Es opcional. Los amigos que aceptes verán tu nombre, Cloud ID, avatar, adornos y coleccionables de juegos y misterio descubiertos. Los invitados verán tu nombre e ID. Tu agenda es privada.'))
  let name=field32(p,vt('Display name','Nombre visible'),'text',s.prefs.avatar?.nickname248||'');name.maxLength=30
  action32(p,vt('Join Cloud Circle','Activar Cloud Circle'),()=>name.value.trim()&&run('join',{name:name.value.trim()}));return}
- profile32(p,{...me,look:{avatar:{...s.prefs.avatar,reward244:null,snow30:false},wear:kit24().wear.filter(i=>!isBanner37(i)||s.prefs.socialBanner37===true)}},true)
- let row=node30('div',p,'row32 tabs39')
+ let hero=node30('div',p,'self41');profile32(hero,{...me,look:{avatar:{...s.prefs.avatar,reward244:null,snow30:false},wear:kit24().wear.filter(i=>!isBanner37(i)||s.prefs.socialBanner37===true)}},true)
+ let row=node30('div',p,'row32 tabs39'),render41=k=>{panel39=k;draw();d.scrollTop=0}
  let pending39=me.links.filter(x=>x.status!=='friends').length
- for(let [key,title] of [['friends',vt('Friends','Amigos')],['add',vt('Add friend','Añadir')],['requests',vt('Requests','Solicitudes')+(pending39?' · '+pending39:'')]]){
- let b=button194(row,title,()=>{panel39=key;draw()});b.setAttribute('aria-pressed',key===panel39)}
- button194(row,'•••',settings).setAttribute('aria-label',vt('Preferences','Preferencias'))
- if(panel39==='add'){add();return}
+ for(let [key,title] of [['friends',vt('Friends','Amigos')],['requests',vt('Requests','Solicitudes')+(pending39?' · '+pending39:'')]]){
+ let b=button194(row,title,()=>render41(key));b.setAttribute('aria-pressed',key===panel39)}
+ const sub=node30('div',p,'socialTabs41')
+ for(let [k,t] of [['gifts',vt('Gifts','Regalos')],['games',vt('Challenges','Retos')],['slots',vt('Availability','Horarios')]]){
+ let b=button194(sub,t,()=>render41(k));b.dataset.panel=k;b.setAttribute('aria-pressed',panel39===k)}
+ button194(hero,'•••',settings).setAttribute('aria-label',vt('Preferences','Preferencias'))
+ let content=node30('section',p,'socialPanel41')
+ privacy37(p)
+ if(panel39==='friends')button194(content,vt('＋ Add friend','＋ Añadir amigo'),()=>render41('add')).className='add41'
+ if(panel39==='add'){add(content);return}
+ if(['gifts','games','slots'].includes(panel39)){
+ if(panel39==='slots'){action32(content,vt('Share free hours','Compartir horas libres'),()=>pickFriend32(x=>share32(x)))
+ action32(content,vt('Find a time together','Buscar una hora en común'),()=>pickFriend32(x=>share32(x,'meet')))}
+ if(panel39==='games')action32(content,vt('Challenge a friend','Retar a un amigo'),()=>pickFriend32(x=>challenge32(x)))
+ if(panel39==='gifts')action32(content,vt('Send a gift','Enviar regalo'),()=>pickFriend32(chooseGift32))
+ }
+ inbox32(content,me,d,false,panel39);if(!['friends','requests'].includes(panel39))return
  if(panel39==='requests'){
- let c=node30('section',p)
+ let c=node30('section',content)
  let pending=me.links.filter(x=>x.status!=='friends')
 
  if(!pending.length)node30('p',c,'',vt('No pending requests.','No hay solicitudes pendientes.'))
@@ -40,11 +53,11 @@ async function circle32(view=''){
  node30('small',c,'',x.status==='sent'?vt('Sent','Enviada'):vt('Received','Recibida'))
  node30('b',c,'',x.name+' · '+x.code);let line=node30('div',c,'row32')
  for(let [op,n] of x.status==='sent'?[['cancel',vt('Cancel','Cancelar')]]:[['accept',vt('Accept','Aceptar')],['decline',vt('Decline','Rechazar')],['block',vt('Block','Bloquear')]])button194(line,n,()=>{panel39='friends';run(op,{code:x.code})})}return}
- if(typeof inbox32==='function')inbox32(p,me,d,view==='shares')
+
  let friends=me.links.filter(x=>x.status==='friends')
 
- if(!friends.length)node30('p',p,'',vt('Add a friend with their Cloud ID.','Añade a un amigo con su Cloud ID.'))
- for(let x of friends)action32(p,x.name+'   ›',async()=>{
+ if(!friends.length)node30('p',content,'',vt('Add a friend with their Cloud ID.','Añade a un amigo con su Cloud ID.'))
+ for(let x of friends)action32(content,x.name+'   ›',async()=>{
  let data;try{data=await call32('profile',{code:x.code})}catch{return problem32()}
  if(!d.open)return
  let [t,c]=sheet32('Cloud Circle');t.classList.add('circle32')
@@ -54,8 +67,8 @@ async function circle32(view=''){
  for(let [op,name] of [['remove',vt('Remove friend','Eliminar amigo')],['block',vt('Block','Bloquear')]])action32(details,name,()=>{if(confirm(name+' · '+data.name+'?')){t.close();run(op,{code:x.code})}})
  })
  }
- function add(){
- let t=d,c=node30('section',p),id=field32(c,'Cloud ID','text')
+ function add(content){
+ let t=d,c=node30('section',content),id=field32(c,'Cloud ID','text')
  id.placeholder='CLD-XXXXXXXXXX';id.autocomplete='off'
  action32(c,vt('Send request','Enviar solicitud'),()=>{if(!id.value.trim())return;panel39='requests';run('request',{code:id.value.trim().toUpperCase()})})
  scan32(c,t,id)

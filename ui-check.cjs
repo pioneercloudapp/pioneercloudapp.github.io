@@ -604,7 +604,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  await page.evaluate(async()=>{user19={id:'test'};client19={rpc:window.apiTest};await circle32()})
  await page.waitForSelector('.circle32 .id32')
  await page.locator('.circle32 button').filter({hasText:'Requests'}).click()
- await page.locator('.tabs39 button').nth(1).click()
+ await page.locator('.tabs39 button').first().click();await page.locator('.add41').click()
  await page.waitForSelector('.circle32 input[placeholder^=CLD]')
  await page.locator('.tabs39 button').first().click()
  if(width===390)await shot('friends')

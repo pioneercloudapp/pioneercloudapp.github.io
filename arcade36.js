@@ -907,3 +907,67 @@ style36.textContent+='.fold40>summary{font-weight:700;cursor:pointer;padding:12p
 
 
 style36.textContent+='.memory38 a{display:block;margin:8px 0;line-height:1.45;text-underline-offset:3px;color:var(--primary)}.memory38 small{display:block}.memory38 details summary{cursor:pointer;padding:8px 0}'
+
+function circleDock41(){
+ document.querySelector('.social40')?.remove()
+ let dock=document.createElement('button')
+ dock.className='social40';dock.type='button';dock.title='Cloud Circle';dock.setAttribute('aria-label','Cloud Circle')
+ dock.onclick=()=>circle32()
+ dock.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 45C1 44 2 25 14 24C16 9 40 5 45 23C61 23 60 45 47 45Z" fill="#d2defb" stroke="#54345f" stroke-width="2"/><path fill="#fff" d="M15 40C4 39 4 26 17 26C20 10 40 11 43 26C56 25 57 40 46 40Z"/><path stroke="#533657" stroke-width="3" stroke-linecap="round" fill="none" d="M20 29v2m14-2v2M25 33q2 3 5 0"/><path d="M39 33h15q7 0 7 7v5q0 7-7 7h-5l-8 6v-6q-8 0-8-7v-5q0-7 6-7" fill="#834899" stroke="#fff" stroke-width="2"/><path stroke="white" stroke-linecap="round" stroke-width="3" d="M41 43h.1m6 0h.1m6 0h.1"/></svg>'
+ $('arc24').after(dock)
+}
+function animate41(el,keyframes,ms=155){
+ if(!el?.isConnected||matchMedia('(prefers-reduced-motion: reduce)').matches||el.closest('#play24'))return
+ return el.animate(keyframes,{duration:ms,easing:'cubic-bezier(.21,.75,.28,1)'})
+}
+document.addEventListener('toggle',e=>{
+ const b=e.target
+ if(b.open&&b.matches('details'))for(let child of [...b.children].slice(1,12))animate41(child,[{opacity:.35,translate:'0 -4px'},{opacity:1,translate:'none'}])
+},true)
+document.addEventListener('click',e=>{
+ if(e.target.closest('.playing31,#play24'))return
+ if(e.target.closest('#tabs'))requestAnimationFrame(()=>animate41(active==='home'?$('app'):$('extra'),[{opacity:.45,translate:'0 5px'},{opacity:1,translate:'none'}]))
+},true)
+style36.textContent+=`
+body{font-kerning:normal;text-rendering:optimizeLegibility}
+body :is(h1,h2,h3){letter-spacing:-.022em;text-wrap:balance}
+body :is(.card30,.modal17,.dash23 .score23,#arc24,.mini198,.util32 .item32){border-color:color-mix(in srgb,currentColor 13%,transparent);box-shadow:0 7px 22px #1a0b2510,inset 0 1px #ffffff09}
+body :is(.card30,.modal17,.score23,#arc24){background-image:linear-gradient(135deg,color-mix(in srgb,var(--primary) 5%,transparent),transparent 55%);border-radius:21px}
+body :is(button,select,summary){-webkit-tap-highlight-color:transparent}
+body select{border-radius:13px}
+body :is(button,summary,select):focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+body #extra>button.social40{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(100px + env(safe-area-inset-bottom));width:61px;height:61px;min-width:61px;border:2px solid #fff9;border-radius:50%;padding:3px;z-index:29;background:linear-gradient(135deg,color-mix(in srgb,var(--primary) 42%,white),var(--primary));box-shadow:0 7px 19px #21102c47,inset 0 2px 4px #ffffff88}
+body #extra>button.social40 svg{display:block;width:100%;height:100%}
+body #extra>button.social40.unread37:after{background:#ee305e;border:2px solid white;top:0;right:0}
+body:has(#play24,.tip30,dialog[open]) .social40{display:none!important}
+@media(min-width:780px){body #extra>button.social40{bottom:32px;right:24px}}
+body #extra:has(>.social40){padding-bottom:100px}
+body dialog.circle32 .self41{display:grid;grid-template-columns:78px 1fr auto;align-items:center;gap:5px 10px;position:relative}
+body dialog.circle32 .self41 .look32{grid-row:1/3;margin:0;max-width:78px;width:100%}
+body dialog.circle32 .self41 h2{margin:0;text-align:left;font-size:20px;overflow-wrap:anywhere}
+body dialog.circle32 .self41 .id32{grid-column:2/-1;grid-row:2;justify-content:start;gap:4px;margin:0}
+body .self41 .id32 :is(select,button){font-size:13px;margin:0;padding:6px;min-height:36px}
+body dialog.circle32 .self41>button{grid-area:1/3;margin:0;padding:6px}
+body dialog.circle32 .tabs39,body .socialTabs41{display:flex;gap:5px;margin:5px 0}
+body dialog.circle32 .tabs39{margin-top:18px}
+body dialog.circle32 :is(.tabs39,.socialTabs41) button{flex:1;min-width:0;font-size:14px;margin:0;line-height:1.25;min-height:43px;padding:6px 2px;border-radius:12px;overflow-wrap:anywhere}
+body dialog.circle32 :is(.tabs39,.socialTabs41) button[aria-pressed=true]{background:var(--primary);color:#17151d;font-weight:bold}
+body .socialPanel41{margin:16px 0}
+body .socialPanel41 .add41{font-weight:650;color:var(--primary);border:0;background:transparent}
+body .event41{border:1px solid #9994;border-radius:15px;padding:12px;margin:9px 0}
+body .event41 summary{font-weight:650;cursor:pointer}
+body .socialPanel41+.privacy37{opacity:.86;font-size:14px}
+body .socialPanel41 .count41{font-weight:750}
+@media(prefers-reduced-motion:no-preference){
+@keyframes appear41{from{opacity:.15;scale:.975;translate:0 6px}to{opacity:1;scale:1;translate:none}}
+@keyframes glow41{from{filter:brightness(1.35);scale:.94}to{filter:brightness(1);scale:1}}
+body dialog[open].modal17,body :is(.socialPanel41,.receipt251,.mirror30 svg,.portrait30>svg,.detail222,.chips30 .selected){animation:appear41 .17s ease-out}
+body dialog[open]::backdrop{animation:fade41 .15s ease-out}
+@keyframes fade41{from{opacity:0}to{opacity:1}}
+body :is(.detail222>svg,.gift41 .look32,.options30 button[aria-pressed=true],.swatch31 button[aria-pressed=true]){animation:glow41 .27s ease-out}
+body:not(:has(#play24)) :is(button,select,summary){transition:scale .1s ease,background-color .16s,border-color .16s,box-shadow .16s}
+body:not(:has(#play24)) button:active{scale:.975}
+}
+`
+
+style36.textContent+='@media(prefers-reduced-motion:no-preference){@supports(transition-behavior:allow-discrete){body dialog.modal17{opacity:0;scale:.986;transition:opacity .11s,scale .11s,display .11s allow-discrete,overlay .11s allow-discrete}body dialog.modal17[open]{opacity:1;scale:1}}}'
