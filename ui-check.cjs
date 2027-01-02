@@ -200,6 +200,31 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  await page.reload();await page.waitForSelector('.dash23');await page.waitForTimeout(550)
  assert.equal(await page.locator('.welcome40').count(),0)
 
+ await page.evaluate(()=>{
+  window.keepHistory40=s.discovery23;s.discovery23=[{id:10,act:1,date:'2027-01-01'}];discover40(10)
+ })
+ await page.locator('dialog[open] .memory38').waitFor()
+ assert.match(await page.locator('dialog[open] .memory38').innerText(),/Renaissance/)
+ if(width===390)await shot('velvet')
+ await page.getByText('View collectible',{exact:true}).click()
+ await page.getByText('View collection',{exact:true}).click()
+ await page.locator('.book30').waitFor()
+ await page.evaluate(()=>{clearDialogs32();s.discovery23=window.keepHistory40
+ if(!local30('alerts',[]).some(x=>x.ref==='find:10'))throw Error('discovery missing')
+ let mount=node30('div',document.body);mount.id='sample40';mount.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);width:360px;background:#2a202e'
+ for(let look of ['Male','Female'])for(let hair of [...new Set([...Object.keys(mens40),...Object.keys(cuts30),...avGroups18[Object.keys(avGroups18).find(k=>avGroups18[k].hair)].hair])]){
+  for(let w of [[],[25],[26],[35],[27,28,29],[45]]){
+   let body={...avatarDefaults18,look,hair,headphones:true,earrings:'Hoops',bow:true,glasses:'Round glasses'}
+   let svg=dress24(body,w)
+   if(!svg.includes('<svg')||svg.includes('NaN')||svg.includes('<!--hair40-->'))throw Error('layers '+hair)
+  }
+ }
+ for(let hair of ['Low taper','Curtain part','Curl fade','Tousled fringe','Surfer layers','Coastal flow','Wolf cut','Half up','Layered','Messy waves','Long','Short']){
+ let j=mount.children.length
+ mount.insertAdjacentHTML('beforeend',dress24({...avatarDefaults18,look:j<6?'Male':'Female',hair,headphones:j%3===0,hat:j===7?'Cap':'None',bow:j===8,earrings:'Hoops'},j===11?[26,28]:j===10?[25,27]:j%3===1?[29]:[28]))}
+ })
+ if(width===390)await shot('samples',page.locator('#sample40'))
+ await page.evaluate(()=>document.querySelector('#sample40').remove())
  async function shot(name,loc=page){let buf=await loc.screenshot({type:'jpeg',quality:68});let data=buf.toString('base64');for(let i=0;i<data.length;i+=3000)console.log('SHOT'+name+' '+data.slice(i,i+3000))}
  await page.evaluate(()=>{
  for(let l of [0,1]){let past=[];for(let i=0;i<130;i++){let w=randomWord26(l);assertWord(!bank26(l).includes(w)&&!past.slice(-40).includes(w));past.push(w)}}
@@ -558,6 +583,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  await page.reload();await page.waitForSelector('.dash23')
  await page.evaluate(()=>{if(s.prefs.avatar.crown37!==16||!s.prefs.avatar.shade37)throw Error('save pieces');tab('style197')})
  assert.deepEqual(await page.locator('.illustration-fields select').evaluateAll(nodes=>nodes.map(x=>x.options.length)),[21,21])
+ if(width===390)await shot('folds')
  await page.locator('.planner40 > summary').click()
  await page.locator('.plannerGroup37').selectOption({index:1})
  await page.locator('.colors37 input').nth(4).evaluate(i=>{i.value='#134bad';i.dispatchEvent(new Event('change'))})

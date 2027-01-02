@@ -366,7 +366,7 @@ function fashion37(w){
  let top=w.includes(40)?'<g stroke="#873c59" stroke-linejoin="round"><path d="M10 140Q12 108 39 104L54 101Q70 120 86 101L101 104Q128 108 130 140Z" fill="#f5dfcb"/><path d="M9 140Q6 100 43 101L50 97Q56 113 93 140H30L31 126L28 140Z" fill="#d86181"/><path d="M131 140Q132 102 99 101L90 97Q83 115 40 140H108L109 126L113 140Z" fill="#ed8197"/><path d="M45 100Q49 110 71 123M94 100Q87 115 48 139" stroke="#ffd5de" stroke-width="4" fill="none"/><path d="M54 132Q37 116 36 129Q36 138 54 132Q75 138 68 125Q65 120 54 132L42 141M54 132L65 141" fill="#fff0db"/><path d="M17 125L23 111M122 124L118 112" stroke="#ffbbc8" stroke-width="3"/></g>':''
  return top+(w.includes(41)?'<path d="M48 103Q69 144 92 103" fill="none" stroke="#885535" stroke-width="3"/><path d="M48 102Q69 143 92 102" fill="none" stroke="#ffe798" stroke-width="2"/><ellipse cx="70" cy="128" rx="6" ry="8" fill="#92d9d3" stroke="#ffdf80" stroke-width="2.5"/><circle cx="68" cy="125" r="2" fill="white"/>':'')
 }
-function dual37(a,w){return w.some(i=>[2,7,25,26].includes(i))||/wave|wavy|layer|long|bun|curl|braid|pony|wolf|half|claw/i.test(a.hair||'')}
+function dual37(a,w){return w.some(i=>[2,7,25,26,45].includes(i))||/wave|wavy|layer|long|bun|curl|braid|pony|wolf|half|claw/i.test(a.hair||'')}
 let shadeId37=0
 function ombre37(a,w,svg){
  const tint=a.shade37||({Honey:'#f4c477',Lilac:'#c096ec',Silver:'#deddee'})[a.lights30],base=a.hairColor||'#663e38'
@@ -610,9 +610,10 @@ function story38(d,i,demo=false){
  let stamp=new Date(day+'T12:00:00').toLocaleDateString(vt('en-US','es-US'),{dateStyle:'long'})
  const place=entry?.i===i?entry.place?.filter(Boolean).reverse().join(', '):''
  node30('small',box,'',vt('Only you · ','Solo tú · ')+stamp)
+ if(place)node30('small',box,'',place)
  fact40(box,day,i)
  let memo=node30('details',box);node30('summary',memo,'',entry?.note?vt('My memory','Mi recuerdo'):vt('Add a memory','Añadir un recuerdo'))
- let field=field32(memo,vt('A memory of the day','Un recuerdo del día'),'text',entry?.note||'')
+ let field=field32(memo,vt('A memory of the day','Un recuerdo del día'),'text',entry?.i===i?entry.note||'':'')
  field.placeholder=vt('Weather, a local event or a small moment…','El clima, un evento local o un momento…');field.maxLength=180
  field.onchange=()=>{if(!d.isConnected||!won212().includes(i))return;let s1=local30('memories38',{});put30('memories38',{...s1,days:{...s1.days,[day]:{...s1.days?.[day],i,note:field.value.trim()}}})}
  node30('small',memo,'',vt('Saved only in this browser.','Solo se guarda en este navegador.'))
@@ -884,9 +885,10 @@ function fact40(box,day,i){
  let full=[22,20,22,20,20,18,18,17,15,15,13,13].map((n,j)=>Date.UTC(2027,j,n)).find(v=>v>=date)
  if(y===2027&&full){
  let n=(full-date)/86400000
+ if(day==='2027-01-01')node30('p',box,'',vt('One day later, Earth reached its closest point to the Sun for the year.','Un día después, la Tierra alcanzó su punto más cercano al Sol de ese año.'))
  let a=node30('a',box,'',vt('Full moon · ','Luna llena · ')+new Date(full).toLocaleDateString(vt('en-US','es-US'),{timeZone:'UTC',dateStyle:'long'})+' (EST)')
  a.href='https://astropixels.com/almanac/almanac21/almanac2027est.html';a.target='_blank';a.rel='noreferrer'
- node30('p',box,'',n?vt('Your discovery came this many days before the full moon: ','Días entre tu hallazgo y la luna llena: ')+n:vt('The Moon reached its full phase that day.','Ese día hubo luna llena.'))
+ node30('p',box,'',n?vt(n===1?'The Moon was full the next day.':'The full moon came '+n+' days after your discovery.',n===1?'Hubo luna llena al día siguiente.':'Hubo luna llena '+n+' días después de tu hallazgo.'):vt('The Moon reached its full phase that day.','Ese día hubo luna llena.'))
  }else if(Number.isFinite(date)){
  let n=1+(date-Date.UTC(y,0,1))/86400000
  node30('p',box,'',vt('Day ','Día ')+n+vt(' of ',' de ')+(Date.UTC(y+1,0,1)-Date.UTC(y,0,1))/86400000+' · '+y)
