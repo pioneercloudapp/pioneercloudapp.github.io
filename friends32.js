@@ -21,7 +21,7 @@ async function begin32(j,practice,event){
  let gen=generation,requested=j===10?1:choice31
  try{
  if(!await ready253(gen)||active!=='arcade'||gen!==generation||$('play24'))throw Error()
- let session=await wallet32(event?'joinGame':'start',{game:j,level:requested,event,edition:36})
+ let session=await wallet32(event?'joinGame':'start',{game:j,level:requested,event,edition:36,version:40})
  if(active!=='arcade'||gen!==generation)return
  choice31=session.level;session.moves='';session.event=event
  play24(session.game,true,practice,session)
@@ -61,8 +61,8 @@ function challenge32(x,match){
  if(confirm(vt('Challenge ','Retar a ')+x.name+' · '+gameTitle24(match.game)+' · '+labels30()[match.level]+' · '+match.score+'?'))send32('challenge',{token:match.token,code:x.code},()=>{lastRound32=null;alert(vt('Challenge sent · 48 hours','Reto enviado · 48 horas'))})
  }else{
  let [t,p]=sheet32(vt('Challenge','Reto'));node30('p',p,'',vt('Play first. Send your score from the results screen. Both players get the same sequence and level.','Juega y envía la puntuación desde el resultado. Ambos reciben la misma secuencia y nivel.'))
- if(lastRound32?.owner===user19.id&&[17,18].includes(lastRound32.game))action32(p,vt('Use last score · ','Usar último resultado · ')+gameTitle24(lastRound32.game)+' · '+lastRound32.score,()=>challenge32(x,lastRound32))
- for(let j of [17,18])action32(p,gameTitle24(j),()=>{intended39={x,game:j,owner:user19.id};clearDialogs32();section24=0;tab('arcade');play24(j)})}
+ if(lastRound32?.owner===user19.id&&[6,11,17,18,21].includes(lastRound32.game))action32(p,vt('Use last score · ','Usar último resultado · ')+gameTitle24(lastRound32.game)+' · '+lastRound32.score,()=>challenge32(x,lastRound32))
+ for(let j of [6,11,21,17,18])action32(p,gameTitle24(j),()=>{intended39={x,game:j,owner:user19.id};clearDialogs32();section24=0;tab('arcade');play24(j)})}
 }
 function ranges32(slots){
  let ranges=[];for(let i=0;i<48;i++)if(slots[i]===1){let a=i;while(slots[i+1]===1)i++;ranges.push(Array.from({length:i-a+1},(_,k)=>a+k))}return ranges
@@ -86,11 +86,10 @@ let rows=node30('div',p),days=new Map(),status=node30('p',p)
  chosen=days.get(day.value)
  let saved=local30('hours-'+day.value,[])
  for(let range of ranges32(saved)){let c=field32(rows,describe32(range),'checkbox',range.every(i=>chosen.has(i)));c.onchange=()=>{for(let id of range)c.checked?chosen.add(id):chosen.delete(id);status.textContent=summary()}}
- let a=field32(rows,vt('From','Desde'),'time'),b=field32(rows,vt('Until','Hasta'),'time')
- a.step=b.step=1800
+ let hours=Array.from({length:48},(_,i)=>clock37(i*30)),a=select32(rows,vt('From','Desde'),[vt('From','Desde'),...hours],()=>{}),b=select32(rows,vt('Until','Hasta'),[vt('Until','Hasta'),...hours.slice(1),clock37(1440)],()=>{})
  action32(rows,vt('Add times','Añadir horas'),()=>{
- let i=a.valueAsNumber/1800000,j=b.valueAsNumber/1800000|| (b.value==='00:00'?48:NaN)
- if(!Number.isInteger(i)||!Number.isInteger(j)||j<=i||saved.slice(i,j).includes(2)){status.textContent=vt('Choose free half-hour slots, start before end.','Elige medias horas libres en orden.');return}
+ let i=+a.value-1,j=+b.value
+ if(i<0||!Number.isInteger(i)||!Number.isInteger(j)||j<=i||saved.slice(i,j).includes(2)){status.textContent=vt('Choose free half-hour slots, start before end.','Elige medias horas libres en orden.');return}
  for(;i<j;i++)chosen.add(i)
  day.onchange()})
  action32(rows,vt('Clear this date','Borrar esta fecha'),()=>{chosen.clear();day.onchange()})

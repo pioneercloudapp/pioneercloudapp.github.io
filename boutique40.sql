@@ -1,3 +1,47 @@
+alter table pc_circle.sessions32 add column verified40 boolean not null default false;
+create function pc_circle.replay40(g int,l int,seed bigint,moves text,elapsed numeric) returns int language plpgsql set search_path='' as $$
+declare
+ v jsonb; steps jsonb; n int:=0; score int:=0; prior int:=0; points int; t float8; u float8; b float8; q float8; r float8; nexttime float8:=0;
+ wx float8:=20; width float8:=60; x float8; w float8; delta float8; overlap1 float8; cut float8;
+begin
+ if moves is null or length(moves)>80000 then raise exception 'moves';end if;
+ steps:=coalesce(nullif(moves,'')::jsonb,'[]');
+ if jsonb_typeof(steps)<>'array' or jsonb_array_length(steps)>4000 then raise exception 'replay';end if;
+ for v in select value from jsonb_array_elements(steps) loop
+ if g=6 then
+ if n>=18 or score=200 or jsonb_array_length(v)<>2 then raise exception 'throws';end if;
+ x:=(v->>0)::float8;u:=(v->>1)::float8;
+ if x is null or u is null then raise exception 'aim';end if;
+ r:=sqrt(x*x+u*u);
+ points:=(array[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5])[1+floor((atan2(u,x)+pi()*2.55)*10/pi())::int%20];
+ points:=case when r<=6 then 50 when r<15 then 25 when r>120 then 0 when r>=111 then 2*points when r between 65 and 75 then 3*points else points end;
+ if n%3=0 then prior:=score;end if;
+ n:=n+1;score:=score+points;
+ if score>200 then score:=prior;n:=n+(3-n%3)%3;end if;
+ if elapsed<n*.4 then raise exception 'timing';end if;
+ elsif g=11 then
+ t:=(v->>0)::float8;u:=(v->>1)::float8;b:=(v->>2)::float8;
+ if t is null or u is null or b is null or t<nexttime or t>30 or abs(u)>152.26 or b not between -707 and -563.49 then raise exception 'trajectory';end if;
+ nexttime:=t+1.25;
+ if b*b>=336600 then
+ q:=(-b+sqrt(b*b-336600))/850;
+ if t+q<=30 and abs(u*q-sin((t+q)*(array[0,.8,.98,1.12])[l+1])*(array[0,43,60,72])[l+1])<31-l*3 then score:=score+15;end if;
+ end if;
+ elsif g=21 then
+ x:=(v#>>'{}')::float8;
+ w:=least(66,greatest(15,(40+width*.23)*(array[.82,.96,1.08,.7,.91,1.1,.63,.88,1.15,.54,.82,1.18])[l*3+1+((seed*48271+(score::bigint+1)*69623)%2147483647%3)::int]));
+ if x is null or x<-.0001 or x+w>100.0001 then raise exception 'floor';end if;
+ delta:=x+w/2-wx-width/2;overlap1:=least(x+w,wx+width)-greatest(x,wx);
+ if overlap1<=0 then raise exception 'miss';end if;
+ if abs(delta)<5-l then x:=greatest(0,least(100-w,wx+(width-w)/2));cut:=0;
+ else cut:=greatest(0,w-overlap1-13+2*l)*.45;end if;
+ wx:=x+case when delta<0 then cut else 0 end;width:=w-cut;score:=score+1;
+ if score*.21>elapsed+.21 then raise exception 'timing';end if;
+ else raise exception 'game';end if;
+ end loop;
+ return score;
+end;$$;
+revoke all on function pc_circle.replay40(int,int,bigint,text,numeric) from public,anon,authenticated;
 create table pc_game_private.calendar40(day date primary key, answer text not null);
 create table pc_game_private.guests40(day date, token uuid, guesses text[] not null default '{}',primary key(day,token));
 revoke all on pc_game_private.calendar40,pc_game_private.guests40 from public,anon,authenticated;
@@ -181,7 +225,7 @@ begin
  elsif op='revoke' and e.sender=u and e.kind in ('meet','share') or op='decline' and e.kind in ('meet','challenge') and e.recipient=u and e.status='pending' then
  delete from pc_circle.events32 where id=e.id;return '{"ok":true}';
  elsif op='challenge' then
- select * into source1 from pc_circle.sessions32 where id=(args->>'token')::uuid and player=u and sessions32.g in(17,18) and finalized>now()-interval '24 hours' and reply is null and score>0;
+ select * into source1 from pc_circle.sessions32 where id=(args->>'token')::uuid and player=u and (sessions32.g in(17,18) or (sessions32.g in(6,11,21) and verified40)) and finalized>now()-interval '24 hours' and reply is null and score>0;
  if not found then raise exception 'no verified result';end if;
  insert into pc_circle.events32(sender,recipient,ref,kind,expiry) values(u,v,source1.id,op,now()+interval '48 hours');return '{"ok":true}';
  end if;
@@ -200,12 +244,13 @@ begin
  if e.kind<>'challenge' or e.status<>'pending' or e.recipient<>u then raise exception 'challenge only';end if;
  select * into source1 from pc_circle.sessions32 where id=e.ref;
  g:=source1.g;l:=source1.l;
+ if g in(6,11,21) and coalesce(args->>'version','')<>'40' then raise exception 'update required';end if;
  update pc_circle.events32 set status='playing' where id=e.id;
  else g:=(args->>'game')::int;l:=(args->>'level')::int;end if;
  if g is null or g not in(0,1,2,3,5,6,7,8,10,11,12,13,15,16,17,18,19,21,22) or l is null or l not between 0 and 3 then raise exception 'unknown game';end if;
  if exists(select 1 from pc_circle.sessions32 where player=u and started>clock_timestamp()-interval '750 milliseconds') then raise exception 'too soon';end if;
  update pc_circle.sessions32 set finalized=clock_timestamp(),score=null where player=u and finalized is null;
- insert into pc_circle.sessions32(player,g,l,seed,reply,grid36) values(u,g,l,coalesce(source1.seed,1+floor(random()*2147483645)::bigint),e.id,case when g=18 then coalesce(source1.grid36,case when args->>'edition'='36' then 11 else 14 end) else 14 end) returning * into r;
+ insert into pc_circle.sessions32(player,g,l,verified40,seed,reply,grid36) values(u,g,l,coalesce(args->>'version','')='40',coalesce(source1.seed,1+floor(random()*2147483645)::bigint),e.id,case when g=18 then coalesce(source1.grid36,case when args->>'edition'='36' then 11 else 14 end) else 14 end) returning * into r;
  return jsonb_build_object('token',r.id,'seed',r.seed,'grid36',r.grid36,'game',g,'level',l);
  elsif op in ('gift','buy','bundle') then
  if op='bundle' then
@@ -234,7 +279,9 @@ begin
  elsif op='finish' then
  g:=r.g;l:=r.l;points:=(args->>'score')::int;elapsed:=extract(epoch from clock_timestamp()-r.started);
  if points is null or points<0 or points>least(100000,elapsed*140+100) or (points>0 and elapsed<0.5) then raise exception 'score';end if;
- if g=18 and r.grid36=11 then
+ if r.verified40 and g in(6,11,21) then
+ if points is distinct from pc_circle.replay40(g,l,r.seed,args->>'moves',elapsed) then raise exception 'mismatch';end if;
+ elsif g=18 and r.grid36=11 then
  if points<>pc_circle.snake36(g,r.seed,args->>'moves',elapsed,l) then raise exception 'mismatch';end if;
  elsif g in(17,18) and points<>pc_circle.replay32(g,r.seed,args->>'moves',elapsed,l) then raise exception 'mismatch';end if;
  if g=10 and points not in (0,100) or g=19 and points>1 or g=12 and points>5 or g=22 and points>elapsed or g=21 and points>elapsed*5+1 or g=13 and points>elapsed*20+1 or g=6 and points>200 or g=15 and points>(l+2)^2 then raise exception 'invalid score';end if;

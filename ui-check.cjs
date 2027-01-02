@@ -130,6 +130,15 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  let {token}=await game(1,'start',{game:g,level:3,rev:await rev(1)});await age()
  assert.equal((await game(1,'finish',{token,score,attempt})).pay,pay)
  await assert.rejects(game(1,'finish',{token,score,attempt}))}
+ 
+ for(let [game40,steps40,result40] of [[6,[[0,0],[0,-70]],110],[11,[[1,0,-650]],15],[21,[20,22],2]]){
+  let {token}=await game(1,'start',{version:40,game:game40,level:0,rev:await rev(1)});await age()
+  let moves=JSON.stringify(steps40)
+  await assert.rejects(game(1,'finish',{token,moves,score:result40+1}))
+  await game(1,'finish',{token,moves,score:result40})
+  await game(1,'challenge',{...to,token})
+ }
+ 
  console.log('Social interactions, private intersection, wallet, challenge and milestones passed')
  await exec("reset role;begin")
  let offer=(await db.query("with a as (select floor(extract(epoch from ((now() at time zone 'America/New_York')-timestamp '1970-01-05 18:00'))/604800)::int w) select i,pc_circle.price32(i,w) price from a cross join lateral unnest(pc_circle.stock32(w,false)) i where i between 36 and 39 limit 1")).rows[0]
@@ -547,7 +556,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  await page.reload();await page.waitForSelector('.dash23')
  await page.evaluate(()=>{if(s.prefs.avatar.crown37!==16||!s.prefs.avatar.shade37)throw Error('save pieces');tab('style197')})
  assert.deepEqual(await page.locator('.illustration-fields select').evaluateAll(nodes=>nodes.map(x=>x.options.length)),[21,21])
- await page.locator('.planner40 summary').click()
+ await page.locator('.planner40 > summary').click()
  await page.locator('.plannerGroup37').selectOption({index:1})
  await page.locator('.colors37 input').nth(4).evaluate(i=>{i.value='#134bad';i.dispatchEvent(new Event('change'))})
  assert.equal(await page.evaluate(()=>categories29()[4][1]),'#134bad')
@@ -582,6 +591,10 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  await peer.locator('.circle32 .item32').filter({hasText:'A'}).first().click()
  await peer.waitForSelector(':nth-match(.circle32 .id32,2)')
  await peer.locator('.shelf38 summary').click();assert.match(await peer.locator('.shelf38').innerText(),/Pearl moon/)
+ await peer.evaluate(async()=>{clearDialogs32();await refreshCircle32()})
+ await peer.getByText('Claim Gift',{exact:true}).first().click()
+ await peer.getByText(/Find it in Arcade/).waitFor()
+ assert.ok((await inbox(2)).find(x=>x.kind==='gift').claimed)
  await peer.close();console.log('Separate second account and browser profile passed')
  }
  

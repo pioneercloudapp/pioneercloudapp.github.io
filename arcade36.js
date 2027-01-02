@@ -120,7 +120,7 @@ function tower31(stage,hint,l,api){
  make(0,20,60)
  function spawn(){
  const widths=[[.82,.96,1.08],[.7,.91,1.1],[.63,.88,1.15],[.54,.82,1.18]][l]
- w=Math.min(66,Math.max(15,(40+base.w*.23)*widths[Math.floor(Math.random()*3)]))
+ w=Math.min(66,Math.max(15,(40+base.w*.23)*widths[api.session?(api.session.seed*48271+(api.score+1)*69623)%2147483647%3:Math.floor(Math.random()*3)]))
  dir=api.score%2?-1:1;x=dir<0?100-w:0;moving=make(api.score+1,x,w)
  deck.style.transform='translateY('+Math.max(0,api.score-5)*32+'px)'
  }
@@ -130,6 +130,7 @@ function tower31(stage,hint,l,api){
  let mid=x+w/2,delta=mid-base.x-base.w/2,perfect=Math.abs(delta)<[5,4,3,2][l],overlap=Math.min(x+w,base.x+base.w)-Math.max(x,base.x)
  if(overlap<=0){
  moving.animate([{transform:'translateY(0)'},{transform:'translateY(380px) rotate(18deg)'}],{duration:410,fill:'forwards'});locked=Infinity;api.later(()=>api.end(api.score),425);return}
+ if(api.session)api.session.moves=JSON.stringify([...JSON.parse(api.session.moves||'[]'),x])
  if(perfect)x=Math.max(0,Math.min(100-w,base.x+(base.w-w)/2))
  let cut=perfect?0:Math.max(0,w-overlap-[13,11,9,7][l])*.45
  if(delta<0)x+=cut
