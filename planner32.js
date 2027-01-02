@@ -173,7 +173,7 @@ function notices32(){
  for(let x of items){
  let row=node30('div',p,'row32')
  action32(row,(x.read?'':'● ')+x.msg+' · '+new Date(x.at).toLocaleString(vt('en-US','es-US'),{hour12:true}),()=>{
- x.read=true;update();d.close();if(x.kind==='plan')review39(x.id);else if(x.ref)goDate32(x.ref);else if(x.kind==='shop'){section24=1;pick24=null;tab('arcade')}else if(x.kind==='circle'&&typeof circle32==='function')circle32();else book30()})
+ x.read=true;update();d.close();if(x.kind==='plan')review39(x.id);else if(x.ref?.startsWith?.('gift:'))giftView40(x.ref.slice(5));else if(x.ref?.startsWith?.('find:'))info222(100+Number(x.ref.slice(5)));else if(x.ref)goDate32(x.ref);else if(x.kind==='shop'){section24=1;pick24=null;tab('arcade')}else if(x.kind==='circle'&&typeof circle32==='function')circle32();else book30()})
  button194(row,'✓',()=>{x.read=true;update()});button194(row,'×',()=>{items=items.filter(v=>v!==x);update()})}
  if(items.some(v=>v.read))action32(p,vt('Clear read','Borrar leídos'),()=>{items=items.filter(v=>!v.read);update()})
  }draw()
@@ -288,12 +288,12 @@ function utilities32(){
  const backups=[...$('extra').querySelectorAll('details')].find(b=>/Your data & backups|Tus datos y copias/i.test(b.querySelector('summary')?.textContent||''))
  if(backups&&!backups.querySelector('.recover36'))action32(backups,vt('Recover missing names or notes','Recuperar nombres o notas'),recoverText34).classList.add('recover36')
  let p=node30('section',$('extra'),'util32')
- node30('h3',p,'',vt('Preferences','Preferencias'))
+ node30('h3',p,'',vt('Privacy & alerts','Privacidad y avisos'))
 
  action32($('extra').querySelector('.jump197')||p,vt('Country & region · optional','País y región · opcional'),()=>privacySettings38(true)).classList.add('place39')
  action32(p,vt('Privacy','Privacidad'),()=>privacySettings38()).classList.add('privacyBtn38')
  action32(p,vt('Notifications','Avisos'),prefs32)
- action32(p,vt('Update history','Historial de cambios'),news211)
+ action32(p,vt('What’s new','Novedades'),news211)
  }
 }
 const previous32=applyTab;applyTab=function(){previous32();utilities32()}
