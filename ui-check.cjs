@@ -205,6 +205,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  })
  await page.locator('dialog[open] .memory38').waitFor()
  assert.match(await page.locator('dialog[open] .memory38').innerText(),/Renaissance/)
+ assert.ok(await page.locator('dialog[open] .memory38 a').evaluateAll(links=>links.length===2&&links[0].getBoundingClientRect().bottom<links[1].getBoundingClientRect().top))
  if(width===390)await shot('velvet')
  await page.getByText('View collectible',{exact:true}).click()
  await page.getByText('View collection',{exact:true}).click()

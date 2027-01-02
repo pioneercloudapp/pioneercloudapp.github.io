@@ -905,3 +905,5 @@ function fact40(box,day,i){
 }
 style36.textContent+='.fold40>summary{font-weight:700;cursor:pointer;padding:12px 0;display:list-item}.social40{position:relative;border-radius:50%;width:44px;height:44px;font-size:23px;padding:0;flex-shrink:0}.playing31 .social40{display:none}.social40.unread37:after{content:"";position:absolute;right:1px;top:1px;width:10px;height:10px;background:#ff5897;border-radius:50%}'
 
+
+style36.textContent+='.memory38 a{display:block;margin:8px 0;line-height:1.45;text-underline-offset:3px;color:var(--primary)}.memory38 small{display:block}.memory38 details summary{cursor:pointer;padding:8px 0}'
