@@ -603,7 +603,7 @@ function story38(d,i,demo=false){
  d.querySelector('.cancel17').before(box)
  node30('p',box,'',vt(...stories38[i]))
  if(demo)return
- if(!local30('memories38',{}).place)action32(box,vt('Add a place for future discoveries · optional','Añadir un lugar para futuros hallazgos · opcional'),()=>privacySettings38(true))
+
  const event=history23().filter(x=>x.id===i).sort((a,b)=>b.date.localeCompare(a.date))[0]
  if(!event)return
  const day=event.date,entry=local30('memories38',{}).days?.[day]
@@ -613,6 +613,7 @@ function story38(d,i,demo=false){
  if(place)node30('small',box,'',place)
  fact40(box,day,i)
  let memo=node30('details',box);node30('summary',memo,'',entry?.note?vt('My memory','Mi recuerdo'):vt('Add a memory','Añadir un recuerdo'))
+  if(!local30('memories38',{}).place)action32(memo,vt('Add a place for future discoveries · optional','Añadir un lugar para futuros hallazgos · opcional'),()=>privacySettings38(true))
  let field=field32(memo,vt('A memory of the day','Un recuerdo del día'),'text',entry?.i===i?entry.note||'':'')
  field.placeholder=vt('Weather, a local event or a small moment…','El clima, un evento local o un momento…');field.maxLength=180
  field.onchange=()=>{if(!d.isConnected||!won212().includes(i))return;let s1=local30('memories38',{});put30('memories38',{...s1,days:{...s1.days,[day]:{...s1.days?.[day],i,note:field.value.trim()}}})}
@@ -860,11 +861,17 @@ function premium40(a,w){
 function layers40(svg,art,a,w,h){
  let side=a.hair==='Surfer layers'||a.hair==='Coastal flow'
  if(side)svg=svg.replace('<path class="neck38"',hair40(h,'M44 28Q30 36 31 67T21 94L34 91L30 105L55 90H86L111 104L105 90L119 94Q107 77 109 59Q110 29 90 23Z','M34 69Q39 88 29 93M106 67Q100 83 111 89')+'<path class="neck38"')
+ if(a.headphones){
+ const band='M35 65V45Q35 5 70 5Q105 5 105 45V65'
+ const large=/Wolf|layer|curl|puff|Wav|flow/i.test(a.hair)||a.fringe40
+ let phones='<path d="'+band+'" fill="none" stroke="#ebdafa" stroke-width="6.6"/>'
+ svg=svg.replace(/<path d="M35 65V45[^>]+\/><rect x="28"[^>]+\/><rect x="100"[^>]+\/>/,m=>'<g class="phones40" transform="translate('+(large?'-6.3 0) scale(1.09 1)':'0 0)')+'">'+phones+m.replaceAll('y="52" width="12" height="26"','y="50" width="12" height="23" stroke="#f7dcff" stroke-width="1.3"')+'<path d="M32 55v10m72-10v10" stroke="#fff9" stroke-linecap="round" stroke-width="2"/></g>')
+ }
  let cap=a.hat&&a.hat!=='None'
  let hair=a.fringe40||art
  if(cap)hair='<g transform="translate(0 8) scale(1 .89)">'+hair+'</g>'
  svg=svg.replace('<!--hair40-->',hair)
- if(cap||parts37(a,w).crown37)svg=svg.replace('M91 26Q','M91 26Q').replace(/(<path d="M91 26Q[^>]+\/><circle cx="92"[^>]+\/>)/,'<g transform="translate(7 14) scale(.96)">$1</g>').replace('translate(41 40)','translate(39 48)')
+ if(cap||parts37(a,w).crown37)svg=svg.replace(/(<path d="M91 26Q[^>]+\/><circle cx="92"[^>]+\/>)/,'<g transform="translate(7 14) scale(.96)">$1</g>').replace('translate(41 40)','translate(39 48)')
  if(w.includes(42)||w.includes(43))svg=svg.replace(/<ellipse cx="(\d+)" cy="64"[^>]*\/>/g,(v,x)=>{
  if(w.includes(42)&&+x>70)return '<path d="M'+(+x-6)+' 65q6-7 12 0l3-2" stroke="#452638" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
  return w.includes(43)?'<g transform="translate('+x+' 64)"><ellipse rx="5" ry="6.2" fill="#35233f"/><path d="M-4 2Q0 9 4 2" fill="#ba82ca"/><path d="M-2-5L-1-3L1-2L-1-1L-2 1L-3-1L-5-2L-3-3Z" fill="white"/><circle cx="2" cy="1" r="1" fill="white"/></g>':v})
@@ -883,7 +890,7 @@ decorIcons.cloud='<g stroke-linecap="round" stroke-linejoin="round"><path fill="
 function fact40(box,day,i){
  let date=Date.parse(day),y=new Date(date).getUTCFullYear()
  let full=[22,20,22,20,20,18,18,17,15,15,13,13].map((n,j)=>Date.UTC(2027,j,n)).find(v=>v>=date)
- if(y===2027&&full){
+ if(day==='2027-01-01'&&i===10){let link=node30('a',box,'',vt('The next day Earth reached its closest point to the Sun for 2027.','Al día siguiente la Tierra alcanzó su punto más cercano al Sol en 2027.'));link.href='https://astropixels.com/almanac/almanac21/almanac2027est.html';link.rel='noreferrer';link.target='_blank'}else if(y===2027&&full){
  let n=(full-date)/86400000
  if(day==='2027-01-01')node30('p',box,'',vt('One day later, Earth reached its closest point to the Sun for the year.','Un día después, la Tierra alcanzó su punto más cercano al Sol de ese año.'))
  let a=node30('a',box,'',vt('Full moon · ','Luna llena · ')+new Date(full).toLocaleDateString(vt('en-US','es-US'),{timeZone:'UTC',dateStyle:'long'})+' (EST)')

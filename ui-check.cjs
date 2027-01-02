@@ -216,6 +216,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
   for(let w of [[],[25],[26],[35],[27,28,29],[45]]){
    let body={...avatarDefaults18,look,hair,headphones:true,earrings:'Hoops',bow:true,glasses:'Round glasses'}
    let svg=dress24(body,w)
+   if(!svg.includes('phones40'))throw Error('headphones '+look+hair+w)
    if(!svg.includes('<svg')||svg.includes('NaN')||svg.includes('<!--hair40-->'))throw Error('layers '+hair)
   }
  }
@@ -223,6 +224,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  let j=mount.children.length
  mount.insertAdjacentHTML('beforeend',dress24({...avatarDefaults18,look:j<6?'Male':'Female',hair,headphones:j%3===0,hat:j===7?'Cap':'None',bow:j===8,earrings:'Hoops'},j===11?[26,28]:j===10?[25,27]:j%3===1?[29]:[28]))}
  })
+ await page.locator('#sample40').evaluate(x=>{x.style.position='fixed';x.style.left='0';x.style.top='0';x.style.zIndex=2147483647})
  if(width===390)await shot('samples',page.locator('#sample40'))
  await page.evaluate(()=>document.querySelector('#sample40').remove())
  async function shot(name,loc=page){let buf=await loc.screenshot({type:'jpeg',quality:68});let data=buf.toString('base64');for(let i=0;i<data.length;i+=3000)console.log('SHOT'+name+' '+data.slice(i,i+3000))}
@@ -425,6 +427,14 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  tab('arcade')
  })
  if(width===390){
+ await page.evaluate(()=>{play24(13);document.querySelectorAll('.choices31 button')[2].click()})
+ await page.locator('#play24 button').filter({hasText:/60 seconds/}).first().click()
+ for(let n=0;n<4;n++){
+ let key=await page.locator('.next26').innerText()
+ await page.locator('.pad26 button').filter({hasText:key}).tap()
+ await page.waitForTimeout(390)
+ }
+ await page.evaluate(()=>{stop24();tab('arcade')})
  const golfId=await page.evaluate(()=>games24.findIndex(x=>x?.[0]==='Mini Golf'))
  for(const g of [golfId,6,11]){
  await page.evaluate(g=>{play24(g);document.querySelectorAll('.choices31 button')[3].click()},g)
