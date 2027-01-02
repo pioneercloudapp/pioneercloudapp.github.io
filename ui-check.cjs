@@ -51,7 +51,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  await exec("CREATE OR REPLACE FUNCTION pc_circle.stock32(w integer, pack boolean)\n RETURNS integer[]\n LANGUAGE plpgsql\n IMMUTABLE\n SET search_path TO ''\nAS $function$\ndeclare ids int[];j int;z int;\nbegin\n if w=2973 then return case when pack then array[35,33,25,28,36] else array[21,24,25,26,27,28,29,30,32,33,34,35,36,37,40,41] end;end if;\n ids:=array[16+(w+1)%4,12-w%2,2+5*(w%2),(array[0,1,4,10])[1+w%4]];\n if pack then return case when w>2973 then ids||array[36+mod(w-2973,4)] else ids end;end if;\n if w=2972 then return array[0,8,13,1,4,2,5,9,12,17,21,22];end if;\n ids:=ids||22;\n if w>2972 and w%2=1 then ids:=ids||23;end if;\n for j in 0..7 loop z:=4*(j/2)+(w*2+j%2)%4;if z not in(11,12) and not z=any(ids) then ids:=ids||z;end if;end loop;\n foreach z in array array[3,5,9,14,15,8,10,1,2,6,7,12,13,0,4] loop if not z=any(ids) then ids:=ids||z;end if;end loop;\n return ids[1:12]||array[36+mod(w-2973,4),36+mod(w-2972,4),40,41];\nend;$function$\n")
  assert.deepEqual((await db.query('select pc_circle.stock32(2973,true) as ids')).rows[0].ids,[35,33,25,28,36])
  await exec("create schema pc_game_private;\ncreate table pc_game_private.words29(lang int,bank text[],allowed text[]);\ninsert into pc_game_private.words29 values(0,array['TESTS'],array['TESTS','CLOUD']),(1,array['NUBES'],array['NUBES','CIELO']);\ncreate table pc_game_private.rounds29(player uuid,played date,lang integer,answer text,guesses jsonb,marks jsonb default '[]',finished boolean default false,primary key(player,played));")
- await exec(fs.readFileSync('boutique40.sql','utf8'))
+ await exec(fs.readFileSync('boutique40.sql','utf8'));await exec("CREATE OR REPLACE FUNCTION pc_circle.look32(u uuid)\n RETURNS jsonb\n LANGUAGE sql\n STABLE\n SET search_path TO ''\nAS $function$\n select jsonb_build_object('avatar',coalesce((select jsonb_object_agg(key,value) from jsonb_each(coalesce(data#>'{prefs,avatar}','{}')) where key=any(array['skin','hairColor','hair','look','eyes','brows','hat','glasses','bow','earrings','headphones','facial','clothing','shirt','bg','shape30','mark30','blush30','lights30','mood30','chain30','pin','freckles','scarf','dotTint31','hatTint','pinTint','bowTint','framesTint','tieTint','scarfTint','phonesTint','shade37','tone37','ears38','body41','lower41','shoes41','sets41','pant41','shoe41']) and jsonb_typeof(value) in ('string','boolean') and (value#>>'{}') ~ '^[a-zA-Z#0-9 -]{1,40}$'),'{}')||coalesce((select jsonb_object_agg(key,value) from jsonb_each(coalesce(data#>'{prefs,avatar}','{}')) where key in ('mask37','crown37','cape37') and jsonb_typeof(value)='number' and (value='0'::jsonb or ((data#>'{arcade24,owned}') @> jsonb_build_array(value) and (value#>>'{}') in ('16','17','18','19','35')))),'{}'),\n 'wear',coalesce((select jsonb_agg(x) from jsonb_array_elements(coalesce(data#>'{arcade24,wear}','[]')) x where jsonb_typeof(x)='number' and ((x#>>'{}') not in ('36','37','38','39') or data#>>'{prefs,socialBanner37}'='true') and (data#>'{arcade24,owned}') @> jsonb_build_array(x)),'[]')) from public.pioneer_data where user_id=u\n$function$\n;\nCREATE OR REPLACE FUNCTION pc_circle.price32(i integer, w integer)\n RETURNS integer\n LANGUAGE sql\n IMMUTABLE\n SET search_path TO ''\nAS $function$\n select (array[325,425,650,825,475,800,400,750,375,850,350,1100,1100,400,900,1050,1800,1650,1550,1700,0,1500,1200,875,1500,750,700,375,400,425,475,800,850,1100,1200,1750,550,650,500,600,875,450,525,575,925,625,825,775,575])[i+1]*case when w=2973 and i=21 then 2 else 1 end\n$function$\n;\nCREATE OR REPLACE FUNCTION pc_circle.stock32(w integer, pack boolean)\n RETURNS integer[]\n LANGUAGE plpgsql\n IMMUTABLE\n SET search_path TO ''\nAS $function$\ndeclare ids int[];j int;z int;\nbegin\n if w=2973 then return case when pack then array[35,33,25,28,36] else array[21,24,25,26,27,28,29,30,32,33,34,35,36,37,40,41,42,43,44,45] end;end if;\n ids:=array[16+(w+1)%4,12-w%2,2+5*(w%2),(array[0,1,4,10])[1+w%4]];\n if pack then return case when w>2973 then ids||array[36+mod(w-2973,4)] else ids end;end if;\n if w=2972 then return array[0,8,13,1,4,2,5,9,12,17,21,22];end if;\n ids:=ids||22;\n if w>2972 and w%2=1 then ids:=ids||23;end if;\n for j in 0..7 loop z:=4*(j/2)+(w*2+j%2)%4;if z not in(11,12) and not z=any(ids) then ids:=ids||z;end if;end loop;\n foreach z in array array[3,5,9,14,15,8,10,1,2,6,7,12,13,0,4] loop if not z=any(ids) then ids:=ids||z;end if;end loop;\n return ids[1:12]||array[36+mod(w-2973,4),36+mod(w-2972,4),40,41,case when w%2=0 then 46 else 47 end,48];\nend;$function$\n;")
  await exec("begin; update public.pioneer_data set data=jsonb_set(jsonb_set(data,'{arcade24,owned}','[21,35,36]'),'{arcade24,wear}','[21,36]') where user_id='"+auth(1)+"'")
  assert.deepEqual((await rpc(2,'profile',from)).look.wear,[21])
  await exec("update public.pioneer_data set data=jsonb_set(jsonb_set(data,'{prefs,socialBanner37}','true'),'{prefs,avatar,crown37}','35') where user_id='"+auth(1)+"'")
@@ -227,6 +227,8 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  })
  await page.locator('#sample40').evaluate(x=>{x.style.position='fixed';x.style.left='0';x.style.top='0';x.style.zIndex=2147483647})
  if(width===390)await shot('samples',page.locator('#sample40'))
+ await page.evaluate(()=>{document.querySelector('#sample40').innerHTML=[...fashion41.sets41,...fashion41.sets41.slice(0,4)].map((v,i)=>dress24(selectSet41({...avatarDefaults18,look:i%2?'Male':'Female',hair:['Wolf cut','Side sweep','Brush up','Long','Shoulder flow','Crew fade'][i%6],earrings:'Hoops'},v),[[],[],[21,28],[26,27],[45],[46,48],[44,46],[47],[35,33]][i])).join('')})
+ if(width===390)await shot('figures',page.locator('#sample40'))
  await page.evaluate(()=>document.querySelector('#sample40').remove())
  async function shot(name,loc=page){let buf=await loc.screenshot({type:'jpeg',quality:68});let data=buf.toString('base64');for(let i=0;i<data.length;i+=3000)console.log('SHOT'+name+' '+data.slice(i,i+3000))}
  await page.evaluate(()=>{
@@ -263,6 +265,14 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  }
  cat(2);[...root.querySelectorAll('.options30 button')].find(b=>b.textContent.includes('Polka')).click()
  ok(s.prefs.avatar.clothing==='Dots','shirt')
+ root.querySelector('.mode41').click()
+ ok(root.querySelector('.body41'),'Full')
+ for(let [key,value] of [['sets41','Tea dress'],['shoes41','Loafers'],['lower41','Chinos']]){
+ let sel=root.querySelector('select');sel.value=key;sel.onchange()
+ ;[...root.querySelectorAll('.options30 button')].find(b=>b.textContent.includes(value)).click()
+ ok(s.prefs.avatar[key]===value&&root.querySelector('.portrait30 .body41'),'saved '+value)}
+ root.querySelector('.mode41').click();cat(2);[...root.querySelectorAll('.options30 button')].find(b=>b.textContent.includes('Polka')).click()
+ ok(!root.querySelector('.portrait30 .body41')&&s.prefs.avatar.lower41==='Chinos','same wardrobe')
  })
  if(width===390)await shot('style')
  await page.evaluate(()=>{document.querySelector('.full30').close();tab('home');scrollTo(0,0)})
@@ -603,6 +613,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  ;await page.exposeFunction('apiTest',async (name,{op,args})=>({data:await rpc(1,op,args,name)}))
  await page.evaluate(async()=>{user19={id:'test'};client19={rpc:window.apiTest};await circle32()})
  await page.waitForSelector('.circle32 .id32')
+ for(let panel of ['gifts','games','slots'])await page.locator('[data-panel='+panel+']').click()
  await page.locator('.circle32 button').filter({hasText:'Requests'}).click()
  await page.locator('.tabs39 button').first().click();await page.locator('.add41').click()
  await page.waitForSelector('.circle32 input[placeholder^=CLD]')

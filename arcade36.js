@@ -681,7 +681,7 @@ function ears38(a){
  return [-1,1].map(sign=>'<g class="ear38" transform="translate('+(70+sign*dx)+' 69) scale('+sign+' 1)"><ellipse rx="'+(r+1)+'" ry="'+(r+2.6)+'" fill="'+a.skin+'"/><path d="M1 -2 Q'+(r+1)+' -5 '+(r-1)+' 2L2 3" stroke="#9a4e46" opacity=".42" fill="none" stroke-linecap="round" stroke-width="1.3"/></g>').join('')
 }
 function preview39(i){
- const v={...s.prefs.avatar}
+ const v={...s.prefs.avatar,...(i>=46?{body41:'Full'}:{})}
  if(i==null||hero35(i))return fullLook37(v,i)
  return {...v,mask37:0,crown37:0,glasses:'None',hat:'None',headphones:false,pin:'None',bow:false,earrings:'None',scarf:'None',chain30:'None'}
 }
@@ -845,7 +845,7 @@ const mens40={
 function hair40(h,d,line){return '<path d="'+d+'" fill="'+h+'"/><path d="'+line+'" fill="none" stroke="white" opacity=".22" stroke-width="2" stroke-linecap="round"/>'}
 Object.assign(names30,{'Low taper':'Degradado bajo','Curtain part':'Raya al medio','Curl fade':'Rizos degradados','Tousled fringe':'Flequillo despeinado','Surfer layers':'Capas surferas','Polo':'Polo','Overshirt':'Sobrecamisa','Cable chain':'Cadena fina'})
 function options40(key,values,a){
- let more=key==='hair'?Object.keys(mens40).slice(0,-1):key==='clothing'?['Polo','Overshirt']:key==='chain30'?['Cable chain']:[]
+ let more=key==='hair'?Object.keys(mens40).filter(k=>k!=='Coastal flow'):key==='clothing'?['Polo','Overshirt','Track jacket','Henley','Mock neck']:key==='chain30'?['Cable chain','Silver curb']:[]
  let first=a.look==='Male'?key==='hair'?[...more.slice(0,4),'Fade','Buzz cut','Textured crop','Side part','Messy crop','Short curls',more[4],'Long']:key==='clothing'?[...more,'Sweater','Suit']:more:[]
  return [...new Set([...first,...values,...more])]
 }
@@ -859,7 +859,7 @@ function premium40(a,w){
  if(w.includes(42))a.mood30='Smirk'
 }
 function layers40(svg,art,a,w,h){
- let side=a.hair==='Surfer layers'||a.hair==='Coastal flow'
+ let side=a.hair==='Shoulder flow'||a.hair==='Surfer layers'||a.hair==='Coastal flow'
  if(side)svg=svg.replace('<path class="neck38"',hair40(h,'M44 28Q30 36 31 67T21 94L34 91L30 105L55 90H86L111 104L105 90L119 94Q107 77 109 59Q110 29 90 23Z','M34 69Q39 88 29 93M106 67Q100 83 111 89')+'<path class="neck38"')
  if(a.headphones){
  const band='M35 65V45Q35 5 70 5Q105 5 105 45V65'
@@ -876,6 +876,10 @@ function layers40(svg,art,a,w,h){
  if(w.includes(42)&&+x>70)return '<path d="M'+(+x-6)+' 65q6-7 12 0l3-2" stroke="#452638" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
  return w.includes(43)?'<g transform="translate('+x+' 64)"><ellipse rx="5" ry="6.2" fill="#35233f"/><path d="M-4 2Q0 9 4 2" fill="#ba82ca"/><path d="M-2-5L-1-3L1-2L-1-1L-2 1L-3-1L-5-2L-3-3Z" fill="white"/><circle cx="2" cy="1" r="1" fill="white"/></g>':v})
  let shirt=''
+ if(a.clothing==='Henley')shirt='<path d="M48 103Q70 126 92 103M70 115V134" fill="none" stroke="#fff9" stroke-width="3"/><path d="M70 118V133" stroke="#52383d" stroke-width="2" stroke-dasharray="2 4"/>'
+ if(a.clothing==='Track jacket')shirt='<path d="M33 109L23 139M39 107L29 140M107 109L117 139M101 107L111 140M45 103L70 117L95 103M70 117V140" fill="none" stroke="#fff5df" stroke-width="3"/><path d="M87 123l13-5-7 7Z" fill="#ffa895"/>'
+ if(a.clothing==='Mock neck')shirt='<path fill="'+a.shirt+'" d="M49 99Q70 106 91 99V113Q70 125 49 113Z"/><path d="M49 106Q70 113 91 106" stroke="#fff6" stroke-width="2" fill="none"/>'
+ if(a.chain30==='Silver curb')shirt+='<path d="M46 104Q70 156 94 104" stroke="#81869f" stroke-width="5" fill="none"/><path d="M46 104Q70 156 94 104" stroke="#f0f6ff" stroke-width="4" stroke-dasharray="3 1.3" fill="none"/>'
  if(a.clothing==='Varsity')shirt='<path fill="#fff3db" d="M10 140Q12 115 38 106L31 140ZM130 140Q128 115 102 106L109 140Z"/><path d="M48 104Q70 131 92 104M70 118V140" stroke="#ffcf75" stroke-width="3" fill="none"/><path d="M93 118Q80 112 81 126Q81 135 93 130" stroke="#ffe6ba" stroke-width="4" fill="none"/><circle cx="75" cy="126" r="1.5" fill="white"/>'
  if(a.clothing==='Polo'||a.clothing==='Overshirt')shirt='<path d="M45 106L58 123L70 115L82 123L95 106L87 101L70 113L53 101Z" fill="#f6e9d9"/><path d="M70 116V140" stroke="#fff8"/><circle cx="73" cy="125" r="1.5" fill="white"/>'+(a.clothing==='Overshirt'?'<path fill="#f1ebda" d="M58 111L70 115L82 111L78 140H62Z"/><path d="M88 122H102V132L95 136L88 132Z" fill="#0002"/>':'')
  if(a.chain30==='Cable chain')shirt+='<path d="M47 103Q70 148 93 103" stroke="#fff1ba" stroke-width="3" stroke-dasharray="3 1" fill="none"/>'
@@ -971,3 +975,55 @@ body:not(:has(#play24)) button:active{scale:.975}
 `
 
 style36.textContent+='@media(prefers-reduced-motion:no-preference){@supports(transition-behavior:allow-discrete){body dialog.modal17{opacity:0;scale:.986;transition:opacity .11s,scale .11s,display .11s allow-discrete,overlay .11s allow-discrete}body dialog.modal17[open]{opacity:1;scale:1}}}'
+
+catalogue24.push(['Indigo atelier','Denim índigo',825,'bottom'],['Rose ballet','Ballet rosa',775,'bottom'],['Alpine trainers','Tenis alpinos',575,'shoes'])
+category246.push('lower41','lower41','shoes41')
+const fashion41={lower41:['Straight jeans','Wide jeans','Chinos','Cargo pants','Joggers','Bermuda shorts','Pleated skirt','Midi skirt'],shoes41:['Court sneakers','Canvas high-tops','Loafers','Ballet flats','Ankle boots'],sets41:['Tea dress','City suit','Varsity weekend','Garden party','After hours']}
+Object.assign(names30,Object.fromEntries(Object.values(fashion41).flat().map((k,j)=>[k,'Vaqueros rectos|Vaqueros anchos|Chinos|Pantalones cargo|Deportivos|Bermudas|Falda plisada|Falda midi|Tenis clásicos|Tenis de caña alta|Mocasines|Bailarinas|Botines|Vestido de té|Traje urbano|Fin de semana|Vestido de jardín|De noche'.split('|')[j]])),{'Crew fade':'Corte militar','Side sweep':'Flequillo lateral','Shoulder flow':'Melena a los hombros','Brush up':'Tupé','Henley':'Camiseta con botones','Track jacket':'Chaqueta deportiva','Silver curb':'Cadena de plata','Mock neck':'Cuello alto'})
+function strip41(w){return w.filter(i=>!['clothing','lower41','shoes41'].includes(category246[i]))}
+function selectSet41(v,name){
+ let [clothing,l,b,shirt,pant41,shoe41]=[['Shirt',7,3,'#b95d7b','#b95d7b','#fff0cd'],['Suit',2,2,'#354258','#354258','#603d33'],['Track jacket',1,0,'#205a4d','#486088','#f4ead3'],['Dots',6,3,'#6e80bb','#6e80bb','#2f3045'],['Mock neck',3,4,'#393545','#6b655b','#312c39']][fashion41.sets41.indexOf(name)]
+ return {...v,body41:'Full',sets41:name,clothing,lower41:fashion41.lower41[l],shoes41:fashion41.shoes41[b],shirt,pant41,shoe41,dotTint31:'#fff5d8'}
+}
+function thumb41(v,w,key){
+ let set=key==='sets41',svg=dress24(set?selectSet41(v,v.sets41):{...v,body41:'Full'},set?strip41(w):w)
+ return set?svg:svg.replace('0 0 270 270',key==='lower41'?'69 124 132 132':'71 199 128 70')
+}
+function dress24(v={},wear=[],bgOnly=false){
+ if(bgOnly||v.body41!=='Full')return bust41(v,wear,bgOnly)
+ let a={...avatarDefaults18,...v},inner=x=>x.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')
+ let sky=wear.some(i=>category246[i]==='bg')?'<g transform="scale(1.92857)">'+inner(bust41(a,wear,true))+'</g>':'<rect width="270" height="270" rx="52" fill="'+a.bg+'"/>'
+ let top=inner(bust41({...a,bg:'none'},without246(wear,'bg')))
+ let l=wear.includes(46)?1:wear.includes(47)?6:fashion41.lower41.indexOf(a.lower41),b=wear.includes(48)?1:fashion41.shoes41.indexOf(a.shoes41)
+ let c=wear.includes(46)?'#2e487c':wear.includes(47)?'#e589ab':a.pant41,s=wear.includes(48)?'#327976':a.shoe41
+ let p=(d,f,r='none',n=1)=>'<path d="'+d+'" fill="'+f+'" stroke="'+r+'" stroke-width="'+n+'" stroke-linejoin="round"/>',line=(d,r='#ffffff80',n=2)=>p(d,'none',r,n)
+ let pair=x=>x+'<g transform="translate(140 0) scale(-1 1)">'+x+'</g>'
+ let dark='#23173135',milk='#fff7ec',cream='#ffe3a0',body=pair(p('M18 125Q8 144 11 174C6 198 28 196 27 177L38 134Z M34 159L42 248H61L68 170Z',a.skin,dark))
+ let boot=b===1||b===4
+ body+=pair(p('M37 '+(boot?'218H64V':'239H64V')+'255H22Q17 240 37 238Z',s,'#392c43',1.6)+p('M21 250Q42 253 65 249V256H21Z',b>1?'#332b3a':milk)+[line('M37 240L45 245M43 238L50 243',dark)+p('M52 247L61 238V246Z','#bc6179'),line('M37 225H64M38 232H49M38 237H49M36 242H47',milk)+p('M52 231L61 236L52 241Z',cream),line('M34 244L46 241',cream,4),p('M42 244Q54 235 48 246Q56 252 42 247Q31 252 37 245Q32 237 42 244',milk),line('M42 222V238M36 229H60',cream)][b])
+ if(l<6){
+ let hem=[37,26,40,32,39,32][l],y=l===5?193:235
+ body+=pair(p('M34 132H71V166L67 '+y+'H'+hem+'Q'+(hem-5)+' 175 34 132Z',c,dark)+line('M39 143Q44 154 53 151M'+hem+' '+(y-5)+'H67')+p('M64 173L68 228L56 220L62 218Z'.replace('173',l===5?'175':'173'),l===5?'none':dark))
+ if(l===3)body+=pair(p('M30 174H52V193L41 198L30 194Z',c,dark,2)+line('M30 178H52'))
+ if(l===4)body+=pair(line('M40 148L45 225',milk,3)+line('M40 230H67',dark,7))
+ if(l===2)body+=pair(line('M51 162V225',dark,1))
+ if(wear.includes(46))body+=pair(line('M37 155L32 227M27 224H66',cream,1.6)+p('M46 185l3 5 5 2-5 2-3 5-2-5-5-2 5-2Z',cream))
+ }else{
+ let y=l===6?194:223
+ body+=p('M33 133H107L126 '+y+'Q70 '+(y+12)+' 14 '+y+'Z',c,dark)
+ body+=pair([0,1,2].map(j=>p('M'+(38+j*12)+' 141L'+(21+j*16)+' '+(y-1+j*2)+'l10 1Z',dark)).join(''))
+ body+=line('M16 '+(y-7)+'q54 12 108 0',milk)
+ if(wear.includes(47)||a.sets41==='Garden party')body+=pair([0,1,2].map(j=>line('M'+(33+15*j)+' '+(159+13*(j%2))+'h5m-2.5-2.5v5',milk)).join(''))
+ }
+ let dress=['Tea dress','Garden party'].includes(a.sets41)&&!wear.some(i=>['lower41','clothing'].includes(category246[i]))
+ body+=p('M33 134H107V145Q70 149 33 145Z',dress?milk:c,dark)+line('M70 144v3',cream,5)
+ if(dress)body+=p('M70 143Q43 127 52 151L69 145L90 151Q98 129 70 143Z',milk,dark)
+ return '<svg class="body41" viewBox="0 0 270 270" aria-label="Avatar">'+sky+'<ellipse cx="135" cy="256" rx="61" ry="7" fill="#301a362b"/><g transform="translate(65 0)">'+body+top+'</g></svg>'
+}
+style36.textContent+='.studio30 .mode41{margin:0 0 .35rem .35rem;padding:.4rem .64rem;font-size:.84rem;border-radius:1rem}.studio30 .portrait30:has(.body41){background:transparent}'
+
+Object.assign(mens40,{
+ 'Crew fade':h=>hair40(h,'M37 58V34Q42 17 70 17T103 34V58L95 41L90 37Q67 34 48 37L44 42Z','M43 31Q64 20 93 30M45 34L60 31'),
+ 'Side sweep':h=>hair40(h,'M37 58Q16 20 60 15Q101 7 103 39L100 60L91 39L84 31Q64 45 35 47L44 39L33 41Z','M36 36Q59 34 77 19M42 27Q57 25 63 20M88 29L98 41'),
+ 'Brush up':h=>hair40(h,'M38 57L32 32L44 33Q29 17 51 10L50 17Q66 4 89 11L82 16Q111 15 100 58L92 35Q49 29 45 43Z','M51 30Q59 16 76 15M67 28L88 21'),
+ 'Shoulder flow':h=>hair40(h,'M33 69Q14 13 65 16Q117 3 106 69Q90 55 86 38Q81 46 67 48L72 34Q57 48 40 50Z','M38 43Q62 32 64 22M76 20Q97 29 102 48')})
