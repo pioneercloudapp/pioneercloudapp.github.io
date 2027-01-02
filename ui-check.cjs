@@ -232,6 +232,22 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  await page.evaluate(()=>{document.querySelector('#sample40').innerHTML=[...fashion41.sets41,...fashion41.sets41.slice(0,4)].map((v,i)=>dress24(selectSet41({...avatarDefaults18,look:i%2?'Male':'Female',hair:['Wolf cut','Side sweep','Brush up','Long','Shoulder flow','Crew fade'][i%6],earrings:'Hoops'},v),[[],[],[21,28],[26,27],[45],[46,48],[50,46],[49],[35,33]][i])).join('')})
  if(width===390)await shot('figures',page.locator('#sample40'))
  await page.evaluate(()=>document.querySelector('#sample40').remove())
+ if(width===390)console.log('Visible combinations',await page.evaluate(async()=>{
+ let canvas=document.createElement('canvas');canvas.width=canvas.height=140;let ctx=canvas.getContext('2d',{willReadFrequently:true})
+ async function render(a,w){
+ let img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(dress24(a,w).replace('<svg ','<svg width="140" height="140" xmlns="http://www.w3.org/2000/svg" '));await img.decode()
+ ctx.clearRect(0,0,140,140);ctx.drawImage(img,0,0);return new Uint32Array(ctx.getImageData(0,0,140,140).data.buffer)}
+ let fields=Object.assign({},...Object.values(avGroups18)),n=0
+ for(let look of ['Female','Male'])for(let hair of [...new Set(options40('hair',[...Object.keys(cuts30),...fields.hair,'Fade','Buzz cut','Side part','Textured crop'],{look})),25,26,45,2,7]){
+ let v={...avatarDefaults18,look,hair:typeof hair==='string'?hair:'Short'},w=typeof hair==='number'?[hair]:[],base=await render(v,w)
+ for(let [key,items] of Object.entries({headphones:[true],bow:[true],pin:fields.pin,earrings:fields.earrings,hat:fields.hat,glasses:fields.glasses,crown37:[35,16,17,18,19],premium:[0,1,4,6,8,10,13,27,28,29,30,41]})){
+ for(let x of items.filter(x=>x&&x!=='None')){
+ let trial=key==='premium'?await render(v,[...w,x]):await render({...v,[key]:x},w)
+ let pixels=0;for(let j=0;j<base.length;j++)if(base[j]!==trial[j])pixels++
+ if(pixels<5)throw Error('hidden '+[look,hair,key,x,pixels]);n++
+ }}}
+ return n
+ }))
  async function shot(name,loc=page){let buf=await loc.screenshot({type:'jpeg',quality:68});let data=buf.toString('base64');for(let i=0;i<data.length;i+=3000)console.log('SHOT'+name+' '+data.slice(i,i+3000))}
  await page.evaluate(()=>{
  for(let l of [0,1]){let past=[];for(let i=0;i<130;i++){let w=randomWord26(l);assertWord(!bank26(l).includes(w)&&!past.slice(-40).includes(w));past.push(w)}}
