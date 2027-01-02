@@ -2801,7 +2801,7 @@ function clean24(v={}){
  return {extra30:extra30(v.extra30),...(history253(v.tx253).length?{tx253:history253(v.tx253)}:{}),...(Number.isSafeInteger(v.styleTime253)?{styleTime253:v.styleTime253}:{}),...(cleanChallenge251(v.challenge251)?{challenge251:cleanChallenge251(v.challenge251)}:{}),...(/^\d{4}-\d\d-\d\d$/.test(v.gemDay27)?{gemDay27:v.gemDay27}:{}),coins:n(v.coins),owned,wear,daily249:dayWord249(v.daily249),wordDays248:[0,1].map(i=>String(v.wordDays248?.[i]||'').slice(0,10)),claims:Array.from({length:48},(_,i)=>n(v.claims?.[i])),scores:Array.from({length:128},(_,i)=>n(v.scores?.[i])),garden:Array.from({length:9},(_,i)=>Math.min(4,n(v.garden?.[i]))),rounds:n(v.rounds)}
 }
 function kit24(){return clean24(s.arcade24||{})}
-function fit24(kit,i){return kit.wear.filter(j=>category246[i]!==category246[j]).concat(i)}
+function fit24(kit,i){return kit.wear.filter(j=>!(i>=49&&category246[j]==='lower41'||j>=49&&category246[i]==='lower41')&&category246[i]!==category246[j]).concat(i)}
 const basic24=avatar18
 function sunny31(){
 return '<g transform="translate(111 92) scale(.82)" stroke="#9c562d" stroke-width="1.2" stroke-linejoin="round"><path fill="#e69b44" d="M4 14Q18 17 18 5Q25 17 7 19Z"/><ellipse cy="13" rx="10" ry="9" fill="#f1ac50"/><path fill="#ffedc1" stroke="none" d="M-7 10L0 21L7 10Z"/><path fill="#ffd37d" d="M-13 0Q-14-12-4-13L-6-16L1-14L6-16L5-13Q14-10 13 0Q14 12 0 12Q-14 12-13 0Z"/>'+[-1,1].map(f=>'<g transform="scale('+f+' 1)"><path fill="#cc7a33" d="M9-11Q18-11 18 3Q19 12 12 9Q8 8 9-1Q11-6 9-11Z"/><circle cx="6" cy="-1" r="2.4" stroke="none" fill="#45291f"/><circle cx="5.5" cy="-1.8" r=".8" fill="white" stroke="none"/><ellipse cx="6" cy="18" rx="4.2" ry="3.4" fill="#ffdc95"/></g>').join('')+'<ellipse cy="6" rx="8" ry="5.7" fill="#ffe9b7" stroke="none"/><path fill="#eb8290" d="M-3 6Q0 15 3 6Z"/><path fill="none" d="M-5 5Q-3 8 0 5Q3 8 5 5"/><path fill="#45291f" stroke="none" d="M-3 3Q0 .5 3 3Q2 6 0 6Q-2 6-3 3"/></g>'}
@@ -3663,7 +3663,7 @@ function tile24(i){
  if(i>=18)art=gameArt30(i)
  return '<svg viewBox="0 0 225 104" style="background:linear-gradient(135deg,'+a+','+b+')" aria-hidden="true"><circle cx="182" cy="25" r="18" fill="#fff7cf"/><path d="M0 78Q60 35 129 85T240 57V110H0Z" fill="#ffffff54"/>'+art+star(25,20)+star(200,78)+'</svg>'
 }
-function type253(i){if(i>=46)return vt(['Jeans','Skirt','Shoes'][i-46],['Vaqueros','Falda','Calzado'][i-46])
+function type253(i){if(i>=46)return vt(['Jeans','Skirt','Shoes','Dress','Suit'][i-46],['Vaqueros','Falda','Calzado','Vestido','Traje'][i-46])
  if(i>=42)return vt(['Expression','Eyes','Jacket','Hair'][i-42],['Expresión','Ojos','Chaqueta','Pelo'][i-42])
  if([0,10,28].includes(i))return vt('Earrings','Aretes')
  if([1,29].includes(i))return vt('Glasses','Gafas')
@@ -3675,7 +3675,7 @@ function type253(i){if(i>=46)return vt(['Jeans','Skirt','Shoes'][i-46],['Vaquero
  if(hero35(i))return vt('Weekly hero','Héroe semanal')
  return ({pet:vt('Shoulder pet','Mascota de hombro'),bg:vt('Background','Fondo'),hair:vt('Hair','Pelo'),clothing:vt('Outfit','Ropa'),hat:vt('Hat','Sombrero')})[category246[i]]||vt('Accessory','Accesorio')
 }
-function piece253(i){if(i>=46)return thumb41({...avatarDefaults18,...s.prefs.avatar},[i],category246[i])
+function piece253(i){if(i>=49)return dress24({...preview39(i),bg:'none'},[i]);if(i>=46)return thumb41({...avatarDefaults18,...s.prefs.avatar},[i],category246[i])
  if(isBanner37(i))return bannerTile37(i)
  const v={...preview39(i),body41:'Portrait',bg:'none',reward244:null,hat:'None',earrings:'None',pin:'None',glasses:'None',headphones:false,scarf:'None',bow:false}
  if(i===21)return kitten30()
@@ -3818,7 +3818,7 @@ function monday241(date=new Date()){
  const rotation=[...new Set([...bundle,...Array.from({length:8},(_,i)=>4*Math.floor(i/2)+(w*2+i%2)%4).filter(i=>category246[i]!=='bg')])]
  // Keep the original ten until Monday at 6 pm Eastern.
  const items=w===2972?[0,8,13,1,4,2,5,9,12,17,21,22]:[...new Set([...(returns30[w]||[]),...bundle,22,...(w>2972&&w%2?[23]:[]),...rotation,3,5,9,14,15,8,10,1,2,6,7,12,13,0,4])].slice(0,12)
- return {w,next:new Date(instant),items:w>2973?[...items,36+(w-2973)%4,36+(w-2972)%4,40,41,w%2?47:46,48]:items,bundle:w>2973?[...bundle,36+(w-2973)%4]:bundle}
+ return {w,next:new Date(instant),items:w>2973?[...items,36+(w-2973)%4,36+(w-2972)%4,[40,44,49,50][w%4],[41,45,42,43][w%4],w%2?47:46,48]:items,bundle:w>2973?[...bundle,36+(w-2973)%4]:bundle}
 }
 let dropTimer241
 function drops241(host,drop){
@@ -6206,7 +6206,7 @@ function shop30(host,k,drop){
  labels.forEach((label,i)=>cats.add(new Option(label,i,false,i===shopFilter30)));cats.onchange=()=>{shopFilter30=+cats.value;paint()}
  let ids=shopFilter30===1?wish:shopFilter30===7?k.owned:drop.items
  for(let id of ids.slice().filter(i=>catalogue24[i]).sort((a,b)=>listPrice30(a)-listPrice30(b))){
- let type=({hair:4,clothing:2,bg:5,pet:6})[category246[id]]||3
+ let type=({hair:4,clothing:2,lower41:2,shoes41:2,bg:5,pet:6})[category246[id]]||3
  if(isBanner37(id)&&shopFilter30>1&&shopFilter30<7)continue;if(shopFilter30>1&&shopFilter30<7&&type!==shopFilter30)continue
  let card=node30('article',grid,'card30'),mine=k.owned.includes(id),inShop=drop.items.includes(id),sale=discount247(),name=vt(...catalogue24[id].slice(0,2))
  let b=button194(card,'',()=>preview(id));b.dataset.fit34=id;b.setAttribute('aria-pressed',id===selectedItem)
@@ -6377,7 +6377,7 @@ function option(art,label,on,fn,locked=false,collect=false){
  const owned=kit24().owned,b=monday241().bundle
  outfits36(subs,owned,ids=>commit(()=>{draft=fullLook37(draft,ids.find(hero35));worn=worn.filter(j=>j!==20);for(let id of ids)worn=fit24({wear:worn},id)}))
  for(let id of [...new Set([...b.filter(i=>owned.includes(i)),...owned])])if(catalogue24[id]){
- let on=worn.includes(id);option(piece253(id),vt(...catalogue24[id].slice(0,2)),on,()=>{if(id>=46)draft.body41='Full';if(category246[id]==='hat')draft.crown37=0;if(category246[id]==='glasses')draft.mask37=0;if(category246[id]==='clothing')Object.assign(draft,parts);worn=on?worn.filter(i=>i!==id):fit24({wear:worn},id)})}
+ let on=worn.includes(id);option(piece253(id),vt(...catalogue24[id].slice(0,2)),on,()=>{if(id>=46)draft.body41='Full';if(['clothing','lower41','shoes41'].includes(category246[id]))delete draft.sets41;if(category246[id]==='hat')draft.crown37=0;if(category246[id]==='glasses')draft.mask37=0;if(category246[id]==='clothing')Object.assign(draft,parts);worn=on?worn.filter(i=>i!==id):fit24({wear:worn},id)})}
  }else if(group===7){looks.forEach((x,i)=>{option(dress24(x.draft,x.worn),vt('Outfit ','Conjunto ')+(i+1),false,()=>apply(x));let b=grid.lastChild;let wrap=node30('div',grid);wrap.append(b);button194(wrap,vt('Delete','Eliminar'),()=>{looks.splice(i,1);put30('outfits',looks);draw()})})}
  else if(key==='reward244'||filter===2){
  let ids=unlocked244()
@@ -6388,9 +6388,9 @@ function option(art,label,on,fn,locked=false,collect=false){
  if(!kit24().owned.includes(id)&&!grid.querySelector('.locked37'))node30('strong',grid,'wide30 locked37',vt('Boutique','Tienda'))
  let on=worn.includes(id);option(piece253(id),vt(...catalogue24[id].slice(0,2)),on,()=>{if(category246[id]==='hat')draft.crown37=0;if(category246[id]==='glasses')draft.mask37=0;if(category246[id]==='clothing')Object.assign(draft,parts);worn=on?worn.filter(i=>i!==id):fit24({wear:worn},id)},!kit24().owned.includes(id))}
  if(grid.children.length&&(fields[key]||[]).length)node30('strong',grid,'wide30',vt('Standard','Básicos'))
- const base=without246(worn,key)
+ const base=without246(worn,key).filter(i=>key!=='lower41'||i<49)
  for(let value of options40(key,fields[key]||[],draft)){
- let on=!(key==="hat"&&parts.crown37||key==="glasses"&&parts.mask37)&&base.length===worn.length&&String(draft[key]??fields[key][0]).toLowerCase()===String(value).toLowerCase(),col=String(value).startsWith('#')
+ let on=!(key==="hat"&&parts.crown37||key==="glasses"&&parts.mask37)&&base.length===worn.length&&String(draft[key]??(key==='sets41'?'':fields[key][0])).toLowerCase()===String(value).toLowerCase(),col=String(value).startsWith('#')
  let label=key==='mood30'?vt(value,['Sonrisa','Serenidad','Sonrisa amplia','Sonrisita','Sonrisa pícara','Alegría','Puchero'][fields.mood30.indexOf(value)]):key==='ears38'?vt(value,['Diminutas','Pequeñas','Normales','Grandes'][fields.ears38.indexOf(value)]):key==='scarf'?vt({Rose:'Classic',Sage:'Striped',Sky:'Knit',None:'None'}[value],{Rose:'Clásico',Sage:'Rayas',Sky:'Tejido',None:'Ninguno'}[value]):value==='Dots'?vt('Polka dots','Lunares'):typeof value==='boolean'?value?vt('On','Sí'):vt('Off','No'):vt(value,names30[value]||label211(value))
  option(col?'<i style="background:'+value+'"></i>':thumb({...draft,[key]:value},base,key),label,on,()=>{if(key==='hat')draft.crown37=0;if(key==='glasses')draft.mask37=0;if(key==='clothing')Object.assign(draft,parts);worn=base;draft[key]=value;if(fashion41[key])draft.body41='Full';if(key==='sets41'){worn=strip41(worn);draft=selectSet41({...draft,...parts},value)}else if(['clothing','lower41','shoes41'].includes(key))delete draft.sets41})
  }}

@@ -481,7 +481,7 @@ function dot37(){
  for(let b of document.querySelectorAll('.bell23,#bell211')){b.classList.toggle('unread37',unread);b.setAttribute('aria-label',vt('Notifications','Avisos')+(unread?vt(' · New',' · Nuevas'):''))}
 }
 function week38(now=Date.now()){
- if(!local30('edition40',false)){put30('edition40',true);put30('weekStart39',now);put30('weekRead39',false)}
+ if(!local30('edition41',false)){put30('edition41',true);put30('weekStart39',now);put30('weekRead39',false)}
  let start=local30('weekStart39',0)
  if(!start){start=now;put30('weekStart39',start)}
  return now-start<7*86400000
@@ -490,7 +490,7 @@ function announce37(p){
  if(!week38())return
  let box=node30('article',p,'card30 news37')
  node30('strong',box,'',vt('What’s new this week','Novedades de la semana'))
- node30('p',box,'',vt('Open the bell for gifts and discoveries. Tap your banner badge to see your collection. Play the same Daily Word as your friends.','Abre la campana para ver regalos y hallazgos. Toca tu insignia para ver tu colección. Juega la misma palabra diaria que tus amigos.'))
+ node30('p',box,'',vt('Try full-body outfits in Avatar → Clothing. Open the cloud in Arcade to see gifts, challenges and shared hours.','Prueba conjuntos de cuerpo entero en Avatar → Ropa. Abre la nube en Juegos para ver regalos, retos y horarios compartidos.'))
  if(!local30('weekRead39',false))button194(box,vt('Mark as read','Marcar como leído'),e=>{put30('weekRead39',true);e.currentTarget.remove();dot37()})
 }
 style36.textContent+='body .plan29{flex-wrap:wrap}body .plan29>div{flex:1 1 136px;overflow-wrap:anywhere}body .plan29 button{padding:7px 9px;margin:0;min-height:39px}'
@@ -794,7 +794,7 @@ colorArt39()
 
 function journey39(){
  const outfit=kit24().wear.filter(i=>!['bg','pet','banner'].includes(category246[i]))
- return dress24({...s.prefs.avatar,bg:'none',reward244:null,snow30:false},outfit).replace(/<circle cx="70" cy="70" r="68"[^>]*>/,'')
+ return dress24({...s.prefs.avatar,body41:'Portrait',bg:'none',reward244:null,snow30:false},outfit).replace(/<circle cx="70" cy="70" r="68"[^>]*>/,'')
 }
 for(const key of ['shell','dove']){
  const isShell=key==='shell'
@@ -854,6 +854,8 @@ function hint40(p,keys,names,key){
  group.style.cssText='display:block;text-align:left;margin:5px auto;grid-column:1/-1'
 }
 function premium40(a,w){
+ if(w.includes(49))Object.assign(a,{clothing:'Shirt',shirt:'#a74569'})
+ if(w.includes(50))Object.assign(a,{clothing:'Suit',shirt:'#203149'})
  if(w.includes(45))a.hair='Coastal flow'
  if(w.includes(44))Object.assign(a,{clothing:'Varsity',shirt:'#273959'})
  if(w.includes(42))a.mood30='Smirk'
@@ -876,6 +878,8 @@ function layers40(svg,art,a,w,h){
  if(w.includes(42)&&+x>70)return '<path d="M'+(+x-6)+' 65q6-7 12 0l3-2" stroke="#452638" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
  return w.includes(43)?'<g transform="translate('+x+' 64)"><ellipse rx="5" ry="6.2" fill="#35233f"/><path d="M-4 2Q0 9 4 2" fill="#ba82ca"/><path d="M-2-5L-1-3L1-2L-1-1L-2 1L-3-1L-5-2L-3-3Z" fill="white"/><circle cx="2" cy="1" r="1" fill="white"/></g>':v})
  let shirt=''
+ if(w.includes(50))shirt='<path d="M44 106L70 140L96 106L82 103L70 112L58 103Z" fill="#faf3e5"/><path d="M42 106L55 105L70 140L46 119L52 116ZM98 106L85 105L70 140L94 119L88 116Z" fill="#416283"/><path fill="#863954" d="M60 110L80 119V110L60 119Z"/><path fill="#fff" d="M97 127l10-6 1 6Z"/>'
+ if(w.includes(49))shirt='<path d="M36 107Q48 126 70 114Q92 126 104 107" fill="none" stroke="#ffc9ad" stroke-width="3"/><path d="M70 117Q57 108 58 124L70 120L82 124Q83 108 70 117" fill="#ffe7c4"/>'
  if(a.clothing==='Henley')shirt='<path d="M48 103Q70 126 92 103M70 115V134" fill="none" stroke="#fff9" stroke-width="3"/><path d="M70 118V133" stroke="#52383d" stroke-width="2" stroke-dasharray="2 4"/>'
  if(a.clothing==='Track jacket')shirt='<path d="M33 109L23 139M39 107L29 140M107 109L117 139M101 107L111 140M45 103L70 117L95 103M70 117V140" fill="none" stroke="#fff5df" stroke-width="3"/><path d="M87 123l13-5-7 7Z" fill="#ffa895"/>'
  if(a.clothing==='Mock neck')shirt='<path fill="'+a.shirt+'" d="M49 99Q70 106 91 99V113Q70 125 49 113Z"/><path d="M49 106Q70 113 91 106" stroke="#fff6" stroke-width="2" fill="none"/>'
@@ -976,8 +980,8 @@ body:not(:has(#play24)) button:active{scale:.975}
 
 style36.textContent+='@media(prefers-reduced-motion:no-preference){@supports(transition-behavior:allow-discrete){body dialog.modal17{opacity:0;scale:.986;transition:opacity .11s,scale .11s,display .11s allow-discrete,overlay .11s allow-discrete}body dialog.modal17[open]{opacity:1;scale:1}}}'
 
-catalogue24.push(['Indigo atelier','Denim índigo',825,'bottom'],['Rose ballet','Ballet rosa',775,'bottom'],['Alpine trainers','Tenis alpinos',575,'shoes'])
-category246.push('lower41','lower41','shoes41')
+catalogue24.push(['Indigo atelier','Denim índigo',825,'bottom'],['Rose ballet','Ballet rosa',775,'bottom'],['Alpine trainers','Tenis alpinos',575,'shoes'],['Primrose soirée','Vestido primavera',1075,'top'],['Midnight tailor','Traje de gala',1150,'top'])
+category246.push('lower41','lower41','shoes41','clothing','clothing')
 const fashion41={lower41:['Straight jeans','Wide jeans','Chinos','Cargo pants','Joggers','Bermuda shorts','Pleated skirt','Midi skirt'],shoes41:['Court sneakers','Canvas high-tops','Loafers','Ballet flats','Ankle boots'],sets41:['Tea dress','City suit','Varsity weekend','Garden party','After hours']}
 Object.assign(names30,Object.fromEntries(Object.values(fashion41).flat().map((k,j)=>[k,'Vaqueros rectos|Vaqueros anchos|Chinos|Pantalones cargo|Deportivos|Bermudas|Falda plisada|Falda midi|Tenis clásicos|Tenis de caña alta|Mocasines|Bailarinas|Botines|Vestido de té|Traje urbano|Fin de semana|Vestido de jardín|De noche'.split('|')[j]])),{'Crew fade':'Corte militar','Side sweep':'Flequillo lateral','Shoulder flow':'Melena a los hombros','Brush up':'Tupé','Henley':'Camiseta con botones','Track jacket':'Chaqueta deportiva','Silver curb':'Cadena de plata','Mock neck':'Cuello alto'})
 function strip41(w){return w.filter(i=>!['clothing','lower41','shoes41'].includes(category246[i]))}
@@ -992,6 +996,8 @@ function thumb41(v,w,key){
 function dress24(v={},wear=[],bgOnly=false){
  if(bgOnly||v.body41!=='Full')return bust41(v,wear,bgOnly)
  let a={...avatarDefaults18,...v},inner=x=>x.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')
+ if(wear.includes(49))Object.assign(a,{lower41:'Midi skirt',pant41:'#a74569',sets41:'Tea dress'})
+ if(wear.includes(50))Object.assign(a,{lower41:'Chinos',pant41:'#203149'})
  let sky=wear.some(i=>category246[i]==='bg')?'<g transform="scale(1.92857)">'+inner(bust41(a,wear,true))+'</g>':'<rect width="270" height="270" rx="52" fill="'+a.bg+'"/>'
  let top=inner(bust41({...a,bg:'none'},without246(wear,'bg')))
  let l=wear.includes(46)?1:wear.includes(47)?6:fashion41.lower41.indexOf(a.lower41),b=wear.includes(48)?1:fashion41.shoes41.indexOf(a.shoes41)
@@ -1013,9 +1019,10 @@ function dress24(v={},wear=[],bgOnly=false){
  body+=p('M33 133H107L126 '+y+'Q70 '+(y+12)+' 14 '+y+'Z',c,dark)
  body+=pair([0,1,2].map(j=>p('M'+(38+j*12)+' 141L'+(21+j*16)+' '+(y-1+j*2)+'l10 1Z',dark)).join(''))
  body+=line('M16 '+(y-7)+'q54 12 108 0',milk)
+ if(wear.includes(49))body+=pair([0,1,2,3,4].map(j=>'<g transform="translate('+(26+9*j)+' '+(208+Math.sin(j)*5)+')"><path d="M0 0Q-9-9 0-7Q5-11 4-4Q9 2 0 0" fill="#ffd9bb"/><path d="M0 1l5 5-5-1" fill="#94c49d"/></g>').join(''))
  if(wear.includes(47)||a.sets41==='Garden party')body+=pair([0,1,2].map(j=>line('M'+(33+15*j)+' '+(159+13*(j%2))+'h5m-2.5-2.5v5',milk)).join(''))
  }
- let dress=['Tea dress','Garden party'].includes(a.sets41)&&!wear.some(i=>['lower41','clothing'].includes(category246[i]))
+ let dress=wear.includes(49)||['Tea dress','Garden party'].includes(a.sets41)&&!wear.some(i=>['lower41','clothing'].includes(category246[i]))
  body+=p('M33 134H107V145Q70 149 33 145Z',dress?milk:c,dark)+line('M70 144v3',cream,5)
  if(dress)body+=p('M70 143Q43 127 52 151L69 145L90 151Q98 129 70 143Z',milk,dark)
  return '<svg class="body41" viewBox="0 0 270 270" aria-label="Avatar">'+sky+'<ellipse cx="135" cy="256" rx="61" ry="7" fill="#301a362b"/><g transform="translate(65 0)">'+body+top+'</g></svg>'

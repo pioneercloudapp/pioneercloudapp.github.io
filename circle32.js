@@ -33,6 +33,7 @@ async function circle32(view=''){
  for(let [k,t] of [['gifts',vt('Gifts','Regalos')],['games',vt('Challenges','Retos')],['slots',vt('Availability','Horarios')]]){
  let b=button194(sub,t,()=>render41(k));b.dataset.panel=k;b.setAttribute('aria-pressed',panel39===k)}
  button194(hero,'•••',settings).setAttribute('aria-label',vt('Preferences','Preferencias'))
+ const bell41=button194(row,vt('Alerts','Avisos'),()=>notices32());bell41.classList.toggle('unread37',local30('alerts',[]).some(x=>x.kind==='circle'&&!x.read))
  let content=node30('section',p,'socialPanel41')
  privacy37(p)
  if(panel39==='friends')button194(content,vt('＋ Add friend','＋ Añadir amigo'),()=>render41('add')).className='add41'
