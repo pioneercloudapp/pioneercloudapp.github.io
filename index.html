@@ -1,7 +1,7 @@
 
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="theme-color" content="#151218"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pioneer Cloud"><meta name="mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" sizes="180x180" href="./pioneer-icon-180.png"><link rel="icon" href="./pioneer-icon-192.png"><link rel="manifest" href="./pioneer.webmanifest"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>
 .hair194{display:flex;flex-wrap:wrap;gap:9px;padding:9px 3px}.hair194 input[type=radio]{appearance:none;width:30px!important;min-width:30px;height:30px;padding:0;border-radius:100%;border:1px solid #aaa;cursor:pointer}.hair194 input:checked{outline:3px solid var(--primary);outline-offset:2px}
-</style><meta name="pc-version" content="30.7"><style>#avBody18 .tools244 select{min-width:0;max-width:100%}
+</style><meta name="pc-version" content="30.8"><style>#avBody18 .tools244 select{min-width:0;max-width:100%}
 #verseRef{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px}
 .source27{display:inline-block;color:inherit!important;text-decoration:underline;font:600 12px system-ui;margin:4px}
 #verseRef button{margin:0;padding:6px 9px;font-size:12px;border:1px solid currentColor;background:#8881;color:inherit;border-radius:22px}
@@ -236,9 +236,9 @@ const extraArt18={floralBible:['Bible & flowers','Biblia y flores','<path d="M55
 for(const [k,[en,es,art]] of Object.entries(extraArt18)){labels14[k]=[en,es];ministryIcons[k]=lineArt(art)}
 const avatarDefaults18={ears38:'Normal',skin:'#D9A17D',hairColor:'#493026',hair:'Long',look:'Female',eyes:'Round',brows:'Soft',hat:'None',glasses:'None',bow:false,earrings:'None',headphones:false,facial:'None',clothing:'Shirt',shirt:'#F49BCD',bg:'#403040'};
 function hairSides19(a,h){return [false,true].map(f=>{let t=f?'translate(140 0) scale(-1 1)':'';let art='';if(a.hair==='Wavy')art=`<path d="M39 35 Q15 52 29 70 T27 96 T35 126 Q49 120 41 104 T43 78 T45 50Z" fill="${h}"/>`;if(a.hair==='Layered')art=`<path d="M38 39Q18 75 32 120L47 101L38 92L48 75L40 65Z" fill="${h}"/>`;if(['Curly','Coily'].includes(a.hair))art=Array.from({length:a.hair==='Curly'?6:10},(_,i)=>`<circle cx="${34+(i%2?3:-3)}" cy="${44+i*(a.hair==='Curly'?13:8)}" r="${a.hair==='Curly'?12:8}" fill="${h}"/>`).join('');if(a.hair==='Braids')art=Array.from({length:7},(_,i)=>`<ellipse cx="${38+(i%2?3:-3)}" cy="${54+i*10}" rx="7" ry="8" transform="rotate(${i%2?25:-25} ${38+(i%2?3:-3)} ${54+i*10})" fill="${h}" stroke="#000" stroke-opacity=".2"/>`).join('')+'<rect x="34" y="118" width="8" height="4" rx="2" fill="#e9bb48"/>';if(a.hair==='Locs')art=[29,36,43].map((x,i)=>`<path d="M${x} 43Q${x-5} 76 ${x} ${118-i*5}" stroke="${h}" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M${x+1} 55V${108-i*5}" stroke="#fff" stroke-opacity=".12" stroke-width="1"/>`).join('');return `<g transform="${t}">${art}</g>`}).join('')}
-function maleHair182(a,h){let paths={'Fade':'M39 55L40 35Q42 17 70 18Q99 17 100 35L101 55L94 43L46 43Z','Buzz cut':'M39 49Q35 19 70 19Q105 19 101 49Q70 36 39 49Z','Side part':'M39 57Q29 18 69 17Q111 15 101 57L94 38Q70 43 58 29L45 49Z','Textured crop':'M39 51L36 32L46 20L55 25L65 15L77 23L88 17L102 30L101 51L91 39L79 45L65 37L53 44Z','Short curls':'M39 48Q31 18 70 19Q109 18 101 48Z','Braids':'M39 52Q28 17 70 17Q112 17 101 52L94 40L84 33L70 27L56 33L46 40Z'};if(!paths[a.hair])return '';let detail=a.hair==='Braids'?`<path d="M70 19V31M68 23Q49 25 42 44M72 23Q91 25 98 44M65 29Q52 32 48 47M75 29Q88 32 92 47" fill="none" stroke="${a.skin}" stroke-opacity=".55" stroke-width="1.5"/>`:a.hair==='Short curls'?Array.from({length:12},(_,i)=>`<circle cx="${43+i%6*11}" cy="${25+Math.floor(i/6)*12}" r="7" fill="${h}" stroke="white" stroke-opacity=".17"/>`).join(''):'';return `<path d="${paths[a.hair]}" fill="${h}"/>${detail}`}
+function maleHair182(a,h){if(mens40[a.hair])return mens40[a.hair](h);let paths={'Fade':'M39 55L40 35Q42 17 70 18Q99 17 100 35L101 55L94 43L46 43Z','Buzz cut':'M39 49Q35 19 70 19Q105 19 101 49Q70 36 39 49Z','Side part':'M39 57Q29 18 69 17Q111 15 101 57L94 38Q70 43 58 29L45 49Z','Textured crop':'M39 51L36 32L46 20L55 25L65 15L77 23L88 17L102 30L101 51L91 39L79 45L65 37L53 44Z','Short curls':'M39 48Q31 18 70 19Q109 18 101 48Z','Braids':'M39 52Q28 17 70 17Q112 17 101 52L94 40L84 33L70 27L56 33L46 40Z'};if(!paths[a.hair])return '';let detail=a.hair==='Braids'?`<path d="M70 19V31M68 23Q49 25 42 44M72 23Q91 25 98 44M65 29Q52 32 48 47M75 29Q88 32 92 47" fill="none" stroke="${a.skin}" stroke-opacity=".55" stroke-width="1.5"/>`:a.hair==='Short curls'?Array.from({length:12},(_,i)=>`<circle cx="${43+i%6*11}" cy="${25+Math.floor(i/6)*12}" r="7" fill="${h}" stroke="white" stroke-opacity=".17"/>`).join(''):'';return `<path d="${paths[a.hair]}" fill="${h}"/>${detail}`}
 function earrings182(v,a){if(!v||v==='None')return '';let c=String(v).toLowerCase().includes('silver')?'#d7dce5':'#e9bb48',stud=String(v).includes('studs'),r=String(v).includes('Large')?5:3;return lobes39(a).map(([x,y])=>stud?`<circle cx="${x}" cy="${y}" r="2" fill="${c}"/>`:`<ellipse cx="${x}" cy="${y+r}" rx="${r}" ry="${r+1}" fill="none" stroke="${c}" stroke-width="1.7"/>`).join('')}
-function avatar18(v={},generic=false){let a={...avatarDefaults18,...v},h=a.hairColor,k=a.skin; if(generic)return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="var(--primary)" opacity=".15"/><circle cx="50" cy="34" r="16" fill="none" stroke="var(--primary)" stroke-width="4"/><path d="M20 83Q20 53 50 53Q80 53 80 83" fill="none" stroke="var(--primary)" stroke-width="4"/></svg>`;let long=['Long','Layered','Wavy','Braids','Locs','Curly','Coily'].includes(a.hair),curly=['Curly','Coily','Short curls'].includes(a.hair);return `<svg viewBox="0 0 140 140" aria-label="Avatar"><circle cx="70" cy="70" r="68" fill="${a.bg}"/>${long&&!['Braids','Locs','Wavy','Curly','Coily'].includes(a.hair)?`<rect x="31" y="22" width="78" height="105" rx="32" fill="${h}"/>`:''}<path class="neck38" d="M60 81H80V94Q80 99 91 102Q70 128 49 102Q60 99 60 94Z" fill="${k}"/>${a.clothing==="Wide neck"?`<path d="M12 137Q12 109 60 99H80Q128 109 128 137Z" fill="${k}"/><path d="M12 137L14 121Q70 132 126 121L128 137Z" fill="${a.shirt}"/><path d="M17 124Q70 134 123 124" stroke="white" stroke-opacity=".6" fill="none" stroke-width="2"/>`:`<path d="M13 137Q15 107 55 100Q70 119 85 100Q125 107 127 137Z" fill="${a.shirt}"/><path d="M54 101Q70 121 86 101M35 119L33 137M105 119L107 137" stroke="white" stroke-opacity=".58" stroke-width="2" fill="none"/>`}${ears38(a)}${a.look==='Male'?`<path d="M39 47Q39 24 70 24Q101 24 101 47V76Q99 88 83 98H57Q41 88 39 76Z" fill="${k}"/>`:`<ellipse cx="70" cy="62" rx="${a.shape30==='Heart'?29:a.shape30==='Soft round'?34:31}" ry="${a.shape30==='Soft round'?34:38}" fill="${k}"/>`}${a.hair==='Bald'?'':maleHair182(a,h)||`<path d="M39 57Q24 13 70 18Q116 14 101 57Q85 49 77 31Q61 48 39 57Z" fill="${h}"/>`}${curly&&a.hair!=='Short curls'?Array.from({length:7},(_,i)=>`<circle cx="${38+i*10}" cy="${30-Math.sin(i/6*Math.PI)*12}" r="${a.hair==='Coily'?10:14}" fill="${h}"/>`).join(''):''}${a.hair==='Bun'?`<circle cx="70" cy="14" r="15" fill="${h}"/>`:a.hair==='Ponytail'?`<ellipse cx="108" cy="76" rx="14" ry="35" fill="${h}"/>`:''}${hairSides19(a,h)}${[58,82].map(x=>`<ellipse cx="${x}" cy="64" rx="${a.eyes==='Almond'?4:a.eyes==='Bright'?4.3:3}" ry="${a.eyes==='Small'?1.5:a.eyes==='Bright'?5:a.eyes==='Relaxed'?1:3}" fill="#302329"/><path d="M${x-6} 55q6 ${a.brows==='Arched'?-4:a.brows==='Soft'?-2:0} 12 0" fill="none" stroke="${h}" stroke-linecap="round" stroke-width="${a.brows==='Thick'?2.1:a.brows==='Thin'?0.8:1.3}"/>`).join('')}<ellipse cx="49" cy="75" rx="5" ry="3" fill="#df8585" opacity="${a.blush30==='None'?0:a.blush30==='Rosy'?1:a.look==='Male'?.35:.8}"/><ellipse cx="91" cy="75" rx="5" ry="3" fill="#df8585" opacity="${a.blush30==='None'?0:a.blush30==='Rosy'?1:a.look==='Male'?.35:.8}"/>${mouth39(a.mood30)}${a.facial==='None'?'':`<path d="M57 78Q70 70 83 78${a.facial==='Beard'?'L85 90Q70 107 55 90Z':a.facial==='Goatee'?'M65 88H75L70 99Z':''}" fill="${h}" stroke="${h}" stroke-width="3"/>`}${a.hat==='None'?'':a.hat==='Cap'?'<path d="M35 42Q32 5 70 8Q108 8 105 42Z" fill="#9caf88"/><ellipse cx="91" cy="42" rx="30" ry="6" fill="#9caf88"/>':a.hat==='Beanie'?'<path d="M35 44Q30 5 70 5Q110 5 105 44Z" fill="#b4a0dc"/><rect x="33" y="34" width="74" height="13" rx="5" fill="#9983c5"/>':a.hat==='Beret'?'<ellipse cx="66" cy="24" rx="40" ry="19" fill="#b85b72"/>':`<path d="M42 12H98L108 44H32Z" fill="#ffe36c"/><ellipse cx="70" cy="44" rx="${a.hat==='Sun hat'?55:44}" ry="8" fill="#ffe36c"/>`}${a.glasses==='None'?'':`<g stroke="#302329" stroke-width="2.5" fill="${a.glasses==='Sunglasses'?'#302329':'none'}"><rect x="45" y="54" width="23" height="20" rx="${a.glasses==='Round glasses'?10:3}"/><rect x="72" y="54" width="23" height="20" rx="${a.glasses==='Round glasses'?10:3}"/><path d="M68 62H72"/></g>`}${a.bow?'<path d="M91 26Q70 7 73 32Q73 42 91 30Q111 46 113 28Q115 9 91 26Z" fill="#ffe36c"/><circle cx="92" cy="28" r="5" fill="#e9bb48"/>':''}${earrings182(a.earrings,a)}${a.headphones?'<path d="M35 65V45Q35 5 70 5Q105 5 105 45V65" fill="none" stroke="#333" stroke-width="5"/><rect x="28" y="52" width="12" height="26" rx="5" fill="#333"/><rect x="100" y="52" width="12" height="26" rx="5" fill="#333"/>':''}${a.clothing==='Suit'?'<path d="M42 108L70 136L98 108L82 137H58Z" fill="#333"/><path d="M65 108H75L72 130H68Z" fill="#fff"/>':a.clothing==='Bow tie'?'<path d="M70 113L55 105V121Z M70 113L85 105V121Z" fill="#333"/>':a.clothing==='Sweater'?'<path d="M48 108Q70 125 92 108" fill="none" stroke="#fff" stroke-width="3"/>':''}</svg>`}
+function avatar18(v={},generic=false){let a={...avatarDefaults18,...v},h=a.hairColor,k=a.skin; if(generic)return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="var(--primary)" opacity=".15"/><circle cx="50" cy="34" r="16" fill="none" stroke="var(--primary)" stroke-width="4"/><path d="M20 83Q20 53 50 53Q80 53 80 83" fill="none" stroke="var(--primary)" stroke-width="4"/></svg>`;let long=['Long','Layered','Wavy','Braids','Locs','Curly','Coily'].includes(a.hair),curly=['Curly','Coily','Short curls'].includes(a.hair);return `<svg viewBox="0 0 140 140" aria-label="Avatar"><circle cx="70" cy="70" r="68" fill="${a.bg}"/>${long&&!['Braids','Locs','Wavy','Curly','Coily'].includes(a.hair)?`<rect x="31" y="22" width="78" height="105" rx="32" fill="${h}"/>`:''}<path class="neck38" d="M60 81H80V94Q80 99 91 102Q70 128 49 102Q60 99 60 94Z" fill="${k}"/>${a.clothing==="Wide neck"?`<path d="M12 137Q12 109 60 99H80Q128 109 128 137Z" fill="${k}"/><path d="M12 137L14 121Q70 132 126 121L128 137Z" fill="${a.shirt}"/><path d="M17 124Q70 134 123 124" stroke="white" stroke-opacity=".6" fill="none" stroke-width="2"/>`:`<path d="M13 137Q15 107 55 100Q70 119 85 100Q125 107 127 137Z" fill="${a.shirt}"/><path d="M54 101Q70 121 86 101M35 119L33 137M105 119L107 137" stroke="white" stroke-opacity=".58" stroke-width="2" fill="none"/>`}${ears38(a)}${a.look==='Male'?`<path d="M39 47Q39 24 70 24Q101 24 101 47V76Q99 88 83 98H57Q41 88 39 76Z" fill="${k}"/>`:`<ellipse cx="70" cy="62" rx="${a.shape30==='Heart'?29:a.shape30==='Soft round'?34:31}" ry="${a.shape30==='Soft round'?34:38}" fill="${k}"/>`}${a.hair==='Bald'?'':maleHair182(a,h)||`<path d="M39 57Q24 13 70 18Q116 14 101 57Q85 49 77 31Q61 48 39 57Z" fill="${h}"/>`}${curly&&a.hair!=='Short curls'?Array.from({length:7},(_,i)=>`<circle cx="${38+i*10}" cy="${30-Math.sin(i/6*Math.PI)*12}" r="${a.hair==='Coily'?10:14}" fill="${h}"/>`).join(''):''}${a.hair==='Bun'?`<circle cx="70" cy="14" r="15" fill="${h}"/>`:a.hair==='Ponytail'?`<ellipse cx="108" cy="76" rx="14" ry="35" fill="${h}"/>`:''}${hairSides19(a,h)}${[58,82].map(x=>`<ellipse cx="${x}" cy="64" rx="${a.eyes==='Almond'?4:a.eyes==='Bright'?4.3:3}" ry="${a.eyes==='Small'?1.5:a.eyes==='Bright'?5:a.eyes==='Relaxed'?1:3}" fill="#302329"/><path d="M${x-6} 55q6 ${a.brows==='Arched'?-4:a.brows==='Soft'?-2:0} 12 0" fill="none" stroke="${h}" stroke-linecap="round" stroke-width="${a.brows==='Thick'?2.1:a.brows==='Thin'?0.8:1.3}"/>`).join('')}<ellipse cx="49" cy="75" rx="5" ry="3" fill="#df8585" opacity="${a.blush30==='None'?0:a.blush30==='Rosy'?1:a.look==='Male'?.35:.8}"/><ellipse cx="91" cy="75" rx="5" ry="3" fill="#df8585" opacity="${a.blush30==='None'?0:a.blush30==='Rosy'?1:a.look==='Male'?.35:.8}"/>${mouth39(a.mood30)}${a.facial==='None'?'':`<path d="M57 78Q70 70 83 78${a.facial==='Beard'?'L85 90Q70 107 55 90Z':a.facial==='Goatee'?'M65 88H75L70 99Z':''}" fill="${h}" stroke="${h}" stroke-width="3"/>`}<!--hair40-->${a.hat==='None'?'':a.hat==='Cap'?'<path d="M35 42Q32 5 70 8Q108 8 105 42Z" fill="#9caf88"/><ellipse cx="91" cy="42" rx="30" ry="6" fill="#9caf88"/>':a.hat==='Beanie'?'<path d="M35 44Q30 5 70 5Q110 5 105 44Z" fill="#b4a0dc"/><rect x="33" y="34" width="74" height="13" rx="5" fill="#9983c5"/>':a.hat==='Beret'?'<ellipse cx="66" cy="24" rx="40" ry="19" fill="#b85b72"/>':`<path d="M42 12H98L108 44H32Z" fill="#ffe36c"/><ellipse cx="70" cy="44" rx="${a.hat==='Sun hat'?55:44}" ry="8" fill="#ffe36c"/>`}${a.glasses==='None'?'':`<g stroke="#302329" stroke-width="2.5" fill="${a.glasses==='Sunglasses'?'#302329':'none'}"><rect x="45" y="54" width="23" height="20" rx="${a.glasses==='Round glasses'?10:3}"/><rect x="72" y="54" width="23" height="20" rx="${a.glasses==='Round glasses'?10:3}"/><path d="M68 62H72"/></g>`}${a.bow?'<path d="M91 26Q70 7 73 32Q73 42 91 30Q111 46 113 28Q115 9 91 26Z" fill="#ffe36c"/><circle cx="92" cy="28" r="5" fill="#e9bb48"/>':''}${earrings182(a.earrings,a)}${a.headphones?'<path d="M35 65V45Q35 5 70 5Q105 5 105 45V65" fill="none" stroke="#333" stroke-width="5"/><rect x="28" y="52" width="12" height="26" rx="5" fill="#333"/><rect x="100" y="52" width="12" height="26" rx="5" fill="#333"/>':''}${a.clothing==='Suit'?'<path d="M42 108L70 136L98 108L82 137H58Z" fill="#333"/><path d="M65 108H75L72 130H68Z" fill="#fff"/>':a.clothing==='Bow tie'?'<path d="M70 113L55 105V121Z M70 113L85 105V121Z" fill="#333"/>':a.clothing==='Sweater'?'<path d="M48 108Q70 125 92 108" fill="none" stroke="#fff" stroke-width="3"/>':''}</svg>`}
 const avGroups18={Appearance:{look:['Female','Male']},Hair:{hair:['Long','Short','Layered','Wavy','Curly','Coily','Short curls','Braids','Locs','Bun','Ponytail','Bald'],hairColor:['#211b1b','#493026','#92613e','#d6b16d','#a54f38','#b9b4b0']},Skin:{skin:['#f8dfc9','#ebc4a0','#d9a17d','#b77950','#875237','#573527']},Eyes:{eyes:['Round','Almond','Small']},Brows:{brows:['Soft','Arched','Thick','Thin']},Hats:{hat:['None','Cap','Beanie','Bucket hat','Beret','Sun hat']},Accessories:{glasses:['None','Round glasses','Square glasses','Sunglasses'],bow:[false,true],earrings:['None','Gold studs','Silver studs','Small gold hoops','Small silver hoops','Large gold hoops','Large silver hoops'],headphones:[false,true]},'Facial hair':{facial:['None','Beard','Mustache','Goatee']},Clothing:{clothing:['Shirt','Sweater','Suit','Bow tie'],shirt:['#f49bcd','#ffe36c','#9caf88','#b4c7dd','#b4a0dc','#333333']},Background:{bg:['#403040','#e9c9df','#a8d5ba','#93bfff','#ffe36c','#555555']}};
 function valid244(id){return Number.isInteger(id)&&id>=0&&id<=211&&id%100<12}
 function unlocked244(){
@@ -426,7 +426,7 @@ function collect18(){return `<h2>${bilingual('My collectibles ♡','Mis coleccio
 function milestone18(i){let [p,n,en,es]=milestones18[i];modal17(bilingual(n,esBadges197[i]),`<p>${p}% · ${bilingual('Personal progress','Progreso personal')}</p><a target="_blank" rel="noopener" href="https://www.jw.org/${s.prefs.lang==='es'?'es/b%C3%BAsquedas':'en/search'}/?q=${encodeURIComponent(bilingual(en,es))}">${bilingual(en,es)} ↗</a>`)}
 function fold18(title,desc,html){return `<details class="fold18"><summary>${title}<br><small>${desc}</small></summary>${html}</details>`}
 function profileCard18(){return `<div class="profile18">${avatar18(s.prefs.avatar||{})}<div style="flex:1"><b>${bilingual('My pioneer journey ♡','Mi camino de precursor ♡')}</b><br><small>${bilingual(s.pioneer==='auxiliary'?'Auxiliary Pioneer':'Regular Pioneer',s.pioneer==='auxiliary'?'Precursor Auxiliar':'Precursor Regular')}</small></div><button onclick="tab('profile')">${bilingual('My profile','Mi perfil')} ›</button></div>`}
-const apply18=applyTab;applyTab=function(){apply18();let x=$('extra');if(active==='home'){let g=$('app').querySelector('.overview');g.insertAdjacentHTML('afterbegin',profileCard18());let sel=g.querySelector('select[onchange="s.pioneer=this.value;save()"]');if(sel){let card=g.querySelector('.profile18 div');card.querySelector('small').replaceWith(sel);g.querySelector('.profile18').insertAdjacentHTML('beforeend',`<button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>`);g.querySelectorAll('label').forEach(l=>{if(l.textContent.trim()===bilingual('Pioneer type','Tipo de precursor'))l.remove()})}}if(active==='profile'){x.innerHTML=`<button onclick="tab('home')">‹ ${bilingual('Home','Inicio')}</button><section><div class="profilePortrait182" style="width:80px;margin:auto">${avatar18(s.prefs.avatar||{})}</div><h2>${bilingual('My profile ♡','Mi perfil ♡')}</h2><button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>${fold18(bilingual('Personalization','Personalización'),bilingual('Colors, illustrations, background and activities','Colores, ilustraciones, fondo y actividades'),settings()+plannerColors())}${collect18()}</section>`}if(active==='settings'){let sections=[...x.querySelectorAll(':scope > section')],find=t=>sections.find(e=>t.test(e.querySelector('h2')?.textContent||''))?.outerHTML||'';let backup=find(/Your data|Tus datos/),privacy=privacy15(),help=feedback();x.innerHTML=profileCard18()+fold18(bilingual('Privacy & security','Privacidad y seguridad'),' ',privacy)+fold18(bilingual('Your data & backups','Tus datos y copias'),' ',backup)+fold18(bilingual('Help & discover','Ayuda y descubre'),' ',help+`<p>${bilingual('Pioneer Cloud · v30.7','Nube del Precursor · v30.7')}</p>`)} };
+const apply18=applyTab;applyTab=function(){apply18();let x=$('extra');if(active==='home'){let g=$('app').querySelector('.overview');g.insertAdjacentHTML('afterbegin',profileCard18());let sel=g.querySelector('select[onchange="s.pioneer=this.value;save()"]');if(sel){let card=g.querySelector('.profile18 div');card.querySelector('small').replaceWith(sel);g.querySelector('.profile18').insertAdjacentHTML('beforeend',`<button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>`);g.querySelectorAll('label').forEach(l=>{if(l.textContent.trim()===bilingual('Pioneer type','Tipo de precursor'))l.remove()})}}if(active==='profile'){x.innerHTML=`<button onclick="tab('home')">‹ ${bilingual('Home','Inicio')}</button><section><div class="profilePortrait182" style="width:80px;margin:auto">${avatar18(s.prefs.avatar||{})}</div><h2>${bilingual('My profile ♡','Mi perfil ♡')}</h2><button onclick="editAvatar18()">${bilingual('Edit avatar','Editar avatar')}</button>${fold18(bilingual('Personalization','Personalización'),bilingual('Colors, illustrations, background and activities','Colores, ilustraciones, fondo y actividades'),settings()+plannerColors())}${collect18()}</section>`}if(active==='settings'){let sections=[...x.querySelectorAll(':scope > section')],find=t=>sections.find(e=>t.test(e.querySelector('h2')?.textContent||''))?.outerHTML||'';let backup=find(/Your data|Tus datos/),privacy=privacy15(),help=feedback();x.innerHTML=profileCard18()+fold18(bilingual('Privacy & security','Privacidad y seguridad'),' ',privacy)+fold18(bilingual('Your data & backups','Tus datos y copias'),' ',backup)+fold18(bilingual('Help & discover','Ayuda y descubre'),' ',help+`<p>${bilingual('Pioneer Cloud · v30.8','Nube del Precursor · v30.8')}</p>`)} };
 // Recovery: never write during boot; check both stores and retain nonempty snapshots.
 const diagnostics18=[];let booting18=false;const log18=(msg)=>{diagnostics18.push(new Date().toISOString()+' '+msg);console.info('[Planner]',msg)};
 function meaningful18(v){return valid17(v)&&(v.events.length||v.base.some(Boolean)||v.credit.some(Boolean)||v.visits?.length||v.studies?.length||v.bin21?.length||v.targets.some(n=>n!==50)||v.prefs?.avatar||v.prefs?.scriptures?.length)}
@@ -708,7 +708,7 @@ save=function(){
  s.confirmedEmpty183=true
  }else if(recordContent182(s))delete s.confirmedEmpty183;
  const pos=scrollY,open=[...document.querySelectorAll('#app details,#extra details')].map(d=>d.open),scroll=[...document.querySelectorAll('.scroll')].map(d=>d.scrollLeft);
- const priorCount=history23().length,previousIds=earned22(s).map(x=>x.id),gifts=award212();badges22();const justEarned=earned22(s).filter(x=>!previousIds.includes(x.id)&&(x.id<100||x.id>=200));mark21();persist194();enqueue21();if(gifts.length&&!simple251())reveal212(gifts);render();translateUI();document.querySelectorAll('#app details,#extra details').forEach((d,i)=>{if(open[i])d.open=true});document.querySelectorAll('.scroll').forEach((d,i)=>d.scrollLeft=scroll[i]||0);scrollTo(0,pos);;if(justEarned.length)announce28('✦ '+vt('Badge unlocked · ','Insignia nueva · ')+justEarned.map(x=>name22(x.id)).join(' · '));else if(history23().length>priorCount&&(!gifts.length||simple251()))announce28(gifts.length?'✦ '+name22(100+gifts[0]):vt('Surprise checked · No drop today','Sorteo realizado · Hoy sin premio'))
+ const priorCount=history23().length,previousIds=earned22(s).map(x=>x.id),gifts=award212();badges22();const justEarned=earned22(s).filter(x=>!previousIds.includes(x.id)&&(x.id<100||x.id>=200));mark21();persist194();enqueue21();if(gifts.length)discover40(gifts[0]);render();translateUI();document.querySelectorAll('#app details,#extra details').forEach((d,i)=>{if(open[i])d.open=true});document.querySelectorAll('.scroll').forEach((d,i)=>d.scrollLeft=scroll[i]||0);scrollTo(0,pos);;if(justEarned.length)announce28('✦ '+vt('Badge unlocked · ','Insignia nueva · ')+justEarned.map(x=>name22(x.id)).join(' · '));else if(history23().length>priorCount&&!gifts.length)announce28(gifts.length?'✦ '+name22(100+gifts[0]):vt('Surprise checked · No drop today','Sorteo realizado · Hoy sin premio'))
  if(user19){
  dirty194=signature19(safe19())!==base19;
  if(fresh196&&!conflict194&&dirty194){clearTimeout(timer19);timer19=setTimeout(()=>{if(fresh196&&!busy19)connect19('first')},450)}
@@ -1705,7 +1705,7 @@ const labels211={Appearance:'Apariencia',Hair:'Cabello',Skin:'Piel',Eyes:'Ojos',
 function label211(k){return vt(k,labels211[k]||k)}
 gradients198.push(['bloom','Bloom','Floración',10],['wave','Tide','Marea',25],['orbit','Orbit','Órbita',50],['aurora','Aurora','Aurora',75],['gold','Jubilee','Júbilo',100]);
 function news211(){
- const d=modal17(vt('What’s new','Novedades')+' · 30.7',`
+ const d=modal17(vt('What’s new','Novedades')+' · 30.8',`
 <p>${vt('Try new Home banners and two-tone hairstyles, mix your hero accessories and set colors for personal plans. Open Cloud Circle to see friends and requests.','Prueba portadas y peinados de dos tonos, combina accesorios de héroes y elige colores para tus planes personales. Abre Cloud Circle para ver amigos y solicitudes.')}</p>
 
 
@@ -2233,7 +2233,7 @@ function info222(id){
  const d=modal17(myst&&!has?vt('Mystery badge','Insignia sorpresa'):name22(id),'<div class="detail222">'+(has||!myst?icon22(id):'✧')+html+'</div>');
  d.classList.add('vaultDialog21');d.querySelector('.cancel17').textContent=vt('Close','Cerrar');
  if(!has)return;
- if(myst)story38(d,i);
+ if(myst)story38(d,i);button194(d,vt('View collection','Ver colección'),()=>{d.close();book30(2)})
  button194(d,vt('Wear on banner','Mostrar en portada'),()=>{d.close();pref('pinBadge',id)}).className='primary';
  button194(d,vt('Edit my showcase','Editar mi vitrina'),()=>{d.close();editShow22()})
 }
@@ -2414,9 +2414,9 @@ function count23(i){return Number(oldWon23(s).includes(i))+history23().filter(x=
 function reveal212(ids,demo=false){
  const i=ids[0];if(!demo&&!won212().includes(i))return;
  let n=count23(i);
- if(n>1&&!demo){let b=document.createElement('div');b.className='toast23';b.role='status';b.textContent=name22(i+100)+' ×'+n;document.body.append(b);setTimeout(()=>b.remove(),3200);return}
+
  let d=modal21(demo?vt('Preview','Vista previa'):vt('New discovery','Nuevo hallazgo'),'<div class="detail222">'+gem212(i)+'<h3>'+name22(i+100)+'</h3>'+tier212(i)+'</div>');
- story38(d,i,demo);
+ story38(d,i,demo);if(!demo){shine37();button194(d,vt('View collectible','Ver coleccionable'),()=>{d.close();info222(i+100)})}
  if(!demo)button194(d,vt('Wear on banner','Mostrar en portada'),()=>{d.close();pref('pinBadge',100+i)})
 }
 const rates23=['30%','15%','7%','3%','1%'];
@@ -2809,7 +2809,7 @@ function winter31(i,a){
  if(i===25||i===26){
  a.hair='Bald'
  const bun=i===26,top=bun?path('M48 23C27 12 58-1 65 7C81-6 113 12 89 26Z',h)+path('M49 8Q62 6 80 23M67 7Q90 3 91 19M60 4Q70 20 95 17','none','#ffffff40',2)+path('M45 19Q32 6 58 8M85 18Q110 5 102 23','none',h,1.4):''
- return top+path('M33 63Q19 15 70 16Q121 15 107 63L98 49Q80 47 70 34Q60 47 42 49Z',h)+pair(()=>path(bun?'M70 18Q29 10 35 60Q41 46 47 43Q60 40 70 27Z':'M70 21C39 6 13 39 24 66Q30 85 12 91Q15 99 27 99Q29 114 17 119Q49 132 48 91C36 74 35 60 48 48Q64 44 70 29Z',h)+
+ return (bun?'<g transform="translate(0 4)">'+top+'</g>'+path('M49 26Q68 7 92 24L84 33H54Z',h):top)+path('M33 63Q19 15 70 16Q121 15 107 63L98 49Q80 47 70 34Q60 47 42 49Z',h)+pair(()=>path(bun?'M70 18Q29 10 35 60Q41 46 47 43Q60 40 70 27Z':'M70 21C39 6 13 39 24 66Q30 85 12 91Q15 99 27 99Q29 114 17 119Q49 132 48 91C36 74 35 60 48 48Q64 44 70 29Z',h)+
  (bun?path('M46 35C21 57 43 71 31 83M43 44Q30 52 38 77M41 29Q55 17 65 21','none',h,1.6)+path('M38 45Q40 26 60 23M45 36Q59 32 67 24','none','#ffffff35',2):path('M67 25C48 22 50 56 21 57Q30 62 42 55Q35 75 18 76Q27 85 39 77Q37 93 19 97Q38 103 45 87','none','#00000028',3)+path('M61 24Q31 28 31 49M66 27Q54 48 31 52M34 64Q32 69 25 71M39 83Q37 91 31 92M40 105Q38 113 28 116','none','#ffffff40',2.6)+path('M68 25Q65 42 47 45Q33 49 34 73','none',h,3)))
  }
  if(i===27){a.pin='None';return '<g transform="translate(38 40) rotate(-30)">'+path('M0 0Q-20-16-14-1Q-16 10 0 2Q17 10 14-3Q16-15 0 0M0 0L-12 21L-5 18L0 3L7 20L13 23Z',pink,'#ae506f',1.3)+'<circle r="4" fill="#fff1d2"/></g>'}
@@ -2831,8 +2831,8 @@ function winter31(i,a){
 
 function dress24(v,wear,backgroundOnly=false){
  let a={...v},layer='',back='',scenery='',newArt='',acc36='',hero=wear.find(hero35)
- const pieces37=parts37(a,wear)
- for(let i of wear.filter(x=>x>=25&&x<35).sort((x,y)=>y-x)){if(i>=33)scenery=winter31(i,a);else if(i<=26)newArt=winter31(i,a)+newArt;else if(i<31)acc36+=winter31(i,a);else newArt+=winter31(i,a)}
+ const pieces37=parts37(a,wear);premium40(a,wear)
+ for(let i of wear.filter(x=>x>=25&&x<35).sort((x,y)=>y-x)){if(i>=33)scenery=winter31(i,a);else if(i<=26)a.fringe40=winter31(i,a);else if(i<31)acc36+=winter31(i,a);else newArt+=winter31(i,a)}
  let path=(d,c,line='none',w=1)=>'<path d="'+d+'" fill="'+c+'" stroke="'+line+'" stroke-width="'+w+'"/>'
  let dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
  let star=(x,y,r,c)=>'<g transform="translate('+x+' '+y+') scale('+r/10+')">'+path('M0-10Q1-1 9 0Q1 1 0 10Q-1 1-9 0Q-1-1 0-10',c)+'</g>'
@@ -2880,7 +2880,7 @@ function dress24(v,wear,backgroundOnly=false){
  if(pieces37.mask37)a.glasses='None'
  if(wear.includes(40))Object.assign(a,{clothing:'Shirt',shirt:'#bd506d'})
  if(wear.includes(41))a.chain30='None'
- let base=styled30(a)
+ let base=styled30(a,wear)
  layer=cape37(pieces37.cape37)+layer+acc36+(hero===35?silk36(true):'')+fashion37(wear)+(pieces37.mask37?silk36(false):'')+(pieces37.crown37?regalia36(pieces37.crown37):'')
  function cape37(i){if(!i)return '';let layer='';  let [cape,fold,body,trim]=[['#dc3265','#911946','#3648a5','#ffe392'],['#6841b9','#412275','#212042','#8ffaff'],['#087f80','#164261','#244453','#bcffce'],['#fa6b42','#993035','#652753','#fff0a1']][i-16]
   for(let sign of [1,-1]){
@@ -3662,6 +3662,7 @@ function tile24(i){
  return '<svg viewBox="0 0 225 104" style="background:linear-gradient(135deg,'+a+','+b+')" aria-hidden="true"><circle cx="182" cy="25" r="18" fill="#fff7cf"/><path d="M0 78Q60 35 129 85T240 57V110H0Z" fill="#ffffff54"/>'+art+star(25,20)+star(200,78)+'</svg>'
 }
 function type253(i){
+ if(i>=42)return vt(['Expression','Eyes','Jacket','Hair'][i-42],['Expresión','Ojos','Chaqueta','Pelo'][i-42])
  if([0,10,28].includes(i))return vt('Earrings','Aretes')
  if([1,29].includes(i))return vt('Glasses','Gafas')
  if([30,41].includes(i))return vt('Necklace','Collar')
@@ -3682,7 +3683,7 @@ function piece253(i){
 
 
  let art=dress24(v,i===15?[15,20]:[i])
- const crop={27:'12 15 64 64',28:'11 53 57 57',29:'24 23 92 92',30:'33 70 74 74',31:'7 30 126 126',32:'7 30 126 126'}
+ const crop={42:'38 46 64 55',43:'36 40 68 48',44:'6 49 128 106',45:'9 0 122 109',27:'12 15 64 64',28:'11 53 57 57',29:'24 23 92 92',30:'33 70 74 74',31:'7 30 126 126',32:'7 30 126 126'}
  return crop[i]?art.replace('0 0 140 140',crop[i]):art
 }
 function arcade24(){
@@ -3810,12 +3811,12 @@ function monday241(date=new Date()){
  let wanted=monday+(w+1)*week,instant=wanted
  for(let j=0;j<2;j++)instant+=wanted-wall(instant)
  const hero=16+(w+1)%4,bg=w%2?11:12,hair=w%2?7:2,accessory=[0,1,4,10][w%4]
- if(w===2973)return {w,next:new Date(instant),items:[21,24,25,26,27,28,29,30,32,33,34,35,36,37,40,41],bundle:[35,33,25,28,36]}
+ if(w===2973)return {w,next:new Date(instant),items:[21,24,25,26,27,28,29,30,32,33,34,35,36,37,40,41,42,43,44,45],bundle:[35,33,25,28,36]}
  const bundle=[hero,bg,hair,accessory]
  const rotation=[...new Set([...bundle,...Array.from({length:8},(_,i)=>4*Math.floor(i/2)+(w*2+i%2)%4).filter(i=>category246[i]!=='bg')])]
  // Keep the original ten until Monday at 6 pm Eastern.
  const items=w===2972?[0,8,13,1,4,2,5,9,12,17,21,22]:[...new Set([...(returns30[w]||[]),...bundle,22,...(w>2972&&w%2?[23]:[]),...rotation,3,5,9,14,15,8,10,1,2,6,7,12,13,0,4])].slice(0,12)
- return {w,next:new Date(instant),items:w>2973?[...items,36+(w-2973)%4,36+(w-2972)%4,40,41]:items,bundle:w>2973?[...bundle,36+(w-2973)%4]:bundle}
+ return {w,next:new Date(instant),items:w>2973?[...items,36+(w-2973)%4,36+(w-2972)%4,40,41,44,45]:items,bundle:w>2973?[...bundle,36+(w-2973)%4]:bundle}
 }
 let dropTimer241
 function drops241(host,drop){
@@ -4087,7 +4088,7 @@ show();host.scrollIntoView({block:'start'})
  const resume=practice?null:currentWord249(),lang=resume?.lang??vt(0,1),date=eastern250(),day=Math.floor(Date.parse(date)/86400000)
  daily={lang,date,rows:resume?.rows.slice()||[],done:false}
  const bank=bank26(lang)
- const answer=practice?randomWord26(lang):user19?null:guestAnswer37(date,lang,resume),max=6,rows=[],seen={},buttons={}
+ const answer=practice?randomWord26(lang):user19||!resume?.rows.length||resume?.marks?null:guestAnswer37(date,lang,resume),max=6,rows=[],seen={},buttons={}
  let word='',done=false
  board.innerHTML='<div class="letters248"></div><div class="keys248"></div>'
  let grid=board.firstElementChild,keys=board.lastElementChild
@@ -4119,6 +4120,14 @@ show();host.scrollIntoView({block:'start'})
  if(!practice&&(date!==eastern250()||currentWord249()?.done)){tab('arcade');return true}
  if(word.length<5){left.textContent=vt('Use 5 letters','Usa 5 letras');return true}
  if(!restore&&!expired&&!lex26[lang].has(word)){left.textContent=vt('Word not found · Try again','Palabra no válida · Intenta otra');return true}
+ if(!practice&&!restore&&!user19&&!answer){
+ verifying=true;let gen=generation
+ guest40(date,word,daily.rows.length).then(r=>{
+ if(!live||gen!==generation)return
+ daily.rows.push(word);daily.marks=[...(resume?.marks||[]),r.marks];daily.answer=r.answer;daily.done=!!r.answer
+ if(daily.done){done=true;score=daily.paid=word===r.answer?dailyPay29(daily.rows.length):0;recap=r.answer+' · '+daily.rows.length+'/6';finish()}
+ else{let k=kit24();k.daily249=daily;s.arcade24=k;reset28();save();play24(10,true)}
+ }).catch(()=>{until=Date.now()+15000;left.textContent=vt('Connect to play Daily Word.','Conéctate para jugar la palabra diaria.')}).finally(()=>verifying=false);return true}
  if(!practice&&!restore&&user19){
  verifying=true;left.textContent=vt('Checking…','Comprobando…')
  const gen=generation,guess=word
@@ -6214,13 +6223,13 @@ function shop30(host,k,drop){
  const desc=host.querySelector('.pack248 > p')
  if(desc&&host.querySelector('.pack248 summary'))desc.textContent=discount247()?vt('25% off today, then an extra 15% off the bundle. You only pay for missing pieces.','Hoy tienes un 25% de descuento y un 15% adicional por el paquete. Solo pagas las piezas que te faltan.'):vt('Save 15% on the pieces you don’t own.','Ahorra un 15% en las piezas que te faltan.')
 }
-function book30(){
+function book30(first=0){
  const k=kit24(),v=k.extra30,d=modal17(vt('My collection','Mi colección'),'<div class="book30"></div>'),p=d.querySelector('.book30')
  const tabs=node30('div',p,'chips30'),grid=node30('div',p,'cards30')
  const entries=[[13,'🎹','Golden Keys','Teclas doradas'],[18,'🍒','Cherry Collector','Coleccionista de cerezas'],[19,'🗝️','Maze Master','As de laberintos'],[20,'🅿️','Parking Pro','Estacionamiento experto'],[21,'🏙️','Above the Clouds','Sobre las nubes'],[22,'🎨','Pastel Perfection','Perfección pastel']]
  function draw(i){
  tabs.replaceChildren();grid.replaceChildren()
- vt(['Arcade','Boutique & season','Ministry'],['Juegos','Tienda y temporada','Ministerio']).forEach((l,j)=>chip30(tabs,l,()=>draw(j),i===j))
+ vt(['Arcade','Boutique & season','Ministry & mysteries'],['Juegos','Tienda y temporada','Ministerio y misterios']).forEach((l,j)=>chip30(tabs,l,()=>draw(j),i===j))
  function add(art,name,ok,info,action){
  let card=node30('article',grid,'card30 collectible30');let icon=node30('div',card,'icon30');icon.innerHTML=art
  node30('strong',card,'',name);node30('small',card,'',ok?vt('✓ Unlocked','✓ Desbloqueado'):vt('Locked','Bloqueado'));node30('p',card,'',info)
@@ -6242,12 +6251,12 @@ function book30(){
  add(ok||!special?icon22(id):'✧',special&&!ok?'???':name22(id),ok,id<100?Math.floor(progress18())+' / '+Math.round(milestones18[id][0])+'%':special?vt('Daily ministry surprise','Sorpresa diaria'):fmt(actual(id-200))+'/'+auxTarget212(id-200)+' h',()=>info222(id))
  }}
  }
- draw(0)
+ draw(first===2?2:0)
 }
 
 const cuts30={'Messy bun':'Bun','Messy crop':'Short','Messy waves':'Wavy','Loose pony':'Ponytail','Fluffy curls':'Curly','Curtain bangs':'Long','Wolf cut':'Layered','Half up':'Wavy','Claw clip':'Bun','Twists':'Locs','Box braids':'Braids','Natural puff':'Coily'}
 const names30={'Messy bun':'Moño despeinado','Messy crop':'Corto despeinado','Messy waves':'Ondas sueltas','Loose pony':'Cola despeinada','Fluffy curls':'Rizos voluminosos','Curtain bangs':'Flequillo cortina','Wolf cut':'Corte lobo','Half up':'Semirrecogido','Claw clip':'Pinza','Twists':'Torsiones','Box braids':'Trenzas de caja','Natural puff':'Afro recogido',Bright:'Brillantes',Relaxed:'Relajados',Oval:'Ovalada',Heart:'Corazón','Soft round':'Redonda',Calm:'Tranquila',Grin:'Alegre',Smile:'Sonrisa',Rosy:'Rosado',Natural:'Natural',Pearl:'Perla',Moon:'Luna',Snow:'Nieve',Cardigan:'Cárdigan',Sailor:'Marinera',Stripes:'Rayas',Honey:'Miel',Lilac:'Lila',Silver:'Plata',Sage:'Salvia',Sky:'Cielo',Rose:'Rosa',Fine:'Finas',Soft:'Suave'}
-function styled30(a){
+function styled30(a,wear=[]){
  const style=a.hair,cut=Object.hasOwn(cuts30,style)?cuts30[style]:null,h=/^#[a-f0-9]{6}$/i.test(a.hairColor)?a.hairColor:'#493026'
  let svg=basic24(cut?{...a,hair:cut}:a),art=''
  const path=(d,c='none',stroke=h,w=2)=>'<path d="'+d+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linecap="round"/>'
@@ -6257,7 +6266,7 @@ function styled30(a){
  if(style==='Messy bun'||style==='Half up')art+=dot(62,17,12,h)+dot(78,15,13,h)+path('M59 17Q40 2 58 6M72 16Q93 -1 89 14')
  if(style==='Loose pony')art+=path('M92 34Q140 28 122 75T129 119Q105 108 108 81Q121 49 92 45Z',h)
  if(['Messy crop','Wolf cut'].includes(style))art+=path('M37 44L27 30L46 34L39 14L59 21L66 8L76 22L98 12L93 29L113 28L98 48L78 36L74 51L61 39L47 53Z',h)
- if(style==='Wolf cut')art+=path('M35 51L18 86L29 82L22 114L41 98M105 51L122 86L111 82L118 114L99 98',h)
+ if(style==='Wolf cut')svg=svg.replace('<path class="neck38"',path('M35 51L18 86L29 82L22 114L41 98M105 51L122 86L111 82L118 114L99 98',h)+'<path class="neck38"')
  if(['Fluffy curls','Natural puff'].includes(style))for(let j=0;j<14;j++)art+=dot(31+j*6,39-19*Math.sin(j*.24)+(j%2)*4,style==='Natural puff'?8:11,h)
  if(style==='Natural puff')for(let j=0;j<9;j++)art+=dot(70+18*Math.cos(j),14+6*Math.sin(j),9,h)
  if(style==='Curtain bangs'||style==='Half up')art+=path('M70 26Q57 59 32 65Q38 22 70 20Q102 25 106 66Q78 57 70 26Z',h)
@@ -6265,6 +6274,7 @@ function styled30(a){
  if(['Twists','Box braids'].includes(style))for(let side of [22,118])for(let j=0;j<12;j++)art+=dot(side+j%2*3,40+7*j,5,h)
  }
 
+ svg=layers40(svg,art,a,wear,h);art=''
  if(a.mark30)art+=dot(81,87,2,'#391e25')
  if(a.eyes==='Bright')art+=dot(57,62,1.4,'white')+dot(81,62,1.4,'white')
  if(a.clothing==='Cardigan')art+=path('M49 105L63 135H78L91 105L70 117Z','#fff6e4','none')+dot(84,126,2,'#ffd797')
@@ -6298,7 +6308,7 @@ function studio30(ownedStart=false){
  fields.clothing.push('Dots')
  groups[0].splice(3,0,'ears38');names.ears38=vt('Ears','Orejas');fields.ears38=['Tiny','Small','Normal','Large']
  const design=[groups[0],['hair','facial'],['clothing'],['hat','headphones','bow','pin','glasses','earrings','chain30','scarf'],['bg'],['pet']]
- let types31
+ let types31,open40=new Set()
  function snapshot(){return {draft:{...draft},worn:worn.slice()}}
  function apply(x){draft={...x.draft,nickname248:draft.nickname248,symbol252:draft.symbol252,nickColor26:draft.nickColor26};worn=x.worn.filter(i=>kit24().owned.includes(i))}
  function commit(fn,un=false){
@@ -6327,11 +6337,11 @@ function studio30(ownedStart=false){
  }
  
 function draw(reset=false){
- let y=reset?0:grid.scrollTop,dy=d.scrollTop;preview.innerHTML=dress24(draft,worn);tools.options[1].disabled=!undo.length
+ if(reset)open40.clear();let y=reset?0:grid.scrollTop,dy=d.scrollTop;preview.innerHTML=dress24(draft,worn);tools.options[1].disabled=!undo.length
  for(let e of [cats,subs,filters,grid])e.replaceChildren()
  labels.slice(0,6).forEach((l,i)=>chip30(cats,l,()=>{group=i;key=design[i][0];draw(true)},group===i))
  if(design[group]?.length>1){
- types31=node30('select',subs);types31.setAttribute('aria-label',labels[group])
+ hint40(subs,design[group],names,key);types31=node30('select',subs);types31.setAttribute('aria-label',labels[group])
  const optNames=vt(['Headwear','Hair accessories','Glasses','Jewelry','Scarves'],['Cabeza','Adornos de pelo','Gafas','Joyas','Pañuelos'])
  let last,holder=types31
  for(let k of design[group]){
@@ -6344,9 +6354,9 @@ function draw(reset=false){
  const wornHere=worn.find(i=>category246[i]===key)
  function swatches(k,label){
  node30('small',palette31,'',label);if(k==='shade37')button194(palette31,vt('None','Ninguno'),()=>commit(()=>{draft.shade37='';draft.lights30='None'}));let line=node30('div',palette31)
- let colors=[...new Set([draft[k],...palette].filter(c=>/^#[a-f0-9]{6}$/i.test(c)))]
- colors.forEach((c,i)=>{let b=chip30(line,'',()=>commit(()=>{draft[k]=c;if(k==='hairColor'){draft.tone37=true}}),draft[k]===c);b.style.background=c;b.setAttribute('aria-label',label+' '+c);if(i>=10)b.hidden=true})
- if(colors.length>14)button194(line,'…',e=>{for(let x of line.children)x.hidden=false;e.currentTarget.remove()})}
+ let colors=[...new Set([...palette,draft[k]].filter(c=>/^#[a-f0-9]{6}$/i.test(c)))]
+ colors.forEach((c,i)=>{let b=chip30(line,'',()=>commit(()=>{draft[k]=c;if(k==='hairColor'){draft.tone37=true}}),draft[k]===c);b.style.background=c;b.setAttribute('aria-label',label+' '+c);if(i>=10&&!open40.has(k)&&draft[k]!==c)b.hidden=true})
+ if(colors.length>10)button194(line,open40.has(k)?'−':'…',()=>{open40.has(k)?open40.delete(k):open40.add(k);draw()}).setAttribute('aria-label',open40.has(k)?vt('Less','Menos'):vt('More','Más'))}
  if(colorKey&&((wornHere==null&&draft[key]&&draft[key]!=='None'&&draft[key]!=='Bald')||[2,7,25,26].includes(wornHere))){
  swatches(colorKey,key==='hair'?vt('Hair color','Color de cabello'):vt('Colors','Colores'));if(key==='hair'&&dual37(draft,worn))swatches('shade37',vt('Highlight color','Color de reflejos'));if(key==='clothing'&&draft.clothing==='Dots')swatches('dotTint31',vt('Dots','Lunares'));if(key==='clothing'&&['Suit','Bow tie'].includes(draft.clothing))swatches('tieTint',vt('Tie','Corbata'))
  }
@@ -6378,7 +6388,7 @@ function option(art,label,on,fn,locked=false,collect=false){
  let on=worn.includes(id);option(piece253(id),vt(...catalogue24[id].slice(0,2)),on,()=>{if(category246[id]==='hat')draft.crown37=0;if(category246[id]==='glasses')draft.mask37=0;if(category246[id]==='clothing')Object.assign(draft,parts);worn=on?worn.filter(i=>i!==id):fit24({wear:worn},id)},!kit24().owned.includes(id))}
  if(grid.children.length&&(fields[key]||[]).length)node30('strong',grid,'wide30',vt('Standard','Básicos'))
  const base=without246(worn,key)
- for(let value of fields[key]||[]){
+ for(let value of options40(key,fields[key]||[],draft)){
  let on=!(key==="hat"&&parts.crown37||key==="glasses"&&parts.mask37)&&base.length===worn.length&&String(draft[key]??fields[key][0]).toLowerCase()===String(value).toLowerCase(),col=String(value).startsWith('#')
  let label=key==='mood30'?vt(value,['Sonrisa','Serenidad','Sonrisa amplia','Sonrisita','Sonrisa pícara','Alegría','Puchero'][fields.mood30.indexOf(value)]):key==='ears38'?vt(value,['Diminutas','Pequeñas','Normales','Grandes'][fields.ears38.indexOf(value)]):key==='scarf'?vt({Rose:'Classic',Sage:'Striped',Sky:'Knit',None:'None'}[value],{Rose:'Clásico',Sage:'Rayas',Sky:'Tejido',None:'Ninguno'}[value]):value==='Dots'?vt('Polka dots','Lunares'):typeof value==='boolean'?value?vt('On','Sí'):vt('Off','No'):vt(value,names30[value]||label211(value))
  option(col?'<i style="background:'+value+'"></i>':thumb({...draft,[key]:value},base,key),label,on,()=>{if(key==='hat')draft.crown37=0;if(key==='glasses')draft.mask37=0;if(key==='clothing')Object.assign(draft,parts);worn=base;draft[key]=value})
@@ -6419,7 +6429,7 @@ function dashboard30(){
  })
  let grid=node30('div',links,'quick30');function draw(){grid.replaceChildren();for(let i of custom)button194(grid,names[i],actions[i])}draw()
  let b=root.querySelector('.tourStart251')
- if(b){let offer=node30('div',root,'chips30 offer30');hub.after(offer);offer.append(b);button194(offer,vt('Skip','Omitir'),()=>{localStorage.setItem(storageKey+'-tour251','1');offer.remove()})}
+ if(b)welcome40(b)
  let extra=fold23(vt('More progress & insights','Más progreso y análisis'))
  for(let el of [...root.children])if(el.matches('.case23,.insights22,.years222'))extra.append(el)
  if(extra.children.length>1)root.append(extra)
@@ -6438,25 +6448,18 @@ function tour30(onlyCircle=false){
  const start=active
  if(onlyCircle!==true)localStorage.setItem(storageKey+'-tour251','1')
  const steps=[
- ['home','#circleLink','Only accepted friends see your look and discovered game and mystery collectibles. Your planner and discovery stories stay private.','Solo amigos aceptados ven tu estilo y coleccionables de juegos y misterio descubiertos. Tu agenda e historias son privadas.'],
- ['home','#circleLink','Open Circle to copy your Cloud ID. Use Add friend to enter an ID. Both people must agree.','Abre Circle para copiar tu ID. En Añadir amigo escribe el ID. Ambos deben aceptar.'],
- ['home','#circleLink','Tap a friend, then Collectibles. To share free time, choose the date, hours and friends, then confirm.','Toca un amigo y luego Coleccionables. Para compartir tu disponibilidad, elige fecha, horas y amigos y confirma.'],
- ['home','.bell23','The bell keeps requests, gifts, challenges and reminders private. A dot means something is new.','La campana guarda solicitudes, regalos, retos y recordatorios privados. Un punto indica novedades.'],
- ['home','.score23','See completed hours and your goal here. Use Log hours below.','Aquí verás tus horas y tu meta. Pulsa Registrar horas abajo.'],
- ['planner','.calendar','Choose a day to see its plans. Use Color only for a simpler view.','Elige un día para ver sus planes. Usa Solo colores para simplificar la vista.'],
- ['planner','.plans30','Choose a personal activity or log ministry hours. Use Edit to mark an entry completed.','Elige una actividad o registra horas. Usa Editar para marcarla como completada.'],
- ['planner','#sessions18','Read notes under each activity. Tap Notes to read longer entries.','Lee las notas debajo de cada actividad. Toca Notas para ver las más largas.'],
- ['planner','.repeat30','Choose Repeat, mark your weekdays and set an end date. Later you can change just one day.','Elige Repetir, marca los días y fija la fecha final. Luego puedes cambiar solo un día.'],
- ['planner','.dates30','Tap half hours or choose Range. Copy includes only available hours.','Toca bloques o elige Rango. Solo se copian horas disponibles.'],
- ['visits','#extra .recordForm18','Add a return visit or switch to Bible studies. Find ministry material in Resources.','Añade una revisita o cambia a cursos bíblicos. Busca material en Recursos.'],
- ['resources','#extra section','Open the weekly material or choose a ministry resource.','Abre el material semanal o elige un recurso para la predicación.'],
- ['arcade','.challenge37','Answer daily questions and save a spiritual gem for points.','Responde a las preguntas y guarda una perla espiritual para ganar puntos.'],
- ['arcade','.card30','Tap a game to see its goal. Reach it for the full reward or earn partial coins.','Toca un juego para ver la meta. Puedes ganar la recompensa completa o una parte.'],
- ['arcade','.store30 article','Preview before buying. Tap the heart to save an item for later.','Mira el artículo antes de comprar. Toca el corazón para guardarlo.'],
- ['home','.journey23','Tap your avatar to change your look. Choices save automatically and you can undo them.','Toca tu avatar para cambiar tu estilo. Los cambios se guardan solos y puedes deshacerlos.'],
- ['arcade','.dailybar30','Everyone can find common surprises. Each person gets their own draw, so rare finds vary. Only you see your progress.','Todos pueden encontrar sorpresas comunes. Cada sorteo es individual y los hallazgos raros varían. Solo tú ves tu progreso.'],
- ['settings','.privacyBtn38','Adding a city to memories is optional. Change or remove it here. Friends only see the general meaning of each discovery.','Añadir una ciudad a tus recuerdos es opcional. Cámbiala o elimínala aquí. Tus amigos solo ven el significado general de cada hallazgo.'],
- ['settings','#extra .jump197','Use Settings to change colors and language, or replay this tour.','Usa Ajustes para cambiar colores e idioma o repetir esta guía.']
+ ['home','#circleLink','Friends see your look and finds. Ministry records stay private.','Tus amigos ven tu estilo y colección. Tus registros son privados.'],
+ ['home','#circleLink','Share your ID to add friends. Both must accept.','Comparte tu ID. Ambos deben aceptar.'],
+ ['home','#circleLink','Tap a friend for gifts, challenges or selected free hours.','Elige un amigo para regalos, retos u horas libres.'],
+ ['home','.bell23','Check gifts, requests and discoveries here.','Aquí verás regalos, solicitudes y hallazgos.'],
+ ['home','.score23','Track your goal and log hours below.','Sigue tu meta y registra horas abajo.'],
+ ['planner','.calendar','Pick a day to plan or read notes.','Elige un día para planear o leer notas.'],
+ ['planner','.plans30','Add an activity. Mark it done or skipped.','Añade una actividad. Complétala u omítela.'],
+ ['visits','#extra .recordForm18','Keep visits and studies here.','Guarda revisitas y cursos aquí.'],
+ ['resources','#extra section','Find this week’s reading here.','Busca aquí la lectura semanal.'],
+ ['arcade','.dailybar30','Play for coins. Discoveries vary by person.','Juega por monedas. Los hallazgos varían por persona.'],
+ ['home','.journey23','Tap your avatar to customize it.','Toca tu avatar para personalizarlo.'],
+ ['settings','#extra .jump197','Personalize or change your optional location here.','Personaliza o cambia tu ubicación opcional aquí.']
  ].filter((x,j)=>onlyCircle===true?j<4:x[0]!=='arcade'||!simple251())
  let i=0,mask=node30('div',document.body,'shade30'),tip=node30('div',document.body,'tip30'),target
  tip.role='dialog';tip.setAttribute('aria-modal','true')
@@ -6506,7 +6509,7 @@ async function buy30(kit,btn){
  }
 }
 
-</script><script src="planner32.js?v=307"></script><script src="qr32.js"></script><script src="circle32.js?v=307"></script><script src="friends32.js?v=307"></script><script src="arcade36.js?v=307"></script><script>
+</script><script src="planner32.js?v=308"></script><script src="qr32.js"></script><script src="circle32.js?v=308"></script><script src="friends32.js?v=308"></script><script src="arcade36.js?v=308"></script><script>
 initCloud19();
 
 

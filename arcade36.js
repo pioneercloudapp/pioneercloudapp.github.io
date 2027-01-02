@@ -791,3 +791,78 @@ for(const key of ['shell','dove']){
  decorIcons[key]=decorIcons[key].replace('fill="none" stroke="currentColor"',isShell?'fill="#ffd3c5" stroke="#d58696"':'fill="#f7f6ff" stroke="#8499c1"')+(isShell?'<circle cx="159" cy="139" r="17" fill="#fff5ee" stroke="#efb9af" stroke-width="3"/>':'<circle cx="202" cy="69" r="5" fill="#343453"/><ellipse cx="258" cy="101" rx="17" ry="7" fill="#80c89b"/>')
 }
 decorIcons.cloud='<g fill="#ceeafa">'+decorIcons.cloud+'</g><path d="M108 96v5m70-5v5m-46 6q11 13 22 0" fill="none" stroke="#634c70" stroke-width="8" stroke-linecap="round"/><g fill="#ffa8be"><ellipse cx="95" cy="112" rx="12" ry="7"/><ellipse cx="191" cy="112" rx="12" ry="7"/></g>'
+
+async function guest40(date,w,n){
+ let token=local30('dayToken40',null)||crypto.randomUUID()
+ put30('dayToken40',token)
+ let {data,error}=await client19.rpc('pc_guest40',{token40:token,day40:date,word40:w,attempt40:n})
+ if(error||!data)throw Error()
+ return data
+}
+function welcome40(b){
+ let key=storageKey+'-tour251',gen=generation
+ function show(){
+ if(gen!==generation||!b.isConnected||localStorage.getItem(key)||document.querySelector('.tip30,.welcome40'))return
+ if(document.querySelector('dialog[open]')||document.hidden){setTimeout(show,550);return}
+ let [d,p]=sheet32(vt('Welcome to Pioneer Cloud','Te damos la bienvenida')),done=()=>{localStorage.setItem(key,'1');b.remove()}
+ d.classList.add('welcome40')
+ node30('p',p,'',vt('Take a quick tour of your planner, avatar and friends?','¿Quieres conocer tu agenda, avatar y amigos?'))
+ button194(p,vt('Start tour','Empezar guía'),()=>{done();d.close();tour30()}).className='primary'
+ d.querySelector('.cancel17').textContent=vt('Skip','Omitir')
+ d.addEventListener('close',done,{once:true})
+ }
+ setTimeout(show,380)
+}
+function discover40(i){
+ let day=today22(),owner=storageKey
+ alert32('collect','discovery-'+day,vt('New discovery · ','Nuevo hallazgo · ')+name22(100+i),'find:'+i)
+ const open=()=>{if(owner!==storageKey||local30('seenFind40'+day,false))return
+ if(document.hidden||document.querySelector('dialog[open],.tip30'))return setTimeout(open,700)
+ reveal212([i]);put30('seenFind40'+day,true)}
+ setTimeout(open,380)
+}
+
+
+catalogue24.push(['Peach wink','Guiño durazno',525,'face'],['Starlit eyes','Ojos de estrella',575,'face'],['Varsity club','Chaqueta universitaria',925,'top'],['Coastal flow','Ondas costeras',625,'hair'])
+category246.push('mood30','eyes','clothing','hair')
+const mens40={
+ 'Low taper':h=>hair40(h,'M38 60Q34 24 51 21Q80 8 101 29L101 60L95 48L92 38Q66 48 46 38L44 52Z','M45 32Q68 39 91 31M49 28Q65 32 80 25'),
+ 'Curtain part':h=>hair40(h,'M36 65Q19 9 68 17Q112 6 105 64Q91 52 91 44Q76 40 69 25Q64 45 44 50Z','M64 21Q52 43 37 42M74 21Q84 35 97 36'),
+ 'Curl fade':h=>hair40(h,'M38 57L35 32Q52 12 102 28V57L92 39H47Z','')+Array.from({length:13},(_,i)=>'<circle cx="'+(41+(i%7)*9.4+Math.floor(i/7)*5)+'" cy="'+(35-Math.floor(i/7)*11-6*Math.sin(i%7*.52))+'" r="8" fill="'+h+'" stroke="#ffffff22"/>').join(''),
+ 'Tousled fringe':h=>hair40(h,'M38 62L31 32L42 35L38 18L54 22L64 10L72 18L92 12L91 23L108 22L101 61L89 40L80 50L71 36L59 49L55 40L43 51Z','M49 26L52 35M62 22L58 34M77 26L85 35'),
+ 'Surfer layers':h=>hair40(h,'M35 44Q22 17 65 16Q91 5 105 38Q112 54 99 66L94 47Q78 45 68 30Q57 49 35 51Z','M58 22Q46 35 35 38M68 21Q83 35 98 32'),
+ 'Coastal flow':h=>hair40(h,'M31 59C19 25 44 10 66 16C89 2 115 21 108 57L96 47Q78 47 68 26Q64 45 28 51L42 41Z','M62 20Q51 39 30 41M52 20Q44 28 39 28M72 19Q94 36 102 31M75 25Q87 43 98 42')}
+function hair40(h,d,line){return '<path d="'+d+'" fill="'+h+'"/><path d="'+line+'" fill="none" stroke="white" opacity=".22" stroke-width="2" stroke-linecap="round"/>'}
+Object.assign(names30,{'Low taper':'Degradado bajo','Curtain part':'Raya al medio','Curl fade':'Rizos degradados','Tousled fringe':'Flequillo despeinado','Surfer layers':'Capas surferas','Polo':'Polo','Overshirt':'Sobrecamisa','Cable chain':'Cadena fina'})
+function options40(key,values,a){
+ let more=key==='hair'?Object.keys(mens40).slice(0,-1):key==='clothing'?['Polo','Overshirt']:key==='chain30'?['Cable chain']:[]
+ let first=a.look==='Male'?key==='hair'?[...more.slice(0,4),'Fade','Buzz cut','Textured crop','Side part','Messy crop','Short curls',more[4],'Long']:key==='clothing'?[...more,'Sweater','Suit']:more:[]
+ return [...new Set([...first,...values,...more])]
+}
+function hint40(p,keys,names,key){
+ const group=node30('small',p,'nav40',vt('Change · ','Cambiar · ')+keys.filter(x=>x!==key).slice(0,3).map(x=>names[x]).join(' / ')+(keys.length>4?' …':''))
+ group.style.cssText='display:block;text-align:left;margin:5px auto;grid-column:1/-1'
+}
+function premium40(a,w){
+ if(w.includes(45))a.hair='Coastal flow'
+ if(w.includes(44))Object.assign(a,{clothing:'Varsity',shirt:'#273959'})
+ if(w.includes(42))a.mood30='Smirk'
+}
+function layers40(svg,art,a,w,h){
+ let side=a.hair==='Surfer layers'||a.hair==='Coastal flow'
+ if(side)svg=svg.replace('<path class="neck38"',hair40(h,'M44 28Q30 36 31 67T21 94L34 91L30 105L55 90H86L111 104L105 90L119 94Q107 77 109 59Q110 29 90 23Z','M34 69Q39 88 29 93M106 67Q100 83 111 89')+'<path class="neck38"')
+ let cap=a.hat&&a.hat!=='None'
+ let hair=a.fringe40||art
+ if(cap)hair='<g transform="translate(0 8) scale(1 .89)">'+hair+'</g>'
+ svg=svg.replace('<!--hair40-->',hair)
+ if(cap||parts37(a,w).crown37)svg=svg.replace('M91 26Q','M91 26Q').replace(/(<path d="M91 26Q[^>]+\/><circle cx="92"[^>]+\/>)/,'<g transform="translate(7 14) scale(.96)">$1</g>').replace('translate(41 40)','translate(39 48)')
+ if(w.includes(42)||w.includes(43))svg=svg.replace(/<ellipse cx="(\d+)" cy="64"[^>]*\/>/g,(v,x)=>{
+ if(w.includes(42)&&+x>70)return '<path d="M'+(+x-6)+' 65q6-7 12 0l3-2" stroke="#452638" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+ return w.includes(43)?'<g transform="translate('+x+' 64)"><ellipse rx="5" ry="6.2" fill="#35233f"/><path d="M-4 2Q0 9 4 2" fill="#ba82ca"/><path d="M-2-5L-1-3L1-2L-1-1L-2 1L-3-1L-5-2L-3-3Z" fill="white"/><circle cx="2" cy="1" r="1" fill="white"/></g>':v})
+ let shirt=''
+ if(a.clothing==='Varsity')shirt='<path fill="#fff3db" d="M10 140Q12 115 38 106L31 140ZM130 140Q128 115 102 106L109 140Z"/><path d="M48 104Q70 131 92 104M70 118V140" stroke="#ffcf75" stroke-width="3" fill="none"/><path d="M93 118Q80 112 81 126Q81 135 93 130" stroke="#ffe6ba" stroke-width="4" fill="none"/><circle cx="75" cy="126" r="1.5" fill="white"/>'
+ if(a.clothing==='Polo'||a.clothing==='Overshirt')shirt='<path d="M45 106L58 123L70 115L82 123L95 106L87 101L70 113L53 101Z" fill="#f6e9d9"/><path d="M70 116V140" stroke="#fff8"/><circle cx="73" cy="125" r="1.5" fill="white"/>'+(a.clothing==='Overshirt'?'<path fill="#f1ebda" d="M58 111L70 115L82 111L78 140H62Z"/><path d="M88 122H102V132L95 136L88 132Z" fill="#0002"/>':'')
+ if(a.chain30==='Cable chain')shirt+='<path d="M47 103Q70 148 93 103" stroke="#fff1ba" stroke-width="3" stroke-dasharray="3 1" fill="none"/>'
+ return svg.replace('</svg>',shirt+'</svg>')
+}
+

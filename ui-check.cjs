@@ -59,7 +59,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  await rpc(2,'remove',from);assert.ok((await rpc(2,'profile',from)).unavailable)
  await rpc(2,'request',from);await rpc(1,'decline',to);assert.equal((await rpc(1,'list')).links.length,0)
  await exec('rollback')
- for(let i=2973;i<3030;i++){let r=(await db.query("select pc_circle.stock32("+i+",false) as ids")).rows[0].ids;assert.equal(new Set(r).size,16);assert.equal(r.filter(x=>x>=36&&x<=39).length,2)}
+ for(let i=2973;i<3030;i++){let r=(await db.query("select pc_circle.stock32("+i+",false) as ids")).rows[0].ids;assert.equal(new Set(r).size,i===2973?20:18);assert.equal(r.filter(x=>x>=36&&x<=39).length,2)}
  console.log('Shop rotation and private social display passed')
  await rpc(1,'update',{name:'A',flag:'cherry',badge:13})
  assert.equal((await rpc(2,'profile',from)).flag,'cherry')
@@ -185,6 +185,11 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  await page.goto('http://localhost/')
  await page.locator('#boot18 button').filter({hasText:'Start a new planner'}).click()
  await page.waitForSelector('.dash23')
+ await page.waitForSelector('.welcome40')
+ await page.locator('.welcome40 .primary').first().click()
+ await page.locator('.tip30 button').first().click()
+ await page.reload();await page.waitForSelector('.dash23');await page.waitForTimeout(550)
+ assert.equal(await page.locator('.welcome40').count(),0)
 
  async function shot(name,loc=page){let buf=await loc.screenshot({type:'jpeg',quality:68});let data=buf.toString('base64');for(let i=0;i<data.length;i+=3000)console.log('SHOT'+name+' '+data.slice(i,i+3000))}
  await page.evaluate(()=>{
@@ -315,7 +320,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  await page.locator('dialog[open] .exit35 span').click()
  await page.evaluate(()=>{section24=1;tab('arcade')
  let drop=monday241(new Date('2026-12-28T23:00Z'))
- if(!drop.bundle.includes(36)||drop.items.includes(31)||drop.items.length!==16||![35,36,37,40,41].every(id=>drop.items.includes(id))||listPrice30(35,drop)!==1750)throw Error('hero')
+ if(!drop.bundle.includes(36)||drop.items.includes(31)||drop.items.length!==20||![35,36,37,40,41].every(id=>drop.items.includes(id))||listPrice30(35,drop)!==1750)throw Error('hero')
  let h=$('body24');h.replaceChildren();shop30(h,kit24(),drop)
  let last=h.querySelector('.store30 article:last-child button')
  if(+last.dataset.fit34!==21)throw Error('last hero')
@@ -380,7 +385,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  if(a.some(x=>x.length&&new Set(x).size!==1))throw Error('unsolvable')}
  for(let n of [11,15,21,25])for(let j=0;j<30;j++){let a=maze30(n),q=new Set([n+1]);for(let p of q)for(let d of [-n,1,n,-1])if(a[p+d]===0)q.add(p+d);if(!q.has(n*n-n-2))throw Error('maze')}
  tab('home');tour30();let count=0;while(document.querySelector('.tip30')&&count++<24)document.querySelector('.tip30 button:last-child').click()
- if(count!==19)throw Error('tour '+count)
+ if(count!==12)throw Error('tour '+count)
  tab('arcade')
  })
  if(width===390){
@@ -507,7 +512,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  await page.evaluate(()=>{if(!monday241().bundle.every(i=>kit24().wear.includes(i)))throw Error('saved bundle missing')})
  await page.evaluate(()=>{let k=kit24();k.owned=[...new Set([...k.owned,16,17,26,40,41])];k.coins=5000;s.arcade24=k;section24=1;tab('arcade')
  let prices=Array.from(document.querySelectorAll('[data-fit34]'),el=>listPrice30(+el.dataset.fit34))
- if(prices.length!==16||prices.some((n,i)=>n<prices[i-1]))throw Error('price order')
+ if(prices.length!==(monday241().w===2973?20:18)||prices.some((n,i)=>n<prices[i-1]))throw Error('price order')
  })
  await page.locator('[data-fit34="37"]').click();await page.locator('.mirror34').click();await page.locator('.zoomBtn246').click()
  await page.waitForSelector('.paperView37 .hero')
@@ -567,7 +572,7 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  if(width===390){
  const peer=await b.newPage({viewport:{width:360,height:780},hasTouch:true});peer.setDefaultTimeout(5000)
   await peer.route('**/*',r=>/^http:\/\/localhost\/(planner32|circle32|friends32|qr32|arcade36)\.js/.test(r.request().url())?r.fulfill({contentType:'text/javascript',body:fs.readFileSync(new URL(r.request().url()).pathname.slice(1),'utf8')}):r.request().url()==='http://localhost/'?r.fulfill({contentType:'text/html',body:fs.readFileSync('index.html','utf8').replace('\ninitCloud19();','\noverlay183("Test");guestMode191();')}):r.abort())
- await peer.goto('http://localhost/');await peer.locator('#boot18 button').filter({hasText:'Start a new planner'}).click();await peer.waitForSelector('.dash23')
+ await peer.goto('http://localhost/');await peer.locator('#boot18 button').filter({hasText:'Start a new planner'}).click();await peer.waitForSelector('.dash23');await peer.locator('.welcome40 .cancel17').click()
  await peer.exposeFunction('peerTest',async(name,{op,args})=>({data:await rpc(2,op,args,name)}))
  await peer.evaluate(async()=>{user19={id:'second'};client19={rpc:window.peerTest};Object.defineProperty(navigator,'clipboard',{value:{writeText:async v=>window.copied37=v}});await circle32()})
  await peer.waitForSelector('.circle32 .id32');await peer.locator('.circle32 .id32 select').first().selectOption({index:2})
