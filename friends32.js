@@ -200,4 +200,5 @@ async function giftView40(x){
  })
  }catch{problem32()}
 }
+setTimeout(refreshCircle32,5500)
 setInterval(()=>{if(user19&&ready17&&!document.hidden&&!$('play24'))refreshCircle32()},30000)

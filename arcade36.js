@@ -481,6 +481,7 @@ function dot37(){
  for(let b of document.querySelectorAll('.bell23,#bell211')){b.classList.toggle('unread37',unread);b.setAttribute('aria-label',vt('Notifications','Avisos')+(unread?vt(' · New',' · Nuevas'):''))}
 }
 function week38(now=Date.now()){
+ if(!local30('edition40',false)){put30('edition40',true);put30('weekStart39',now);put30('weekRead39',false)}
  let start=local30('weekStart39',0)
  if(!start){start=now;put30('weekStart39',start)}
  return now-start<7*86400000
@@ -489,7 +490,7 @@ function announce37(p){
  if(!week38())return
  let box=node30('article',p,'card30 news37')
  node30('strong',box,'',vt('What’s new this week','Novedades de la semana'))
- node30('p',box,'',vt('Try new expressions, clearer Boutique previews and timed puzzles. Find Friends and Requests in Cloud Circle. Add an optional country and region in Settings for private memories.','Prueba nuevas expresiones, vistas de la tienda y puzles con reloj. Busca Amigos y Solicitudes en Cloud Circle. En Ajustes puedes añadir tu país y región para tus recuerdos privados.'))
+ node30('p',box,'',vt('Open the bell for gifts and discoveries. Tap your banner badge to see your collection. Play the same Daily Word as your friends.','Abre la campana para ver regalos y hallazgos. Toca tu insignia para ver tu colección. Juega la misma palabra diaria que tus amigos.'))
  if(!local30('weekRead39',false))button194(box,vt('Mark as read','Marcar como leído'),e=>{put30('weekRead39',true);e.currentTarget.remove();dot37()})
 }
 style36.textContent+='body .plan29{flex-wrap:wrap}body .plan29>div{flex:1 1 136px;overflow-wrap:anywhere}body .plan29 button{padding:7px 9px;margin:0;min-height:39px}'

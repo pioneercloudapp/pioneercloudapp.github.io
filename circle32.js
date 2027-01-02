@@ -102,6 +102,6 @@ async function scan32(p,d,id){
  })
 }
 const screenCircle32=applyTab;applyTab=function(){screenCircle32()
- if(active==='settings'){let area=$('extra').querySelector('.util32');if(area)action32(area,'Cloud Circle',circle32)}
+
  if(active==='home'){let n=document.querySelector('.journey23 .nick248');if(n){let edit=n.onclick;n.onclick=()=>{let [d,p]=sheet32(vt('My profile','Mi perfil'));action32(p,vt('Edit name','Editar nombre'),()=>{d.close();edit()});action32(p,'Cloud Circle',()=>{d.close();circle32()})}}}
 }
