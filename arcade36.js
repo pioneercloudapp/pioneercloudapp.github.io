@@ -4,9 +4,13 @@ function mini30(game,l,board,left,api){
  function directions(move){
  let down;stage.style.touchAction='none'
  stage.onpointerdown=e=>{down=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId)}
- stage.onpointerup=e=>{if(!down)return;let a=e.clientX-down[0],b=e.clientY-down[1];down=null;if(Math.hypot(a,b)>10)move(Math.abs(a)>Math.abs(b)?a>0?1:3:b>0?2:0)}
+ stage.onpointercancel=()=>down=null
+ stage.onpointermove=stage.onpointerup=e=>{if(!down)return;let a=e.clientX-down[0],b=e.clientY-down[1];if(Math.hypot(a,b)<=10)return;down=null;move(Math.abs(a)>Math.abs(b)?a>0?1:3:b>0?2:0)}
  api.keys=k=>{let i=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'].indexOf(k);if(i<0)i='wdsa'.indexOf(k.toLowerCase());if(i<0)return false;move(i);return true}
- ;[3,0,2,1].forEach(i=>button194(controls,'↑→↓←'[i],()=>move(i)))
+ ;[3,0,2,1].forEach(i=>{
+ let b=button194(controls,'↑→↓←'[i],e=>{if(!e?.detail)move(i)})
+ b.onpointerdown=e=>{if(e.button===0){move(i);b.animate([{background:'var(--primary,#ff76b7)',transform:'scale(.91)'},{transform:'none'}],{duration:175})}}
+ })
 if(game===18)controls.classList.add('pad37')
  }
  if(game===18)return snake31(stage,hint,l,api,directions)
@@ -80,7 +84,7 @@ function snake31(stage,hint,l,api,directions){
  }
  function resume(){
  if(!api.live)return
- paused=false;waiting=false;pause.textContent='Ⅱ';last=performance.now();old=body.slice();hint.textContent=''
+ paused=false;waiting=false;pause.textContent='Ⅱ';last=performance.now()-period();old=body.slice();hint.textContent=''
  requestAnimationFrame(loop)
  }
  function loop(now){
@@ -471,6 +475,7 @@ function pickerTime37(input){
  input.addEventListener('input',read);input.form?.addEventListener('reset',()=>queueMicrotask(read));read()
 }
 function dot37(){
+ document.querySelector('.social40')?.classList.toggle('unread37',local30('alerts',[]).some(x=>x.kind==='circle'&&!x.read))
  const unread=!local30('privacy38',false)||(week38()&&!local30('weekRead39',false))||local30('alerts',[]).some(x=>!x.read)
  for(let b of document.querySelectorAll('.bell23,#bell211')){b.classList.toggle('unread37',unread);b.setAttribute('aria-label',vt('Notifications','Avisos')+(unread?vt(' · New',' · Nuevas'):''))}
 }
@@ -521,7 +526,7 @@ function gamePin37(){
  let box=node30('div',d,'chips30')
  d.querySelector('.cancel17').before(box)
  for(let j of [null,...kit24().extra30.wins.filter(x=>icons[x])])chip30(box,j?icons[j]+' '+gameTitle24(j):vt('None','Ninguna'),()=>{d.close();pref('gaming37',j||-1)},j===s.prefs.gaming37)
- if(!kit24().extra30.wins.some(x=>icons[x]))button194(box,vt('See goals','Ver metas'),()=>{d.close();book30()})
+ button194(box,vt('View Collection','Ver colección'),()=>{d.close();book30(2)})
  })
  b.id='gamePin37';b.hidden=simple251();b.textContent=ids.includes(s.prefs.gaming37)?icons[s.prefs.gaming37]:'🎮'
  b.setAttribute('aria-label',vt('Choose arcade badge','Elegir insignia de juegos'))
@@ -603,11 +608,12 @@ function story38(d,i,demo=false){
  let stamp=new Date(day+'T12:00:00').toLocaleDateString(vt('en-US','es-US'),{dateStyle:'long'})
  const place=entry?.i===i?entry.place?.filter(Boolean).reverse().join(', '):''
  node30('small',box,'',vt('Only you · ','Solo tú · ')+stamp)
- node30('p',box,'',vt('You found ','Encontraste ')+name22(100+i)+(place?vt(' in ',' en ')+place:'')+'. '+vt(['What made you smile that day?','What color was the sky?','What little detail do you want to remember?'],['¿Qué te hizo sonreír ese día?','¿De qué color estaba el cielo?','¿Qué detalle quieres recordar?'])[i%3])
- let field=field32(box,vt('A memory of the day','Un recuerdo del día'),'text',entry?.note||'')
+ fact40(box,day,i)
+ let memo=node30('details',box);node30('summary',memo,'',entry?.note?vt('My memory','Mi recuerdo'):vt('Add a memory','Añadir un recuerdo'))
+ let field=field32(memo,vt('A memory of the day','Un recuerdo del día'),'text',entry?.note||'')
  field.placeholder=vt('Weather, a local event or a small moment…','El clima, un evento local o un momento…');field.maxLength=180
  field.onchange=()=>{if(!d.isConnected||!won212().includes(i))return;let s1=local30('memories38',{});put30('memories38',{...s1,days:{...s1.days,[day]:{...s1.days?.[day],i,note:field.value.trim()}}})}
- node30('small',box,'',vt('Saved only in this browser.','Solo se guarda en este navegador.'))
+ node30('small',memo,'',vt('Saved only in this browser.','Solo se guarda en este navegador.'))
 }
 style36.textContent+=`
 .shelf38 summary,.privacy38 summary{cursor:pointer;padding:12px 0;font-weight:700;color:var(--head30)}
@@ -865,4 +871,26 @@ function layers40(svg,art,a,w,h){
  if(a.chain30==='Cable chain')shirt+='<path d="M47 103Q70 148 93 103" stroke="#fff1ba" stroke-width="3" stroke-dasharray="3 1" fill="none"/>'
  return svg.replace('</svg>',shirt+'</svg>')
 }
+
+
+const open40={plan:false,collect:false}
+labels14.soccer40=['Soccer ball','Balón de fútbol']
+ministryIcons.soccer40='<g stroke="#493956" stroke-width="4" stroke-linejoin="round"><circle cx="150" cy="102" r="78" fill="#fef9ff"/><path fill="#e6d5fa" stroke="none" d="M73 112Q159 194 225 86A77 77 0 0 1 73 112Z"/><path fill="#433753" d="M150 70L180 92L168 126H132L120 92ZM129 28L150 45L171 28Q149 21 129 28M78 76L99 86L93 116L73 124ZM222 76L201 86L207 116L227 124ZM104 164L110 141L136 158L128 177ZM196 164L190 141L164 158L172 177Z"/><path fill="none" d="M150 70V45M120 92L99 86M180 92L201 86M132 126L110 141M168 126L190 141"/></g><path fill="#ffb1cf" d="M52 32Q55 55 74 57Q55 59 52 82Q49 59 30 57Q49 55 52 32"/>'
+decorIcons.cloud='<g stroke-linecap="round" stroke-linejoin="round"><path fill="#d1e6ff" stroke="#9eb4e8" stroke-width="5" d="M85 157C19 157 20 72 80 74C87 17 168 8 188 58Q232 42 236 87C291 95 267 167 215 156Q185 180 153 159Q114 181 85 157Z"/><path fill="#fffaff" stroke="none" d="M80 141C28 135 42 75 88 81C95 22 168 24 184 69Q222 52 227 95C269 96 265 150 213 141Q179 160 152 145Q112 166 80 141Z"/><path stroke="#593e60" stroke-width="8" d="M116 102v4m69-4v4"/><path fill="none" stroke="#593e60" stroke-width="4" d="M141 111q9 12 18 0"/><path stroke="#ffafc2" stroke-width="10" d="M98 119h12m79 0h12"/></g>'
+function fact40(box,day,i){
+ let date=Date.parse(day),y=new Date(date).getUTCFullYear()
+ let full=[22,20,22,20,20,18,18,17,15,15,13,13].map((n,j)=>Date.UTC(2027,j,n)).find(v=>v>=date)
+ if(y===2027&&full){
+ let n=(full-date)/86400000
+ let a=node30('a',box,'',vt('Full moon · ','Luna llena · ')+new Date(full).toLocaleDateString(vt('en-US','es-US'),{timeZone:'UTC',dateStyle:'long'})+' (EST)')
+ a.href='https://astropixels.com/almanac/almanac21/almanac2027est.html';a.target='_blank';a.rel='noreferrer'
+ node30('p',box,'',n?vt('Your discovery came this many days before the full moon: ','Días entre tu hallazgo y la luna llena: ')+n:vt('The Moon reached its full phase that day.','Ese día hubo luna llena.'))
+ }else if(Number.isFinite(date)){
+ let n=1+(date-Date.UTC(y,0,1))/86400000
+ node30('p',box,'',vt('Day ','Día ')+n+vt(' of ',' de ')+(Date.UTC(y+1,0,1)-Date.UTC(y,0,1))/86400000+' · '+y)
+ }
+ if(i===10){let a=node30('a',box,'',vt('How velvet gets its softness','La suavidad del terciopelo'));a.href='https://www.metmuseum.org/it/essays/renaissance-velvet-textiles';a.target='_blank';a.rel='noreferrer'
+ node30('p',box,'',vt('Renaissance weavers formed tiny silk loops over rods, then cut the loops to make velvet’s soft pile.','En el Renacimiento se formaban pequeños bucles de seda sobre varillas y se cortaban para crear el pelo suave del terciopelo.'))}
+}
+style36.textContent+='.fold40>summary{font-weight:700;cursor:pointer;padding:12px 0;display:list-item}.social40{position:relative;border-radius:50%;width:44px;height:44px;font-size:23px;padding:0;flex-shrink:0}.playing31 .social40{display:none}.social40.unread37:after{content:"";position:absolute;right:1px;top:1px;width:10px;height:10px;background:#ff5897;border-radius:50%}'
 

@@ -546,6 +546,8 @@ require('child_process').execFileSync('npm',['install','--ignore-scripts','--no-
  if(width===390)await shot('hair')
  await page.reload();await page.waitForSelector('.dash23')
  await page.evaluate(()=>{if(s.prefs.avatar.crown37!==16||!s.prefs.avatar.shade37)throw Error('save pieces');tab('style197')})
+ assert.deepEqual(await page.locator('.illustration-fields select').evaluateAll(nodes=>nodes.map(x=>x.options.length)),[21,21])
+ await page.locator('.planner40 summary').click()
  await page.locator('.plannerGroup37').selectOption({index:1})
  await page.locator('.colors37 input').nth(4).evaluate(i=>{i.value='#134bad';i.dispatchEvent(new Event('change'))})
  assert.equal(await page.evaluate(()=>categories29()[4][1]),'#134bad')
